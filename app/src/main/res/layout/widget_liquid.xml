@@ -13,7 +13,7 @@
         android:scaleType="fitXY"
         android:src="@drawable/bg_liquid_glass" />
 
-    <!-- 2. Khung cắt bo góc 4 cạnh theo đúng chiều sâu 3 lớp -->
+    <!-- 2. Khung cắt bo góc 4 cạnh theo đúng chiều sâu không gian -->
     <FrameLayout
         android:id="@+id/frame_effects_clip"
         android:layout_width="match_parent"
@@ -23,7 +23,7 @@
         android:backgroundTint="#00000000"
         android:clipToOutline="true">
 
-        <!-- Tầng 1 (Xa nhất): Các vì sao & Mặt Trăng nền -->
+        <!-- Tầng 1 (Xa nhất): Các vì sao & Mặt Trời / Mặt Trăng nền -->
         <ProgressBar
             android:id="@+id/pb_weather_moon"
             style="?android:attr/progressBarStyleHorizontal"
@@ -39,7 +39,43 @@
             android:layout_height="match_parent"
             android:scaleType="fitCenter" />
 
-        <!-- Tầng 2 (Trung cảnh): Đèn hoa đăng bay lên -> ĐÈ LÊN TRƯỚC Mặt Trăng -->
+        <!-- Tầng 2 (Trung cảnh): Mây trôi theo hướng gió & Đèn hoa đăng bay qua trước Mặt Trăng -->
+        <ProgressBar
+            android:id="@+id/pb_clouds_ltr_slow"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_ltr_slow"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_ltr_fast"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_ltr_fast"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_rtl_slow"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_rtl_slow"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_rtl_fast"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_rtl_fast"
+            android:visibility="gone" />
+
         <ProgressBar
             android:id="@+id/pb_weather_mid_autumn"
             style="?android:attr/progressBarStyleHorizontal"
