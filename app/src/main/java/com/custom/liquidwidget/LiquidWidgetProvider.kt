@@ -203,12 +203,22 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
+            // Tầng 1: Mặt Trăng / cảnh nền (nằm PHÍA SAU đèn thả bay lên)
             val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay, aspectRatio)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
                 views.setViewVisibility(R.id.iv_weather_art, View.VISIBLE)
             } else {
                 views.setViewVisibility(R.id.iv_weather_art, View.GONE)
+            }
+
+            // Tầng 3: Đồ trang trí tiền cảnh (nằm ĐÈ LÊN TRƯỚC đèn thả bay lên)
+            val decorBmp = if (!enableEffects) null else resolveForegroundDecorBitmap(activeEffect, aspectRatio)
+            if (decorBmp != null) {
+                views.setImageViewBitmap(R.id.iv_weather_decor, decorBmp)
+                views.setViewVisibility(R.id.iv_weather_decor, View.VISIBLE)
+            } else {
+                views.setViewVisibility(R.id.iv_weather_decor, View.GONE)
             }
 
             val showRain = enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
@@ -496,11 +506,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         }
 
         /**
-         * Chủ đề Tết Trung Thu rộn ràng & tinh tế:
-         * - Trăng rằm vàng ấm tỏa hào quang dịu nhẹ
-         * - Chị Hằng dáng tiên nữ bay lượn uyển chuyển: búi tóc cao, tay áo rộng, váy nhiều tầng bay bổng + 2 dải lụa đào song song mềm mại
-         * - Cây đa cổ thụ + Chú Cuội ngồi tựa gốc + Thỏ Ngọc nhỏ xinh bên cạnh
-         * - Mây lành vắt ngang chân trăng + Hệ thống lồng đèn ông sao, đèn kéo quân, đèn lồng đỏ & đèn hoa đăng treo nhiều tầng
+         * Tầng 1 (Xa nhất): Mặt Trăng rằm (Chị Hằng, Chú Cuội, Thỏ Ngọc, Cây Đa) + mây lành chân trăng
+         * Đèn hoa đăng ở tầng 2 sẽ bay ĐÈ LÊN TRƯỚC lớp này.
          */
         fun renderMidAutumnMoonBitmap(aspectRatio: Float = 2.15f): Bitmap {
             val h = 400
@@ -515,7 +522,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val cy = h * (0.20f + tallFactor * 0.03f)
             val r = 56f * scale
 
-            // 1. Ánh vàng dịu tỏa quanh vầng trăng rằm
             val haloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = RadialGradient(
                     cx, cy, r * 1.45f,
@@ -530,7 +536,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             }
             canvas.drawCircle(cx, cy, r * 1.45f, haloPaint)
 
-            // 2. Đĩa trăng rằm vàng ấm sáng mịn
             val moonPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = RadialGradient(
                     cx - r * 0.22f, cy - r * 0.22f, r * 1.18f,
@@ -545,7 +550,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             }
             canvas.drawCircle(cx, cy, r, moonPaint)
 
-            // 3. Cảnh bên trong Mặt Trăng
             canvas.save()
             val moonClip = Path().apply { addCircle(cx, cy, r - 0.5f, Path.Direction.CW) }
             canvas.clipPath(moonClip)
@@ -555,11 +559,9 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 style = Paint.Style.FILL
             }
 
-            // Đồi cỏ tròn dưới chân trăng
             val hillRect = RectF(cx - r * 1.15f, cy + r * 0.52f, cx + r * 1.15f, cy + r * 1.40f)
             canvas.drawOval(hillRect, silPaint)
 
-            // Cây đa cổ thụ bên phải
             val treeTrunk = Path().apply {
                 moveTo(cx + r * 0.24f, cy + r * 0.60f)
                 quadTo(cx + r * 0.30f, cy + r * 0.26f, cx + r * 0.14f, cy - r * 0.03f)
@@ -589,7 +591,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             canvas.drawLine(cx + r * 0.04f, cy - r * 0.03f, cx + r * 0.03f, cy + r * 0.16f, rootPaint)
             canvas.drawLine(cx + r * 0.49f, cy - r * 0.01f, cx + r * 0.50f, cy + r * 0.19f, rootPaint)
 
-            // Chú Cuội ngồi tựa gốc đa bên trái
             val cuoiX = cx + r * 0.11f
             val cuoiY = cy + r * 0.40f
             canvas.drawCircle(cuoiX, cuoiY - r * 0.08f, r * 0.065f, silPaint)
@@ -603,56 +604,42 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             }
             canvas.drawPath(cuoiPath, silPaint)
 
-            // Thỏ Ngọc nhỏ xinh ngồi cạnh chú Cuội (có đôi tai dài vểnh lên)
             val rx = cx - r * 0.14f
             val ry = cy + r * 0.49f
             canvas.drawOval(RectF(rx - r * 0.055f, ry - r * 0.04f, rx + r * 0.045f, ry + r * 0.05f), silPaint)
             canvas.drawCircle(rx + r * 0.035f, ry - r * 0.055f, r * 0.034f, silPaint)
-            // Hai tai thỏ vểnh lên
             canvas.drawOval(RectF(rx + r * 0.01f, ry - r * 0.14f, rx + r * 0.035f, ry - r * 0.06f), silPaint)
             canvas.drawOval(RectF(rx + r * 0.038f, ry - r * 0.135f, rx + r * 0.062f, ry - r * 0.06f), silPaint)
 
-            // Chị Hằng tiên nữ bay lượn uyển chuyển (dáng người cân đối, váy xòe nhiều tầng, tay múa & 2 dải lụa đào song song)
             val hx = cx - r * 0.34f
             val hy = cy - r * 0.24f
-
-            // 1) Đầu + búi tóc tiên nữ + trâm cài
             canvas.drawCircle(hx + r * 0.06f, hy - r * 0.11f, r * 0.046f, silPaint)
             canvas.drawCircle(hx + r * 0.03f, hy - r * 0.165f, r * 0.028f, silPaint)
             canvas.drawCircle(hx + r * 0.01f, hy - r * 0.19f, r * 0.018f, silPaint)
 
-            // 2) Thân trên thon gọn + hai cánh tay áo rộng múa mềm mại
             val upperBody = Path().apply {
-                // Cổ & vai
                 moveTo(hx + r * 0.04f, hy - r * 0.065f)
                 lineTo(hx + r * 0.08f, hy - r * 0.055f)
-                // Tay trước vươn nhẹ về phía trăng
                 quadTo(hx + r * 0.16f, hy - r * 0.04f, hx + r * 0.21f, hy - r * 0.08f)
                 quadTo(hx + r * 0.17f, hy + r * 0.01f, hx + r * 0.08f, hy + r * 0.01f)
-                // Eo thon
                 lineTo(hx + r * 0.04f, hy + r * 0.06f)
                 lineTo(hx - r * 0.02f, hy + r * 0.05f)
-                // Tay sau vươn nhẹ ra sau
                 quadTo(hx - r * 0.10f, hy + r * 0.02f, hx - r * 0.14f, hy - r * 0.03f)
                 quadTo(hx - r * 0.07f, hy - r * 0.04f, hx + r * 0.02f, hy - r * 0.065f)
                 close()
             }
             canvas.drawPath(upperBody, silPaint)
 
-            // 3) Tà váy tiên nữ xòe rộng nhiều nếp gấp uốn lượn bay bổng ra phía sau
             val skirtPath = Path().apply {
                 moveTo(hx - r * 0.02f, hy + r * 0.05f)
                 lineTo(hx + r * 0.04f, hy + r * 0.06f)
-                // Nếp váy trên uốn lượn ra sau
                 cubicTo(
                     hx + r * 0.02f, hy + r * 0.16f,
                     hx - r * 0.12f, hy + r * 0.24f,
                     hx - r * 0.28f, hy + r * 0.25f
                 )
-                // Đuôi váy lượn sóng mềm mại
                 quadTo(hx - r * 0.23f, hy + r * 0.20f, hx - r * 0.27f, hy + r * 0.17f)
                 quadTo(hx - r * 0.20f, hy + r * 0.14f, hx - r * 0.23f, hy + r * 0.10f)
-                // Nếp váy dưới nối về eo
                 cubicTo(
                     hx - r * 0.13f, hy + r * 0.12f,
                     hx - r * 0.06f, hy + r * 0.09f,
@@ -662,7 +649,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             }
             canvas.drawPath(skirtPath, silPaint)
 
-            // 4) Hai dải lụa tiên nữ song song uốn lượn vắt qua vai bay vút trên không
             val ribbonPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.argb(190, 115, 50, 14)
                 style = Paint.Style.STROKE
@@ -690,16 +676,34 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             canvas.restore()
 
-            // 4. Đám mây lành uốn lượn lướt nhẹ dưới chân Mặt Trăng
             drawMidAutumnCloudSwirl(canvas, cx - r * 0.95f, cy + r * 0.72f, 24f * scale)
             drawMidAutumnCloudSwirl(canvas, cx + r * 0.92f, cy + r * 0.68f, 20f * scale)
 
-            // 5. Trang trí Trung Thu phong phú hơn (Lồng đèn nhiều tầng ở cả vùng trên trái, quanh trăng và góc phải)
-            // Cụm đèn treo ở khoảng trống trên giữa (bên phải lời chào)
+            return out
+        }
+
+        /**
+         * Tầng 3 (Tiền cảnh - Gần nhất): Đồ trang trí treo gần luôn xuất hiện ĐÈ LÊN TRƯỚC đèn thả bay lên
+         */
+        fun resolveForegroundDecorBitmap(effectType: String, aspectRatio: Float = 2.15f): Bitmap? {
+            if (effectType != "MID_AUTUMN") return null
+
+            val h = 400
+            val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
+            val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(out)
+
+            val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
+            val scale = (0.92f + tallFactor * 0.18f).coerceIn(0.92f, 1.12f)
+
+            val cx = w * (0.68f - tallFactor * 0.12f)
+            val cy = h * (0.20f + tallFactor * 0.03f)
+            val r = 56f * scale
+
+            // Cụm đèn trang trí treo tiền cảnh (luôn che đèn hoa đăng bay qua)
             drawMiniRoundLantern(canvas, w * 0.38f, h * 0.08f, 10f * scale)
             drawMiniStarLantern(canvas, w * 0.45f, h * 0.14f, 11f * scale)
 
-            // Cụm đèn hai bên Mặt Trăng
             drawMiniStarLantern(canvas, cx - r * 1.48f, cy + r * 0.12f, 15f * scale)
             drawMiniRoundLantern(canvas, cx - r * 1.15f, cy - r * 0.72f, 10f * scale)
             drawMiniRoundLantern(canvas, cx + r * 1.44f, cy + r * 0.08f, 14f * scale)
