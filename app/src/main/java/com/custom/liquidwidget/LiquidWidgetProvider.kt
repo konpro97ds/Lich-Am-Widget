@@ -49,6 +49,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             "com.custom.liquidwidget.PLAY_EFFECT",
             "com.custom.liquidwidget.TICK_CLOCK" -> {
                 for (id in ids) updateAppWidget(context, manager, id)
+                scheduleWeatherUpdate(context)
                 schedulePeriodicRefresh(context)
             }
         }
@@ -203,7 +204,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            // Tầng 1: Mặt Trăng / cảnh nền (nằm PHÍA SAU đèn thả & mây trôi)
+            // Tầng 1: Mặt Trăng / cảnh nền + mây trôi theo hướng gió
             val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay, aspectRatio)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
@@ -212,7 +213,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.iv_weather_art, View.GONE)
             }
 
-            // Tầng 3: Đồ trang trí tiền cảnh (nằm ĐÈ LÊN TRƯỚC đèn thả bay lên)
+            // Tầng 3: Đồ trang trí tiền cảnh (luôn đè lên trước đèn hoa đăng bay lên)
             val decorBmp = if (!enableEffects) null else resolveForegroundDecorBitmap(activeEffect, aspectRatio)
             if (decorBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_decor, decorBmp)
@@ -228,24 +229,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showMidAutumn = enableEffects && (activeEffect == "MID_AUTUMN")
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
-
-            // Mây trôi theo hướng gió & tốc độ gió thực tế từ WeatherWorker
-            val windSpeed = prefs.getFloat("last_wind_speed", 10f)
-            val windDir = prefs.getFloat("last_wind_dir", 225f) // 180..360 = gió Tây -> Đông (LTR)
-            val isWestWind = (windDir > 180f && windDir < 360f)
-            val isFastWind = (windSpeed >= 18f) || (activeEffect == "THUNDER")
-            val hasMovingClouds = enableEffects && (
-                activeEffect == "SUN_CLOUD" ||
-                activeEffect == "CLOUD" ||
-                activeEffect == "MOON_CLOUD" ||
-                activeEffect == "RAIN" ||
-                activeEffect == "THUNDER"
-            )
-
-            views.setViewVisibility(R.id.pb_clouds_ltr_slow, if (hasMovingClouds && isWestWind && !isFastWind) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_clouds_ltr_fast, if (hasMovingClouds && isWestWind && isFastWind) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_clouds_rtl_slow, if (hasMovingClouds && !isWestWind && !isFastWind) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_clouds_rtl_fast, if (hasMovingClouds && !isWestWind && isFastWind) View.VISIBLE else View.GONE)
 
             views.setViewVisibility(R.id.pb_weather_rain, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_week_rain_splash, if (showRain) View.VISIBLE else View.GONE)
@@ -286,11 +269,11 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 else -> "Chào buổi tối ⚙"
             }
             val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
-            val solarStr = "$dayOfWeek,$dd Thg $mm,$yy"
+            val solarStr = "$dayOfWeek, $dd Thg $mm, $yy"
             val baseLunarStr = lunarToday.third
             val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
             val displayLunarOrHoliday = when {
-                holiday.name.isNotEmpty() -> "${holiday.name} ·$baseLunarStr"
+                holiday.name.isNotEmpty() -> "${holiday.name} · $baseLunarStr"
                 upcomingStr.isNotEmpty() -> "$baseLunarStr · $upcomingStr"
                 else -> baseLunarStr
             }
@@ -315,7 +298,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setTextColor(R.id.tv_city, mainColor)
             views.setTextColor(R.id.tv_temp_range, mainColor)
 
-            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr$descStr")
+            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr $descStr")
             views.setTextViewTextSize(R.id.tv_sub_center, TypedValue.COMPLEX_UNIT_SP, 11.5f * textScale)
             views.setTextColor(R.id.tv_sub_center, mainColor)
 
@@ -510,9 +493,22 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
             val scale = (0.86f + tallFactor * 0.24f).coerceIn(0.86f, 1.12f)
 
+            // Tính độ dịch chuyển mây theo hướng gió & tốc độ gió thực tế từ WeatherWorker
+            val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
+            val windSpeed = prefs.getFloat("last_wind_speed", 10f).coerceIn(2f, 45f)
+            val windDir = prefs.getFloat("last_wind_dir", 225f)
+            val isWestWind = (windDir > 180f && windDir < 360f) // Tây -> Đông (+X), Đông -> Tây (-X)
+            val isCloudyScene = (effectType == "SUN_CLOUD" || effectType == "CLOUD" || effectType == "RAIN" || effectType == "THUNDER")
+            val windShiftX = if (isCloudyScene) {
+                val periodMs = (36000f / (windSpeed / 10f).coerceAtLeast(0.6f)).toLong().coerceIn(10000L, 45000L)
+                val phase = (System.currentTimeMillis() % periodMs).toFloat() / periodMs.toFloat()
+                val rawOffset = (phase - 0.5f) * (w * 0.36f)
+                if (isWestWind) rawOffset else -rawOffset
+            } else 0f
+
             val srcCenterX = src.width * 0.72f
             val srcCenterY = src.height * 0.34f
-            val targetCenterX = w * (0.72f - tallFactor * 0.14f)
+            val targetCenterX = w * (0.72f - tallFactor * 0.14f) + windShiftX
             val targetCenterY = h * (0.24f + tallFactor * 0.04f)
 
             val matrix = Matrix().apply {
@@ -919,11 +915,20 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             if (withClouds) {
                 val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
                 if (cloudsBmp != null) {
+                    val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
+                    val windSpeed = prefs.getFloat("last_wind_speed", 10f).coerceIn(2f, 45f)
+                    val windDir = prefs.getFloat("last_wind_dir", 225f)
+                    val isWestWind = (windDir > 180f && windDir < 360f)
+                    val periodMs = (36000f / (windSpeed / 10f).coerceAtLeast(0.6f)).toLong().coerceIn(10000L, 45000L)
+                    val phase = (System.currentTimeMillis() % periodMs).toFloat() / periodMs.toFloat()
+                    val rawOffset = (phase - 0.5f) * (w * 0.36f)
+                    val windShiftX = if (isWestWind) rawOffset else -rawOffset
+
                     val cloudScale = scale * 0.72f
                     val m = Matrix().apply {
                         postTranslate(-cloudsBmp.width * 0.72f, -cloudsBmp.height * 0.36f)
                         postScale(cloudScale, cloudScale)
-                        postTranslate(cx - 10f * scale, cy + r * 0.85f)
+                        postTranslate(cx - 10f * scale + windShiftX, cy + r * 0.85f)
                     }
                     canvas.drawBitmap(cloudsBmp, m, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
                 }
