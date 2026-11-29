@@ -7,48 +7,39 @@
             android:height="168dp"
             android:viewportWidth="360"
             android:viewportHeight="168">
+            <clip-path android:pathData="M24,0 L336,0 A24,24 0 0,1 360,24 L360,144 A24,24 0 0,1 336,168 L24,168 A24,24 0 0,1 0,144 L0,24 A24,24 0 0,1 24,0 Z" />
 
-            <!-- Tuyết rơi nhẹ toàn khung -->
-            <group android:name="snow_layer">
+            <!-- Tuyết rơi tầng xa -->
+            <group android:name="snow_far">
                 <path
-                    android:fillColor="#E6FFFFFF"
-                    android:pathData="M28,-10 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M84,-24 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M142,-14 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M205,-20 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M268,-12 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 M328,-22 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M56,28 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M118,38 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 M180,22 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M242,34 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M308,26 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0" />
+                    android:fillColor="#99FFFFFF"
+                    android:pathData="M28,-10 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M84,-24 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M142,-14 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M204,-28 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M266,-12 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M324,-22 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
             </group>
 
-            <!-- Đèn trang trí cây thông Nhóm A (Vàng ấm & Ngôi sao đỉnh cây) -->
-            <path
-                android:name="tree_lights_gold"
-                android:fillColor="#FEF08A"
-                android:fillAlpha="1.0"
-                android:pathData="M278,34 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0 M272,52 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 M286,64 m-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0 M265,78 m-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0 M292,84 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" />
-
-            <!-- Đèn trang trí cây thông Nhóm B (Đỏ & Xanh ngọc chớp lệch nhịp) -->
-            <path
-                android:name="tree_lights_color"
-                android:fillColor="#FB7185"
-                android:fillAlpha="0.15"
-                android:pathData="M283,48 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 M269,66 m-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0 M280,76 m-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0 M259,86 m-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0 M296,74 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
+            <!-- Tuyết rơi tầng gần -->
+            <group android:name="snow_near">
+                <path
+                    android:fillColor="#E6FFFFFF"
+                    android:pathData="M52,-16 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M116,-8 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M178,-22 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 M242,-10 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M302,-18 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+            </group>
         </vector>
     </aapt:attr>
 
-    <target android:name="snow_layer">
+    <target android:name="snow_far">
         <aapt:attr name="android:animation">
             <set android:ordering="together">
-                <objectAnimator android:propertyName="translateY" android:duration="3600" android:valueFrom="-15" android:valueTo="125" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
-                <objectAnimator android:propertyName="translateX" android:duration="1800" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:propertyName="translateY" android:duration="6400" android:valueFrom="0" android:valueTo="195" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="3200" android:valueFrom="-6" android:valueTo="6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
             </set>
         </aapt:attr>
     </target>
 
-    <target android:name="tree_lights_gold">
+    <target android:name="snow_near">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="650" android:valueFrom="1.0" android:valueTo="0.15" android:repeatCount="infinite" android:repeatMode="reverse" />
-        </aapt:attr>
-    </target>
-
-    <target android:name="tree_lights_color">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="650" android:valueFrom="0.15" android:valueTo="1.0" android:repeatCount="infinite" android:repeatMode="reverse" />
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:duration="4500" android:valueFrom="0" android:valueTo="195" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="2250" android:valueFrom="8" android:valueTo="-8" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
         </aapt:attr>
     </target>
 </animated-vector>
