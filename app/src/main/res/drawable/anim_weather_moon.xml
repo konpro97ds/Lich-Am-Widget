@@ -9,92 +9,72 @@
             android:viewportHeight="168">
             <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- Ngôi sao 6 cánh góc phải ngoài cùng (X=338, Y=24 - nằm hoàn toàn bên phải Mặt Trăng) -->
+            <!-- Ngôi sao 6 cánh mảnh ở vùng trời trống bên trái Mặt Trăng (X=168, Y=20) -->
             <group android:name="star_spike_1">
                 <path
-                    android:name="s1_glow"
-                    android:fillColor="#44FDE047"
-                    android:fillAlpha="0.2"
-                    android:pathData="M338,24 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0" />
-                <path
                     android:name="s1_rays"
-                    android:strokeColor="#FDE68A"
-                    android:strokeWidth="0.50"
+                    android:strokeColor="#FEF9C3"
+                    android:strokeWidth="0.45"
                     android:strokeAlpha="0.2"
                     android:strokeLineCap="round"
-                    android:pathData="M338,13 L338,35 M328.5,18.5 L347.5,29.5 M328.5,29.5 L347.5,18.5 M333,24 L343,24" />
+                    android:pathData="M168,11 L168,29 M160,15.5 L176,24.5 M160,24.5 L176,15.5" />
                 <path
                     android:name="s1_core"
                     android:fillColor="#FFFFFF"
                     android:fillAlpha="0.3"
-                    android:pathData="M338,24 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+                    android:pathData="M168,20 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
             </group>
 
-            <!-- Ngôi sao 6 cánh góc trên bên trái vùng trời (X=172, Y=22 - nằm hoàn toàn bên trái Mặt Trăng) -->
+            <!-- Ngôi sao 6 cánh nhỏ phía trên bên phải Mặt Trăng (X=288, Y=14 - tránh xa số 27°) -->
             <group android:name="star_spike_2">
                 <path
-                    android:name="s2_glow"
-                    android:fillColor="#44FEF08A"
-                    android:fillAlpha="0.85"
-                    android:pathData="M172,22 m-3.5,0 a3.5,3.5 0 1,0 7.0,0 a3.5,3.5 0 1,0 -7.0,0" />
-                <path
                     android:name="s2_rays"
-                    android:strokeColor="#FEF9C3"
-                    android:strokeWidth="0.45"
+                    android:strokeColor="#E0F2FE"
+                    android:strokeWidth="0.40"
                     android:strokeAlpha="0.85"
                     android:strokeLineCap="round"
-                    android:pathData="M172,12 L172,32 M163.5,17 L180.5,27 M163.5,27 L180.5,17" />
+                    android:pathData="M288,7 L288,21 M282,10.5 L294,17.5 M282,17.5 L294,10.5" />
                 <path
                     android:name="s2_core"
                     android:fillColor="#FFFFFF"
                     android:fillAlpha="0.95"
-                    android:pathData="M172,22 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+                    android:pathData="M288,14 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0" />
             </group>
 
-            <!-- Sao nền li ti ở hai rìa trời -->
+            <!-- Các chấm sao nền li ti -->
             <path
                 android:name="bg_stars_a"
                 android:fillColor="#FEF9C3"
                 android:fillAlpha="0.2"
-                android:pathData="M158,14 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M186,12 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M322,12 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M346,44 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0" />
+                android:pathData="M152,14 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M184,12 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M274,10 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0" />
 
             <path
                 android:name="bg_stars_b"
                 android:fillColor="#FFFFFF"
                 android:fillAlpha="0.8"
-                android:pathData="M164,38 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M190,34 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M330,48 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0" />
+                android:pathData="M158,34 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M182,30 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M298,22 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0" />
         </vector>
     </aapt:attr>
 
-    <target android:name="s1_glow">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="2200" android:valueFrom="0.15" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" />
-        </aapt:attr>
-    </target>
     <target android:name="s1_rays">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeAlpha" android:duration="2200" android:valueFrom="0.15" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" />
+            <objectAnimator android:propertyName="strokeAlpha" android:duration="2300" android:valueFrom="0.15" android:valueTo="0.90" android:repeatCount="infinite" android:repeatMode="reverse" />
         </aapt:attr>
     </target>
     <target android:name="s1_core">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="2200" android:valueFrom="0.30" android:valueTo="1.0" android:repeatCount="infinite" android:repeatMode="reverse" />
+            <objectAnimator android:propertyName="fillAlpha" android:duration="2300" android:valueFrom="0.30" android:valueTo="1.0" android:repeatCount="infinite" android:repeatMode="reverse" />
         </aapt:attr>
     </target>
 
-    <target android:name="s2_glow">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="2750" android:valueFrom="0.90" android:valueTo="0.15" android:repeatCount="infinite" android:repeatMode="reverse" />
-        </aapt:attr>
-    </target>
     <target android:name="s2_rays">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeAlpha" android:duration="2750" android:valueFrom="0.90" android:valueTo="0.15" android:repeatCount="infinite" android:repeatMode="reverse" />
+            <objectAnimator android:propertyName="strokeAlpha" android:duration="2800" android:valueFrom="0.90" android:valueTo="0.15" android:repeatCount="infinite" android:repeatMode="reverse" />
         </aapt:attr>
     </target>
     <target android:name="s2_core">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="2750" android:valueFrom="1.0" android:valueTo="0.30" android:repeatCount="infinite" android:repeatMode="reverse" />
+            <objectAnimator android:propertyName="fillAlpha" android:duration="2800" android:valueFrom="1.0" android:valueTo="0.30" android:repeatCount="infinite" android:repeatMode="reverse" />
         </aapt:attr>
     </target>
 
