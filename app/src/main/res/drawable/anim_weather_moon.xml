@@ -7,85 +7,65 @@
             android:height="168dp"
             android:viewportWidth="360"
             android:viewportHeight="168">
-            <clip-path android:pathData="M24,0 L336,0 A24,24 0 0,1 360,24 L360,144 A24,24 0 0,1 336,168 L24,168 A24,24 0 0,1 0,144 L0,24 A24,24 0 0,1 24,0 Z" />
+            <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- Ngôi sao chính 6 cánh tia nhiễu xạ (Góc trên phải bầu trời đêm X=226, Y=24) -->
+            <!-- Ngôi sao 6 cánh góc phải ngoài cùng (X=338, Y=24 - nằm hoàn toàn bên phải Mặt Trăng) -->
             <group android:name="star_spike_1">
-                <!-- Hào quang ấm quanh tâm sao -->
                 <path
                     android:name="s1_glow"
                     android:fillColor="#44FDE047"
                     android:fillAlpha="0.2"
-                    android:pathData="M226,24 m-4.5,0 a4.5,4.5 0 1,0 9.0,0 a4.5,4.5 0 1,0 -9.0,0" />
-                <!-- 6 tia nhiễu xạ mảnh vươn dài (trục dọc + 2 trục chéo 60 độ giống ảnh 389) -->
+                    android:pathData="M338,24 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0" />
                 <path
                     android:name="s1_rays"
                     android:strokeColor="#FDE68A"
-                    android:strokeWidth="0.55"
+                    android:strokeWidth="0.50"
                     android:strokeAlpha="0.2"
                     android:strokeLineCap="round"
-                    android:pathData="M226,11 L226,37 M214.5,17.5 L237.5,30.5 M214.5,30.5 L237.5,17.5 M220,24 L232,24" />
-                <!-- Tâm sao trắng rực -->
+                    android:pathData="M338,13 L338,35 M328.5,18.5 L347.5,29.5 M328.5,29.5 L347.5,18.5 M333,24 L343,24" />
                 <path
                     android:name="s1_core"
                     android:fillColor="#FFFFFF"
                     android:fillAlpha="0.3"
-                    android:pathData="M226,24 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                    android:pathData="M338,24 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
             </group>
 
-            <!-- Ngôi sao phụ 6 cánh tia nhiễu xạ (Bên phải Mặt Trăng X=336, Y=30) -->
+            <!-- Ngôi sao 6 cánh góc trên bên trái vùng trời (X=172, Y=22 - nằm hoàn toàn bên trái Mặt Trăng) -->
             <group android:name="star_spike_2">
                 <path
                     android:name="s2_glow"
                     android:fillColor="#44FEF08A"
                     android:fillAlpha="0.85"
-                    android:pathData="M336,30 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0" />
+                    android:pathData="M172,22 m-3.5,0 a3.5,3.5 0 1,0 7.0,0 a3.5,3.5 0 1,0 -7.0,0" />
                 <path
                     android:name="s2_rays"
                     android:strokeColor="#FEF9C3"
-                    android:strokeWidth="0.48"
+                    android:strokeWidth="0.45"
                     android:strokeAlpha="0.85"
                     android:strokeLineCap="round"
-                    android:pathData="M336,19 L336,41 M326.5,24.5 L345.5,35.5 M326.5,35.5 L345.5,24.5 M331,30 L341,30" />
+                    android:pathData="M172,12 L172,32 M163.5,17 L180.5,27 M163.5,27 L180.5,17" />
                 <path
                     android:name="s2_core"
                     android:fillColor="#FFFFFF"
                     android:fillAlpha="0.95"
-                    android:pathData="M336,30 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+                    android:pathData="M172,22 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
             </group>
 
-            <!-- Ngôi sao phụ 6 cánh tia nhiễu xạ (Góc trên trái bầu trời X=194, Y=46) -->
-            <group android:name="star_spike_3">
-                <path
-                    android:name="s3_rays"
-                    android:strokeColor="#E0F2FE"
-                    android:strokeWidth="0.45"
-                    android:strokeAlpha="0.15"
-                    android:strokeLineCap="round"
-                    android:pathData="M194,37 L194,55 M186,41.5 L202,50.5 M186,50.5 L202,41.5" />
-                <path
-                    android:name="s3_core"
-                    android:fillColor="#FFFFFF"
-                    android:fillAlpha="0.25"
-                    android:pathData="M194,46 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
-            </group>
-
-            <!-- Các ngôi sao nền li ti xa xăm -->
+            <!-- Sao nền li ti ở hai rìa trời -->
             <path
                 android:name="bg_stars_a"
                 android:fillColor="#FEF9C3"
                 android:fillAlpha="0.2"
-                android:pathData="M182,18 m-0.7,0 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M208,12 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M246,16 m-0.7,0 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M318,14 m-0.7,0 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M344,54 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0" />
+                android:pathData="M158,14 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M186,12 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M322,12 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M346,44 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0" />
 
             <path
                 android:name="bg_stars_b"
                 android:fillColor="#FFFFFF"
                 android:fillAlpha="0.8"
-                android:pathData="M214,38 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M242,48 m-0.7,0 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M322,62 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M176,34 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0" />
+                android:pathData="M164,38 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M190,34 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M330,48 m-0.6,0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0" />
         </vector>
     </aapt:attr>
 
-    <!-- Nhịp tỏa sáng ngôi sao 1 (2200ms) -->
     <target android:name="s1_glow">
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:duration="2200" android:valueFrom="0.15" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" />
@@ -102,7 +82,6 @@
         </aapt:attr>
     </target>
 
-    <!-- Nhịp tỏa sáng ngôi sao 2 lệch pha (2750ms) -->
     <target android:name="s2_glow">
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:duration="2750" android:valueFrom="0.90" android:valueTo="0.15" android:repeatCount="infinite" android:repeatMode="reverse" />
@@ -119,19 +98,6 @@
         </aapt:attr>
     </target>
 
-    <!-- Nhịp tỏa sáng ngôi sao 3 lệch pha (3100ms) -->
-    <target android:name="s3_rays">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeAlpha" android:duration="3100" android:valueFrom="0.10" android:valueTo="0.85" android:repeatCount="infinite" android:repeatMode="reverse" />
-        </aapt:attr>
-    </target>
-    <target android:name="s3_core">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="3100" android:valueFrom="0.25" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" />
-        </aapt:attr>
-    </target>
-
-    <!-- Sao nền li ti -->
     <target android:name="bg_stars_a">
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:duration="1900" android:valueFrom="0.15" android:valueTo="0.85" android:repeatCount="infinite" android:repeatMode="reverse" />
