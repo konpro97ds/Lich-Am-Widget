@@ -203,7 +203,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            // Tầng 1: Mặt Trăng / cảnh nền (nằm PHÍA SAU đèn thả bay lên)
+            // Tầng 1: Mặt Trăng / cảnh nền (nằm PHÍA SAU đèn thả & mây trôi)
             val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay, aspectRatio)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
@@ -221,12 +221,31 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.iv_weather_decor, View.GONE)
             }
 
+            // Tầng 2 & Tầng 4: Các hiệu ứng động
             val showRain = enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
             val showThunder = enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
             val showTet = enableEffects && (activeEffect == "TET" || activeEffect == "NATIONAL")
             val showMidAutumn = enableEffects && (activeEffect == "MID_AUTUMN")
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
+
+            // Mây trôi theo hướng gió & tốc độ gió thực tế từ WeatherWorker
+            val windSpeed = prefs.getFloat("last_wind_speed", 10f)
+            val windDir = prefs.getFloat("last_wind_dir", 225f) // 180..360 = gió Tây -> Đông (LTR)
+            val isWestWind = (windDir > 180f && windDir < 360f)
+            val isFastWind = (windSpeed >= 18f) || (activeEffect == "THUNDER")
+            val hasMovingClouds = enableEffects && (
+                activeEffect == "SUN_CLOUD" ||
+                activeEffect == "CLOUD" ||
+                activeEffect == "MOON_CLOUD" ||
+                activeEffect == "RAIN" ||
+                activeEffect == "THUNDER"
+            )
+
+            views.setViewVisibility(R.id.pb_clouds_ltr_slow, if (hasMovingClouds && isWestWind && !isFastWind) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.pb_clouds_ltr_fast, if (hasMovingClouds && isWestWind && isFastWind) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.pb_clouds_rtl_slow, if (hasMovingClouds && !isWestWind && !isFastWind) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.pb_clouds_rtl_fast, if (hasMovingClouds && !isWestWind && isFastWind) View.VISIBLE else View.GONE)
 
             views.setViewVisibility(R.id.pb_weather_rain, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_week_rain_splash, if (showRain) View.VISIBLE else View.GONE)
@@ -267,11 +286,11 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 else -> "Chào buổi tối ⚙"
             }
             val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
-            val solarStr = "$dayOfWeek, $dd Thg $mm, $yy"
+            val solarStr = "$dayOfWeek,$dd Thg $mm,$yy"
             val baseLunarStr = lunarToday.third
             val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
             val displayLunarOrHoliday = when {
-                holiday.name.isNotEmpty() -> "${holiday.name} · $baseLunarStr"
+                holiday.name.isNotEmpty() -> "${holiday.name} ·$baseLunarStr"
                 upcomingStr.isNotEmpty() -> "$baseLunarStr · $upcomingStr"
                 else -> baseLunarStr
             }
@@ -296,7 +315,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setTextColor(R.id.tv_city, mainColor)
             views.setTextColor(R.id.tv_temp_range, mainColor)
 
-            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr $descStr")
+            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr$descStr")
             views.setTextViewTextSize(R.id.tv_sub_center, TypedValue.COMPLEX_UNIT_SP, 11.5f * textScale)
             views.setTextColor(R.id.tv_sub_center, mainColor)
 
@@ -700,7 +719,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val cy = h * (0.20f + tallFactor * 0.03f)
             val r = 56f * scale
 
-            // Cụm đèn trang trí treo tiền cảnh (luôn che đèn hoa đăng bay qua)
             drawMiniRoundLantern(canvas, w * 0.38f, h * 0.08f, 10f * scale)
             drawMiniStarLantern(canvas, w * 0.45f, h * 0.14f, 11f * scale)
 
