@@ -91,6 +91,23 @@ object WidgetPreviewHelper {
         val showXmas = cfg.enableEffects && (activeEffect == "XMAS")
         val showMoonStars = cfg.enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
 
+        val windSpeed = prefs.getFloat("last_wind_speed", 10f)
+        val windDir = prefs.getFloat("last_wind_dir", 225f)
+        val isWestWind = (windDir > 180f && windDir < 360f)
+        val isFastWind = (windSpeed >= 18f) || (activeEffect == "THUNDER")
+        val hasMovingClouds = cfg.enableEffects && (
+            activeEffect == "SUN_CLOUD" ||
+            activeEffect == "CLOUD" ||
+            activeEffect == "MOON_CLOUD" ||
+            activeEffect == "RAIN" ||
+            activeEffect == "THUNDER"
+        )
+
+        root.findViewById<View>(R.id.pb_clouds_ltr_slow)?.visibility = if (hasMovingClouds && isWestWind && !isFastWind) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.pb_clouds_ltr_fast)?.visibility = if (hasMovingClouds && isWestWind && isFastWind) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.pb_clouds_rtl_slow)?.visibility = if (hasMovingClouds && !isWestWind && !isFastWind) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.pb_clouds_rtl_fast)?.visibility = if (hasMovingClouds && !isWestWind && isFastWind) View.VISIBLE else View.GONE
+
         root.findViewById<View>(R.id.pb_weather_rain)?.visibility = if (showRain) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_week_rain_splash)?.visibility = if (showRain) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_thunder)?.visibility = if (showThunder) View.VISIBLE else View.GONE
