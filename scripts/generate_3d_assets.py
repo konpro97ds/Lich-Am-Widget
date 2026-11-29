@@ -23,18 +23,15 @@ def add_soft_glow(base, cx, cy, radius, color, blur=35):
 
 def draw_cumulus_3d_cloud(base, cx, cy, scale=1.0, night_silver=False):
     """
-    Vẽ mây tích cuồn cuộn chân thực kiểu ảnh chụp (giống 404.jpg & 405.png):
+    Vẽ mây tích cuồn cuộn chân thực kiểu ảnh chụp:
     - Đáy & lòng mây tối sâu tạo chiều sâu khối 3D
     - Thân mây cuộn nhiều tầng bồng bềnh
     - Đỉnh mây rực viền sáng bạc (Silver Lining) do ánh sáng chiếu từ phía sau
     """
-    # Cấu trúc khối mây tích (đỉnh nhô cao ở giữa, tỏa bồng bềnh hai bên)
     clusters = [
-        # (dx, dy, r, layer_type) -> layer_type: 0=base_dark, 1=mid_body, 2=top_highlight
         (-105, 28, 42, 0), (-55, 22, 54, 0), (0, 26, 62, 0), (62, 24, 52, 0), (112, 30, 38, 0),
         (-88, 12, 36, 1), (-42, -6, 48, 1), (4, -22, 54, 1), (48, -4, 44, 1), (92, 14, 34, 1),
         (-18, -36, 36, 1), (22, -30, 32, 1),
-        # Các cụm đỉnh bắt sáng rực rỡ
         (-42, -16, 34, 2), (2, -34, 42, 2), (44, -14, 32, 2), (-16, -44, 28, 2), (20, -38, 26, 2),
         (-82, 4, 24, 2), (86, 6, 24, 2)
     ]
@@ -50,7 +47,6 @@ def draw_cumulus_3d_cloud(base, cx, cy, scale=1.0, night_silver=False):
         c_rim = (248, 250, 252, 230)
         c_bright = (255, 255, 255, 250)
 
-    # 1. Lớp hào quang viền bạc hắt ra từ đỉnh mây (chỉ dùng cho mây đêm ánh trăng)
     if night_silver:
         rim_glow = new_canvas()
         rgd = ImageDraw.Draw(rim_glow)
@@ -61,29 +57,24 @@ def draw_cumulus_3d_cloud(base, cx, cy, scale=1.0, night_silver=False):
         rim_glow = rim_glow.filter(ImageFilter.GaussianBlur(18))
         base = Image.alpha_composite(base, rim_glow)
 
-    # 2. Lớp thân mây cuồn cuộn (vẽ từ trên xuống dưới để đỉnh sáng nổi bật, đáy tối ôm lấy khối)
     cloud_tex = new_canvas()
     cd = ImageDraw.Draw(cloud_tex)
 
-    # Vẽ các búi sáng đỉnh trước
     for dx, dy, r, lt in clusters:
         if lt == 2:
             x, y, rad = cx + dx * scale, cy + (dy - 4) * scale, r * scale
             cd.ellipse((x - rad, y - rad, x + rad, y + rad), fill=c_bright)
 
-    # Vẽ thân mây trung gian
     for dx, dy, r, lt in clusters:
         if lt in (1, 2):
             x, y, rad = cx + dx * scale, cy + dy * scale, r * 0.96 * scale
             cd.ellipse((x - rad, y - rad, x + rad, y + rad), fill=c_rim if lt == 2 else c_mid)
 
-    # Vẽ lõi tối dưới đáy mây tạo khối 3D dày dặn như ảnh chụp
     for dx, dy, r, lt in clusters:
         if lt in (0, 1):
             x, y, rad = cx + dx * scale, cy + (dy + 12) * scale, r * 1.05 * scale
             cd.ellipse((x - rad, y - rad, x + rad, y + rad), fill=c_deep)
 
-    # Tạo vân sần bồng bềnh tự nhiên bằng các búi mây nhỏ đan xen
     rng = random.Random(int(cx * 10 + cy))
     for _ in range(38):
         ox = rng.uniform(-95, 95) * scale
@@ -116,10 +107,8 @@ def draw_3d_sun(base, cx, cy, r=46, soft=False):
 
 def build_photoreal_moon_sprite(size=360):
     """
-    Tạo đĩa Mặt Trăng ảnh chụp thiên văn 360x360 siêu chi tiết giống 404.jpg & 405.png:
-    - Bề mặt loang vân địa chất tự nhiên (Lunar Maria & Highlands)
-    - Hàng chục miệng hố thiên thạch lớn nhỏ + tia phóng xạ sáng Tycho
-    - Đổ bóng cầu 3D mềm mại ở rìa
+    Tạo đĩa Mặt Trăng ảnh chụp thiên văn 360x360 mịn tự nhiên:
+    - Chỉ dùng vân biển trăng mềm mại (Lunar Maria), bỏ hoàn toàn các vòng tròn viền cứng gây bong bóng
     """
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     cx, cy, r = size / 2.0, size / 2.0, size * 0.45
@@ -128,76 +117,46 @@ def build_photoreal_moon_sprite(size=360):
     ImageDraw.Draw(mask).ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
     mask = mask.filter(ImageFilter.GaussianBlur(1.2))
 
-    # 1. Nền cao nguyên sáng bạc tự nhiên
+    # 1. Nền cao nguyên sáng bạc ấm tự nhiên
     surf = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     sd = ImageDraw.Draw(surf)
-    sd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(242, 242, 240, 255))
+    sd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(246, 244, 236, 255))
 
-    # 2. Các vùng biển trăng (Lunar Maria) phân bố đúng theo bản đồ Mặt Trăng thật
+    # 2. Các vùng biển trăng (Lunar Maria) phủ mờ tự nhiên không có viền
     maria = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     md = ImageDraw.Draw(maria)
     rng = random.Random(19690720)
 
-    # Các biển lớn: Oceanus Procellarum, Mare Imbrium, Mare Serenitatis, Mare Tranquillitatis, Mare Crisium
     major_maria = [
-        (-0.38, -0.10, 0.34, 0.42, (145, 148, 155, 115)),  # Procellarum
-        (-0.14, -0.32, 0.30, 0.25, (132, 136, 144, 125)),  # Imbrium
-        (0.14, -0.24, 0.22, 0.20, (138, 142, 150, 120)),   # Serenitatis
-        (0.28, -0.06, 0.24, 0.22, (130, 134, 142, 125)),   # Tranquillitatis
-        (0.46, -0.22, 0.12, 0.14, (125, 129, 138, 130)),   # Crisium
-        (0.32, 0.16, 0.20, 0.18, (140, 144, 152, 110)),    # Fecunditatis & Nectaris
-        (-0.22, 0.22, 0.26, 0.22, (150, 154, 160, 95)),    # Nubium
+        (-0.38, -0.10, 0.34, 0.42, (155, 158, 165, 95)),
+        (-0.14, -0.32, 0.30, 0.25, (145, 148, 156, 105)),
+        (0.14, -0.24, 0.22, 0.20, (150, 154, 162, 100)),
+        (0.28, -0.06, 0.24, 0.22, (142, 146, 154, 105)),
+        (0.46, -0.22, 0.12, 0.14, (138, 142, 150, 110)),
+        (0.32, 0.16, 0.20, 0.18, (152, 156, 164, 90)),
+        (-0.22, 0.22, 0.26, 0.22, (160, 164, 170, 80)),
     ]
     for dx, dy, rw, rh, col in major_maria:
         bx, by = cx + dx * r, cy + dy * r
         md.ellipse((bx - rw * r, by - rh * r, bx + rw * r, by + rh * r), fill=col)
 
-    # Thêm 65 đốm vân địa chất loang lổ ngẫu nhiên để bề mặt tự nhiên như ảnh chụp
-    for _ in range(65):
+    for _ in range(55):
         ang = rng.uniform(0, 2 * math.pi)
         dist = rng.uniform(0, 0.85) * r
         px = cx + math.cos(ang) * dist
         py = cy + math.sin(ang) * dist
-        pr = rng.uniform(0.05, 0.16) * r
-        shade = rng.randint(128, 185)
-        alpha = rng.randint(45, 95)
-        md.ellipse((px - pr, py - pr, px + pr, py + pr), fill=(shade, shade + 2, shade + 5, alpha))
+        pr = rng.uniform(0.06, 0.16) * r
+        shade = rng.randint(145, 195)
+        alpha = rng.randint(35, 75)
+        md.ellipse((px - pr, py - pr, px + pr, py + pr), fill=(shade, shade + 2, shade + 4, alpha))
 
-    maria = maria.filter(ImageFilter.GaussianBlur(6.5))
+    maria = maria.filter(ImageFilter.GaussianBlur(8.0))
     surf = Image.alpha_composite(surf, maria)
 
-    # 3. Hệ thống tia sáng phóng xạ từ hố Tycho (cực Nam) & Copernicus
-    rays = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    rd = ImageDraw.Draw(rays)
-    tx, ty = cx - 0.10 * r, cy + 0.56 * r
-    for deg in range(0, 360, 18):
-        rad = math.radians(deg + rng.uniform(-5, 5))
-        length = rng.uniform(0.35, 0.85) * r
-        rd.line([(tx, ty), (tx + math.cos(rad) * length, ty + math.sin(rad) * length)],
-                fill=(255, 255, 255, 65), width=2)
-    rays = rays.filter(ImageFilter.GaussianBlur(2.0))
-    surf = Image.alpha_composite(surf, rays)
-
-    # 4. Miệng hố thiên thạch có vành sáng & lòng hố nổi khối
-    craters = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    cd = ImageDraw.Draw(craters)
-    cd.ellipse((tx - 9, ty - 9, tx + 9, ty + 9), fill=(255, 255, 255, 200), outline=(140, 145, 152, 160), width=2)
-
-    for _ in range(36):
-        ang = rng.uniform(0, 2 * math.pi)
-        dist = rng.uniform(0.08, 0.88) * r
-        px = cx + math.cos(ang) * dist
-        py = cy + math.sin(ang) * dist
-        cr = rng.uniform(2.5, 7.5)
-        cd.ellipse((px - cr, py - cr, px + cr, py + cr),
-                   fill=(228, 230, 234, 130), outline=(135, 140, 148, 135), width=1)
-    craters = craters.filter(ImageFilter.GaussianBlur(1.2))
-    surf = Image.alpha_composite(surf, craters)
-
-    # 5. Đổ bóng cầu 3D ở rìa ngoài tạo độ cong khối cầu thật
+    # 3. Đổ bóng cầu 3D mềm mại ở rìa ngoài
     sphere_shade = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     ssd = ImageDraw.Draw(sphere_shade)
-    ssd.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(90, 98, 112, 145), width=10)
+    ssd.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(110, 118, 130, 120), width=10)
     sphere_shade = sphere_shade.filter(ImageFilter.GaussianBlur(6))
     surf = Image.alpha_composite(surf, sphere_shade)
 
@@ -299,11 +258,11 @@ def build_all():
     im = draw_3d_cloud(im, 690, 158, scale=0.86, dark=False)
     im.save(f"{OUT_DIR}/art_sun_cloud.png")
 
-    # 3. MOON SURFACE SPRITE (Ảnh chụp bề mặt Mặt Trăng 360x360)
+    # 3. MOON SURFACE SPRITE (Đĩa Mặt Trăng 360x360 mịn tự nhiên)
     moon_sprite = build_photoreal_moon_sprite(360)
     moon_sprite.save(f"{OUT_DIR}/art_moon_surface.png")
 
-    # 4. NIGHT CLOUDS (Mây tích cuồn cuộn viền bạc ánh trăng giống 404.jpg & 405.png)
+    # 4. NIGHT CLOUDS (Mây tích cuồn cuộn viền bạc ánh trăng)
     im_nc = draw_cumulus_3d_cloud(new_canvas(), 555, 156, scale=0.92, night_silver=True)
     im_nc = draw_cumulus_3d_cloud(im_nc, 705, 148, scale=1.05, night_silver=True)
     im_nc.save(f"{OUT_DIR}/art_night_clouds.png")
@@ -372,26 +331,45 @@ def build_all():
     d.polygon(pts, fill=(250, 204, 21, 255))
     im.save(f"{OUT_DIR}/art_national.png")
 
-    # 9. MID_AUTUMN
-    mcx, mcy, mr = 625, 114, 52
+    # 9. MID_AUTUMN (Mặt trăng rằm sạch mịn + bóng cây đa, chú cuội, chị hằng thanh thoát)
+    mcx, mcy, mr = 625, 112, 52
     im = draw_realistic_moon(new_canvas(), mcx, mcy, r=mr, illum=1.0, waning=True)
+
+    moon_mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(moon_mask).ellipse((mcx - mr + 1, mcy - mr + 1, mcx + mr - 1, mcy + mr - 1), fill=255)
 
     sil = new_canvas()
     sd = ImageDraw.Draw(sil)
-    sil_col = (120, 53, 15, 145)
-    sd.pieslice((mcx - mr, mcy - mr, mcx + mr, mcy + mr), 15, 165, fill=sil_col)
-    sd.line([(mcx + 22, mcy + 34), (mcx + 18, mcy + 8), (mcx + 6, mcy - 8)], fill=sil_col, width=5)
-    sd.line([(mcx + 18, mcy + 14), (mcx + 34, mcy + 2)], fill=sil_col, width=4)
-    for bx, by, br in [(mcx + 8, mcy - 12, 15), (mcx + 24, mcy - 10, 14), (mcx + 36, mcy - 2, 12), (mcx - 4, mcy - 4, 11)]:
-        sd.ellipse((bx - br, by - br, bx + br, by + br), fill=sil_col)
-    sd.ellipse((mcx + 2, mcy + 18, mcx + 10, mcy + 26), fill=sil_col)
-    sd.rounded_rectangle((mcx + 1, mcy + 26, mcx + 12, mcy + 36), radius=3, fill=sil_col)
-    sd.ellipse((mcx - 28, mcy - 18, mcx - 21, mcy - 11), fill=sil_col)
-    sd.polygon([(mcx - 25, mcy - 10), (mcx - 32, mcy + 8), (mcx - 18, mcy + 6)], fill=sil_col)
-    sd.arc((mcx - 42, mcy - 22, mcx - 12, mcy + 4), 160, 340, fill=sil_col, width=2)
+    sil_col = (120, 62, 24, 135)
 
-    sil = sil.filter(ImageFilter.GaussianBlur(1.0))
-    im = Image.alpha_composite(im, sil)
+    # Mô đất cong dưới chân Mặt Trăng
+    sd.pieslice((mcx - mr, mcy - mr, mcx + mr, mcy + mr), 18, 162, fill=sil_col)
+
+    # Thân cây đa uốn lượn bên phải + tán lá liền khối mềm mại
+    sd.line([(mcx + 24, mcy + 34), (mcx + 20, mcy + 10), (mcx + 8, mcy - 6)], fill=sil_col, width=5)
+    sd.line([(mcx + 20, mcy + 15), (mcx + 34, mcy + 4)], fill=sil_col, width=3)
+    canopy = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(canopy)
+    for bx, by, br in [
+        (mcx + 6, mcy - 10, 14), (mcx + 20, mcy - 12, 15),
+        (mcx + 33, mcy - 5, 13), (mcx - 5, mcy - 4, 11), (mcx + 15, mcy - 2, 14)
+    ]:
+        cd.ellipse((bx - br, by - br, bx + br, by + br), fill=sil_col)
+    canopy = canopy.filter(ImageFilter.GaussianBlur(2.2))
+    sil = Image.alpha_composite(sil, canopy)
+
+    # Dáng chú cuội ngồi tựa gốc đa nhìn lên
+    sd.ellipse((mcx + 3, mcy + 17, mcx + 10, mcy + 24), fill=sil_col)
+    sd.rounded_rectangle((mcx + 2, mcy + 24, mcx + 12, mcy + 35), radius=3, fill=sil_col)
+
+    # Dáng chị hằng bay thướt tha góc trên trái trăng với dải lụa mềm
+    sd.ellipse((mcx - 24, mcy - 18, mcx - 18, mcy - 12), fill=sil_col)
+    sd.polygon([(mcx - 21, mcy - 11), (mcx - 29, mcy + 5), (mcx - 16, mcy + 3)], fill=sil_col)
+    sd.arc((mcx - 38, mcy - 22, mcx - 10, mcy + 2), 165, 335, fill=sil_col, width=2)
+
+    sil = sil.filter(ImageFilter.GaussianBlur(0.8))
+    sil_clipped = Image.composite(sil, new_canvas(), moon_mask)
+    im = Image.alpha_composite(im, sil_clipped)
 
     im = draw_star_lantern(im, 205, 198, r=15)
     im = draw_lantern(im, 372, 198, scale=0.55)
@@ -447,4 +425,4 @@ def build_all():
 
 if __name__ == "__main__":
     build_all()
-    print("Generated photorealistic moon & silver-lining cumulus clouds successfully.")
+    print("Generated clean photorealistic moon & Mid-Autumn assets successfully.")
