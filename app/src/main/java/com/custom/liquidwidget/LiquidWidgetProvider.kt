@@ -496,11 +496,11 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         }
 
         /**
-         * Vẽ cảnh Tết Trung Thu phong cách cắt giấy (Papercut Silhouette) sắc nét, mượt mà:
-         * - Trăng rằm vàng ấm sáng mịn
-         * - Cây đa cổ thụ nhiều tầng tán sắc nét (không blur thành cây nấm) + rễ buông đặc trưng
-         * - Chú Cuội ngồi nghiêng tựa gốc đa ôm gối nhìn lên chị Hằng
-         * - Chị Hằng dáng chữ S thướt tha liền mạch với dải lụa mềm bay lượn (không bị tách rời thành hình con mắt)
+         * Chủ đề Tết Trung Thu rộn ràng & tinh tế:
+         * - Trăng rằm vàng ấm tỏa hào quang dịu nhẹ
+         * - Chị Hằng dáng tiên nữ bay lượn uyển chuyển: búi tóc cao, tay áo rộng, váy nhiều tầng bay bổng + 2 dải lụa đào song song mềm mại
+         * - Cây đa cổ thụ + Chú Cuội ngồi tựa gốc + Thỏ Ngọc nhỏ xinh bên cạnh
+         * - Mây lành vắt ngang chân trăng + Hệ thống lồng đèn ông sao, đèn kéo quân, đèn lồng đỏ & đèn hoa đăng treo nhiều tầng
          */
         fun renderMidAutumnMoonBitmap(aspectRatio: Float = 2.15f): Bitmap {
             val h = 400
@@ -511,135 +511,227 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
             val scale = (0.92f + tallFactor * 0.18f).coerceIn(0.92f, 1.12f)
 
-            val cx = w * (0.72f - tallFactor * 0.15f)
-            val cy = h * (0.21f + tallFactor * 0.03f)
-            val r = 54f * scale
+            val cx = w * (0.68f - tallFactor * 0.12f)
+            val cy = h * (0.20f + tallFactor * 0.03f)
+            val r = 56f * scale
 
-            // 1. Đĩa trăng rằm vàng ấm sáng mịn
+            // 1. Ánh vàng dịu tỏa quanh vầng trăng rằm
+            val haloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = RadialGradient(
+                    cx, cy, r * 1.45f,
+                    intArrayOf(
+                        Color.argb(90, 254, 240, 138),
+                        Color.argb(30, 250, 204, 21),
+                        Color.TRANSPARENT
+                    ),
+                    floatArrayOf(0.65f, 0.85f, 1f),
+                    Shader.TileMode.CLAMP
+                )
+            }
+            canvas.drawCircle(cx, cy, r * 1.45f, haloPaint)
+
+            // 2. Đĩa trăng rằm vàng ấm sáng mịn
             val moonPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = RadialGradient(
-                    cx - r * 0.2f, cy - r * 0.2f, r * 1.15f,
+                    cx - r * 0.22f, cy - r * 0.22f, r * 1.18f,
                     intArrayOf(
-                        Color.rgb(255, 251, 224),
+                        Color.rgb(255, 252, 232),
                         Color.rgb(254, 240, 138),
-                        Color.rgb(250, 204, 21)
+                        Color.rgb(245, 190, 24)
                     ),
-                    floatArrayOf(0f, 0.72f, 1f),
+                    floatArrayOf(0f, 0.70f, 1f),
                     Shader.TileMode.CLAMP
                 )
             }
             canvas.drawCircle(cx, cy, r, moonPaint)
 
-            // 2. Cắt toàn bộ cảnh bên trong hình tròn Mặt Trăng
+            // 3. Cảnh bên trong Mặt Trăng
             canvas.save()
             val moonClip = Path().apply { addCircle(cx, cy, r - 0.5f, Path.Direction.CW) }
             canvas.clipPath(moonClip)
 
             val silPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb(210, 120, 53, 15)
+                color = Color.argb(215, 115, 50, 14)
                 style = Paint.Style.FILL
             }
 
-            // Đồi cỏ tròn mượt mà dưới đáy Mặt Trăng
-            val hillRect = RectF(cx - r * 1.15f, cy + r * 0.50f, cx + r * 1.15f, cy + r * 1.40f)
+            // Đồi cỏ tròn dưới chân trăng
+            val hillRect = RectF(cx - r * 1.15f, cy + r * 0.52f, cx + r * 1.15f, cy + r * 1.40f)
             canvas.drawOval(hillRect, silPaint)
 
-            // Thân cây đa cổ thụ bên phải (gốc bạnh rộng, thân uốn cong chia 2 nhánh)
+            // Cây đa cổ thụ bên phải
             val treeTrunk = Path().apply {
-                moveTo(cx + r * 0.22f, cy + r * 0.60f)
-                quadTo(cx + r * 0.29f, cy + r * 0.25f, cx + r * 0.12f, cy - r * 0.04f)
-                lineTo(cx + r * 0.19f, cy - r * 0.06f)
-                quadTo(cx + r * 0.31f, cy + r * 0.14f, cx + r * 0.34f, cy + r * 0.14f)
-                quadTo(cx + r * 0.42f, cy + r * 0.02f, cx + r * 0.50f, cy - r * 0.04f)
-                lineTo(cx + r * 0.54f, cy - r * 0.01f)
-                quadTo(cx + r * 0.43f, cy + r * 0.24f, cx + r * 0.46f, cy + r * 0.60f)
+                moveTo(cx + r * 0.24f, cy + r * 0.60f)
+                quadTo(cx + r * 0.30f, cy + r * 0.26f, cx + r * 0.14f, cy - r * 0.03f)
+                lineTo(cx + r * 0.21f, cy - r * 0.05f)
+                quadTo(cx + r * 0.32f, cy + r * 0.14f, cx + r * 0.35f, cy + r * 0.14f)
+                quadTo(cx + r * 0.43f, cy + r * 0.02f, cx + r * 0.51f, cy - r * 0.04f)
+                lineTo(cx + r * 0.55f, cy - r * 0.01f)
+                quadTo(cx + r * 0.44f, cy + r * 0.24f, cx + r * 0.47f, cy + r * 0.60f)
                 close()
             }
             canvas.drawPath(treeTrunk, silPaint)
 
-            // Tán cây đa nhiều tầng sắc nét (không blur thành cây nấm)
             val canopyPath = Path().apply {
-                addOval(RectF(cx - r * 0.14f, cy - r * 0.24f, cx + r * 0.24f, cy - r * 0.01f), Path.Direction.CW)
-                addOval(RectF(cx + r * 0.02f, cy - r * 0.42f, cx + r * 0.46f, cy - r * 0.08f), Path.Direction.CW)
-                addOval(RectF(cx + r * 0.26f, cy - r * 0.28f, cx + r * 0.68f, cy + r * 0.02f), Path.Direction.CW)
-                addOval(RectF(cx - r * 0.04f, cy - r * 0.32f, cx + r * 0.28f, cy - r * 0.06f), Path.Direction.CW)
+                addOval(RectF(cx - r * 0.12f, cy - r * 0.23f, cx + r * 0.25f, cy - r * 0.01f), Path.Direction.CW)
+                addOval(RectF(cx + r * 0.04f, cy - r * 0.41f, cx + r * 0.47f, cy - r * 0.08f), Path.Direction.CW)
+                addOval(RectF(cx + r * 0.27f, cy - r * 0.27f, cx + r * 0.68f, cy + r * 0.02f), Path.Direction.CW)
+                addOval(RectF(cx - r * 0.02f, cy - r * 0.31f, cx + r * 0.29f, cy - r * 0.06f), Path.Direction.CW)
             }
             canvas.drawPath(canopyPath, silPaint)
 
-            // Rễ phụ cây đa buông rủ mảnh mai đặc trưng
             val rootPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb(185, 120, 53, 15)
+                color = Color.argb(185, 115, 50, 14)
                 style = Paint.Style.STROKE
                 strokeWidth = 1.4f * scale
                 strokeCap = Paint.Cap.ROUND
             }
-            canvas.drawLine(cx + r * 0.02f, cy - r * 0.04f, cx + r * 0.01f, cy + r * 0.16f, rootPaint)
-            canvas.drawLine(cx + r * 0.48f, cy - r * 0.01f, cx + r * 0.49f, cy + r * 0.20f, rootPaint)
+            canvas.drawLine(cx + r * 0.04f, cy - r * 0.03f, cx + r * 0.03f, cy + r * 0.16f, rootPaint)
+            canvas.drawLine(cx + r * 0.49f, cy - r * 0.01f, cx + r * 0.50f, cy + r * 0.19f, rootPaint)
 
-            // Chú Cuội ngồi tựa gốc đa bên trái (đầu ngẩng nhẹ, khăn vấn, lưng tựa gốc cây, đầu gối co)
-            val cuoiX = cx + r * 0.09f
-            val cuoiY = cy + r * 0.38f
-            // Đầu + búi khăn vấn
-            canvas.drawCircle(cuoiX, cuoiY - r * 0.08f, r * 0.068f, silPaint)
-            canvas.drawCircle(cuoiX + r * 0.05f, cuoiY - r * 0.12f, r * 0.032f, silPaint)
-            // Thân liền mạch từ cổ xuống lưng và chân co gối
+            // Chú Cuội ngồi tựa gốc đa bên trái
+            val cuoiX = cx + r * 0.11f
+            val cuoiY = cy + r * 0.40f
+            canvas.drawCircle(cuoiX, cuoiY - r * 0.08f, r * 0.065f, silPaint)
+            canvas.drawCircle(cuoiX + r * 0.045f, cuoiY - r * 0.12f, r * 0.030f, silPaint)
             val cuoiPath = Path().apply {
                 moveTo(cuoiX - r * 0.03f, cuoiY - r * 0.02f)
                 quadTo(cuoiX + r * 0.08f, cuoiY + r * 0.02f, cuoiX + r * 0.10f, cuoiY + r * 0.15f)
-                lineTo(cuoiX - r * 0.14f, cuoiY + r * 0.15f)
-                quadTo(cuoiX - r * 0.15f, cuoiY + r * 0.05f, cuoiX - r * 0.07f, cuoiY + r * 0.04f)
-                lineTo(cuoiX - r * 0.03f, cuoiY - r * 0.02f)
+                lineTo(cuoiX - r * 0.13f, cuoiY + r * 0.15f)
+                quadTo(cuoiX - r * 0.14f, cuoiY + r * 0.05f, cuoiX - r * 0.06f, cuoiY + r * 0.04f)
                 close()
             }
             canvas.drawPath(cuoiPath, silPaint)
 
-            // Chị Hằng bay nghiêng thướt tha liền mạch ở góc trên trái (không rời rạc như con mắt)
-            val hx = cx - r * 0.36f
-            val hy = cy - r * 0.22f
-            // Đầu + búi tóc tiên nữ
-            canvas.drawCircle(hx + r * 0.04f, hy - r * 0.10f, r * 0.052f, silPaint)
-            canvas.drawCircle(hx + r * 0.01f, hy - r * 0.15f, r * 0.028f, silPaint)
-            // Thân áo dài liền cổ, uốn cong chữ S mềm mại từ vai xuống tà váy bay ra sau
-            val hangBody = Path().apply {
-                moveTo(hx + r * 0.02f, hy - r * 0.05f)
-                quadTo(hx + r * 0.08f, hy + r * 0.02f, hx + r * 0.02f, hy + r * 0.10f)
-                quadTo(hx - r * 0.06f, hy + r * 0.20f, hx - r * 0.22f, hy + r * 0.24f)
-                quadTo(hx - r * 0.14f, hy + r * 0.14f, hx - r * 0.08f, hy + r * 0.06f)
-                quadTo(hx - r * 0.04f, hy - r * 0.01f, hx + r * 0.02f, hy - r * 0.05f)
+            // Thỏ Ngọc nhỏ xinh ngồi cạnh chú Cuội (có đôi tai dài vểnh lên)
+            val rx = cx - r * 0.14f
+            val ry = cy + r * 0.49f
+            canvas.drawOval(RectF(rx - r * 0.055f, ry - r * 0.04f, rx + r * 0.045f, ry + r * 0.05f), silPaint)
+            canvas.drawCircle(rx + r * 0.035f, ry - r * 0.055f, r * 0.034f, silPaint)
+            // Hai tai thỏ vểnh lên
+            canvas.drawOval(RectF(rx + r * 0.01f, ry - r * 0.14f, rx + r * 0.035f, ry - r * 0.06f), silPaint)
+            canvas.drawOval(RectF(rx + r * 0.038f, ry - r * 0.135f, rx + r * 0.062f, ry - r * 0.06f), silPaint)
+
+            // Chị Hằng tiên nữ bay lượn uyển chuyển (dáng người cân đối, váy xòe nhiều tầng, tay múa & 2 dải lụa đào song song)
+            val hx = cx - r * 0.34f
+            val hy = cy - r * 0.24f
+
+            // 1) Đầu + búi tóc tiên nữ + trâm cài
+            canvas.drawCircle(hx + r * 0.06f, hy - r * 0.11f, r * 0.046f, silPaint)
+            canvas.drawCircle(hx + r * 0.03f, hy - r * 0.165f, r * 0.028f, silPaint)
+            canvas.drawCircle(hx + r * 0.01f, hy - r * 0.19f, r * 0.018f, silPaint)
+
+            // 2) Thân trên thon gọn + hai cánh tay áo rộng múa mềm mại
+            val upperBody = Path().apply {
+                // Cổ & vai
+                moveTo(hx + r * 0.04f, hy - r * 0.065f)
+                lineTo(hx + r * 0.08f, hy - r * 0.055f)
+                // Tay trước vươn nhẹ về phía trăng
+                quadTo(hx + r * 0.16f, hy - r * 0.04f, hx + r * 0.21f, hy - r * 0.08f)
+                quadTo(hx + r * 0.17f, hy + r * 0.01f, hx + r * 0.08f, hy + r * 0.01f)
+                // Eo thon
+                lineTo(hx + r * 0.04f, hy + r * 0.06f)
+                lineTo(hx - r * 0.02f, hy + r * 0.05f)
+                // Tay sau vươn nhẹ ra sau
+                quadTo(hx - r * 0.10f, hy + r * 0.02f, hx - r * 0.14f, hy - r * 0.03f)
+                quadTo(hx - r * 0.07f, hy - r * 0.04f, hx + r * 0.02f, hy - r * 0.065f)
                 close()
             }
-            canvas.drawPath(hangBody, silPaint)
+            canvas.drawPath(upperBody, silPaint)
 
-            // Dải lụa tiên nữ uốn lượn mềm mại nối từ tay chị Hằng bay vòng qua lưng
-            val silkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb(185, 120, 53, 15)
+            // 3) Tà váy tiên nữ xòe rộng nhiều nếp gấp uốn lượn bay bổng ra phía sau
+            val skirtPath = Path().apply {
+                moveTo(hx - r * 0.02f, hy + r * 0.05f)
+                lineTo(hx + r * 0.04f, hy + r * 0.06f)
+                // Nếp váy trên uốn lượn ra sau
+                cubicTo(
+                    hx + r * 0.02f, hy + r * 0.16f,
+                    hx - r * 0.12f, hy + r * 0.24f,
+                    hx - r * 0.28f, hy + r * 0.25f
+                )
+                // Đuôi váy lượn sóng mềm mại
+                quadTo(hx - r * 0.23f, hy + r * 0.20f, hx - r * 0.27f, hy + r * 0.17f)
+                quadTo(hx - r * 0.20f, hy + r * 0.14f, hx - r * 0.23f, hy + r * 0.10f)
+                // Nếp váy dưới nối về eo
+                cubicTo(
+                    hx - r * 0.13f, hy + r * 0.12f,
+                    hx - r * 0.06f, hy + r * 0.09f,
+                    hx - r * 0.02f, hy + r * 0.05f
+                )
+                close()
+            }
+            canvas.drawPath(skirtPath, silPaint)
+
+            // 4) Hai dải lụa tiên nữ song song uốn lượn vắt qua vai bay vút trên không
+            val ribbonPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb(190, 115, 50, 14)
                 style = Paint.Style.STROKE
-                strokeWidth = 1.8f * scale
+                strokeWidth = 1.6f * scale
                 strokeCap = Paint.Cap.ROUND
             }
-            val silkPath = Path().apply {
-                moveTo(hx + r * 0.09f, hy - r * 0.01f)
+            val ribbon1 = Path().apply {
+                moveTo(hx + r * 0.18f, hy - r * 0.06f)
                 cubicTo(
-                    hx + r * 0.16f, hy - r * 0.14f,
-                    hx - r * 0.08f, hy - r * 0.22f,
-                    hx - r * 0.24f, hy - r * 0.06f
+                    hx + r * 0.14f, hy - r * 0.22f,
+                    hx - r * 0.10f, hy - r * 0.25f,
+                    hx - r * 0.26f, hy - r * 0.10f
                 )
             }
-            canvas.drawPath(silkPath, silkPaint)
+            val ribbon2 = Path().apply {
+                moveTo(hx - r * 0.12f, hy - r * 0.02f)
+                cubicTo(
+                    hx - r * 0.20f, hy - r * 0.12f,
+                    hx - r * 0.30f, hy + r * 0.02f,
+                    hx - r * 0.36f, hy + r * 0.10f
+                )
+            }
+            canvas.drawPath(ribbon1, ribbonPaint)
+            canvas.drawPath(ribbon2, ribbonPaint)
 
             canvas.restore()
 
-            // 3. Đèn ông sao & đèn lồng đỏ treo gọn 2 bên phía trên
-            drawMiniStarLantern(canvas, cx - r * 1.45f, cy + r * 0.35f, 14f * scale)
-            drawMiniRoundLantern(canvas, cx + r * 1.42f, cy + r * 0.30f, 13f * scale)
+            // 4. Đám mây lành uốn lượn lướt nhẹ dưới chân Mặt Trăng
+            drawMidAutumnCloudSwirl(canvas, cx - r * 0.95f, cy + r * 0.72f, 24f * scale)
+            drawMidAutumnCloudSwirl(canvas, cx + r * 0.92f, cy + r * 0.68f, 20f * scale)
+
+            // 5. Trang trí Trung Thu phong phú hơn (Lồng đèn nhiều tầng ở cả vùng trên trái, quanh trăng và góc phải)
+            // Cụm đèn treo ở khoảng trống trên giữa (bên phải lời chào)
+            drawMiniRoundLantern(canvas, w * 0.38f, h * 0.08f, 10f * scale)
+            drawMiniStarLantern(canvas, w * 0.45f, h * 0.14f, 11f * scale)
+
+            // Cụm đèn hai bên Mặt Trăng
+            drawMiniStarLantern(canvas, cx - r * 1.48f, cy + r * 0.12f, 15f * scale)
+            drawMiniRoundLantern(canvas, cx - r * 1.15f, cy - r * 0.72f, 10f * scale)
+            drawMiniRoundLantern(canvas, cx + r * 1.44f, cy + r * 0.08f, 14f * scale)
+            drawMiniStarLantern(canvas, cx + r * 1.16f, cy - r * 0.74f, 10f * scale)
 
             return out
+        }
+
+        private fun drawMidAutumnCloudSwirl(canvas: Canvas, cx: Float, cy: Float, size: Float) {
+            val cloudPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = LinearGradient(
+                    cx, cy - size * 0.4f, cx, cy + size * 0.4f,
+                    intArrayOf(
+                        Color.argb(175, 254, 249, 195),
+                        Color.argb(95, 253, 224, 71)
+                    ),
+                    null,
+                    Shader.TileMode.CLAMP
+                )
+            }
+            val p = Path().apply {
+                addOval(RectF(cx - size, cy - size * 0.25f, cx + size, cy + size * 0.25f), Path.Direction.CW)
+                addOval(RectF(cx - size * 0.6f, cy - size * 0.45f, cx + size * 0.35f, cy + size * 0.15f), Path.Direction.CW)
+                addOval(RectF(cx - size * 0.1f, cy - size * 0.38f, cx + size * 0.75f, cy + size * 0.18f), Path.Direction.CW)
+            }
+            canvas.drawPath(p, cloudPaint)
         }
 
         private fun drawMiniStarLantern(canvas: Canvas, sx: Float, sy: Float, r: Float) {
             val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.rgb(253, 224, 71)
-                strokeWidth = 2f
+                strokeWidth = 1.8f
             }
             canvas.drawLine(sx, sy - r * 1.6f, sx, sy - r, linePaint)
 
@@ -657,7 +749,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.rgb(254, 240, 138)
                 style = Paint.Style.STROKE
-                strokeWidth = 1.5f
+                strokeWidth = 1.4f
             }
             canvas.drawPath(path, fillPaint)
             canvas.drawPath(path, strokePaint)
@@ -667,13 +759,20 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         private fun drawMiniRoundLantern(canvas: Canvas, lx: Float, ly: Float, r: Float) {
             val goldPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.rgb(250, 204, 21)
-                strokeWidth = 2.2f
+                strokeWidth = 2.0f
             }
             canvas.drawLine(lx, ly - r * 1.6f, lx, ly - r, goldPaint)
-            canvas.drawLine(lx, ly + r, lx, ly + r * 1.7f, goldPaint)
+            canvas.drawLine(lx, ly + r, lx, ly + r * 1.65f, goldPaint)
 
             val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(220, 38, 38) }
-            canvas.drawOval(RectF(lx - r * 0.9f, ly - r, lx + r * 0.9f, ly + r), bodyPaint)
+            val ribPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb(140, 253, 224, 71)
+                style = Paint.Style.STROKE
+                strokeWidth = 1.0f
+            }
+            val bodyRect = RectF(lx - r * 0.88f, ly - r, lx + r * 0.88f, ly + r)
+            canvas.drawOval(bodyRect, bodyPaint)
+            canvas.drawOval(RectF(lx - r * 0.42f, ly - r, lx + r * 0.42f, ly + r), ribPaint)
             canvas.drawRect(RectF(lx - r * 0.45f, ly - r * 1.12f, lx + r * 0.45f, ly - r * 0.85f), goldPaint)
             canvas.drawRect(RectF(lx - r * 0.45f, ly + r * 0.85f, lx + r * 0.45f, ly + r * 1.12f), goldPaint)
         }
