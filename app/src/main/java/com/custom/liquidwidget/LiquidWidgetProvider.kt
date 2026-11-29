@@ -203,7 +203,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            // 2. Nạp ảnh nghệ thuật (tự phóng to & dịch vào giữa khi kéo bự widget)
+            // 2. Nạp ảnh nghệ thuật (tỷ lệ vừa vặn, không bị phóng quá to đè xuống dải lịch)
             val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay, aspectRatio)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
@@ -447,7 +447,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         }
 
         /**
-         * Tự động phóng to và dịch cụm thời tiết / Mặt Trăng vào chính giữa khi widget được kéo cao lên
+         * Giữ kích thước gọn gàng (tỷ lệ tối đa 1.12x khi kéo cao), đặt ở vùng thoáng phía trên lịch tuần
          */
         fun resolveArtBitmap(
             context: Context,
@@ -476,21 +476,19 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             } ?: return null
 
             val src = load3DArtBitmap(context, resName) ?: return null
-            // Khung canvas tỷ lệ khớp với widget thực tế để không bị thu nhỏ khi kéo dọc
             val h = 400
             val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
             val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(out)
 
-            // Mức độ kéo cao (0.0 khi widget chuẩn 4x2, tăng dần lên 1.0 khi kéo bự 4x3/4x4)
-            val tallFactor = ((2.10f - aspectRatio) / 0.85f).coerceIn(0f, 1f)
-            val scale = 1.0f + tallFactor * 0.42f
+            // Tỷ lệ thu phóng tiết chế (tối đa 1.12x) để không đè lên dải lịch tuần
+            val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
+            val scale = (0.86f + tallFactor * 0.24f).coerceIn(0.86f, 1.12f)
 
-            // Dịch cụm hình từ góc phải vào vùng trung tâm phía trên
             val srcCenterX = src.width * 0.72f
             val srcCenterY = src.height * 0.34f
-            val targetCenterX = w * (0.72f - tallFactor * 0.19f)
-            val targetCenterY = h * (0.28f + tallFactor * 0.08f)
+            val targetCenterX = w * (0.72f - tallFactor * 0.14f)
+            val targetCenterY = h * (0.25f + tallFactor * 0.04f)
 
             val matrix = Matrix().apply {
                 postTranslate(-srcCenterX, -srcCenterY)
@@ -512,12 +510,12 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(out)
 
-            val tallFactor = ((2.10f - aspectRatio) / 0.85f).coerceIn(0f, 1f)
-            val scale = 1.0f + tallFactor * 0.42f
+            val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
+            val scale = (0.86f + tallFactor * 0.24f).coerceIn(0.86f, 1.12f)
 
-            val cx = w * (0.74f - tallFactor * 0.21f)
-            val cy = h * (0.27f + tallFactor * 0.08f)
-            val r = (if (withClouds) 54f else 60f) * scale
+            val cx = w * (0.74f - tallFactor * 0.16f)
+            val cy = h * (0.25f + tallFactor * 0.04f)
+            val r = (if (withClouds) 44f else 48f) * scale
 
             val day = lunarDay.coerceIn(1, 30)
             val isWaxing = (day <= 15)
@@ -599,7 +597,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                     val m = Matrix().apply {
                         postTranslate(-cloudsBmp.width * 0.72f, -cloudsBmp.height * 0.34f)
                         postScale(scale, scale)
-                        postTranslate(cx, cy + 12f * scale)
+                        postTranslate(cx, cy + 10f * scale)
                     }
                     canvas.drawBitmap(cloudsBmp, m, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
                 }
