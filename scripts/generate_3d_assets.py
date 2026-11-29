@@ -22,12 +22,6 @@ def add_soft_glow(base, cx, cy, radius, color, blur=35):
 
 
 def draw_cumulus_3d_cloud(base, cx, cy, scale=1.0, night_silver=False):
-    """
-    Vẽ mây tích cuồn cuộn chân thực kiểu ảnh chụp:
-    - Đáy & lòng mây tối sâu tạo chiều sâu khối 3D
-    - Thân mây cuộn nhiều tầng bồng bềnh
-    - Đỉnh mây rực viền sáng bạc (Silver Lining) do ánh sáng chiếu từ phía sau
-    """
     clusters = [
         (-105, 28, 42, 0), (-55, 22, 54, 0), (0, 26, 62, 0), (62, 24, 52, 0), (112, 30, 38, 0),
         (-88, 12, 36, 1), (-42, -6, 48, 1), (4, -22, 54, 1), (48, -4, 44, 1), (92, 14, 34, 1),
@@ -106,10 +100,6 @@ def draw_3d_sun(base, cx, cy, r=46, soft=False):
 
 
 def build_photoreal_moon_sprite(size=360):
-    """
-    Tạo đĩa Mặt Trăng ảnh chụp thiên văn 360x360 mịn tự nhiên:
-    - Chỉ dùng vân biển trăng mềm mại (Lunar Maria), bỏ hoàn toàn các vòng tròn viền cứng gây bong bóng
-    """
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     cx, cy, r = size / 2.0, size / 2.0, size * 0.45
 
@@ -117,12 +107,10 @@ def build_photoreal_moon_sprite(size=360):
     ImageDraw.Draw(mask).ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
     mask = mask.filter(ImageFilter.GaussianBlur(1.2))
 
-    # 1. Nền cao nguyên sáng bạc ấm tự nhiên
     surf = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     sd = ImageDraw.Draw(surf)
     sd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(246, 244, 236, 255))
 
-    # 2. Các vùng biển trăng (Lunar Maria) phủ mờ tự nhiên không có viền
     maria = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     md = ImageDraw.Draw(maria)
     rng = random.Random(19690720)
@@ -153,7 +141,6 @@ def build_photoreal_moon_sprite(size=360):
     maria = maria.filter(ImageFilter.GaussianBlur(8.0))
     surf = Image.alpha_composite(surf, maria)
 
-    # 3. Đổ bóng cầu 3D mềm mại ở rìa ngoài
     sphere_shade = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     ssd = ImageDraw.Draw(sphere_shade)
     ssd.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(110, 118, 130, 120), width=10)
@@ -258,11 +245,11 @@ def build_all():
     im = draw_3d_cloud(im, 690, 158, scale=0.86, dark=False)
     im.save(f"{OUT_DIR}/art_sun_cloud.png")
 
-    # 3. MOON SURFACE SPRITE (Đĩa Mặt Trăng 360x360 mịn tự nhiên)
+    # 3. MOON SURFACE SPRITE
     moon_sprite = build_photoreal_moon_sprite(360)
     moon_sprite.save(f"{OUT_DIR}/art_moon_surface.png")
 
-    # 4. NIGHT CLOUDS (Mây tích cuồn cuộn viền bạc ánh trăng)
+    # 4. NIGHT CLOUDS
     im_nc = draw_cumulus_3d_cloud(new_canvas(), 555, 156, scale=0.92, night_silver=True)
     im_nc = draw_cumulus_3d_cloud(im_nc, 705, 148, scale=1.05, night_silver=True)
     im_nc.save(f"{OUT_DIR}/art_night_clouds.png")
@@ -331,8 +318,8 @@ def build_all():
     d.polygon(pts, fill=(250, 204, 21, 255))
     im.save(f"{OUT_DIR}/art_national.png")
 
-    # 9. MID_AUTUMN (Mặt trăng rằm sạch mịn + bóng cây đa, chú cuội, chị hằng thanh thoát)
-    mcx, mcy, mr = 625, 112, 52
+    # 9. MID_AUTUMN (Rõ nét chú cuội ngồi tựa gốc đa & chị hằng bay trên nền trăng rằm)
+    mcx, mcy, mr = 625, 112, 54
     im = draw_realistic_moon(new_canvas(), mcx, mcy, r=mr, illum=1.0, waning=True)
 
     moon_mask = Image.new("L", (W, H), 0)
@@ -340,34 +327,44 @@ def build_all():
 
     sil = new_canvas()
     sd = ImageDraw.Draw(sil)
-    sil_col = (120, 62, 24, 135)
+    sil_col = (115, 55, 18, 175)
 
-    # Mô đất cong dưới chân Mặt Trăng
-    sd.pieslice((mcx - mr, mcy - mr, mcx + mr, mcy + mr), 18, 162, fill=sil_col)
+    # Mô đất thấp dưới chân trăng (góc 36..144) để chú cuội ngồi nổi hẳn bên trên
+    sd.pieslice((mcx - mr, mcy - mr, mcx + mr, mcy + mr), 36, 144, fill=sil_col)
 
-    # Thân cây đa uốn lượn bên phải + tán lá liền khối mềm mại
-    sd.line([(mcx + 24, mcy + 34), (mcx + 20, mcy + 10), (mcx + 8, mcy - 6)], fill=sil_col, width=5)
-    sd.line([(mcx + 20, mcy + 15), (mcx + 34, mcy + 4)], fill=sil_col, width=3)
+    # Thân cây đa bên phải vươn nghiêng sang trái che mát cho chú cuội
+    sd.line([(mcx + 24, mcy + 36), (mcx + 21, mcy + 12), (mcx + 10, mcy - 5)], fill=sil_col, width=5)
+    sd.line([(mcx + 21, mcy + 16), (mcx + 34, mcy + 5)], fill=sil_col, width=3)
+
+    # Tán cây đa mềm mại trên cao
     canopy = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     cd = ImageDraw.Draw(canopy)
     for bx, by, br in [
-        (mcx + 6, mcy - 10, 14), (mcx + 20, mcy - 12, 15),
-        (mcx + 33, mcy - 5, 13), (mcx - 5, mcy - 4, 11), (mcx + 15, mcy - 2, 14)
+        (mcx + 6, mcy - 12, 13), (mcx + 20, mcy - 14, 14),
+        (mcx + 33, mcy - 7, 12), (mcx - 4, mcy - 6, 10), (mcx + 15, mcy - 4, 13)
     ]:
-        cd.ellipse((bx - br, by - br, bx + br, by + br), fill=sil_col)
-    canopy = canopy.filter(ImageFilter.GaussianBlur(2.2))
+        cd.ellipse((bx - br, by - br, bx + br, by + br), fill=(115, 55, 18, 155))
+    canopy = canopy.filter(ImageFilter.GaussianBlur(1.8))
     sil = Image.alpha_composite(sil, canopy)
 
-    # Dáng chú cuội ngồi tựa gốc đa nhìn lên
-    sd.ellipse((mcx + 3, mcy + 17, mcx + 10, mcy + 24), fill=sil_col)
-    sd.rounded_rectangle((mcx + 2, mcy + 24, mcx + 12, mcy + 35), radius=3, fill=sil_col)
+    # Chú cuội ngồi rõ nét trên mặt đồi bên trái gốc cây đa (y = mcy + 14..32)
+    # Đầu chú cuội (búi tóc nhỏ trên đỉnh)
+    sd.ellipse((mcx - 2, mcy + 12, mcx + 5, mcy + 19), fill=sil_col)
+    sd.ellipse((mcx + 1, mcy + 10, mcx + 5, mcy + 13), fill=sil_col)
+    # Thân ngồi tựa lưng vào gốc đa, chân co hướng sang trái
+    sd.polygon([
+        (mcx - 2, mcy + 19), (mcx + 6, mcy + 19),
+        (mcx + 8, mcy + 31), (mcx - 9, mcy + 31), (mcx - 6, mcy + 26)
+    ], fill=sil_col)
 
-    # Dáng chị hằng bay thướt tha góc trên trái trăng với dải lụa mềm
-    sd.ellipse((mcx - 24, mcy - 18, mcx - 18, mcy - 12), fill=sil_col)
-    sd.polygon([(mcx - 21, mcy - 11), (mcx - 29, mcy + 5), (mcx - 16, mcy + 3)], fill=sil_col)
-    sd.arc((mcx - 38, mcy - 22, mcx - 10, mcy + 2), 165, 335, fill=sil_col, width=2)
+    # Chị hằng bay uyển chuyển ở khoảng trời trống góc trên trái mặt trăng
+    sd.ellipse((mcx - 24, mcy - 22, mcx - 18, mcy - 16), fill=sil_col)
+    sd.polygon([
+        (mcx - 21, mcy - 15), (mcx - 30, mcy + 1), (mcx - 16, mcy - 1)
+    ], fill=sil_col)
+    # Dải lụa bay uốn lượn phía sau chị hằng (nằm gọn trong đĩa trăng)
+    sd.arc((mcx - 38, mcy - 24, mcx - 12, mcy + 2), 140, 320, fill=sil_col, width=2)
 
-    sil = sil.filter(ImageFilter.GaussianBlur(0.8))
     sil_clipped = Image.composite(sil, new_canvas(), moon_mask)
     im = Image.alpha_composite(im, sil_clipped)
 
@@ -425,4 +422,4 @@ def build_all():
 
 if __name__ == "__main__":
     build_all()
-    print("Generated clean photorealistic moon & Mid-Autumn assets successfully.")
+    print("Generated Mid-Autumn Chu Cuoi & Chi Hang clearly.")
