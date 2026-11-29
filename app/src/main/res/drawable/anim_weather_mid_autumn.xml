@@ -9,62 +9,193 @@
             android:viewportHeight="168">
             <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- Đèn hoa đăng bay chầm chậm lên trời đêm (hai bên vùng trời trống) -->
-            <group android:name="sky_lanterns_rise">
-                <!-- Hoa đăng 1 (bên trái) -->
+            <!-- Đèn hoa đăng 1: Bên trái (tầm gần, ấm sáng) -->
+            <group android:name="lantern_1">
                 <path
-                    android:fillColor="#99F97316"
-                    android:pathData="M142,84 L148,84 L147,91 L143,91 Z" />
+                    android:fillColor="#33F97316"
+                    android:pathData="M118,4 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
                 <path
-                    android:fillColor="#FDE047"
-                    android:pathData="M145,89 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
-
-                <!-- Hoa đăng 2 (bên phải) -->
-                <path
-                    android:fillColor="#99EF4444"
-                    android:pathData="M316,78 L322,78 L321,85 L317,85 Z" />
+                    android:fillColor="#CCF97316"
+                    android:pathData="M114.5,0 L121.5,0 L120.2,8 L115.8,8 Z" />
                 <path
                     android:fillColor="#FEF08A"
-                    android:pathData="M319,83 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
-
-                <!-- Hoa đăng 3 (xa góc trên trái) -->
-                <path
-                    android:fillColor="#88F59E0B"
-                    android:pathData="M118,62 L122,62 L121.5,67 L118.5,67 Z" />
+                    android:pathData="M118,6.2 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
             </group>
 
-            <!-- Đom đóm & ánh sao Trung Thu nhấp nháy rộn ràng -->
-            <group android:name="lantern_glow">
+            <!-- Đèn hoa đăng 2: Bên phải (tầm gần, đỏ cam) -->
+            <group android:name="lantern_2">
                 <path
-                    android:name="star_twinkle_1"
-                    android:fillColor="#FEF08A"
-                    android:fillAlpha="0.2"
-                    android:pathData="M128,24 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M156,14 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M184,36 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M308,16 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M338,42 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+                    android:fillColor="#33EF4444"
+                    android:pathData="M312,4 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
                 <path
-                    android:name="star_twinkle_2"
+                    android:fillColor="#CCEF4444"
+                    android:pathData="M308.5,0 L315.5,0 L314.2,8 L309.8,8 Z" />
+                <path
                     android:fillColor="#FDE047"
-                    android:fillAlpha="0.85"
-                    android:pathData="M114,42 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M170,54 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M292,10 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M328,62 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+                    android:pathData="M312,6.2 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
             </group>
+
+            <!-- Đèn hoa đăng 3: Khoảng giữa trái (tầm trung) -->
+            <group android:name="lantern_3">
+                <path
+                    android:fillColor="#B3F59E0B"
+                    android:pathData="M168,0 L173.5,0 L172.5,6.5 L169,6.5 Z" />
+                <path
+                    android:fillColor="#FEF9C3"
+                    android:pathData="M170.75,5 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+            </group>
+
+            <!-- Đèn hoa đăng 4: Góc ngoài bên trái (tầm xa, bay chậm) -->
+            <group android:name="lantern_4">
+                <path
+                    android:fillColor="#99FB923C"
+                    android:pathData="M56,0 L60.5,0 L59.7,5.5 L56.8,5.5 Z" />
+                <path
+                    android:fillColor="#FEF08A"
+                    android:pathData="M58.25,4.2 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0" />
+            </group>
+
+            <!-- Đèn hoa đăng 5: Sát mép phải (tầm trung) -->
+            <group android:name="lantern_5">
+                <path
+                    android:fillColor="#B3F97316"
+                    android:pathData="M338,0 L343.5,0 L342.5,6.5 L339,6.5 Z" />
+                <path
+                    android:fillColor="#FDE047"
+                    android:pathData="M340.75,5 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+            </group>
+
+            <!-- Đom đóm & sao đêm Trung Thu lấp lánh ngẫu nhiên -->
+            <path
+                android:name="star_twinkle_1"
+                android:fillColor="#FEF08A"
+                android:fillAlpha="0.2"
+                android:pathData="M128,24 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M156,14 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M308,16 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M338,42 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+            <path
+                android:name="star_twinkle_2"
+                android:fillColor="#FDE047"
+                android:fillAlpha="0.85"
+                android:pathData="M114,42 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M174,52 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M292,10 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M328,62 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
         </vector>
     </aapt:attr>
 
-    <target android:name="sky_lanterns_rise">
+    <!-- Đèn 1: Chu kỳ 7.4s, bắt đầu ngay -->
+    <target android:name="lantern_1">
         <aapt:attr name="android:animation">
             <set android:ordering="together">
                 <objectAnimator
                     android:propertyName="translateY"
-                    android:duration="6800"
-                    android:valueFrom="12"
-                    android:valueTo="-48"
+                    android:duration="7400"
+                    android:valueFrom="172"
+                    android:valueTo="-14"
                     android:repeatCount="infinite"
                     android:repeatMode="restart"
                     android:interpolator="@android:anim/linear_interpolator" />
                 <objectAnimator
                     android:propertyName="translateX"
-                    android:duration="3400"
+                    android:duration="2900"
+                    android:valueFrom="-5"
+                    android:valueTo="6"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Đèn 2: Chu kỳ 8.2s, lệch nhịp 1.6s -->
+    <target android:name="lantern_2">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:startOffset="1600"
+                    android:duration="8200"
+                    android:valueFrom="172"
+                    android:valueTo="-14"
+                    android:repeatCount="infinite"
+                    android:repeatMode="restart"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:duration="3300"
+                    android:valueFrom="6"
+                    android:valueTo="-5"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Đèn 3: Chu kỳ 9.1s, lệch nhịp 3.4s -->
+    <target android:name="lantern_3">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:startOffset="3400"
+                    android:duration="9100"
+                    android:valueFrom="172"
+                    android:valueTo="-14"
+                    android:repeatCount="infinite"
+                    android:repeatMode="restart"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:duration="3700"
                     android:valueFrom="-4"
                     android:valueTo="5"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Đèn 4: Chu kỳ 10.8s, lệch nhịp 0.8s -->
+    <target android:name="lantern_4">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:startOffset="800"
+                    android:duration="10800"
+                    android:valueFrom="172"
+                    android:valueTo="-14"
+                    android:repeatCount="infinite"
+                    android:repeatMode="restart"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:duration="4100"
+                    android:valueFrom="4"
+                    android:valueTo="-6"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Đèn 5: Chu kỳ 9.9s, lệch nhịp 4.9s -->
+    <target android:name="lantern_5">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:startOffset="4900"
+                    android:duration="9900"
+                    android:valueFrom="172"
+                    android:valueTo="-14"
+                    android:repeatCount="infinite"
+                    android:repeatMode="restart"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:duration="3500"
+                    android:valueFrom="-6"
+                    android:valueTo="4"
                     android:repeatCount="infinite"
                     android:repeatMode="reverse"
                     android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
@@ -88,7 +219,7 @@
         <aapt:attr name="android:animation">
             <objectAnimator
                 android:propertyName="fillAlpha"
-                android:duration="2200"
+                android:duration="2350"
                 android:valueFrom="0.90"
                 android:valueTo="0.15"
                 android:repeatCount="infinite"
