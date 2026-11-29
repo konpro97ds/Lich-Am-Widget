@@ -29,6 +29,7 @@ import java.io.File
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -259,11 +260,11 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 else -> "Chào buổi tối ⚙"
             }
             val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
-            val solarStr = "$dayOfWeek,$dd Thg $mm,$yy"
+            val solarStr = "$dayOfWeek, $dd Thg $mm, $yy"
             val baseLunarStr = lunarToday.third
             val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
             val displayLunarOrHoliday = when {
-                holiday.name.isNotEmpty() -> "${holiday.name} ·$baseLunarStr"
+                holiday.name.isNotEmpty() -> "${holiday.name} · $baseLunarStr"
                 upcomingStr.isNotEmpty() -> "$baseLunarStr · $upcomingStr"
                 else -> baseLunarStr
             }
@@ -288,7 +289,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setTextColor(R.id.tv_city, mainColor)
             views.setTextColor(R.id.tv_temp_range, mainColor)
 
-            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr$descStr")
+            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr $descStr")
             views.setTextViewTextSize(R.id.tv_sub_center, TypedValue.COMPLEX_UNIT_SP, 11.5f * textScale)
             views.setTextColor(R.id.tv_sub_center, mainColor)
 
@@ -464,10 +465,9 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         }
 
         /**
-         * Vẽ chu kỳ Mặt Trăng 29,5 ngày chuẩn như hình minh họa:
-         * - Đĩa nền tối rõ nét (#262B36) + Phần chiếu sáng trắng bạc sắc nét (#F8FAFC)
-         * - Biến đổi chính xác từng ngày Âm lịch từ 1 -> 30 (Mùng 1 Trăng mới tối -> Mùng 8 Bán nguyệt phải -> Rằm 15 Trăng tròn -> 22 Bán nguyệt trái -> 30 Trăng mới)
-         * - Kèm dải biểu đồ 15 pha trăng thu nhỏ chạy ngang phía dưới để nhìn rõ vị trí ngày âm hiện tại trong chu kỳ 29,5 ngày
+         * Vẽ 1 Mặt Trăng duy nhất thay đổi hình dáng chính xác theo từng ngày Âm lịch (1..30):
+         * - Đĩa tối mượt mà không viền trắng thừa
+         * - Tỷ lệ sáng/tối tuyến tính theo ngày âm: Mùng 1 tối 0% -> Mùng 8 sáng 50% bên phải -> Rằm 15 sáng 100% -> Ngày 20 khuyết 25% bên phải (còn 75% sáng bên trái) -> Ngày 22-23 sáng 50% bên trái -> Ngày 30 tối 0%
          */
         fun renderDynamicLunarMoonBitmap(context: Context, lunarDay: Int, withClouds: Boolean): Bitmap {
             val w = 860
@@ -475,66 +475,25 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(out)
 
-            val cx = if (withClouds) 650f else 638f
-            val cy = if (withClouds) 106f else 112f
-            val r = if (withClouds) 50f else 56f
+            val cx = if (withClouds) 650f else 642f
+            val cy = if (withClouds) 114f else 122f
+            val r = if (withClouds) 54f else 60f
 
             val day = lunarDay.coerceIn(1, 30)
-            val phase = ((day - 1) % 29.53) / 29.53
+            // Chu kỳ tuyến tính: 1 = 0% sáng (trăng non), 15 = 100% sáng (trăng tròn), 30 = 0% sáng
+            val isWaxing = (day <= 15)
+            val illumination = if (day <= 15) {
+                (day - 1) / 14.0
+            } else {
+                (30 - day) / 15.0
+            }.coerceIn(0.0, 1.0)
 
-            // Vẽ Mặt Trăng chính của ngày Âm lịch hôm nay
-            drawSingleCleanMoonPhase(canvas, cx, cy, r, phase, drawGlow = true)
-
-            // Vẽ thanh chu kỳ 15 pha Mặt Trăng (Trăng mới -> Trăng tròn -> Trăng mới) ngay dưới mặt trăng chính
-            val stripCount = 15
-            val miniR = 6.2f
-            val spacing = 16.5f
-            val totalStripW = (stripCount - 1) * spacing
-            val startX = cx - totalStripW / 2f
-            val stripY = cy + r + 24f
-
-            val activeIdx = ((phase * (stripCount - 1)) + 0.5).toInt().coerceIn(0, stripCount - 1)
-            for (idx in 0 until stripCount) {
-                val p = idx.toDouble() / (stripCount - 1).toDouble()
-                val mx = startX + idx * spacing
-                if (idx == activeIdx) {
-                    // Vòng sáng đánh dấu pha trăng của ngày hôm nay
-                    val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                        style = Paint.Style.STROKE
-                        strokeWidth = 1.6f
-                        color = Color.argb(220, 253, 224, 71)
-                    }
-                    canvas.drawCircle(mx, stripY, miniR + 2.6f, ringPaint)
-                }
-                drawSingleCleanMoonPhase(canvas, mx, stripY, miniR, p, drawGlow = false)
-            }
-
-            if (withClouds) {
-                val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
-                if (cloudsBmp != null) {
-                    canvas.drawBitmap(cloudsBmp, 0f, 0f, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
-                }
-            }
-
-            return out
-        }
-
-        private fun drawSingleCleanMoonPhase(
-            canvas: Canvas,
-            cx: Float,
-            cy: Float,
-            r: Float,
-            phase: Double,
-            drawGlow: Boolean
-        ) {
-            val illumination = 0.5 * (1.0 - cos(2.0 * PI * phase))
-            val isWaxing = (phase <= 0.5)
-
-            if (drawGlow && illumination > 0.08) {
-                val glowAlpha = (30 + illumination * 75).toInt().coerceIn(25, 105)
+            // 1. Hào quang dịu quanh phần sáng
+            if (illumination > 0.12) {
+                val glowAlpha = (25 + illumination * 70).toInt().coerceIn(25, 95)
                 val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     shader = RadialGradient(
-                        cx, cy, r * 1.85f,
+                        cx, cy, r * 1.9f,
                         intArrayOf(
                             Color.argb(glowAlpha, 255, 255, 255),
                             Color.argb((glowAlpha * 0.35f).toInt(), 226, 232, 240),
@@ -544,17 +503,17 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                         Shader.TileMode.CLAMP
                     )
                 }
-                canvas.drawCircle(cx, cy, r * 1.85f, glowPaint)
+                canvas.drawCircle(cx, cy, r * 1.9f, glowPaint)
             }
 
-            // 1. Đĩa tối của Mặt Trăng (xám than sắc nét như hình mẫu)
+            // 2. Phần bóng tối tự nhiên của Mặt Trăng (không vẽ viền trắng bao quanh)
             val darkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
-                color = Color.argb(215, 38, 43, 54)
+                color = Color.argb(175, 26, 32, 44)
             }
             canvas.drawCircle(cx, cy, r, darkPaint)
 
-            // 2. Phần được chiếu sáng trắng tinh sắc nét
+            // 3. Phần được Mặt Trời chiếu sáng sắc nét
             val litPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
                 color = Color.rgb(248, 250, 252)
@@ -562,12 +521,13 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             if (illumination >= 0.98) {
                 canvas.drawCircle(cx, cy, r, litPaint)
-            } else if (illumination > 0.015) {
+            } else if (illumination > 0.02) {
                 val path = Path()
-                val steps = 72
+                val steps = 80
                 val rx = ((2.0 * illumination - 1.0) * r).toFloat()
 
                 if (isWaxing) {
+                    // Nửa đầu tháng (Mùng 2 -> 14): Phần sáng mọc dần từ mép phải
                     for (i in 0..steps) {
                         val ang = -PI / 2.0 + PI * i / steps
                         val px = cx + (r * cos(ang)).toFloat()
@@ -576,11 +536,12 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                     }
                     for (i in steps downTo 0) {
                         val ang = -PI / 2.0 + PI * i / steps
-                        val px = cx + (rx * cos(ang)).toFloat()
+                        val px = cx - (rx * cos(ang)).toFloat()
                         val py = cy + (r * sin(ang)).toFloat()
                         path.lineTo(px, py)
                     }
                 } else {
+                    // Nửa cuối tháng (Ngày 16 -> 29): Bóng tối ăn dần từ mép phải, phần sáng ở bên trái
                     for (i in 0..steps) {
                         val ang = PI / 2.0 + PI * i / steps
                         val px = cx + (r * cos(ang)).toFloat()
@@ -589,7 +550,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                     }
                     for (i in steps downTo 0) {
                         val ang = PI / 2.0 + PI * i / steps
-                        val px = cx - (rx * cos(ang)).toFloat()
+                        val px = cx + (rx * cos(ang)).toFloat()
                         val py = cy + (r * sin(ang)).toFloat()
                         path.lineTo(px, py)
                     }
@@ -598,13 +559,15 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 canvas.drawPath(path, litPaint)
             }
 
-            // Viền mảnh 1px giữ biên hình tròn luôn gọn gàng
-            val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE
-                strokeWidth = if (drawGlow) 1.5f else 0.7f
-                color = Color.argb(95, 203, 213, 225)
+            // 4. Phủ mây đêm nếu là chế độ MOON_CLOUD
+            if (withClouds) {
+                val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
+                if (cloudsBmp != null) {
+                    canvas.drawBitmap(cloudsBmp, 0f, 0f, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+                }
             }
-            canvas.drawCircle(cx, cy, r, borderPaint)
+
+            return out
         }
 
         /**
