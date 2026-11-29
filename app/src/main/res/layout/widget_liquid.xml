@@ -13,7 +13,7 @@
         android:scaleType="fitXY"
         android:src="@drawable/bg_liquid_glass" />
 
-    <!-- 2. Khung cắt bo góc 4 cạnh theo đúng chiều sâu không gian -->
+    <!-- 2. Khung cắt bo góc 4 cạnh theo đúng chiều sâu 3 lớp -->
     <FrameLayout
         android:id="@+id/frame_effects_clip"
         android:layout_width="match_parent"
@@ -23,7 +23,7 @@
         android:backgroundTint="#00000000"
         android:clipToOutline="true">
 
-        <!-- Tầng 1 (Xa nhất): Các vì sao nằm PHÍA SAU Mặt Trăng -->
+        <!-- Tầng 1 (Xa nhất): Các vì sao & Mặt Trăng nền -->
         <ProgressBar
             android:id="@+id/pb_weather_moon"
             style="?android:attr/progressBarStyleHorizontal"
@@ -33,14 +33,13 @@
             android:indeterminateDrawable="@drawable/anim_weather_moon"
             android:visibility="gone" />
 
-        <!-- Tầng 2 (Trung cảnh): Mặt Trăng, mây, cây thông, cụm trang trí chính -->
         <ImageView
             android:id="@+id/iv_weather_art"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="fitCenter" />
 
-        <!-- Tầng 3 (Gần hơn Mặt Trăng): Đèn hoa đăng bay luồn qua phía trước Mặt Trăng -->
+        <!-- Tầng 2 (Trung cảnh): Đèn hoa đăng bay lên -> ĐÈ LÊN TRƯỚC Mặt Trăng -->
         <ProgressBar
             android:id="@+id/pb_weather_mid_autumn"
             style="?android:attr/progressBarStyleHorizontal"
@@ -66,6 +65,14 @@
             android:layout_height="match_parent"
             android:indeterminate="true"
             android:indeterminateDrawable="@drawable/anim_weather_xmas"
+            android:visibility="gone" />
+
+        <!-- Tầng 3 (Tiền cảnh): Đồ trang trí treo gần -> LUÔN NỔI TRƯỚC đèn bay lên -->
+        <ImageView
+            android:id="@+id/iv_weather_decor"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
             android:visibility="gone" />
 
         <!-- Tầng 4 (Cận cảnh): Ánh kính lướt, mưa rơi và sấm sét -->
