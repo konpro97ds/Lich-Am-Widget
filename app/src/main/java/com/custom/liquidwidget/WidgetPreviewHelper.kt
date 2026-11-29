@@ -56,17 +56,15 @@ object WidgetPreviewHelper {
         else weatherEff
 
         val aspectRatio = if (root.width > 0 && root.height > 0) {
-            (root.width.toFloat() / root.height.toFloat()).coerceIn(1.35f, 3.0f)
+            (root.width.toFloat() / root.height.toFloat()).coerceIn(1.05f, 3.0f)
         } else 2.15f
 
-        // 1. Nền Kính Lỏng thuần túy
         root.findViewById<ImageView>(R.id.iv_glass_bg)?.setImageBitmap(
             LiquidWidgetProvider.drawLiquidGlassBaseBitmap(cfg.bgColorHex, cfg.bgAlpha, aspectRatio)
         )
         root.findViewById<ProgressBar>(R.id.pb_glass_shimmer)?.visibility = if (cfg.enableEffects) View.VISIBLE else View.GONE
 
-        // 2. Nạp ảnh nghệ thuật 3D (bao gồm Mặt Trăng biến đổi 30 ngày Âm lịch)
-        val artBmp = if (!cfg.enableEffects) null else LiquidWidgetProvider.resolveArtBitmap(context, activeEffect, lunarToday.first)
+        val artBmp = if (!cfg.enableEffects) null else LiquidWidgetProvider.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio)
         root.findViewById<ImageView>(R.id.iv_weather_art)?.apply {
             if (artBmp != null) {
                 setImageBitmap(artBmp)
@@ -76,7 +74,16 @@ object WidgetPreviewHelper {
             }
         }
 
-        // 3. Bật/tắt các lớp hiệu ứng động
+        val decorBmp = if (!cfg.enableEffects) null else LiquidWidgetProvider.resolveForegroundDecorBitmap(activeEffect, aspectRatio)
+        root.findViewById<ImageView>(R.id.iv_weather_decor)?.apply {
+            if (decorBmp != null) {
+                setImageBitmap(decorBmp)
+                visibility = View.VISIBLE
+            } else {
+                visibility = View.GONE
+            }
+        }
+
         val showRain = cfg.enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
         val showThunder = cfg.enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
         val showTet = cfg.enableEffects && (activeEffect == "TET" || activeEffect == "NATIONAL")
