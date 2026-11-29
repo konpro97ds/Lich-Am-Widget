@@ -29,7 +29,6 @@ import java.io.File
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import kotlin.math.PI
-import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -160,7 +159,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val opts = appWidgetManager.getAppWidgetOptions(appWidgetId)
             val minW = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320).coerceAtLeast(220)
             val minH = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 150).coerceAtLeast(110)
-            val aspectRatio = (minW.toFloat() / minH.toFloat()).coerceIn(1.35f, 3.0f)
+            val aspectRatio = (minW.toFloat() / minH.toFloat()).coerceIn(1.05f, 3.0f)
 
             val clockSize = prefs.getInt("clock_size", 36).toFloat()
             val textScale = prefs.getInt("text_scale", 95) / 100f
@@ -204,8 +203,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            // 2. Nạp ảnh nghệ thuật (Mặt Trăng biến đổi hình dáng đúng theo từng ngày âm 1..30)
-            val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay)
+            // 2. Nạp ảnh nghệ thuật (tự phóng to & dịch vào giữa khi kéo bự widget)
+            val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay, aspectRatio)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
                 views.setViewVisibility(R.id.iv_weather_art, View.VISIBLE)
@@ -447,40 +446,80 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             }
         }
 
-        fun resolveArtBitmap(context: Context, effectType: String, lunarDay: Int): Bitmap? {
-            return when (effectType) {
-                "MOON" -> renderDynamicLunarMoonBitmap(context, lunarDay, withClouds = false)
-                "MOON_CLOUD" -> renderDynamicLunarMoonBitmap(context, lunarDay, withClouds = true)
-                "SUN" -> load3DArtBitmap(context, "art_sun")
-                "SUN_CLOUD" -> load3DArtBitmap(context, "art_sun_cloud")
-                "CLOUD" -> load3DArtBitmap(context, "art_cloud")
-                "RAIN" -> load3DArtBitmap(context, "art_rain")
-                "THUNDER" -> load3DArtBitmap(context, "art_thunder")
-                "TET" -> load3DArtBitmap(context, "art_tet")
-                "NATIONAL" -> load3DArtBitmap(context, "art_national")
-                "MID_AUTUMN" -> load3DArtBitmap(context, "art_mid_autumn")
-                "XMAS" -> load3DArtBitmap(context, "art_xmas")
-                else -> null
-            }
-        }
-
         /**
-         * Vẽ 1 Mặt Trăng duy nhất thay đổi hình dáng chính xác theo từng ngày Âm lịch (1..30):
-         * - Đĩa tối mượt mà không viền trắng thừa
-         * - Tỷ lệ sáng/tối tuyến tính theo ngày âm: Mùng 1 tối 0% -> Mùng 8 sáng 50% bên phải -> Rằm 15 sáng 100% -> Ngày 20 khuyết 25% bên phải (còn 75% sáng bên trái) -> Ngày 22-23 sáng 50% bên trái -> Ngày 30 tối 0%
+         * Tự động phóng to và dịch cụm thời tiết / Mặt Trăng vào chính giữa khi widget được kéo cao lên
          */
-        fun renderDynamicLunarMoonBitmap(context: Context, lunarDay: Int, withClouds: Boolean): Bitmap {
-            val w = 860
+        fun resolveArtBitmap(
+            context: Context,
+            effectType: String,
+            lunarDay: Int,
+            aspectRatio: Float = 2.15f
+        ): Bitmap? {
+            if (effectType == "MOON") {
+                return renderDynamicLunarMoonBitmap(context, lunarDay, withClouds = false, aspectRatio = aspectRatio)
+            }
+            if (effectType == "MOON_CLOUD") {
+                return renderDynamicLunarMoonBitmap(context, lunarDay, withClouds = true, aspectRatio = aspectRatio)
+            }
+
+            val resName = when (effectType) {
+                "SUN" -> "art_sun"
+                "SUN_CLOUD" -> "art_sun_cloud"
+                "CLOUD" -> "art_cloud"
+                "RAIN" -> "art_rain"
+                "THUNDER" -> "art_thunder"
+                "TET" -> "art_tet"
+                "NATIONAL" -> "art_national"
+                "MID_AUTUMN" -> "art_mid_autumn"
+                "XMAS" -> "art_xmas"
+                else -> null
+            } ?: return null
+
+            val src = load3DArtBitmap(context, resName) ?: return null
+            // Khung canvas tỷ lệ khớp với widget thực tế để không bị thu nhỏ khi kéo dọc
             val h = 400
+            val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
             val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(out)
 
-            val cx = if (withClouds) 650f else 642f
-            val cy = if (withClouds) 114f else 122f
-            val r = if (withClouds) 54f else 60f
+            // Mức độ kéo cao (0.0 khi widget chuẩn 4x2, tăng dần lên 1.0 khi kéo bự 4x3/4x4)
+            val tallFactor = ((2.10f - aspectRatio) / 0.85f).coerceIn(0f, 1f)
+            val scale = 1.0f + tallFactor * 0.42f
+
+            // Dịch cụm hình từ góc phải vào vùng trung tâm phía trên
+            val srcCenterX = src.width * 0.72f
+            val srcCenterY = src.height * 0.34f
+            val targetCenterX = w * (0.72f - tallFactor * 0.19f)
+            val targetCenterY = h * (0.28f + tallFactor * 0.08f)
+
+            val matrix = Matrix().apply {
+                postTranslate(-srcCenterX, -srcCenterY)
+                postScale(scale, scale)
+                postTranslate(targetCenterX, targetCenterY)
+            }
+            canvas.drawBitmap(src, matrix, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+            return out
+        }
+
+        fun renderDynamicLunarMoonBitmap(
+            context: Context,
+            lunarDay: Int,
+            withClouds: Boolean,
+            aspectRatio: Float = 2.15f
+        ): Bitmap {
+            val h = 400
+            val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
+            val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(out)
+
+            val tallFactor = ((2.10f - aspectRatio) / 0.85f).coerceIn(0f, 1f)
+            val scale = 1.0f + tallFactor * 0.42f
+
+            val cx = w * (0.74f - tallFactor * 0.21f)
+            val cy = h * (0.27f + tallFactor * 0.08f)
+            val r = (if (withClouds) 54f else 60f) * scale
 
             val day = lunarDay.coerceIn(1, 30)
-            // Chu kỳ tuyến tính: 1 = 0% sáng (trăng non), 15 = 100% sáng (trăng tròn), 30 = 0% sáng
             val isWaxing = (day <= 15)
             val illumination = if (day <= 15) {
                 (day - 1) / 14.0
@@ -488,7 +527,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 (30 - day) / 15.0
             }.coerceIn(0.0, 1.0)
 
-            // 1. Hào quang dịu quanh phần sáng
             if (illumination > 0.12) {
                 val glowAlpha = (25 + illumination * 70).toInt().coerceIn(25, 95)
                 val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -506,14 +544,12 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 canvas.drawCircle(cx, cy, r * 1.9f, glowPaint)
             }
 
-            // 2. Phần bóng tối tự nhiên của Mặt Trăng (không vẽ viền trắng bao quanh)
             val darkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
                 color = Color.argb(175, 26, 32, 44)
             }
             canvas.drawCircle(cx, cy, r, darkPaint)
 
-            // 3. Phần được Mặt Trời chiếu sáng sắc nét
             val litPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
                 color = Color.rgb(248, 250, 252)
@@ -527,7 +563,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 val rx = ((2.0 * illumination - 1.0) * r).toFloat()
 
                 if (isWaxing) {
-                    // Nửa đầu tháng (Mùng 2 -> 14): Phần sáng mọc dần từ mép phải
                     for (i in 0..steps) {
                         val ang = -PI / 2.0 + PI * i / steps
                         val px = cx + (r * cos(ang)).toFloat()
@@ -541,7 +576,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                         path.lineTo(px, py)
                     }
                 } else {
-                    // Nửa cuối tháng (Ngày 16 -> 29): Bóng tối ăn dần từ mép phải, phần sáng ở bên trái
                     for (i in 0..steps) {
                         val ang = PI / 2.0 + PI * i / steps
                         val px = cx + (r * cos(ang)).toFloat()
@@ -559,27 +593,28 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 canvas.drawPath(path, litPaint)
             }
 
-            // 4. Phủ mây đêm nếu là chế độ MOON_CLOUD
             if (withClouds) {
                 val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
                 if (cloudsBmp != null) {
-                    canvas.drawBitmap(cloudsBmp, 0f, 0f, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+                    val m = Matrix().apply {
+                        postTranslate(-cloudsBmp.width * 0.72f, -cloudsBmp.height * 0.34f)
+                        postScale(scale, scale)
+                        postTranslate(cx, cy + 12f * scale)
+                    }
+                    canvas.drawBitmap(cloudsBmp, m, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
                 }
             }
 
             return out
         }
 
-        /**
-         * Vẽ lớp nền Kính Lỏng (Liquid Glass) thuần túy với bán kính bo góc đồng bộ 24dp
-         */
         fun drawLiquidGlassBaseBitmap(
             hexColor: String,
             alphaPercent: Int,
             aspectRatio: Float = 2.15f
         ): Bitmap {
             val h = 360
-            val w = (h * aspectRatio).toInt().coerceIn(540, 1020)
+            val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
             val radius = (h * 0.142f)
             val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bmp)
