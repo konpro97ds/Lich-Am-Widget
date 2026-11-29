@@ -204,7 +204,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            // 2. Nạp ảnh nghệ thuật sạch sẽ (không vòng tròn đen, không chấm trắng cũ)
+            // 2. Nạp ảnh nghệ thuật (Cả MOON, MOON_CLOUD và MID_AUTUMN đều vẽ trực tiếp bằng Kotlin không lo cache cũ)
             val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay, aspectRatio)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
@@ -459,6 +459,9 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             if (effectType == "MOON_CLOUD") {
                 return renderDynamicLunarMoonBitmap(context, lunarDay, withClouds = true, aspectRatio = aspectRatio)
             }
+            if (effectType == "MID_AUTUMN") {
+                return renderMidAutumnMoonBitmap(aspectRatio = aspectRatio)
+            }
 
             val resName = when (effectType) {
                 "SUN" -> "art_sun"
@@ -468,7 +471,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 "THUNDER" -> "art_thunder"
                 "TET" -> "art_tet"
                 "NATIONAL" -> "art_national"
-                "MID_AUTUMN" -> "art_mid_autumn"
                 "XMAS" -> "art_xmas"
                 else -> null
             } ?: return null
@@ -497,10 +499,165 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         }
 
         /**
-         * Vẽ Mặt Trăng ảnh chụp thiên văn sạch sẽ:
-         * - Xóa bỏ hoàn toàn đĩa tròn đen đục gây vằn đen (chỉ hiển thị đúng hình dáng phần trăng sáng)
-         * - Tự tổng hợp vân biển trăng & địa chất tự nhiên (không dùng asset có 4 vòng tròn chấm trắng cũ)
+         * Vẽ trực tiếp cảnh Tết Trung Thu bằng Kotlin Canvas (không dùng file PNG cache cũ):
+         * - Trăng rằm vàng sáng mịn
+         * - Đồi cỏ tròn mượt mà dưới chân trăng (không nhọn hình tam giác)
+         * - Cây đa tán lá rộng bên phải + Chú cuội ngồi rõ nét tựa lưng bên trái gốc đa
+         * - Chị hằng bay uyển chuyển góc trên trái mặt trăng
+         * - Lồng đèn ông sao & đèn lồng đỏ hai bên
          */
+        fun renderMidAutumnMoonBitmap(aspectRatio: Float = 2.15f): Bitmap {
+            val h = 400
+            val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
+            val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(out)
+
+            val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
+            val scale = (0.92f + tallFactor * 0.18f).coerceIn(0.92f, 1.12f)
+
+            val cx = w * (0.72f - tallFactor * 0.15f)
+            val cy = h * (0.21f + tallFactor * 0.03f)
+            val r = 54f * scale
+
+            // 1. Đĩa trăng rằm vàng ấm sáng mịn
+            val moonPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = RadialGradient(
+                    cx - r * 0.2f, cy - r * 0.2f, r * 1.15f,
+                    intArrayOf(
+                        Color.rgb(255, 251, 224),
+                        Color.rgb(254, 240, 138),
+                        Color.rgb(250, 204, 21)
+                    ),
+                    floatArrayOf(0f, 0.72f, 1f),
+                    Shader.TileMode.CLAMP
+                )
+            }
+            canvas.drawCircle(cx, cy, r, moonPaint)
+
+            // 2. Cắt toàn bộ cảnh cây đa, chú cuội, chị hằng gọn bên trong hình tròn Mặt Trăng
+            canvas.save()
+            val moonClip = Path().apply { addCircle(cx, cy, r - 0.5f, Path.Direction.CW) }
+            canvas.clipPath(moonClip)
+
+            val silPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb(195, 115, 52, 16)
+                style = Paint.Style.FILL
+            }
+
+            // Đồi cỏ tròn mượt mà dưới đáy Mặt Trăng (không nhọn hình tam giác)
+            val hillRect = RectF(cx - r * 1.1f, cy + r * 0.46f, cx + r * 1.1f, cy + r * 1.35f)
+            canvas.drawOval(hillRect, silPaint)
+
+            // Thân cây đa bên phải (tọa độ cx + r*0.34) uốn cong nhẹ sang trái
+            val trunkPath = Path().apply {
+                moveTo(cx + r * 0.28f, cy + r * 0.56f)
+                quadTo(cx + r * 0.30f, cy + r * 0.22f, cx + r * 0.16f, cy - r * 0.08f)
+                lineTo(cx + r * 0.27f, cy - r * 0.08f)
+                quadTo(cx + r * 0.40f, cy + r * 0.22f, cx + r * 0.42f, cy + r * 0.56f)
+                close()
+            }
+            canvas.drawPath(trunkPath, silPaint)
+
+            // Tán lá đa xòe rộng mềm mại phía trên
+            val canopyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb(175, 115, 52, 16)
+                maskFilter = BlurMaskFilter(2.5f, BlurMaskFilter.Blur.NORMAL)
+            }
+            canvas.drawOval(RectF(cx - r * 0.14f, cy - r * 0.38f, cx + r * 0.62f, cy - r * 0.02f), canopyPaint)
+            canvas.drawOval(RectF(cx - r * 0.02f, cy - r * 0.48f, cx + r * 0.48f, cy - r * 0.14f), canopyPaint)
+
+            // Chú cuội ngồi rõ nét trên mặt đồi, lưng tựa vào gốc đa, mặt nhìn sang trái
+            val cuoiX = cx + r * 0.12f
+            val cuoiY = cy + r * 0.34f
+            // Đầu chú cuội + búi tóc
+            canvas.drawCircle(cuoiX, cuoiY - r * 0.10f, r * 0.075f, silPaint)
+            canvas.drawCircle(cuoiX + r * 0.04f, cuoiY - r * 0.16f, r * 0.035f, silPaint)
+            // Thân và chân ngồi co gối
+            val cuoiBody = Path().apply {
+                moveTo(cuoiX - r * 0.05f, cuoiY - r * 0.02f)
+                lineTo(cuoiX + r * 0.07f, cuoiY - r * 0.02f)
+                lineTo(cuoiX + r * 0.12f, cuoiY + r * 0.16f)
+                lineTo(cuoiX - r * 0.16f, cuoiY + r * 0.16f)
+                lineTo(cuoiX - r * 0.12f, cuoiY + r * 0.08f)
+                close()
+            }
+            canvas.drawPath(cuoiBody, silPaint)
+
+            // Chị hằng bay uyển chuyển ở khoảng trời trống góc trên trái mặt trăng
+            val hangX = cx - r * 0.38f
+            val hangY = cy - r * 0.28f
+            canvas.drawCircle(hangX, hangY - r * 0.08f, r * 0.06f, silPaint)
+            val dressPath = Path().apply {
+                moveTo(hangX, hangY - r * 0.01f)
+                lineTo(hangX - r * 0.14f, hangY + r * 0.22f)
+                lineTo(hangX + r * 0.06f, hangY + r * 0.18f)
+                close()
+            }
+            canvas.drawPath(dressPath, silPaint)
+            // Dải lụa bay vòng qua đầu chị hằng
+            val ribbonPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb(180, 115, 52, 16)
+                style = Paint.Style.STROKE
+                strokeWidth = 2.2f * scale
+                strokeCap = Paint.Cap.ROUND
+            }
+            val ribbonPath = Path().apply {
+                moveTo(hangX - r * 0.16f, hangY + r * 0.06f)
+                quadTo(hangX - r * 0.04f, hangY - r * 0.24f, hangX + r * 0.14f, hangY - r * 0.06f)
+            }
+            canvas.drawPath(ribbonPath, ribbonPaint)
+
+            canvas.restore()
+
+            // 3. Đèn ông sao & đèn lồng đỏ treo gọn 2 bên phía trên
+            drawMiniStarLantern(canvas, cx - r * 1.45f, cy + r * 0.35f, 14f * scale)
+            drawMiniRoundLantern(canvas, cx + r * 1.42f, cy + r * 0.30f, 13f * scale)
+
+            return out
+        }
+
+        private fun drawMiniStarLantern(canvas: Canvas, sx: Float, sy: Float, r: Float) {
+            val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.rgb(253, 224, 71)
+                strokeWidth = 2f
+            }
+            canvas.drawLine(sx, sy - r * 1.6f, sx, sy - r, linePaint)
+
+            val path = Path()
+            for (i in 0 until 10) {
+                val rad = if (i % 2 == 0) r else r * 0.42f
+                val ang = (i * 36.0 - 90.0) * PI / 180.0
+                val px = sx + (cos(ang) * rad).toFloat()
+                val py = sy + (sin(ang) * rad).toFloat()
+                if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
+            }
+            path.close()
+
+            val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(239, 68, 68) }
+            val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.rgb(254, 240, 138)
+                style = Paint.Style.STROKE
+                strokeWidth = 1.5f
+            }
+            canvas.drawPath(path, fillPaint)
+            canvas.drawPath(path, strokePaint)
+            canvas.drawCircle(sx, sy, r * 0.22f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(254, 249, 195) })
+        }
+
+        private fun drawMiniRoundLantern(canvas: Canvas, lx: Float, ly: Float, r: Float) {
+            val goldPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.rgb(250, 204, 21)
+                strokeWidth = 2.2f
+            }
+            canvas.drawLine(lx, ly - r * 1.6f, lx, ly - r, goldPaint)
+            canvas.drawLine(lx, ly + r, lx, ly + r * 1.7f, goldPaint)
+
+            val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(220, 38, 38) }
+            canvas.drawOval(RectF(lx - r * 0.9f, ly - r, lx + r * 0.9f, ly + r), bodyPaint)
+            canvas.drawRect(RectF(lx - r * 0.45f, ly - r * 1.12f, lx + r * 0.45f, ly - r * 0.85f), goldPaint)
+            canvas.drawRect(RectF(lx - r * 0.45f, ly + r * 0.85f, lx + r * 0.45f, ly + r * 1.12f), goldPaint)
+        }
+
         fun renderDynamicLunarMoonBitmap(
             context: Context,
             lunarDay: Int,
@@ -527,17 +684,14 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 (30 - day) / 15.0
             }.coerceIn(0.0, 1.0)
 
-            // 1. Tạo đĩa địa chất Mặt Trăng mịn tự nhiên bằng Kotlin (không bao giờ dính 4 vòng tròn cũ)
             val moonDisc = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val mdCanvas = Canvas(moonDisc)
 
-            // Nền trắng bạc ấm tự nhiên
             val basePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.rgb(244, 243, 238)
             }
             mdCanvas.drawCircle(cx, cy, r, basePaint)
 
-            // Vẽ các vùng biển trăng (Lunar Maria) mềm mại không có viền cứng
             val mariaPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 maskFilter = BlurMaskFilter(r * 0.22f, BlurMaskFilter.Blur.NORMAL)
             }
@@ -554,7 +708,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 mdCanvas.drawCircle(cx + blob[0] * r, cy + blob[1] * r, blob[2] * r, mariaPaint)
             }
 
-            // Vẽ vân địa chất loang lổ mịn
             val rng = Random(20261129L)
             val grainPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 maskFilter = BlurMaskFilter(r * 0.08f, BlurMaskFilter.Blur.NORMAL)
@@ -570,7 +723,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 mdCanvas.drawCircle(px, py, pr, grainPaint)
             }
 
-            // 2. Cắt đúng hình dáng phần được Mặt Trời chiếu sáng theo từng ngày Âm lịch (KHÔNG vẽ đĩa đen Earthshine)
             val litMask = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val maskCanvas = Canvas(litMask)
             val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -623,7 +775,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             mdCanvas.drawBitmap(litMask, 0f, 0f, xfer)
             canvas.drawBitmap(moonDisc, 0f, 0f, null)
 
-            // 3. Khi MOON_CLOUD: Đặt mây gọn nhẹ vắt ngang dưới chân Mặt Trăng
             if (withClouds) {
                 val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
                 if (cloudsBmp != null) {
