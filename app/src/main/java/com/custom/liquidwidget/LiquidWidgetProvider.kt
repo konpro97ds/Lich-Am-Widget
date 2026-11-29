@@ -203,7 +203,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            // 2. Nạp ảnh nghệ thuật 3D (Riêng MOON / MOON_CLOUD vẽ pha trăng thiên văn chuẩn xác theo ngày âm 1..30)
+            // 2. Nạp ảnh nghệ thuật (Mặt Trăng biến đổi hình dáng đúng theo từng ngày âm 1..30)
             val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
@@ -259,11 +259,11 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 else -> "Chào buổi tối ⚙"
             }
             val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
-            val solarStr = "$dayOfWeek, $dd Thg $mm, $yy"
+            val solarStr = "$dayOfWeek,$dd Thg $mm,$yy"
             val baseLunarStr = lunarToday.third
             val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
             val displayLunarOrHoliday = when {
-                holiday.name.isNotEmpty() -> "${holiday.name} · $baseLunarStr"
+                holiday.name.isNotEmpty() -> "${holiday.name} ·$baseLunarStr"
                 upcomingStr.isNotEmpty() -> "$baseLunarStr · $upcomingStr"
                 else -> baseLunarStr
             }
@@ -288,7 +288,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setTextColor(R.id.tv_city, mainColor)
             views.setTextColor(R.id.tv_temp_range, mainColor)
 
-            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr $descStr")
+            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr$descStr")
             views.setTextViewTextSize(R.id.tv_sub_center, TypedValue.COMPLEX_UNIT_SP, 11.5f * textScale)
             views.setTextColor(R.id.tv_sub_center, mainColor)
 
@@ -464,11 +464,10 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         }
 
         /**
-         * Vẽ Mặt Trăng biến đổi hình dáng chính xác từng ngày Âm lịch (1..30) như đồng hồ thiên văn:
-         * - Ngày 1 -> 14: Trăng mọc từ mép phải sang trái (Lưỡi liềm đầu tháng -> Bán nguyệt Mùng 8 -> Trăng khuyết)
-         * - Ngày 15 -> 16: Trăng tròn rằm 100% kèm hào quang
-         * - Ngày 17 -> 30: Trăng khuyết dần từ mép phải sang trái (Lưỡi liềm cuối tháng ở mép trái)
-         * - Phần tối của Mặt Trăng vẫn giữ ánh Earthshine mờ nhẹ để thấy trọn khối cầu
+         * Vẽ chu kỳ Mặt Trăng 29,5 ngày chuẩn như hình minh họa:
+         * - Đĩa nền tối rõ nét (#262B36) + Phần chiếu sáng trắng bạc sắc nét (#F8FAFC)
+         * - Biến đổi chính xác từng ngày Âm lịch từ 1 -> 30 (Mùng 1 Trăng mới tối -> Mùng 8 Bán nguyệt phải -> Rằm 15 Trăng tròn -> 22 Bán nguyệt trái -> 30 Trăng mới)
+         * - Kèm dải biểu đồ 15 pha trăng thu nhỏ chạy ngang phía dưới để nhìn rõ vị trí ngày âm hiện tại trong chu kỳ 29,5 ngày
          */
         fun renderDynamicLunarMoonBitmap(context: Context, lunarDay: Int, withClouds: Boolean): Bitmap {
             val w = 860
@@ -476,64 +475,99 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(out)
 
-            val cx = if (withClouds) 655f else 645f
-            val cy = if (withClouds) 118f else 128f
-            val r = if (withClouds) 54f else 62f
+            val cx = if (withClouds) 650f else 638f
+            val cy = if (withClouds) 106f else 112f
+            val r = if (withClouds) 50f else 56f
 
-            // Tính góc pha thiên văn (0.0 = Trăng non Mùng 1, 0.5 = Trăng tròn Rằm 15, 1.0 = Trăng non ngày 30)
             val day = lunarDay.coerceIn(1, 30)
-            val phase = ((day - 1) % 29.53) / 29.53 // 0.0 -> 1.0
-            val illumination = 0.5 * (1.0 - cos(2.0 * PI * phase)) // 0.0 (tối) -> 1.0 (tròn) -> 0.0 (tối)
-            val isWaxing = (phase <= 0.5) // Nửa đầu tháng (Mùng 1 -> 15): sáng bên phải; Nửa cuối tháng (16 -> 30): sáng bên trái
+            val phase = ((day - 1) % 29.53) / 29.53
 
-            // 1. Hào quang tỏa sáng tỷ lệ thuận với độ tròn của Mặt Trăng
-            val glowAlpha = (35 + illumination * 95).toInt().coerceIn(30, 130)
-            val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                shader = RadialGradient(
-                    cx, cy, r * 2.1f,
-                    intArrayOf(
-                        Color.argb(glowAlpha, 254, 249, 195),
-                        Color.argb((glowAlpha * 0.45f).toInt(), 224, 242, 254),
-                        Color.TRANSPARENT
-                    ),
-                    floatArrayOf(0.25f, 0.65f, 1f),
-                    Shader.TileMode.CLAMP
-                )
-            }
-            canvas.drawCircle(cx, cy, r * 2.1f, glowPaint)
+            // Vẽ Mặt Trăng chính của ngày Âm lịch hôm nay
+            drawSingleCleanMoonPhase(canvas, cx, cy, r, phase, drawGlow = true)
 
-            // 2. Nạp đĩa địa hình Mặt Trăng 3D (biển trăng & miệng hố)
-            val surfaceSrc = load3DArtBitmap(context, "art_moon_surface")
-            val moonLayer = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-            val mCanvas = Canvas(moonLayer)
+            // Vẽ thanh chu kỳ 15 pha Mặt Trăng (Trăng mới -> Trăng tròn -> Trăng mới) ngay dưới mặt trăng chính
+            val stripCount = 15
+            val miniR = 6.2f
+            val spacing = 16.5f
+            val totalStripW = (stripCount - 1) * spacing
+            val startX = cx - totalStripW / 2f
+            val stripY = cy + r + 24f
 
-            if (surfaceSrc != null) {
-                val drawR = r / 0.44f
-                val dstRect = RectF(cx - drawR, cy - drawR, cx + drawR, cy + drawR)
-                mCanvas.drawBitmap(surfaceSrc, null, dstRect, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
-            } else {
-                val fallbackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(248, 246, 236) }
-                mCanvas.drawCircle(cx, cy, r, fallbackPaint)
+            val activeIdx = ((phase * (stripCount - 1)) + 0.5).toInt().coerceIn(0, stripCount - 1)
+            for (idx in 0 until stripCount) {
+                val p = idx.toDouble() / (stripCount - 1).toDouble()
+                val mx = startX + idx * spacing
+                if (idx == activeIdx) {
+                    // Vòng sáng đánh dấu pha trăng của ngày hôm nay
+                    val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        style = Paint.Style.STROKE
+                        strokeWidth = 1.6f
+                        color = Color.argb(220, 253, 224, 71)
+                    }
+                    canvas.drawCircle(mx, stripY, miniR + 2.6f, ringPaint)
+                }
+                drawSingleCleanMoonPhase(canvas, mx, stripY, miniR, p, drawGlow = false)
             }
 
-            // 3. Tạo mặt nạ vùng được Mặt Trời chiếu sáng theo đúng ngày Âm lịch
-            val litMask = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-            val maskCanvas = Canvas(litMask)
-            val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.WHITE
+            if (withClouds) {
+                val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
+                if (cloudsBmp != null) {
+                    canvas.drawBitmap(cloudsBmp, 0f, 0f, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+                }
+            }
+
+            return out
+        }
+
+        private fun drawSingleCleanMoonPhase(
+            canvas: Canvas,
+            cx: Float,
+            cy: Float,
+            r: Float,
+            phase: Double,
+            drawGlow: Boolean
+        ) {
+            val illumination = 0.5 * (1.0 - cos(2.0 * PI * phase))
+            val isWaxing = (phase <= 0.5)
+
+            if (drawGlow && illumination > 0.08) {
+                val glowAlpha = (30 + illumination * 75).toInt().coerceIn(25, 105)
+                val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    shader = RadialGradient(
+                        cx, cy, r * 1.85f,
+                        intArrayOf(
+                            Color.argb(glowAlpha, 255, 255, 255),
+                            Color.argb((glowAlpha * 0.35f).toInt(), 226, 232, 240),
+                            Color.TRANSPARENT
+                        ),
+                        floatArrayOf(0.3f, 0.7f, 1f),
+                        Shader.TileMode.CLAMP
+                    )
+                }
+                canvas.drawCircle(cx, cy, r * 1.85f, glowPaint)
+            }
+
+            // 1. Đĩa tối của Mặt Trăng (xám than sắc nét như hình mẫu)
+            val darkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
-                maskFilter = BlurMaskFilter(2.5f, BlurMaskFilter.Blur.NORMAL)
+                color = Color.argb(215, 38, 43, 54)
+            }
+            canvas.drawCircle(cx, cy, r, darkPaint)
+
+            // 2. Phần được chiếu sáng trắng tinh sắc nét
+            val litPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.FILL
+                color = Color.rgb(248, 250, 252)
             }
 
-            if (illumination >= 0.97) {
-                maskCanvas.drawCircle(cx, cy, r, maskPaint)
+            if (illumination >= 0.98) {
+                canvas.drawCircle(cx, cy, r, litPaint)
             } else if (illumination > 0.015) {
                 val path = Path()
-                val steps = 90
+                val steps = 72
                 val rx = ((2.0 * illumination - 1.0) * r).toFloat()
 
                 if (isWaxing) {
-                    // Sáng bên phải: Cung tròn phải từ -90° -> +90°, đường phân chia elip quay về -90°
                     for (i in 0..steps) {
                         val ang = -PI / 2.0 + PI * i / steps
                         val px = cx + (r * cos(ang)).toFloat()
@@ -547,7 +581,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                         path.lineTo(px, py)
                     }
                 } else {
-                    // Sáng bên trái: Cung tròn trái từ +90° -> +270°, đường phân chia elip quay về +90°
                     for (i in 0..steps) {
                         val ang = PI / 2.0 + PI * i / steps
                         val px = cx + (r * cos(ang)).toFloat()
@@ -562,38 +595,16 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                     }
                 }
                 path.close()
-                maskCanvas.drawPath(path, maskPaint)
+                canvas.drawPath(path, litPaint)
             }
 
-            // 4. Vẽ phần tối Earthshine mờ nhẹ (giống video thấy lờ mờ trọn hình cầu Mặt Trăng ban đêm)
-            val earthshineLayer = moonLayer.copy(Bitmap.Config.ARGB_8888, true)
-            val esPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { alpha = 42 }
-            canvas.drawBitmap(earthshineLayer, 0f, 0f, esPaint)
-
-            // Viền mảnh mờ bao quanh toàn bộ đĩa trăng để Mùng 1 / 30 vẫn nhận diện rõ vị trí Mặt Trăng
-            val rimStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            // Viền mảnh 1px giữ biên hình tròn luôn gọn gàng
+            val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
-                strokeWidth = 1.4f
-                color = Color.argb(65, 226, 232, 240)
+                strokeWidth = if (drawGlow) 1.5f else 0.7f
+                color = Color.argb(95, 203, 213, 225)
             }
-            canvas.drawCircle(cx, cy, r, rimStroke)
-
-            // 5. Cắt phần được chiếu sáng rực rỡ đè lên đĩa Earthshine
-            val xferPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
-            }
-            mCanvas.drawBitmap(litMask, 0f, 0f, xferPaint)
-            canvas.drawBitmap(moonLayer, 0f, 0f, null)
-
-            // 6. Nếu là đêm có mây (MOON_CLOUD), phủ lớp mây đêm 3D lên trước Mặt Trăng
-            if (withClouds) {
-                val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
-                if (cloudsBmp != null) {
-                    canvas.drawBitmap(cloudsBmp, 0f, 0f, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
-                }
-            }
-
-            return out
+            canvas.drawCircle(cx, cy, r, borderPaint)
         }
 
         /**
