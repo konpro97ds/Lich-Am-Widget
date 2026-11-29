@@ -2,63 +2,55 @@
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
-        <vector android:width="360dp" android:height="168dp" android:viewportWidth="360" android:viewportHeight="168">
-            <!-- Hạt kim tuyến & ánh pháo hoa lấp lánh tinh tế -->
-            <path
-                android:name="sparkle_glitter_a"
-                android:fillColor="#FEF08A"
-                android:fillAlpha="0.95"
-                android:pathData="M168,26 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M214,18 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M258,34 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M302,22 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M192,52 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M282,56 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M24,0 L336,0 A24,24 0 0,1 360,24 L360,144 A24,24 0 0,1 336,168 L24,168 A24,24 0 0,1 0,144 L0,24 A24,24 0 0,1 24,0 Z" />
 
-            <path
-                android:name="sparkle_glitter_b"
-                android:fillColor="#FDA4AF"
-                android:fillAlpha="0.20"
-                android:pathData="M180,38 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M236,28 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M274,42 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M322,36 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0" />
-
-            <!-- Cánh hoa mai vàng rơi khắp 4 góc -->
-            <group android:name="mai_petals_layer">
+            <!-- Hoa mai vàng & cánh đào rơi lất phất -->
+            <group android:name="petals_fall_1">
                 <path
-                    android:fillColor="#F5FDE047"
-                    android:pathData="M28,12 C31,9 35,12 32,16 C29,19 25,16 28,12 Z M86,20 C89,17 93,20 90,24 C87,27 83,24 86,20 Z M152,14 C155,11 159,14 156,18 C153,21 149,18 152,14 Z M218,10 C221,7 225,10 222,14 C219,17 215,14 218,10 Z M278,18 C281,15 285,18 282,22 C279,25 275,22 278,18 Z M332,14 C335,11 339,14 336,18 C333,21 329,18 332,14 Z M54,42 C57,39 61,42 58,46 C55,49 51,46 54,42 Z M246,44 C249,41 253,44 250,48 C247,51 243,48 246,44 Z M308,42 C311,39 315,42 312,46 C309,49 305,46 308,42 Z" />
+                    android:fillColor="#FACC15"
+                    android:pathData="M45,-10 C48,-12 51,-9 49,-6 C47,-3 43,-7 45,-10 Z M132,-18 C135,-20 138,-17 136,-14 C134,-11 130,-15 132,-18 Z M228,-8 C231,-10 234,-7 232,-4 C230,-1 226,-5 228,-8 Z M314,-16 C317,-18 320,-15 318,-12 C316,-9 312,-13 314,-16 Z" />
+                <path
+                    android:fillColor="#FDA4AF"
+                    android:pathData="M88,-14 C91,-16 94,-13 92,-10 C90,-7 86,-11 88,-14 Z M184,-6 C187,-8 190,-5 188,-2 C186,1 182,-3 184,-6 Z M274,-20 C277,-22 280,-19 278,-16 C276,-13 272,-17 274,-20 Z" />
             </group>
 
-            <!-- Cánh hoa đào hồng rơi -->
-            <group android:name="dao_petals_layer">
+            <!-- Tia pháo hoa nở bung góc trên phải -->
+            <group android:name="firework_burst">
                 <path
-                    android:fillColor="#EBFDA4AF"
-                    android:pathData="M42,24 C45,21 49,24 46,28 C43,31 39,28 42,24 Z M112,16 C115,13 119,16 116,20 C113,23 109,20 112,16 Z M178,24 C181,21 185,24 182,28 C179,31 175,28 178,24 Z M234,20 C237,17 241,20 238,24 C235,27 231,24 234,20 Z M292,26 C295,23 299,26 296,30 C293,33 289,30 292,26 Z M342,24 C345,21 349,24 346,28 C343,31 339,28 342,24 Z M72,54 C75,51 79,54 76,58 C73,61 69,58 72,54 Z M264,56 C267,53 271,56 268,60 C265,63 261,60 264,56 Z" />
+                    android:name="fw_rays"
+                    android:strokeColor="#FDE047"
+                    android:strokeWidth="1.2"
+                    android:strokeAlpha="0.0"
+                    android:strokeLineCap="round"
+                    android:pathData="M250,36 L236,24 M250,36 L250,18 M250,36 L264,24 M250,36 L268,36 M250,36 L264,48 M250,36 L250,54 M250,36 L236,48 M250,36 L232,36" />
             </group>
         </vector>
     </aapt:attr>
 
-    <target android:name="sparkle_glitter_a">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="1200" android:valueFrom="0.95" android:valueTo="0.15" android:repeatCount="infinite" android:repeatMode="reverse" />
-        </aapt:attr>
-    </target>
-
-    <target android:name="sparkle_glitter_b">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="1500" android:valueFrom="0.15" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" />
-        </aapt:attr>
-    </target>
-
-    <target android:name="mai_petals_layer">
+    <target android:name="petals_fall_1">
         <aapt:attr name="android:animation">
             <set android:ordering="together">
-                <objectAnimator android:propertyName="translateY" android:duration="3300" android:valueFrom="-12" android:valueTo="120" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
-                <objectAnimator android:propertyName="translateX" android:duration="1650" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:propertyName="translateY" android:duration="5200" android:valueFrom="0" android:valueTo="185" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="2600" android:valueFrom="-8" android:valueTo="10" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
             </set>
         </aapt:attr>
     </target>
 
-    <target android:name="dao_petals_layer">
+    <target android:name="fw_rays">
         <aapt:attr name="android:animation">
-            <set android:ordering="together">
-                <objectAnimator android:propertyName="translateY" android:duration="4100" android:valueFrom="-15" android:valueTo="125" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
-                <objectAnimator android:propertyName="translateX" android:duration="2050" android:valueFrom="6" android:valueTo="-6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
-            </set>
+            <objectAnimator android:duration="3400" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="strokeAlpha">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.15" android:value="0.95" />
+                    <keyframe android:fraction="0.45" android:value="0.0" />
+                    <keyframe android:fraction="1.0" android:value="0.0" />
+                </propertyValuesHolder>
+            </objectAnimator>
         </aapt:attr>
     </target>
 </animated-vector>
