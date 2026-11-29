@@ -7,13 +7,14 @@
             android:height="168dp"
             android:viewportWidth="360"
             android:viewportHeight="168">
+            <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
             <group android:name="shimmer_beam">
                 <path
                     android:fillColor="#08FFFFFF"
-                    android:pathData="M0,2 L72,2 L30,166 L-42,166 Z" />
+                    android:pathData="M0,2.5 L72,2.5 L30,165.5 L-42,165.5 Z" />
                 <path
                     android:fillColor="#14FFFFFF"
-                    android:pathData="M22,2 L48,2 L6,166 L-20,166 Z" />
+                    android:pathData="M22,2.5 L48,2.5 L6,165.5 L-20,165.5 Z" />
             </group>
         </vector>
     </aapt:attr>
