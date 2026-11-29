@@ -23,7 +23,17 @@
         android:backgroundTint="#00000000"
         android:clipToOutline="true">
 
-        <!-- Ảnh nghệ thuật thời tiết / lễ hội / pha trăng giữ đúng tỷ lệ gốc, neo góc trên phải -->
+        <!-- Lớp sao trời nằm PHÍA SAU Mặt Trăng -->
+        <ProgressBar
+            android:id="@+id/pb_weather_moon"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_moon"
+            android:visibility="gone" />
+
+        <!-- Ảnh nghệ thuật thời tiết / lễ hội / pha trăng nằm PHÍA TRƯỚC các ngôi sao -->
         <ImageView
             android:id="@+id/iv_weather_art"
             android:layout_width="match_parent"
@@ -38,15 +48,6 @@
             android:layout_height="match_parent"
             android:indeterminate="true"
             android:indeterminateDrawable="@drawable/anim_glass_shimmer" />
-
-        <ProgressBar
-            android:id="@+id/pb_weather_moon"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:indeterminate="true"
-            android:indeterminateDrawable="@drawable/anim_weather_moon"
-            android:visibility="gone" />
 
         <ProgressBar
             android:id="@+id/pb_weather_rain"
