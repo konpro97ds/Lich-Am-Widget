@@ -27,6 +27,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import java.io.File
 import java.util.Calendar
+import java.util.Random
 import java.util.concurrent.TimeUnit
 import kotlin.math.PI
 import kotlin.math.cos
@@ -203,7 +204,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            // 2. Nạp ảnh nghệ thuật (Mặt Trăng nâng cao, mây lướt dưới chân trăng, không vòng tròn mờ thừa)
+            // 2. Nạp ảnh nghệ thuật sạch sẽ (không vòng tròn đen, không chấm trắng cũ)
             val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay, aspectRatio)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
@@ -496,10 +497,9 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         }
 
         /**
-         * Mặt Trăng ảnh chụp thiên văn:
-         * - Đã loại bỏ hoàn toàn "vòng tròn bự" hào quang mờ đục quanh nửa tối
-         * - Đẩy Mặt Trăng lên cao hơn (cy = h * 0.19f)
-         * - Khi MOON_CLOUD: Mây vắt ngang phía dưới chân Mặt Trăng (không bao giờ che mất trăng)
+         * Vẽ Mặt Trăng ảnh chụp thiên văn sạch sẽ:
+         * - Xóa bỏ hoàn toàn đĩa tròn đen đục gây vằn đen (chỉ hiển thị đúng hình dáng phần trăng sáng)
+         * - Tự tổng hợp vân biển trăng & địa chất tự nhiên (không dùng asset có 4 vòng tròn chấm trắng cũ)
          */
         fun renderDynamicLunarMoonBitmap(
             context: Context,
@@ -516,7 +516,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val scale = (0.88f + tallFactor * 0.22f).coerceIn(0.88f, 1.12f)
 
             val cx = w * (0.73f - tallFactor * 0.15f)
-            // Đẩy Mặt Trăng cao lên (0.19f) để thoáng hẳn phần trên
             val cy = h * (0.19f + tallFactor * 0.03f)
             val r = (if (withClouds) 46f else 50f) * scale
 
@@ -528,34 +527,56 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 (30 - day) / 15.0
             }.coerceIn(0.0, 1.0)
 
-            // 1. Nạp đĩa Mặt Trăng ảnh chụp thiên văn
-            val surfaceSrc = load3DArtBitmap(context, "art_moon_surface")
-            val fullMoonLayer = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-            val fmCanvas = Canvas(fullMoonLayer)
+            // 1. Tạo đĩa địa chất Mặt Trăng mịn tự nhiên bằng Kotlin (không bao giờ dính 4 vòng tròn cũ)
+            val moonDisc = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val mdCanvas = Canvas(moonDisc)
 
-            if (surfaceSrc != null) {
-                val drawR = r / 0.45f
-                val dstRect = RectF(cx - drawR, cy - drawR, cx + drawR, cy + drawR)
-                fmCanvas.drawBitmap(surfaceSrc, null, dstRect, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
-            } else {
-                val fallback = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(242, 242, 240) }
-                fmCanvas.drawCircle(cx, cy, r, fallback)
+            // Nền trắng bạc ấm tự nhiên
+            val basePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.rgb(244, 243, 238)
+            }
+            mdCanvas.drawCircle(cx, cy, r, basePaint)
+
+            // Vẽ các vùng biển trăng (Lunar Maria) mềm mại không có viền cứng
+            val mariaPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                maskFilter = BlurMaskFilter(r * 0.22f, BlurMaskFilter.Blur.NORMAL)
+            }
+            val mariaBlobs = arrayOf(
+                floatArrayOf(-0.34f, -0.14f, 0.36f, 95f),
+                floatArrayOf(-0.12f, -0.32f, 0.28f, 105f),
+                floatArrayOf(0.16f, -0.22f, 0.24f, 95f),
+                floatArrayOf(0.28f, -0.04f, 0.25f, 100f),
+                floatArrayOf(0.24f, 0.20f, 0.22f, 80f),
+                floatArrayOf(-0.22f, 0.22f, 0.26f, 75f)
+            )
+            for (blob in mariaBlobs) {
+                mariaPaint.color = Color.argb(blob[3].toInt(), 148, 154, 165)
+                mdCanvas.drawCircle(cx + blob[0] * r, cy + blob[1] * r, blob[2] * r, mariaPaint)
             }
 
-            // 2. Phần tối Earthshine cực nhẹ (chỉ 12% opacity để không tạo mảng tròn đục trên nền sáng)
-            val darkMoonPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                alpha = 32
-                colorFilter = PorterDuffColorFilter(Color.rgb(30, 41, 59), PorterDuff.Mode.MULTIPLY)
+            // Vẽ vân địa chất loang lổ mịn
+            val rng = Random(20261129L)
+            val grainPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                maskFilter = BlurMaskFilter(r * 0.08f, BlurMaskFilter.Blur.NORMAL)
             }
-            canvas.drawBitmap(fullMoonLayer, 0f, 0f, darkMoonPaint)
+            for (i in 0 until 45) {
+                val ang = rng.nextDouble() * 2.0 * PI
+                val dist = rng.nextDouble() * 0.85 * r
+                val px = (cx + cos(ang) * dist).toFloat()
+                val py = (cy + sin(ang) * dist).toFloat()
+                val pr = ((0.05 + rng.nextDouble() * 0.11) * r).toFloat()
+                val shade = 155 + rng.nextInt(55)
+                grainPaint.color = Color.argb(55, shade, shade, shade + 4)
+                mdCanvas.drawCircle(px, py, pr, grainPaint)
+            }
 
-            // 3. Tạo mặt nạ vùng được Mặt Trời chiếu sáng theo đúng ngày Âm lịch
+            // 2. Cắt đúng hình dáng phần được Mặt Trời chiếu sáng theo từng ngày Âm lịch (KHÔNG vẽ đĩa đen Earthshine)
             val litMask = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val maskCanvas = Canvas(litMask)
             val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.WHITE
                 style = Paint.Style.FILL
-                maskFilter = BlurMaskFilter(2.5f, BlurMaskFilter.Blur.NORMAL)
+                maskFilter = BlurMaskFilter(1.8f, BlurMaskFilter.Blur.NORMAL)
             }
 
             if (illumination >= 0.98) {
@@ -596,14 +617,13 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 maskCanvas.drawPath(path, maskPaint)
             }
 
-            // Cắt phần địa hình Mặt Trăng được chiếu sáng đè lên
             val xfer = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
             }
-            fmCanvas.drawBitmap(litMask, 0f, 0f, xfer)
-            canvas.drawBitmap(fullMoonLayer, 0f, 0f, null)
+            mdCanvas.drawBitmap(litMask, 0f, 0f, xfer)
+            canvas.drawBitmap(moonDisc, 0f, 0f, null)
 
-            // 4. Khi MOON_CLOUD: Đặt mây gọn nhẹ vắt ngang DƯỚI CHÂN Mặt Trăng (không che mất trăng)
+            // 3. Khi MOON_CLOUD: Đặt mây gọn nhẹ vắt ngang dưới chân Mặt Trăng
             if (withClouds) {
                 val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
                 if (cloudsBmp != null) {
