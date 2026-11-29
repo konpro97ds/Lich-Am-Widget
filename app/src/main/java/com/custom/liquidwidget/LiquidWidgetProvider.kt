@@ -28,6 +28,9 @@ import androidx.work.WorkManager
 import java.io.File
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 class LiquidWidgetProvider : AppWidgetProvider() {
 
@@ -193,16 +196,15 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             else if (holiday.themeType != "NONE") holiday.themeType
             else weatherEff
 
-            // 1. Vẽ nền Kính Lỏng thuần túy với bán kính bo góc đồng bộ 24dp
+            // 1. Vẽ nền Kính Lỏng thuần túy
             views.setImageViewBitmap(
                 R.id.iv_glass_bg,
                 drawLiquidGlassBaseBitmap(bgColorHex, bgAlpha, aspectRatio)
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            // 2. Nạp ảnh 3D vào iv_weather_art riêng (giữ nguyên tỷ lệ gốc 1:1, neo góc trên phải)
-            val artName = if (enableEffects) resolveArtResourceName(activeEffect, lunarDay) else null
-            val artBmp = if (artName != null) load3DArtBitmap(context, artName) else null
+            // 2. Nạp ảnh nghệ thuật 3D (Riêng MOON / MOON_CLOUD vẽ pha trăng thiên văn chuẩn xác theo ngày âm 1..30)
+            val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
                 views.setViewVisibility(R.id.iv_weather_art, View.VISIBLE)
@@ -444,25 +446,154 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             }
         }
 
-        fun resolveArtResourceName(effectType: String, lunarDay: Int): String? {
+        fun resolveArtBitmap(context: Context, effectType: String, lunarDay: Int): Bitmap? {
             return when (effectType) {
-                "SUN" -> "art_sun"
-                "SUN_CLOUD" -> "art_sun_cloud"
-                "CLOUD" -> "art_cloud"
-                "RAIN" -> "art_rain"
-                "THUNDER" -> "art_thunder"
-                "TET" -> "art_tet"
-                "NATIONAL" -> "art_national"
-                "MID_AUTUMN" -> "art_mid_autumn"
-                "XMAS" -> "art_xmas"
-                "MOON" -> when (lunarDay.coerceIn(1, 30)) {
-                    in 12..18 -> "art_moon_full"
-                    in 7..11, in 19..23 -> "art_moon_half"
-                    else -> "art_moon_crescent"
-                }
-                "MOON_CLOUD" -> "art_moon_cloud"
+                "MOON" -> renderDynamicLunarMoonBitmap(context, lunarDay, withClouds = false)
+                "MOON_CLOUD" -> renderDynamicLunarMoonBitmap(context, lunarDay, withClouds = true)
+                "SUN" -> load3DArtBitmap(context, "art_sun")
+                "SUN_CLOUD" -> load3DArtBitmap(context, "art_sun_cloud")
+                "CLOUD" -> load3DArtBitmap(context, "art_cloud")
+                "RAIN" -> load3DArtBitmap(context, "art_rain")
+                "THUNDER" -> load3DArtBitmap(context, "art_thunder")
+                "TET" -> load3DArtBitmap(context, "art_tet")
+                "NATIONAL" -> load3DArtBitmap(context, "art_national")
+                "MID_AUTUMN" -> load3DArtBitmap(context, "art_mid_autumn")
+                "XMAS" -> load3DArtBitmap(context, "art_xmas")
                 else -> null
             }
+        }
+
+        /**
+         * Vẽ Mặt Trăng biến đổi hình dáng chính xác từng ngày Âm lịch (1..30) như đồng hồ thiên văn:
+         * - Ngày 1 -> 14: Trăng mọc từ mép phải sang trái (Lưỡi liềm đầu tháng -> Bán nguyệt Mùng 8 -> Trăng khuyết)
+         * - Ngày 15 -> 16: Trăng tròn rằm 100% kèm hào quang
+         * - Ngày 17 -> 30: Trăng khuyết dần từ mép phải sang trái (Lưỡi liềm cuối tháng ở mép trái)
+         * - Phần tối của Mặt Trăng vẫn giữ ánh Earthshine mờ nhẹ để thấy trọn khối cầu
+         */
+        fun renderDynamicLunarMoonBitmap(context: Context, lunarDay: Int, withClouds: Boolean): Bitmap {
+            val w = 860
+            val h = 400
+            val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(out)
+
+            val cx = if (withClouds) 655f else 645f
+            val cy = if (withClouds) 118f else 128f
+            val r = if (withClouds) 54f else 62f
+
+            // Tính góc pha thiên văn (0.0 = Trăng non Mùng 1, 0.5 = Trăng tròn Rằm 15, 1.0 = Trăng non ngày 30)
+            val day = lunarDay.coerceIn(1, 30)
+            val phase = ((day - 1) % 29.53) / 29.53 // 0.0 -> 1.0
+            val illumination = 0.5 * (1.0 - cos(2.0 * PI * phase)) // 0.0 (tối) -> 1.0 (tròn) -> 0.0 (tối)
+            val isWaxing = (phase <= 0.5) // Nửa đầu tháng (Mùng 1 -> 15): sáng bên phải; Nửa cuối tháng (16 -> 30): sáng bên trái
+
+            // 1. Hào quang tỏa sáng tỷ lệ thuận với độ tròn của Mặt Trăng
+            val glowAlpha = (35 + illumination * 95).toInt().coerceIn(30, 130)
+            val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = RadialGradient(
+                    cx, cy, r * 2.1f,
+                    intArrayOf(
+                        Color.argb(glowAlpha, 254, 249, 195),
+                        Color.argb((glowAlpha * 0.45f).toInt(), 224, 242, 254),
+                        Color.TRANSPARENT
+                    ),
+                    floatArrayOf(0.25f, 0.65f, 1f),
+                    Shader.TileMode.CLAMP
+                )
+            }
+            canvas.drawCircle(cx, cy, r * 2.1f, glowPaint)
+
+            // 2. Nạp đĩa địa hình Mặt Trăng 3D (biển trăng & miệng hố)
+            val surfaceSrc = load3DArtBitmap(context, "art_moon_surface")
+            val moonLayer = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val mCanvas = Canvas(moonLayer)
+
+            if (surfaceSrc != null) {
+                val drawR = r / 0.44f
+                val dstRect = RectF(cx - drawR, cy - drawR, cx + drawR, cy + drawR)
+                mCanvas.drawBitmap(surfaceSrc, null, dstRect, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+            } else {
+                val fallbackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(248, 246, 236) }
+                mCanvas.drawCircle(cx, cy, r, fallbackPaint)
+            }
+
+            // 3. Tạo mặt nạ vùng được Mặt Trời chiếu sáng theo đúng ngày Âm lịch
+            val litMask = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val maskCanvas = Canvas(litMask)
+            val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.WHITE
+                style = Paint.Style.FILL
+                maskFilter = BlurMaskFilter(2.5f, BlurMaskFilter.Blur.NORMAL)
+            }
+
+            if (illumination >= 0.97) {
+                maskCanvas.drawCircle(cx, cy, r, maskPaint)
+            } else if (illumination > 0.015) {
+                val path = Path()
+                val steps = 90
+                val rx = ((2.0 * illumination - 1.0) * r).toFloat()
+
+                if (isWaxing) {
+                    // Sáng bên phải: Cung tròn phải từ -90° -> +90°, đường phân chia elip quay về -90°
+                    for (i in 0..steps) {
+                        val ang = -PI / 2.0 + PI * i / steps
+                        val px = cx + (r * cos(ang)).toFloat()
+                        val py = cy + (r * sin(ang)).toFloat()
+                        if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
+                    }
+                    for (i in steps downTo 0) {
+                        val ang = -PI / 2.0 + PI * i / steps
+                        val px = cx + (rx * cos(ang)).toFloat()
+                        val py = cy + (r * sin(ang)).toFloat()
+                        path.lineTo(px, py)
+                    }
+                } else {
+                    // Sáng bên trái: Cung tròn trái từ +90° -> +270°, đường phân chia elip quay về +90°
+                    for (i in 0..steps) {
+                        val ang = PI / 2.0 + PI * i / steps
+                        val px = cx + (r * cos(ang)).toFloat()
+                        val py = cy + (r * sin(ang)).toFloat()
+                        if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
+                    }
+                    for (i in steps downTo 0) {
+                        val ang = PI / 2.0 + PI * i / steps
+                        val px = cx - (rx * cos(ang)).toFloat()
+                        val py = cy + (r * sin(ang)).toFloat()
+                        path.lineTo(px, py)
+                    }
+                }
+                path.close()
+                maskCanvas.drawPath(path, maskPaint)
+            }
+
+            // 4. Vẽ phần tối Earthshine mờ nhẹ (giống video thấy lờ mờ trọn hình cầu Mặt Trăng ban đêm)
+            val earthshineLayer = moonLayer.copy(Bitmap.Config.ARGB_8888, true)
+            val esPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { alpha = 42 }
+            canvas.drawBitmap(earthshineLayer, 0f, 0f, esPaint)
+
+            // Viền mảnh mờ bao quanh toàn bộ đĩa trăng để Mùng 1 / 30 vẫn nhận diện rõ vị trí Mặt Trăng
+            val rimStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = 1.4f
+                color = Color.argb(65, 226, 232, 240)
+            }
+            canvas.drawCircle(cx, cy, r, rimStroke)
+
+            // 5. Cắt phần được chiếu sáng rực rỡ đè lên đĩa Earthshine
+            val xferPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+            }
+            mCanvas.drawBitmap(litMask, 0f, 0f, xferPaint)
+            canvas.drawBitmap(moonLayer, 0f, 0f, null)
+
+            // 6. Nếu là đêm có mây (MOON_CLOUD), phủ lớp mây đêm 3D lên trước Mặt Trăng
+            if (withClouds) {
+                val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
+                if (cloudsBmp != null) {
+                    canvas.drawBitmap(cloudsBmp, 0f, 0f, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+                }
+            }
+
+            return out
         }
 
         /**
