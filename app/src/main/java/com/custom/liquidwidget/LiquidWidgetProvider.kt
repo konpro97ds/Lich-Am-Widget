@@ -199,7 +199,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 drawLiquidGlassBaseBitmap(bgColorHex, bgAlpha, aspectRatio)
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
-            views.setBoolean(R.id.frame_effects_clip, "setClipToOutline", true)
 
             // 2. Nạp ảnh 3D vào iv_weather_art riêng (giữ nguyên tỷ lệ gốc 1:1, neo góc trên phải)
             val artName = if (enableEffects) resolveArtResourceName(activeEffect, lunarDay) else null
