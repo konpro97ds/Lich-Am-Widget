@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
+
+            <group android:name="cloud_1">
+                <path
+                    android:fillColor="#59E2E8F0"
+                    android:pathData="M-70,36 a14,10 0 1,0 28,0 a14,10 0 1,0 -28,0 M-54,30 a18,13 0 1,0 36,0 a18,13 0 1,0 -36,0 M-32,35 a15,10 0 1,0 30,0 a15,10 0 1,0 -30,0 M-62,38 L-10,38 A6,6 0 0,1 -10,46 L-62,46 A6,6 0 0,1 -62,38 Z" />
+            </group>
+
+            <group android:name="cloud_2">
+                <path
+                    android:fillColor="#4D94A3B8"
+                    android:pathData="M-85,56 a16,11 0 1,0 32,0 a16,11 0 1,0 -32,0 M-65,48 a21,15 0 1,0 42,0 a21,15 0 1,0 -42,0 M-38,54 a17,12 0 1,0 34,0 a17,12 0 1,0 -34,0 M-76,58 L-12,58 A7,7 0 0,1 -12,68 L-76,68 A7,7 0 0,1 -76,58 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="cloud_1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:duration="13000"
+                android:valueFrom="0"
+                android:valueTo="450"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="cloud_2">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:startOffset="5500"
+                android:duration="15500"
+                android:valueFrom="0"
+                android:valueTo="470"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>
