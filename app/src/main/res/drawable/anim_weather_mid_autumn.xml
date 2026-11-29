@@ -9,27 +9,74 @@
             android:viewportHeight="168">
             <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- Đom đóm & sao Trung Thu nằm hoàn toàn ở 2 rìa ngoài (không đè lên Mặt Trăng ở giữa) -->
+            <!-- Đèn hoa đăng bay chầm chậm lên trời đêm (hai bên vùng trời trống) -->
+            <group android:name="sky_lanterns_rise">
+                <!-- Hoa đăng 1 (bên trái) -->
+                <path
+                    android:fillColor="#99F97316"
+                    android:pathData="M142,84 L148,84 L147,91 L143,91 Z" />
+                <path
+                    android:fillColor="#FDE047"
+                    android:pathData="M145,89 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+
+                <!-- Hoa đăng 2 (bên phải) -->
+                <path
+                    android:fillColor="#99EF4444"
+                    android:pathData="M316,78 L322,78 L321,85 L317,85 Z" />
+                <path
+                    android:fillColor="#FEF08A"
+                    android:pathData="M319,83 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+
+                <!-- Hoa đăng 3 (xa góc trên trái) -->
+                <path
+                    android:fillColor="#88F59E0B"
+                    android:pathData="M118,62 L122,62 L121.5,67 L118.5,67 Z" />
+            </group>
+
+            <!-- Đom đóm & ánh sao Trung Thu nhấp nháy rộn ràng -->
             <group android:name="lantern_glow">
                 <path
                     android:name="star_twinkle_1"
                     android:fillColor="#FEF08A"
                     android:fillAlpha="0.2"
-                    android:pathData="M148,22 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M176,14 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M312,18 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M338,44 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+                    android:pathData="M128,24 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M156,14 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M184,36 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M308,16 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M338,42 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
                 <path
                     android:name="star_twinkle_2"
                     android:fillColor="#FDE047"
                     android:fillAlpha="0.85"
-                    android:pathData="M162,42 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M296,12 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M326,64 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+                    android:pathData="M114,42 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M170,54 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M292,10 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M328,62 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
             </group>
         </vector>
     </aapt:attr>
+
+    <target android:name="sky_lanterns_rise">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:duration="6800"
+                    android:valueFrom="12"
+                    android:valueTo="-48"
+                    android:repeatCount="infinite"
+                    android:repeatMode="restart"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:duration="3400"
+                    android:valueFrom="-4"
+                    android:valueTo="5"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
 
     <target android:name="star_twinkle_1">
         <aapt:attr name="android:animation">
             <objectAnimator
                 android:propertyName="fillAlpha"
-                android:duration="1800"
+                android:duration="1700"
                 android:valueFrom="0.15"
                 android:valueTo="0.95"
                 android:repeatCount="infinite"
@@ -41,7 +88,7 @@
         <aapt:attr name="android:animation">
             <objectAnimator
                 android:propertyName="fillAlpha"
-                android:duration="2300"
+                android:duration="2200"
                 android:valueFrom="0.90"
                 android:valueTo="0.15"
                 android:repeatCount="infinite"
