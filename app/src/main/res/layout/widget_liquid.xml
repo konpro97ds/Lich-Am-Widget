@@ -23,7 +23,7 @@
         android:backgroundTint="#00000000"
         android:clipToOutline="true">
 
-        <!-- Tầng 1 (Xa nhất): Các vì sao & Mây xa / Mặt Trời / Mặt Trăng đứng im -->
+        <!-- Tầng 1 (Xa nhất): Các vì sao & Cụm mây đứng im / Mặt Trời / Mặt Trăng -->
         <ProgressBar
             android:id="@+id/pb_weather_moon"
             style="?android:attr/progressBarStyleHorizontal"
@@ -39,7 +39,17 @@
             android:layout_height="match_parent"
             android:scaleType="fitCenter" />
 
-        <!-- Tầng 2 (Tầng trên - Gần hơn): Mây di chuyển trôi ĐÈ LÊN TRÊN mây đứng im -->
+        <!-- Tầng 2 (Kẹp giữa): Sấm sét đánh từ cụm mây đứng im -> Nằm SAU lớp mây di chuyển -->
+        <ProgressBar
+            android:id="@+id/pb_weather_thunder"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_thunder"
+            android:visibility="gone" />
+
+        <!-- Tầng 3 (Gần hơn): Mây di chuyển trôi ĐÈ LÊN TRƯỚC cả mây đứng im lẫn sấm sét -->
         <ProgressBar
             android:id="@+id/pb_clouds_light_ltr"
             style="?android:attr/progressBarStyleHorizontal"
@@ -103,7 +113,7 @@
             android:indeterminateDrawable="@drawable/anim_weather_xmas"
             android:visibility="gone" />
 
-        <!-- Tầng 3 (Tiền cảnh): Đồ trang trí treo gần -> LUÔN NỔI TRƯỚC đèn bay lên -->
+        <!-- Tầng 4 (Tiền cảnh): Đồ trang trí treo gần -> LUÔN NỔI TRƯỚC đèn bay lên -->
         <ImageView
             android:id="@+id/iv_weather_decor"
             android:layout_width="match_parent"
@@ -111,7 +121,7 @@
             android:scaleType="fitCenter"
             android:visibility="gone" />
 
-        <!-- Tầng 4 (Cận cảnh): Ánh kính lướt, mưa rơi và sấm sét -->
+        <!-- Tầng 5 (Cận cảnh): Ánh kính lướt & mưa rơi phủ ngoài cùng -->
         <ProgressBar
             android:id="@+id/pb_glass_shimmer"
             style="?android:attr/progressBarStyleHorizontal"
@@ -127,15 +137,6 @@
             android:layout_height="match_parent"
             android:indeterminate="true"
             android:indeterminateDrawable="@drawable/anim_weather_rain"
-            android:visibility="gone" />
-
-        <ProgressBar
-            android:id="@+id/pb_weather_thunder"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:indeterminate="true"
-            android:indeterminateDrawable="@drawable/anim_weather_thunder"
             android:visibility="gone" />
     </FrameLayout>
 
