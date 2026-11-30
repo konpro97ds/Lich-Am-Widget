@@ -13,7 +13,7 @@
         android:scaleType="fitXY"
         android:src="@drawable/bg_liquid_glass" />
 
-    <!-- 2. Khung cắt bo góc 4 cạnh theo đúng chiều sâu 3 lớp -->
+    <!-- 2. Khung cắt bo góc 4 cạnh theo đúng chiều sâu thị sai -->
     <FrameLayout
         android:id="@+id/frame_effects_clip"
         android:layout_width="match_parent"
@@ -23,7 +23,7 @@
         android:backgroundTint="#00000000"
         android:clipToOutline="true">
 
-        <!-- Tầng 1 (Xa nhất): Các vì sao & Mây trôi tầng thấp phía sau cụm đồ họa 3D -->
+        <!-- Tầng 1 (Xa nhất): Các vì sao & Cụm Mặt Trời / Mặt Trăng / Mây xa đứng yên -->
         <ProgressBar
             android:id="@+id/pb_weather_moon"
             style="?android:attr/progressBarStyleHorizontal"
@@ -33,6 +33,13 @@
             android:indeterminateDrawable="@drawable/anim_weather_moon"
             android:visibility="gone" />
 
+        <ImageView
+            android:id="@+id/iv_weather_art"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter" />
+
+        <!-- Tầng 2 (Trung cảnh - Gần hơn mây xa): Mây di chuyển trôi ĐÈ LÊN TRÊN mây đứng im & Mặt Trời/Trăng -->
         <ProgressBar
             android:id="@+id/pb_clouds_light_ltr"
             style="?android:attr/progressBarStyleHorizontal"
@@ -68,13 +75,6 @@
             android:indeterminate="true"
             android:indeterminateDrawable="@drawable/anim_clouds_storm_rtl"
             android:visibility="gone" />
-
-        <!-- Tầng 2 (Trung cảnh): Cụm Mặt Trời / Mặt Trăng / Mây 3D chính -->
-        <ImageView
-            android:id="@+id/iv_weather_art"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="fitCenter" />
 
         <ProgressBar
             android:id="@+id/pb_weather_mid_autumn"
