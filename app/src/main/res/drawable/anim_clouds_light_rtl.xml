@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
+
+            <group android:name="c_light_1">
+                <path
+                    android:fillType="nonZero"
+                    android:fillColor="#73FFFFFF"
+                    android:pathData="M374,42 C364,42 358,35 362,27 C366,19 379,18 386,23 C392,12 411,11 418,22 C427,19 437,25 436,34 C439,40 433,45 425,45 L376,45 C374,45 374,42 374,42 Z" />
+            </group>
+
+            <group android:name="c_light_2">
+                <path
+                    android:fillType="nonZero"
+                    android:fillColor="#8CF8FAFC"
+                    android:pathData="M378,58 C366,58 359,49 364,39 C369,29 385,28 394,34 C402,20 425,19 434,33 C445,29 458,36 456,47 C460,55 452,61 442,61 L381,61 C378,61 378,58 378,58 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="c_light_1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="22000" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="translateX">
+                    <keyframe android:fraction="0.000" android:value="-165" />
+                    <keyframe android:fraction="0.620" android:value="-445" />
+                    <keyframe android:fraction="0.621" android:value="0" />
+                    <keyframe android:fraction="1.000" android:value="-165" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <target android:name="c_light_2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="27000" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="translateX">
+                    <keyframe android:fraction="0.000" android:value="-290" />
+                    <keyframe android:fraction="0.340" android:value="-460" />
+                    <keyframe android:fraction="0.341" android:value="0" />
+                    <keyframe android:fraction="1.000" android:value="-290" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>
