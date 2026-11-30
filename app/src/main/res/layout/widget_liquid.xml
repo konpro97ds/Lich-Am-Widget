@@ -39,14 +39,41 @@
             android:layout_height="match_parent"
             android:scaleType="fitCenter" />
 
-        <!-- Tầng 2 (Trung cảnh): Mây trôi liên tục, đèn hoa đăng bay qua trước Mặt Trăng -->
+        <!-- Tầng 2 (Trung cảnh): Mây trôi theo thời tiết & hướng gió, đèn hoa đăng bay qua trước Mặt Trăng -->
         <ProgressBar
-            android:id="@+id/pb_weather_clouds"
+            android:id="@+id/pb_clouds_light_ltr"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:indeterminate="true"
-            android:indeterminateDrawable="@drawable/anim_weather_clouds"
+            android:indeterminateDrawable="@drawable/anim_clouds_light_ltr"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_light_rtl"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_light_rtl"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_storm_ltr"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_storm_ltr"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_storm_rtl"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_storm_rtl"
             android:visibility="gone" />
 
         <ProgressBar
