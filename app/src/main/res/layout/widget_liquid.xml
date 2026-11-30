@@ -23,7 +23,7 @@
         android:backgroundTint="#00000000"
         android:clipToOutline="true">
 
-        <!-- Tầng 1 (Xa nhất): Các vì sao & Mặt Trời / Mặt Trăng / Cụm mây nền -->
+        <!-- Tầng 1 (Xa nhất): Các vì sao & Mây trôi tầng thấp phía sau cụm đồ họa 3D -->
         <ProgressBar
             android:id="@+id/pb_weather_moon"
             style="?android:attr/progressBarStyleHorizontal"
@@ -33,13 +33,6 @@
             android:indeterminateDrawable="@drawable/anim_weather_moon"
             android:visibility="gone" />
 
-        <ImageView
-            android:id="@+id/iv_weather_art"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="fitCenter" />
-
-        <!-- Tầng 2 (Trung cảnh): Mây trôi theo thời tiết & hướng gió, đèn hoa đăng bay qua trước Mặt Trăng -->
         <ProgressBar
             android:id="@+id/pb_clouds_light_ltr"
             style="?android:attr/progressBarStyleHorizontal"
@@ -75,6 +68,13 @@
             android:indeterminate="true"
             android:indeterminateDrawable="@drawable/anim_clouds_storm_rtl"
             android:visibility="gone" />
+
+        <!-- Tầng 2 (Trung cảnh): Cụm Mặt Trời / Mặt Trăng / Mây 3D chính -->
+        <ImageView
+            android:id="@+id/iv_weather_art"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter" />
 
         <ProgressBar
             android:id="@+id/pb_weather_mid_autumn"
