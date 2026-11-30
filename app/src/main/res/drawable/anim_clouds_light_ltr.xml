@@ -9,20 +9,44 @@
             android:viewportHeight="168">
             <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- Cụm mây trắng 1 (mềm mại, không dải đậm đáy) -->
+            <!-- Cụm mây 3D tầng thấp 1 -->
             <group android:name="c_light_1">
                 <path
                     android:fillType="nonZero"
-                    android:fillColor="#66FFFFFF"
-                    android:pathData="M-68,38 C-78,38 -84,31 -80,23 C-76,15 -63,14 -56,19 C-50,8 -31,7 -24,18 C-15,15 -5,21 -6,30 C-3,36 -9,41 -17,41 L-66,41 C-68,41 -68,38 -68,38 Z" />
+                    android:pathData="M-66,74 C-74,74 -80,68 -77,61 C-74,54 -63,53 -56,57 C-49,47 -32,46 -25,56 C-16,53 -7,59 -8,67 C-6,71 -10,74 -16,74 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:startX="-42"
+                            android:startY="47"
+                            android:endX="-42"
+                            android:endY="74"
+                            android:type="linear">
+                            <item android:offset="0.0" android:color="#A6FFFFFF" />
+                            <item android:offset="0.65" android:color="#7AE2E8F0" />
+                            <item android:offset="1.0" android:color="#4D94A3B8" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
             </group>
 
-            <!-- Cụm mây trắng 2 -->
+            <!-- Cụm mây 3D tầng thấp 2 -->
             <group android:name="c_light_2">
                 <path
                     android:fillType="nonZero"
-                    android:fillColor="#7AF8FAFC"
-                    android:pathData="M-84,54 C-96,54 -103,45 -98,35 C-93,25 -77,24 -68,30 C-60,16 -37,15 -28,29 C-17,25 -4,32 -6,43 C-2,51 -10,57 -20,57 L-81,57 C-84,57 -84,54 -84,54 Z" />
+                    android:pathData="M-82,84 C-92,84 -99,77 -95,68 C-91,59 -78,58 -69,63 C-61,51 -40,50 -31,62 C-21,58 -9,65 -11,75 C-8,80 -14,84 -21,84 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:startX="-52"
+                            android:startY="51"
+                            android:endX="-52"
+                            android:endY="84"
+                            android:type="linear">
+                            <item android:offset="0.0" android:color="#B3F8FAFC" />
+                            <item android:offset="0.65" android:color="#80CBD5E1" />
+                            <item android:offset="1.0" android:color="#5964748B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
             </group>
         </vector>
     </aapt:attr>
@@ -31,7 +55,7 @@
         <aapt:attr name="android:animation">
             <objectAnimator
                 android:propertyName="translateX"
-                android:duration="20000"
+                android:duration="21000"
                 android:valueFrom="0"
                 android:valueTo="450"
                 android:repeatCount="infinite"
@@ -44,8 +68,8 @@
         <aapt:attr name="android:animation">
             <objectAnimator
                 android:propertyName="translateX"
-                android:startOffset="9500"
-                android:duration="24000"
+                android:startOffset="10000"
+                android:duration="25000"
                 android:valueFrom="0"
                 android:valueTo="470"
                 android:repeatCount="infinite"
