@@ -204,7 +204,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             )
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            // Tầng 1: Mặt Trăng / cảnh nền + mây trôi theo hướng gió
+            // Tầng 1: Mặt Trăng / Cụm mây mềm (không bao giờ bị cắt mép)
             val artBmp = if (!enableEffects) null else resolveArtBitmap(context, activeEffect, lunarDay, aspectRatio)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
@@ -222,7 +222,14 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.iv_weather_decor, View.GONE)
             }
 
-            // Tầng 2 & Tầng 4: Các hiệu ứng động
+            // Tầng 2 & Tầng 4: Các hiệu ứng động chạy 60fps
+            val showClouds = enableEffects && (
+                activeEffect == "SUN_CLOUD" ||
+                activeEffect == "CLOUD" ||
+                activeEffect == "MOON_CLOUD" ||
+                activeEffect == "RAIN" ||
+                activeEffect == "THUNDER"
+            )
             val showRain = enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
             val showThunder = enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
             val showTet = enableEffects && (activeEffect == "TET" || activeEffect == "NATIONAL")
@@ -230,6 +237,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
 
+            views.setViewVisibility(R.id.pb_weather_clouds, if (showClouds) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_rain, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_week_rain_splash, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_thunder, if (showThunder) View.VISIBLE else View.GONE)
@@ -471,13 +479,15 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             if (effectType == "MID_AUTUMN") {
                 return renderMidAutumnMoonBitmap(aspectRatio = aspectRatio)
             }
+            // Vẽ cụm mây mưa & mây giông trực tiếp bằng Kotlin Canvas (bỏ ảnh PNG bị cắt mép thẳng đứng)
+            if (effectType == "RAIN" || effectType == "THUNDER") {
+                return renderStormCloudBitmap(isThunder = (effectType == "THUNDER"), aspectRatio = aspectRatio)
+            }
 
             val resName = when (effectType) {
                 "SUN" -> "art_sun"
                 "SUN_CLOUD" -> "art_sun_cloud"
                 "CLOUD" -> "art_cloud"
-                "RAIN" -> "art_rain"
-                "THUNDER" -> "art_thunder"
                 "TET" -> "art_tet"
                 "NATIONAL" -> "art_national"
                 "XMAS" -> "art_xmas"
@@ -493,22 +503,9 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
             val scale = (0.86f + tallFactor * 0.24f).coerceIn(0.86f, 1.12f)
 
-            // Tính độ dịch chuyển mây theo hướng gió & tốc độ gió thực tế từ WeatherWorker
-            val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
-            val windSpeed = prefs.getFloat("last_wind_speed", 10f).coerceIn(2f, 45f)
-            val windDir = prefs.getFloat("last_wind_dir", 225f)
-            val isWestWind = (windDir > 180f && windDir < 360f) // Tây -> Đông (+X), Đông -> Tây (-X)
-            val isCloudyScene = (effectType == "SUN_CLOUD" || effectType == "CLOUD" || effectType == "RAIN" || effectType == "THUNDER")
-            val windShiftX = if (isCloudyScene) {
-                val periodMs = (36000f / (windSpeed / 10f).coerceAtLeast(0.6f)).toLong().coerceIn(10000L, 45000L)
-                val phase = (System.currentTimeMillis() % periodMs).toFloat() / periodMs.toFloat()
-                val rawOffset = (phase - 0.5f) * (w * 0.36f)
-                if (isWestWind) rawOffset else -rawOffset
-            } else 0f
-
             val srcCenterX = src.width * 0.72f
             val srcCenterY = src.height * 0.34f
-            val targetCenterX = w * (0.72f - tallFactor * 0.14f) + windShiftX
+            val targetCenterX = w * (0.72f - tallFactor * 0.14f)
             val targetCenterY = h * (0.24f + tallFactor * 0.04f)
 
             val matrix = Matrix().apply {
@@ -521,9 +518,49 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         }
 
         /**
-         * Tầng 1 (Xa nhất): Mặt Trăng rằm (Chị Hằng, Chú Cuội, Thỏ Ngọc, Cây Đa) + mây lành chân trăng
-         * Đèn hoa đăng ở tầng 2 sẽ bay ĐÈ LÊN TRƯỚC lớp này.
+         * Vẽ cụm mây mưa & mây giông tích điện mềm mại hoàn toàn không có đường cắt mép thẳng đứng
          */
+        private fun renderStormCloudBitmap(isThunder: Boolean, aspectRatio: Float = 2.15f): Bitmap {
+            val h = 400
+            val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
+            val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(out)
+
+            val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
+            val scale = (0.90f + tallFactor * 0.18f).coerceIn(0.90f, 1.10f)
+            val cx = w * (0.73f - tallFactor * 0.14f)
+            val cy = h * (0.16f + tallFactor * 0.03f)
+
+            val deepPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = if (isThunder) Color.argb(215, 15, 23, 42) else Color.argb(195, 30, 41, 59)
+                maskFilter = BlurMaskFilter(12f * scale, BlurMaskFilter.Blur.NORMAL)
+            }
+            val midPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = if (isThunder) Color.argb(200, 51, 65, 85) else Color.argb(185, 71, 85, 105)
+                maskFilter = BlurMaskFilter(9f * scale, BlurMaskFilter.Blur.NORMAL)
+            }
+            val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = if (isThunder) Color.argb(150, 148, 163, 184) else Color.argb(165, 203, 213, 225)
+                maskFilter = BlurMaskFilter(7f * scale, BlurMaskFilter.Blur.NORMAL)
+            }
+
+            // Đỉnh mây sáng bạc nhẹ
+            canvas.drawCircle(cx - 28f * scale, cy - 16f * scale, 34f * scale, rimPaint)
+            canvas.drawCircle(cx + 16f * scale, cy - 22f * scale, 40f * scale, rimPaint)
+            canvas.drawCircle(cx + 58f * scale, cy - 10f * scale, 32f * scale, rimPaint)
+
+            // Thân mây cuồn cuộn
+            canvas.drawCircle(cx - 64f * scale, cy + 4f * scale, 32f * scale, midPaint)
+            canvas.drawCircle(cx - 22f * scale, cy - 4f * scale, 42f * scale, midPaint)
+            canvas.drawCircle(cx + 24f * scale, cy - 8f * scale, 46f * scale, midPaint)
+            canvas.drawCircle(cx + 68f * scale, cy + 2f * scale, 36f * scale, midPaint)
+
+            // Đáy mây giông tối sâu tạo khối 3D (nằm gọn trong khung không chạm biên ảnh)
+            canvas.drawOval(RectF(cx - 96f * scale, cy - 2f * scale, cx + 98f * scale, cy + 44f * scale), deepPaint)
+
+            return out
+        }
+
         fun renderMidAutumnMoonBitmap(aspectRatio: Float = 2.15f): Bitmap {
             val h = 400
             val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
@@ -697,9 +734,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             return out
         }
 
-        /**
-         * Tầng 3 (Tiền cảnh - Gần nhất): Đồ trang trí treo gần luôn xuất hiện ĐÈ LÊN TRƯỚC đèn thả bay lên
-         */
         fun resolveForegroundDecorBitmap(effectType: String, aspectRatio: Float = 2.15f): Bitmap? {
             if (effectType != "MID_AUTUMN") return null
 
@@ -915,20 +949,11 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             if (withClouds) {
                 val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
                 if (cloudsBmp != null) {
-                    val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
-                    val windSpeed = prefs.getFloat("last_wind_speed", 10f).coerceIn(2f, 45f)
-                    val windDir = prefs.getFloat("last_wind_dir", 225f)
-                    val isWestWind = (windDir > 180f && windDir < 360f)
-                    val periodMs = (36000f / (windSpeed / 10f).coerceAtLeast(0.6f)).toLong().coerceIn(10000L, 45000L)
-                    val phase = (System.currentTimeMillis() % periodMs).toFloat() / periodMs.toFloat()
-                    val rawOffset = (phase - 0.5f) * (w * 0.36f)
-                    val windShiftX = if (isWestWind) rawOffset else -rawOffset
-
                     val cloudScale = scale * 0.72f
                     val m = Matrix().apply {
                         postTranslate(-cloudsBmp.width * 0.72f, -cloudsBmp.height * 0.36f)
                         postScale(cloudScale, cloudScale)
-                        postTranslate(cx - 10f * scale + windShiftX, cy + r * 0.85f)
+                        postTranslate(cx - 10f * scale, cy + r * 0.85f)
                     }
                     canvas.drawBitmap(cloudsBmp, m, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
                 }
