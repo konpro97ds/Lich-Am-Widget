@@ -84,6 +84,13 @@ object WidgetPreviewHelper {
             }
         }
 
+        val showClouds = cfg.enableEffects && (
+            activeEffect == "SUN_CLOUD" ||
+            activeEffect == "CLOUD" ||
+            activeEffect == "MOON_CLOUD" ||
+            activeEffect == "RAIN" ||
+            activeEffect == "THUNDER"
+        )
         val showRain = cfg.enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
         val showThunder = cfg.enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
         val showTet = cfg.enableEffects && (activeEffect == "TET" || activeEffect == "NATIONAL")
@@ -91,6 +98,7 @@ object WidgetPreviewHelper {
         val showXmas = cfg.enableEffects && (activeEffect == "XMAS")
         val showMoonStars = cfg.enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
 
+        root.findViewById<View>(R.id.pb_weather_clouds)?.visibility = if (showClouds) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_rain)?.visibility = if (showRain) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_week_rain_splash)?.visibility = if (showRain) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_thunder)?.visibility = if (showThunder) View.VISIBLE else View.GONE
