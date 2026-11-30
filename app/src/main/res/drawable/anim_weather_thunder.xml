@@ -9,320 +9,309 @@
             android:viewportHeight="168">
             <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- 1. Chớp lóe toàn khung kính lỏng (Đồng bộ 100% từng mili-giây với 3 đợt sét đánh) -->
+            <!-- 1. Ánh chớp lóe toàn khung kính lỏng (đồng bộ 100% với từng nhịp giật của sét) -->
             <path
                 android:name="widget_flash_overlay"
-                android:fillColor="#00E0F2FE"
+                android:fillColor="#00EDE9FE"
                 android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- ==================== ĐỢT 1 (Mốc 1.2s - Bên trái cụm mây đứng im): SÉT XANH ĐIỆN + LƯỚI ĐIỆN TRONG MÂY ==================== -->
-            <!-- Lưới tia điện viền & lõi mây trái -->
+            <!-- 2. Lõi mây đen bừng sáng từ bên trong (Sheet Lightning - không dùng nét gấp khúc lộ liễu) -->
+            <group>
+                <clip-path android:pathData="M222,44 C211,44 206,35 212,26 C218,18 231,17 239,22 C247,13 266,12 275,21 C284,17 299,20 305,29 C312,35 310,44 299,45 Z" />
+
+                <!-- Lõi sáng mây bên trái -->
+                <path
+                    android:name="cloud_core_left"
+                    android:pathData="M236,30 m-28,0 a28,15 0 1,0 56,0 a28,15 0 1,0 -56,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:centerX="236"
+                            android:centerY="30"
+                            android:gradientRadius="28"
+                            android:type="radial">
+                            <item android:offset="0.0" android:color="#00FFFFFF" />
+                            <item android:offset="0.55" android:color="#00C4B5FD" />
+                            <item android:offset="1.0" android:color="#0038BDF8" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+
+                <!-- Lõi sáng mây trung tâm -->
+                <path
+                    android:name="cloud_core_mid"
+                    android:pathData="M262,28 m-32,0 a32,16 0 1,0 64,0 a32,16 0 1,0 -64,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:centerX="262"
+                            android:centerY="28"
+                            android:gradientRadius="32"
+                            android:type="radial">
+                            <item android:offset="0.0" android:color="#00FFFFFF" />
+                            <item android:offset="0.55" android:color="#00DDD6FE" />
+                            <item android:offset="1.0" android:color="#007DD3FC" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+
+                <!-- Lõi sáng mây bên phải -->
+                <path
+                    android:name="cloud_core_right"
+                    android:pathData="M286,31 m-26,0 a26,14 0 1,0 52,0 a26,14 0 1,0 -52,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:centerX="286"
+                            android:centerY="31"
+                            android:gradientRadius="26"
+                            android:type="radial">
+                            <item android:offset="0.0" android:color="#00FFFFFF" />
+                            <item android:offset="0.55" android:color="#00BAE6FD" />
+                            <item android:offset="1.0" android:color="#0038BDF8" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+            </group>
+
+            <!-- 3. Tia sét nhánh 1 (Vị trí phải - giống giây 00:00 & 00:11 trong video): Sét trắng tím -->
             <path
-                android:name="web_blue_1"
+                android:name="bolt_1_glow"
+                android:strokeColor="#00A78BFA"
+                android:strokeWidth="3.2"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M282,40 L276,53 L285,55 L278,72 L284,74 L277,94 M280,54 L290,65 L288,75 M281,72 L271,83" />
+            <path
+                android:name="bolt_1_core"
+                android:strokeColor="#00FFFFFF"
+                android:strokeWidth="1.2"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M282,40 L276,53 L285,55 L278,72 L284,74 L277,94 M280,54 L290,65" />
+
+            <!-- 4. Tia sét ngang bò dưới bụng mây (Vị trí trái - giống giây 00:05 trong video): Sét xanh trắng -->
+            <path
+                android:name="bolt_2_glow"
                 android:strokeColor="#0038BDF8"
-                android:strokeWidth="1.15"
+                android:strokeWidth="2.8"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M214,34 L222,26 L231,29 L238,20 L248,24 L256,17 M222,26 L218,18 M231,29 L227,38 L236,41 M238,20 L243,12 M248,24 L253,33 L244,39" />
+                android:pathData="M242,41 L231,48 L222,46 L211,54 L203,52 L193,60 M222,46 L217,57 L209,63" />
             <path
-                android:name="web_blue_1_core"
-                android:strokeColor="#00E0F2FE"
-                android:strokeWidth="0.65"
-                android:strokeLineCap="round"
-                android:pathData="M222,26 L231,29 L238,20 L248,24 M231,29 L227,38" />
-
-            <!-- Tia sét chính xanh điện giáng xuống từ bụng mây trái -->
-            <path
-                android:name="bolt_blue_1"
-                android:strokeColor="#000EA5E9"
-                android:strokeWidth="2.4"
-                android:strokeLineCap="round"
-                android:strokeLineJoin="round"
-                android:pathData="M234,37 L226,51 L236,53 L227,71 L234,72 L224,92 M231,52 L220,63 M230,71 L239,83" />
-            <path
-                android:name="bolt_blue_1_core"
+                android:name="bolt_2_core"
                 android:strokeColor="#00FFFFFF"
-                android:strokeWidth="1.0"
+                android:strokeWidth="1.1"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M234,37 L226,51 L236,53 L227,71 L234,72 L224,92" />
+                android:pathData="M242,41 L231,48 L222,46 L211,54 L203,52 L193,60" />
 
-            <!-- ==================== ĐỢT 2 (Mốc 4.1s - Trung tâm cụm mây đứng im): SÉT CAM VÀNG RỰC LỬA + MẠNG NHỆN ĐIỆN ==================== -->
-            <!-- Mạng nhện tia điện rực sáng viền mây trung tâm (giống ảnh mẫu 486.jpg) -->
+            <!-- 5. Tia sét nhánh 3 (Vị trí chính giữa - giống giây 00:19 trong video): Sét dọc lớn rẽ nhiều nhánh -->
             <path
-                android:name="web_amber_2"
-                android:strokeColor="#00FB923C"
-                android:strokeWidth="1.25"
+                android:name="bolt_3_glow"
+                android:strokeColor="#00818CF8"
+                android:strokeWidth="3.4"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M232,28 L242,19 L252,22 L261,14 L272,18 L282,13 L291,21 L299,28 M242,19 L238,11 M252,22 L248,32 L258,36 L266,29 L275,35 L285,30 M261,14 L265,7 M272,18 L277,10 M282,13 L288,8 M258,36 L252,43 L263,44" />
+                android:pathData="M258,41 L252,54 L261,56 L254,73 L260,75 L253,97 M256,55 L245,66 L242,76 M257,74 L267,85 L265,93 M261,41 L272,47 L281,45 L292,51" />
             <path
-                android:name="web_amber_2_core"
-                android:strokeColor="#00FEF9C3"
-                android:strokeWidth="0.7"
-                android:strokeLineCap="round"
-                android:pathData="M242,19 L252,22 L261,14 L272,18 L282,13 M252,22 L248,32 L258,36 L266,29" />
-
-            <!-- Tia sét chính cam vàng + lõi trắng giáng mạnh xuống giữa -->
-            <path
-                android:name="bolt_amber_2"
-                android:strokeColor="#00F97316"
-                android:strokeWidth="2.6"
-                android:strokeLineCap="round"
-                android:strokeLineJoin="round"
-                android:pathData="M261,40 L253,55 L265,57 L255,76 L263,78 L252,98 M259,56 L271,68 L268,77 M258,76 L247,87" />
-            <path
-                android:name="bolt_amber_2_core"
+                android:name="bolt_3_core"
                 android:strokeColor="#00FFFFFF"
-                android:strokeWidth="1.15"
+                android:strokeWidth="1.3"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M261,40 L253,55 L265,57 L255,76 L263,78 L252,98" />
-
-            <!-- ==================== ĐỢT 3 (Mốc 6.5s - Bên phải cụm mây đứng im): SÉT XANH NGỌC CAO ÁP + TƠ ĐIỆN ==================== -->
-            <path
-                android:name="web_cyan_3"
-                android:strokeColor="#0038BDF8"
-                android:strokeWidth="1.15"
-                android:strokeLineCap="round"
-                android:strokeLineJoin="round"
-                android:pathData="M264,26 L273,19 L283,23 L292,16 L301,24 L306,33 M273,19 L270,12 M283,23 L279,33 L289,37 L296,30 M292,16 L296,10" />
-            <path
-                android:name="web_cyan_3_core"
-                android:strokeColor="#00F0F9FF"
-                android:strokeWidth="0.65"
-                android:strokeLineCap="round"
-                android:pathData="M273,19 L283,23 L292,16 L301,24 M283,23 L279,33" />
-
-            <path
-                android:name="bolt_cyan_3"
-                android:strokeColor="#000284C7"
-                android:strokeWidth="2.4"
-                android:strokeLineCap="round"
-                android:strokeLineJoin="round"
-                android:pathData="M284,39 L291,54 L281,56 L290,74 L283,75 L292,93 M286,55 L276,66" />
-            <path
-                android:name="bolt_cyan_3_core"
-                android:strokeColor="#00FFFFFF"
-                android:strokeWidth="1.0"
-                android:strokeLineCap="round"
-                android:strokeLineJoin="round"
-                android:pathData="M284,39 L291,54 L281,56 L290,74 L283,75 L292,93" />
+                android:pathData="M258,41 L252,54 L261,56 L254,73 L260,75 L253,97 M256,55 L245,66 M261,41 L272,47 L281,45 L292,51" />
         </vector>
     </aapt:attr>
 
-    <!-- ==================== ĐỒNG BỘ CHỚP TOÀN WIDGET (8000ms - Khớp từng mili-giây với 3 đợt sét) ==================== -->
+    <!-- ==================== ĐỒNG BỘ CHỚP TOÀN WIDGET (Chu kỳ 10000ms - Khớp tuyệt đối 3 đợt sét) ==================== -->
     <target android:name="widget_flash_overlay">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="fillColor" android:duration="10000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType">
-                    <!-- Đợt 1 (0.14 -> 0.21): Chớp xanh điện -->
-                    <keyframe android:fraction="0.000" android:value="#00E0F2FE" />
-                    <keyframe android:fraction="0.145" android:value="#00E0F2FE" />
-                    <keyframe android:fraction="0.155" android:value="#5938BDF8" />
-                    <keyframe android:fraction="0.170" android:value="#12E0F2FE" />
-                    <keyframe android:fraction="0.185" android:value="#73BAE6FD" />
-                    <keyframe android:fraction="0.215" android:value="#00E0F2FE" />
+                    <!-- Đợt 1 (0.08 -> 0.16): Giật 2 nhịp nhanh bên phải -->
+                    <keyframe android:fraction="0.000" android:value="#00EDE9FE" />
+                    <keyframe android:fraction="0.080" android:value="#00EDE9FE" />
+                    <keyframe android:fraction="0.090" android:value="#66DDD6FE" />
+                    <keyframe android:fraction="0.105" android:value="#12EDE9FE" />
+                    <keyframe android:fraction="0.120" android:value="#80FFFFFF" />
+                    <keyframe android:fraction="0.155" android:value="#00EDE9FE" />
 
-                    <!-- Đợt 2 (0.50 -> 0.58): Chớp cam vàng rực -->
-                    <keyframe android:fraction="0.500" android:value="#00FEF3C7" />
-                    <keyframe android:fraction="0.512" android:value="#66FDBA74" />
-                    <keyframe android:fraction="0.528" android:value="#14FEF3C7" />
-                    <keyframe android:fraction="0.545" android:value="#80FEF08A" />
-                    <keyframe android:fraction="0.580" android:value="#00FEF3C7" />
+                    <!-- Khoảng lặng đen kịt (0.155 -> 0.440) -->
 
-                    <!-- Đợt 3 (0.80 -> 0.87): Chớp xanh ngọc -->
-                    <keyframe android:fraction="0.800" android:value="#00E0F2FE" />
-                    <keyframe android:fraction="0.812" android:value="#597DD3FC" />
-                    <keyframe android:fraction="0.828" android:value="#12E0F2FE" />
-                    <keyframe android:fraction="0.842" android:value="#73F0F9FF" />
-                    <keyframe android:fraction="0.875" android:value="#00E0F2FE" />
-                    <keyframe android:fraction="1.000" android:value="#00E0F2FE" />
+                    <!-- Đợt 2 (0.44 -> 0.51): Sét bò ngang xanh điện bên trái -->
+                    <keyframe android:fraction="0.440" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="0.452" android:value="#597DD3FC" />
+                    <keyframe android:fraction="0.468" android:value="#14E0F2FE" />
+                    <keyframe android:fraction="0.482" android:value="#73E0F2FE" />
+                    <keyframe android:fraction="0.515" android:value="#00E0F2FE" />
+
+                    <!-- Đợt 3 (0.76 -> 0.87): Cơn giông giật liên thanh 3 nhịp giữa mây -->
+                    <keyframe android:fraction="0.760" android:value="#00EDE9FE" />
+                    <keyframe android:fraction="0.770" android:value="#59C4B5FD" />
+                    <keyframe android:fraction="0.785" android:value="#14EDE9FE" />
+                    <keyframe android:fraction="0.798" android:value="#8CFFFFFF" />
+                    <keyframe android:fraction="0.815" android:value="#1AE0F2FE" />
+                    <keyframe android:fraction="0.830" android:value="#73DDD6FE" />
+                    <keyframe android:fraction="0.870" android:value="#00EDE9FE" />
+                    <keyframe android:fraction="1.000" android:value="#00EDE9FE" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
 
-    <!-- ==================== ĐỢT 1: MẠNG ĐIỆN + SÉT XANH TRÁI (0.145 -> 0.215) ==================== -->
-    <target android:name="web_blue_1">
+    <!-- ==================== LÕI MÂY ĐEN BỪNG SÁNG TỪ BÊN TRONG (Sheet Lightning) ==================== -->
+    <target android:name="cloud_core_right">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
-                    <keyframe android:fraction="0.000" android:value="#0038BDF8" />
-                    <keyframe android:fraction="0.145" android:value="#0038BDF8" />
-                    <keyframe android:fraction="0.155" android:value="#FF38BDF8" />
-                    <keyframe android:fraction="0.170" android:value="#3338BDF8" />
-                    <keyframe android:fraction="0.185" android:value="#FF7DD3FC" />
-                    <keyframe android:fraction="0.215" android:value="#0038BDF8" />
-                    <keyframe android:fraction="1.000" android:value="#0038BDF8" />
+            <objectAnimator android:propertyName="fillAlpha" android:duration="10000" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <keyframe android:fraction="0.000" android:value="0.0" />
+                    <keyframe android:fraction="0.080" android:value="0.0" />
+                    <keyframe android:fraction="0.090" android:value="0.85" />
+                    <keyframe android:fraction="0.105" android:value="0.20" />
+                    <keyframe android:fraction="0.120" android:value="1.0" />
+                    <keyframe android:fraction="0.155" android:value="0.0" />
+                    <keyframe android:fraction="0.760" android:value="0.0" />
+                    <keyframe android:fraction="0.798" android:value="0.75" />
+                    <keyframe android:fraction="0.850" android:value="0.0" />
+                    <keyframe android:fraction="1.000" android:value="0.0" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
-    <target android:name="web_blue_1_core">
+
+    <target android:name="cloud_core_left">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
-                    <keyframe android:fraction="0.000" android:value="#00E0F2FE" />
-                    <keyframe android:fraction="0.145" android:value="#00E0F2FE" />
-                    <keyframe android:fraction="0.155" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.170" android:value="#33E0F2FE" />
-                    <keyframe android:fraction="0.185" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.215" android:value="#00E0F2FE" />
-                    <keyframe android:fraction="1.000" android:value="#00E0F2FE" />
+            <objectAnimator android:propertyName="fillAlpha" android:duration="10000" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <keyframe android:fraction="0.000" android:value="0.0" />
+                    <keyframe android:fraction="0.440" android:value="0.0" />
+                    <keyframe android:fraction="0.452" android:value="0.80" />
+                    <keyframe android:fraction="0.468" android:value="0.25" />
+                    <keyframe android:fraction="0.482" android:value="0.95" />
+                    <keyframe android:fraction="0.515" android:value="0.0" />
+                    <keyframe android:fraction="0.760" android:value="0.0" />
+                    <keyframe android:fraction="0.770" android:value="0.70" />
+                    <keyframe android:fraction="0.830" android:value="0.0" />
+                    <keyframe android:fraction="1.000" android:value="0.0" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
-    <target android:name="bolt_blue_1">
+
+    <target android:name="cloud_core_mid">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
-                    <keyframe android:fraction="0.000" android:value="#000EA5E9" />
-                    <keyframe android:fraction="0.145" android:value="#000EA5E9" />
-                    <keyframe android:fraction="0.155" android:value="#FF38BDF8" />
-                    <keyframe android:fraction="0.170" android:value="#220EA5E9" />
-                    <keyframe android:fraction="0.185" android:value="#FF7DD3FC" />
-                    <keyframe android:fraction="0.215" android:value="#000EA5E9" />
-                    <keyframe android:fraction="1.000" android:value="#000EA5E9" />
+            <objectAnimator android:propertyName="fillAlpha" android:duration="10000" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <keyframe android:fraction="0.000" android:value="0.0" />
+                    <keyframe android:fraction="0.090" android:value="0.55" />
+                    <keyframe android:fraction="0.145" android:value="0.0" />
+                    <keyframe android:fraction="0.452" android:value="0.50" />
+                    <keyframe android:fraction="0.505" android:value="0.0" />
+                    <keyframe android:fraction="0.760" android:value="0.0" />
+                    <keyframe android:fraction="0.770" android:value="0.85" />
+                    <keyframe android:fraction="0.785" android:value="0.25" />
+                    <keyframe android:fraction="0.798" android:value="1.0" />
+                    <keyframe android:fraction="0.815" android:value="0.30" />
+                    <keyframe android:fraction="0.830" android:value="0.90" />
+                    <keyframe android:fraction="0.870" android:value="0.0" />
+                    <keyframe android:fraction="1.000" android:value="0.0" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
-    <target android:name="bolt_blue_1_core">
+
+    <!-- ==================== TIA SÉT 1: BÊN PHẢI (0.080 -> 0.155) ==================== -->
+    <target android:name="bolt_1_glow">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="strokeColor" android:duration="10000" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
+                    <keyframe android:fraction="0.000" android:value="#00A78BFA" />
+                    <keyframe android:fraction="0.080" android:value="#00A78BFA" />
+                    <keyframe android:fraction="0.090" android:value="#FFA78BFA" />
+                    <keyframe android:fraction="0.105" android:value="#22A78BFA" />
+                    <keyframe android:fraction="0.120" android:value="#FFC4B5FD" />
+                    <keyframe android:fraction="0.155" android:value="#00A78BFA" />
+                    <keyframe android:fraction="1.000" android:value="#00A78BFA" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="bolt_1_core">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeColor" android:duration="10000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
                     <keyframe android:fraction="0.000" android:value="#00FFFFFF" />
-                    <keyframe android:fraction="0.145" android:value="#00FFFFFF" />
-                    <keyframe android:fraction="0.155" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.170" android:value="#22FFFFFF" />
-                    <keyframe android:fraction="0.185" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.215" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.080" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.090" android:value="#FFFFFFFF" />
+                    <keyframe android:fraction="0.105" android:value="#33FFFFFF" />
+                    <keyframe android:fraction="0.120" android:value="#FFFFFFFF" />
+                    <keyframe android:fraction="0.155" android:value="#00FFFFFF" />
                     <keyframe android:fraction="1.000" android:value="#00FFFFFF" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
 
-    <!-- ==================== ĐỢT 2: MẠNG ĐIỆN + SÉT CAM VÀNG GIỮA (0.500 -> 0.580) ==================== -->
-    <target android:name="web_amber_2">
+    <!-- ==================== TIA SÉT 2: BÒ NGANG XANH ĐIỆN TRÁI (0.440 -> 0.515) ==================== -->
+    <target android:name="bolt_2_glow">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="strokeColor" android:duration="10000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
-                    <keyframe android:fraction="0.000" android:value="#00FB923C" />
-                    <keyframe android:fraction="0.500" android:value="#00FB923C" />
-                    <keyframe android:fraction="0.512" android:value="#FFFB923C" />
-                    <keyframe android:fraction="0.528" android:value="#33FB923C" />
-                    <keyframe android:fraction="0.545" android:value="#FFFACC15" />
-                    <keyframe android:fraction="0.580" android:value="#00FB923C" />
-                    <keyframe android:fraction="1.000" android:value="#00FB923C" />
+                    <keyframe android:fraction="0.000" android:value="#0038BDF8" />
+                    <keyframe android:fraction="0.440" android:value="#0038BDF8" />
+                    <keyframe android:fraction="0.452" android:value="#FF38BDF8" />
+                    <keyframe android:fraction="0.468" android:value="#2238BDF8" />
+                    <keyframe android:fraction="0.482" android:value="#FF7DD3FC" />
+                    <keyframe android:fraction="0.515" android:value="#0038BDF8" />
+                    <keyframe android:fraction="1.000" android:value="#0038BDF8" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
-    <target android:name="web_amber_2_core">
+    <target android:name="bolt_2_core">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
-                    <keyframe android:fraction="0.000" android:value="#00FEF9C3" />
-                    <keyframe android:fraction="0.500" android:value="#00FEF9C3" />
-                    <keyframe android:fraction="0.512" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.528" android:value="#33FEF9C3" />
-                    <keyframe android:fraction="0.545" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.580" android:value="#00FEF9C3" />
-                    <keyframe android:fraction="1.000" android:value="#00FEF9C3" />
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-    <target android:name="bolt_amber_2">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
-                    <keyframe android:fraction="0.000" android:value="#00F97316" />
-                    <keyframe android:fraction="0.500" android:value="#00F97316" />
-                    <keyframe android:fraction="0.512" android:value="#FFFB923C" />
-                    <keyframe android:fraction="0.528" android:value="#22F97316" />
-                    <keyframe android:fraction="0.545" android:value="#FFFDE047" />
-                    <keyframe android:fraction="0.580" android:value="#00F97316" />
-                    <keyframe android:fraction="1.000" android:value="#00F97316" />
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-    <target android:name="bolt_amber_2_core">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="strokeColor" android:duration="10000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
                     <keyframe android:fraction="0.000" android:value="#00FFFFFF" />
-                    <keyframe android:fraction="0.500" android:value="#00FFFFFF" />
-                    <keyframe android:fraction="0.512" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.528" android:value="#22FFFFFF" />
-                    <keyframe android:fraction="0.545" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.580" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.440" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.452" android:value="#FFFFFFFF" />
+                    <keyframe android:fraction="0.468" android:value="#33FFFFFF" />
+                    <keyframe android:fraction="0.482" android:value="#FFFFFFFF" />
+                    <keyframe android:fraction="0.515" android:value="#00FFFFFF" />
                     <keyframe android:fraction="1.000" android:value="#00FFFFFF" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
 
-    <!-- ==================== ĐỢT 3: MẠNG ĐIỆN + SÉT XANH NGỌC PHẢI (0.800 -> 0.875) ==================== -->
-    <target android:name="web_cyan_3">
+    <!-- ==================== TIA SÉT 3: DỌC LỚN CHÍNH GIỮA (0.760 -> 0.870) ==================== -->
+    <target android:name="bolt_3_glow">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="strokeColor" android:duration="10000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
-                    <keyframe android:fraction="0.000" android:value="#0038BDF8" />
-                    <keyframe android:fraction="0.800" android:value="#0038BDF8" />
-                    <keyframe android:fraction="0.812" android:value="#FF38BDF8" />
-                    <keyframe android:fraction="0.828" android:value="#3338BDF8" />
-                    <keyframe android:fraction="0.842" android:value="#FF7DD3FC" />
-                    <keyframe android:fraction="0.875" android:value="#0038BDF8" />
-                    <keyframe android:fraction="1.000" android:value="#0038BDF8" />
+                    <keyframe android:fraction="0.000" android:value="#00818CF8" />
+                    <keyframe android:fraction="0.760" android:value="#00818CF8" />
+                    <keyframe android:fraction="0.770" android:value="#FF818CF8" />
+                    <keyframe android:fraction="0.785" android:value="#22818CF8" />
+                    <keyframe android:fraction="0.798" android:value="#FFC4B5FD" />
+                    <keyframe android:fraction="0.815" android:value="#33818CF8" />
+                    <keyframe android:fraction="0.830" android:value="#FFA5B4FC" />
+                    <keyframe android:fraction="0.870" android:value="#00818CF8" />
+                    <keyframe android:fraction="1.000" android:value="#00818CF8" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
-    <target android:name="web_cyan_3_core">
+    <target android:name="bolt_3_core">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
-                    <keyframe android:fraction="0.000" android:value="#00F0F9FF" />
-                    <keyframe android:fraction="0.800" android:value="#00F0F9FF" />
-                    <keyframe android:fraction="0.812" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.828" android:value="#33F0F9FF" />
-                    <keyframe android:fraction="0.842" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.875" android:value="#00F0F9FF" />
-                    <keyframe android:fraction="1.000" android:value="#00F0F9FF" />
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-    <target android:name="bolt_cyan_3">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
-                    <keyframe android:fraction="0.000" android:value="#000284C7" />
-                    <keyframe android:fraction="0.800" android:value="#000284C7" />
-                    <keyframe android:fraction="0.812" android:value="#FF38BDF8" />
-                    <keyframe android:fraction="0.828" android:value="#220284C7" />
-                    <keyframe android:fraction="0.842" android:value="#FF7DD3FC" />
-                    <keyframe android:fraction="0.875" android:value="#000284C7" />
-                    <keyframe android:fraction="1.000" android:value="#000284C7" />
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-    <target android:name="bolt_cyan_3_core">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="8000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="strokeColor" android:duration="10000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
                     <keyframe android:fraction="0.000" android:value="#00FFFFFF" />
-                    <keyframe android:fraction="0.800" android:value="#00FFFFFF" />
-                    <keyframe android:fraction="0.812" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.828" android:value="#22FFFFFF" />
-                    <keyframe android:fraction="0.842" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.875" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.760" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.770" android:value="#FFFFFFFF" />
+                    <keyframe android:fraction="0.785" android:value="#22FFFFFF" />
+                    <keyframe android:fraction="0.798" android:value="#FFFFFFFF" />
+                    <keyframe android:fraction="0.815" android:value="#33FFFFFF" />
+                    <keyframe android:fraction="0.830" android:value="#FFFFFFFF" />
+                    <keyframe android:fraction="0.870" android:value="#00FFFFFF" />
                     <keyframe android:fraction="1.000" android:value="#00FFFFFF" />
                 </propertyValuesHolder>
             </objectAnimator>
