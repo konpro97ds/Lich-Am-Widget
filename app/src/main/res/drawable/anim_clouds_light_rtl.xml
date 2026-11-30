@@ -12,15 +12,39 @@
             <group android:name="c_light_1">
                 <path
                     android:fillType="nonZero"
-                    android:fillColor="#66FFFFFF"
-                    android:pathData="M374,38 C364,38 358,31 362,23 C366,15 379,14 386,19 C392,8 411,7 418,18 C427,15 437,21 436,30 C439,36 433,41 425,41 L376,41 C374,41 374,38 374,38 Z" />
+                    android:pathData="M376,74 C368,74 362,68 365,61 C368,54 379,53 386,57 C393,47 410,46 417,56 C426,53 435,59 434,67 C436,71 432,74 426,74 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:startX="400"
+                            android:startY="47"
+                            android:endX="400"
+                            android:endY="74"
+                            android:type="linear">
+                            <item android:offset="0.0" android:color="#A6FFFFFF" />
+                            <item android:offset="0.65" android:color="#7AE2E8F0" />
+                            <item android:offset="1.0" android:color="#4D94A3B8" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
             </group>
 
             <group android:name="c_light_2">
                 <path
                     android:fillType="nonZero"
-                    android:fillColor="#7AF8FAFC"
-                    android:pathData="M378,54 C366,54 359,45 364,35 C369,25 385,24 394,30 C402,16 425,15 434,29 C445,25 458,32 456,43 C460,51 452,57 442,57 L381,57 C378,57 378,54 378,54 Z" />
+                    android:pathData="M381,84 C371,84 364,77 368,68 C372,59 385,58 394,63 C402,51 423,50 432,62 C442,58 454,65 452,75 C455,80 449,84 442,84 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:startX="410"
+                            android:startY="51"
+                            android:endX="410"
+                            android:endY="84"
+                            android:type="linear">
+                            <item android:offset="0.0" android:color="#B3F8FAFC" />
+                            <item android:offset="0.65" android:color="#80CBD5E1" />
+                            <item android:offset="1.0" android:color="#5964748B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
             </group>
         </vector>
     </aapt:attr>
@@ -29,7 +53,7 @@
         <aapt:attr name="android:animation">
             <objectAnimator
                 android:propertyName="translateX"
-                android:duration="20000"
+                android:duration="21000"
                 android:valueFrom="0"
                 android:valueTo="-450"
                 android:repeatCount="infinite"
@@ -42,8 +66,8 @@
         <aapt:attr name="android:animation">
             <objectAnimator
                 android:propertyName="translateX"
-                android:startOffset="9500"
-                android:duration="24000"
+                android:startOffset="10000"
+                android:duration="25000"
                 android:valueFrom="0"
                 android:valueTo="-470"
                 android:repeatCount="infinite"
