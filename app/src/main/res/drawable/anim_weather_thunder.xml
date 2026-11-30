@@ -15,12 +15,12 @@
                 android:fillColor="#00E0F2FE"
                 android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- 2. Lõi sáng mềm bên trong lòng cụm mây đứng yên góc phải (X = 218..296, Y = 22..38) -->
+            <!-- 2. Lõi sáng mềm bên trong cả dải mây giông trái & cụm mây giông phải -->
             <path
                 android:name="glow_1"
-                android:pathData="M226,32 m-24,0 a24,13 0 1,0 48,0 a24,13 0 1,0 -48,0">
+                android:pathData="M86,28 m-28,0 a28,14 0 1,0 56,0 a28,14 0 1,0 -56,0">
                 <aapt:attr name="android:fillColor">
-                    <gradient android:centerX="226" android:centerY="32" android:gradientRadius="24" android:type="radial">
+                    <gradient android:centerX="86" android:centerY="28" android:gradientRadius="28" android:type="radial">
                         <item android:offset="0.0" android:color="#00FFFFFF" />
                         <item android:offset="0.55" android:color="#007DD3FC" />
                         <item android:offset="1.0" android:color="#0038BDF8" />
@@ -30,9 +30,9 @@
 
             <path
                 android:name="glow_2"
-                android:pathData="M248,30 m-28,0 a28,15 0 1,0 56,0 a28,15 0 1,0 -56,0">
+                android:pathData="M246,30 m-28,0 a28,15 0 1,0 56,0 a28,15 0 1,0 -56,0">
                 <aapt:attr name="android:fillColor">
-                    <gradient android:centerX="248" android:centerY="30" android:gradientRadius="28" android:type="radial">
+                    <gradient android:centerX="246" android:centerY="30" android:gradientRadius="28" android:type="radial">
                         <item android:offset="0.0" android:color="#00FFFFFF" />
                         <item android:offset="0.55" android:color="#00C4B5FD" />
                         <item android:offset="1.0" android:color="#00818CF8" />
@@ -42,9 +42,9 @@
 
             <path
                 android:name="glow_3"
-                android:pathData="M268,29 m-26,0 a26,14 0 1,0 52,0 a26,14 0 1,0 -52,0">
+                android:pathData="M138,30 m-26,0 a26,13 0 1,0 52,0 a26,13 0 1,0 -52,0">
                 <aapt:attr name="android:fillColor">
-                    <gradient android:centerX="268" android:centerY="29" android:gradientRadius="26" android:type="radial">
+                    <gradient android:centerX="138" android:centerY="30" android:gradientRadius="26" android:type="radial">
                         <item android:offset="0.0" android:color="#00FFFFFF" />
                         <item android:offset="0.55" android:color="#00BAE6FD" />
                         <item android:offset="1.0" android:color="#000EA5E9" />
@@ -54,9 +54,9 @@
 
             <path
                 android:name="glow_4"
-                android:pathData="M286,32 m-28,0 a28,15 0 1,0 56,0 a28,15 0 1,0 -56,0">
+                android:pathData="M284,32 m-28,0 a28,15 0 1,0 56,0 a28,15 0 1,0 -56,0">
                 <aapt:attr name="android:fillColor">
-                    <gradient android:centerX="286" android:centerY="32" android:gradientRadius="28" android:type="radial">
+                    <gradient android:centerX="284" android:centerY="32" android:gradientRadius="28" android:type="radial">
                         <item android:offset="0.0" android:color="#00FFFFFF" />
                         <item android:offset="0.55" android:color="#00DDD6FE" />
                         <item android:offset="1.0" android:color="#00A78BFA" />
@@ -66,9 +66,9 @@
 
             <path
                 android:name="glow_5"
-                android:pathData="M236,33 m-24,0 a24,13 0 1,0 48,0 a24,13 0 1,0 -48,0">
+                android:pathData="M108,29 m-26,0 a26,13 0 1,0 52,0 a26,13 0 1,0 -52,0">
                 <aapt:attr name="android:fillColor">
-                    <gradient android:centerX="236" android:centerY="33" android:gradientRadius="24" android:type="radial">
+                    <gradient android:centerX="108" android:centerY="29" android:gradientRadius="26" android:type="radial">
                         <item android:offset="0.0" android:color="#00FFFFFF" />
                         <item android:offset="0.55" android:color="#00FDE68A" />
                         <item android:offset="1.0" android:color="#00F59E0B" />
@@ -78,9 +78,9 @@
 
             <path
                 android:name="glow_6"
-                android:pathData="M260,31 m-28,0 a28,15 0 1,0 56,0 a28,15 0 1,0 -56,0">
+                android:pathData="M262,31 m-28,0 a28,15 0 1,0 56,0 a28,15 0 1,0 -56,0">
                 <aapt:attr name="android:fillColor">
-                    <gradient android:centerX="260" android:centerY="31" android:gradientRadius="28" android:type="radial">
+                    <gradient android:centerX="262" android:centerY="31" android:gradientRadius="28" android:type="radial">
                         <item android:offset="0.0" android:color="#00FFFFFF" />
                         <item android:offset="0.55" android:color="#007DD3FC" />
                         <item android:offset="1.0" android:color="#000284C7" />
@@ -88,24 +88,24 @@
                 </aapt:attr>
             </path>
 
-            <!-- 3. Tất cả 6 tia sét chỉ xuất phát từ bụng cụm mây đứng yên góc phải (X = 224..288) -->
-            <!-- Vị trí 1 (X=224 - Rìa trái cụm mây đứng yên): Sét xanh điện - Đánh ĐƠN 1 nhát -->
+            <!-- 3. Tia sét rải ngẫu nhiên trên cả dải mây trái & cụm mây phải -->
+            <!-- Vị trí 1 (X=86 - Dải mây trái): Sét xanh điện - Đánh ĐƠN 1 nhát -->
             <path
                 android:name="bolt_1_glow"
                 android:strokeColor="#0038BDF8"
                 android:strokeWidth="2.8"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M224,38 L217,51 L226,53 L219,69 L225,71 L218,88 M222,52 L230,62" />
+                android:pathData="M86,34 L79,47 L88,49 L81,65 L87,67 L80,84 M84,48 L92,58" />
             <path
                 android:name="bolt_1_core"
                 android:strokeColor="#00FFFFFF"
                 android:strokeWidth="1.15"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M224,38 L217,51 L226,53 L219,69 L225,71 L218,88" />
+                android:pathData="M86,34 L79,47 L88,49 L81,65 L87,67 L80,84" />
 
-            <!-- Vị trí 2 (X=246 - Giữa trái cụm mây đứng yên): Sét trắng tím - Đánh ĐÚP 2 nhát -->
+            <!-- Vị trí 2 (X=246 - Cụm mây phải): Sét trắng tím - Đánh ĐÚP 2 nhát -->
             <path
                 android:name="bolt_2_glow"
                 android:strokeColor="#00A78BFA"
@@ -121,96 +121,92 @@
                 android:strokeLineJoin="round"
                 android:pathData="M246,39 L239,53 L249,55 L241,72 L248,74 L240,93 M244,54 L234,64" />
 
-            <!-- Vị trí 3 (X=268 - Giữa phải cụm mây đứng yên): Sét xanh ngọc - Đánh ĐƠN 1 nhát -->
+            <!-- Vị trí 3 (X=138 - Giữa dải mây trái): Sét xanh ngọc - Đánh ĐƠN 1 nhát -->
             <path
                 android:name="bolt_3_glow"
                 android:strokeColor="#000EA5E9"
                 android:strokeWidth="2.8"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M268,39 L275,52 L265,54 L273,71 L267,73 L274,90 M270,53 L261,63" />
+                android:pathData="M138,36 L145,49 L135,51 L143,68 L137,70 L144,87 M140,50 L131,60" />
             <path
                 android:name="bolt_3_core"
                 android:strokeColor="#00FFFFFF"
                 android:strokeWidth="1.15"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M268,39 L275,52 L265,54 L273,71 L267,73 L274,90" />
+                android:pathData="M138,36 L145,49 L135,51 L143,68 L137,70 L144,87" />
 
-            <!-- Vị trí 4 (X=286 - Rìa phải cụm mây đứng yên): Sét trắng tím lớn - Giật ngẫu nhiên 3 NHÁT -->
+            <!-- Vị trí 4 (X=284 - Rìa phải cụm mây chính): Sét trắng tím lớn - Giật 3 NHÁT liên thanh -->
             <path
                 android:name="bolt_4_glow"
                 android:strokeColor="#00818CF8"
                 android:strokeWidth="3.2"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M286,38 L279,52 L289,54 L281,72 L288,74 L279,95 M284,53 L294,64 L291,73 M285,73 L275,84 L272,91 M281,38 L270,44 L261,42 L251,48" />
+                android:pathData="M284,38 L277,52 L287,54 L279,72 L286,74 L277,95 M282,53 L292,64 L289,73 M283,73 L273,84 L270,91 M279,38 L268,44 L259,42 L249,48" />
             <path
                 android:name="bolt_4_core"
                 android:strokeColor="#00FFFFFF"
                 android:strokeWidth="1.25"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M286,38 L279,52 L289,54 L281,72 L288,74 L279,95 M284,53 L294,64 M281,38 L270,44 L261,42 L251,48" />
+                android:pathData="M284,38 L277,52 L287,54 L279,72 L286,74 L277,95 M282,53 L292,64 M279,38 L268,44 L259,42 L249,48" />
 
-            <!-- Vị trí 5 (X=235 - Góc trong cụm mây đứng yên): Sét vàng trắng - Đánh ĐƠN 1 nhát -->
+            <!-- Vị trí 5 (X=108 - Dải mây trái): Sét vàng trắng - Đánh ĐƠN 1 nhát -->
             <path
                 android:name="bolt_5_glow"
                 android:strokeColor="#00F59E0B"
                 android:strokeWidth="2.8"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M235,39 L241,52 L232,54 L239,70 L234,72 L240,87 M237,53 L229,63" />
+                android:pathData="M108,35 L114,48 L105,50 L112,66 L107,68 L113,83 M110,49 L102,59" />
             <path
                 android:name="bolt_5_core"
                 android:strokeColor="#00FFFFFF"
                 android:strokeWidth="1.15"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M235,39 L241,52 L232,54 L239,70 L234,72 L240,87" />
+                android:pathData="M108,35 L114,48 L105,50 L112,66 L107,68 L113,83" />
 
-            <!-- Vị trí 6 (X=258 - Trung tâm cụm mây đứng yên): Sét xanh điện - Đánh ĐÚP 2 nhát -->
+            <!-- Vị trí 6 (X=262 - Trung tâm cụm mây phải): Sét xanh điện - Đánh ĐÚP 2 nhát -->
             <path
                 android:name="bolt_6_glow"
                 android:strokeColor="#0038BDF8"
                 android:strokeWidth="3.0"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M258,40 L251,54 L261,56 L253,74 L260,76 L252,94 M256,55 L266,65 M257,75 L248,85" />
+                android:pathData="M262,40 L255,54 L265,56 L257,74 L264,76 L256,94 M260,55 L270,65 M261,75 L252,85" />
             <path
                 android:name="bolt_6_core"
                 android:strokeColor="#00FFFFFF"
                 android:strokeWidth="1.2"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:pathData="M258,40 L251,54 L261,56 L253,74 L260,76 L252,94 M256,55 L266,65" />
+                android:pathData="M262,40 L255,54 L265,56 L257,74 L264,76 L256,94 M260,55 L270,65" />
         </vector>
     </aapt:attr>
 
-    <!-- ==================== CHỚP TOÀN WIDGET (22000ms - Khớp tuyệt đối 6 đợt sét trong cụm mây phải) ==================== -->
+    <!-- ==================== CHỚP TOÀN WIDGET (22000ms - Khớp tuyệt đối 6 đợt sét trái & phải) ==================== -->
     <target android:name="widget_flash_overlay">
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillColor" android:duration="22000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType">
-                    <!-- Đợt 1 (1.3s - X=224): Chớp ĐƠN 1 nhát -->
                     <keyframe android:fraction="0.000" android:value="#00E0F2FE" />
                     <keyframe android:fraction="0.058" android:value="#00E0F2FE" />
                     <keyframe android:fraction="0.064" android:value="#667DD3FC" />
                     <keyframe android:fraction="0.074" android:value="#00E0F2FE" />
 
-                    <!-- Đợt 2 (4.6s - X=246): Chớp ĐÚP 2 nhát -->
                     <keyframe android:fraction="0.205" android:value="#00EDE9FE" />
                     <keyframe android:fraction="0.211" android:value="#59DDD6FE" />
                     <keyframe android:fraction="0.219" android:value="#12EDE9FE" />
                     <keyframe android:fraction="0.226" android:value="#80FFFFFF" />
                     <keyframe android:fraction="0.238" android:value="#00EDE9FE" />
 
-                    <!-- Đợt 3 (8.4s - X=268): Chớp ĐƠN 1 nhát -->
                     <keyframe android:fraction="0.380" android:value="#00E0F2FE" />
                     <keyframe android:fraction="0.386" android:value="#6638BDF8" />
                     <keyframe android:fraction="0.396" android:value="#00E0F2FE" />
 
-                    <!-- Đợt 4 (11.7s - X=286): Giật 3 NHÁT liên thanh -->
                     <keyframe android:fraction="0.530" android:value="#00EDE9FE" />
                     <keyframe android:fraction="0.535" android:value="#59C4B5FD" />
                     <keyframe android:fraction="0.542" android:value="#14EDE9FE" />
@@ -219,12 +215,10 @@
                     <keyframe android:fraction="0.563" android:value="#73DDD6FE" />
                     <keyframe android:fraction="0.578" android:value="#00EDE9FE" />
 
-                    <!-- Đợt 5 (15.8s - X=235): Chớp ĐƠN 1 nhát ấm -->
                     <keyframe android:fraction="0.718" android:value="#00FEF3C7" />
                     <keyframe android:fraction="0.724" android:value="#66FDE68A" />
                     <keyframe android:fraction="0.734" android:value="#00FEF3C7" />
 
-                    <!-- Đợt 6 (19.4s - X=258): Chớp ĐÚP 2 nhát xanh điện -->
                     <keyframe android:fraction="0.880" android:value="#00E0F2FE" />
                     <keyframe android:fraction="0.886" android:value="#5938BDF8" />
                     <keyframe android:fraction="0.894" android:value="#12E0F2FE" />
@@ -236,7 +230,7 @@
         </aapt:attr>
     </target>
 
-    <!-- ==================== LÕI SÁNG TRONG MÂY ĐỨNG YÊN TẠI 6 VỊ TRÍ ==================== -->
+    <!-- ==================== LÕI SÁNG TRONG MÂY TẠI 6 VỊ TRÍ ==================== -->
     <target android:name="glow_1">
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:duration="22000" android:repeatCount="infinite" android:repeatMode="restart">
