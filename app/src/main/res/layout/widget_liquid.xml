@@ -23,7 +23,7 @@
         android:backgroundTint="#00000000"
         android:clipToOutline="true">
 
-        <!-- Tầng 1 (Xa nhất): Các vì sao & Cụm Mặt Trời / Mặt Trăng / Mây xa đứng yên -->
+        <!-- Tầng 1 (Xa nhất): Các vì sao & Mây xa / Mặt Trời / Mặt Trăng đứng im -->
         <ProgressBar
             android:id="@+id/pb_weather_moon"
             style="?android:attr/progressBarStyleHorizontal"
@@ -39,7 +39,7 @@
             android:layout_height="match_parent"
             android:scaleType="fitCenter" />
 
-        <!-- Tầng 2 (Trung cảnh - Gần hơn mây xa): Mây di chuyển trôi ĐÈ LÊN TRÊN mây đứng im & Mặt Trời/Trăng -->
+        <!-- Tầng 2 (Tầng trên - Gần hơn): Mây di chuyển trôi ĐÈ LÊN TRÊN mây đứng im -->
         <ProgressBar
             android:id="@+id/pb_clouds_light_ltr"
             style="?android:attr/progressBarStyleHorizontal"
