@@ -9,61 +9,83 @@
             android:viewportHeight="168">
             <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- Cụm mây đen 1 (tầng cao, xám sẫm) -->
+            <!-- Cụm mây mưa/giông 3D 1 -->
             <group android:name="storm_cloud_1">
                 <path
                     android:fillType="nonZero"
-                    android:fillColor="#991E293B"
-                    android:pathData="M-86,40 C-98,40 -105,31 -100,22 C-95,12 -79,11 -70,17 C-61,4 -38,3 -29,16 C-18,12 -5,19 -7,30 C-3,38 -11,44 -21,44 L-83,44 C-86,44 -86,40 -86,40 Z" />
+                    android:pathData="M-83,74 C-94,74 -101,66 -97,57 C-93,48 -78,47 -69,52 C-60,40 -38,39 -29,51 C-19,47 -7,54 -9,64 C-6,70 -12,74 -20,74 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:startX="-52"
+                            android:startY="40"
+                            android:endX="-52"
+                            android:endY="74"
+                            android:type="linear">
+                            <item android:offset="0.0" android:color="#B394A3B8" />
+                            <item android:offset="0.55" android:color="#CC475569" />
+                            <item android:offset="1.0" android:color="#D91E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
             </group>
 
-            <!-- Cụm mây đen 2 (tầng trung, nhiều mây nối tiếp) -->
+            <!-- Cụm mây mưa/giông 3D 2 -->
             <group android:name="storm_cloud_2">
                 <path
                     android:fillType="nonZero"
-                    android:fillColor="#A6334155"
-                    android:pathData="M-96,56 C-110,56 -118,45 -112,34 C-106,23 -88,21 -78,28 C-68,13 -42,12 -32,27 C-19,23 -5,31 -7,43 C-2,52 -11,59 -23,59 L-93,59 C-96,59 -96,56 -96,56 Z" />
+                    android:pathData="M-93,85 C-105,85 -113,76 -108,66 C-103,56 -87,54 -77,60 C-67,46 -42,45 -32,59 C-20,54 -7,62 -9,73 C-5,80 -12,85 -22,85 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:startX="-58"
+                            android:startY="46"
+                            android:endX="-58"
+                            android:endY="85"
+                            android:type="linear">
+                            <item android:offset="0.0" android:color="#BF64748B" />
+                            <item android:offset="0.55" android:color="#D9334155" />
+                            <item android:offset="1.0" android:color="#E60F172A" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
             </group>
 
-            <!-- Cụm mây đen 3 (tầng thấp, tối màu) -->
+            <!-- Cụm mây mưa/giông 3D 3 -->
             <group android:name="storm_cloud_3">
                 <path
                     android:fillType="nonZero"
-                    android:fillColor="#8C0F172A"
-                    android:pathData="M-78,34 C-89,34 -95,26 -90,17 C-86,8 -71,7 -63,13 C-55,1 -34,0 -26,12 C-16,8 -4,15 -6,25 C-2,32 -10,37 -19,37 L-75,37 C-78,37 -78,34 -78,34 Z" />
-            </group>
-
-            <!-- Cụm mây đen 4 (gối đầu liên tục) -->
-            <group android:name="storm_cloud_4">
-                <path
-                    android:fillType="nonZero"
-                    android:fillColor="#99475569"
-                    android:pathData="M-88,48 C-100,48 -108,38 -102,28 C-97,18 -80,16 -71,23 C-62,9 -38,8 -29,22 C-17,18 -4,25 -6,36 C-2,44 -10,51 -21,51 L-85,51 C-88,51 -88,48 -88,48 Z" />
+                    android:pathData="M-75,68 C-85,68 -91,61 -87,53 C-83,45 -70,44 -62,49 C-54,38 -34,37 -26,48 C-17,44 -6,50 -8,59 C-5,64 -11,68 -18,68 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:startX="-46"
+                            android:startY="38"
+                            android:endX="-46"
+                            android:endY="68"
+                            android:type="linear">
+                            <item android:offset="0.0" android:color="#99CBD5E1" />
+                            <item android:offset="0.60" android:color="#BF475569" />
+                            <item android:offset="1.0" android:color="#CC1E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
             </group>
         </vector>
     </aapt:attr>
 
     <target android:name="storm_cloud_1">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:startOffset="0" android:duration="14000" android:valueFrom="0" android:valueTo="470" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+            <objectAnimator android:propertyName="translateX" android:startOffset="0" android:duration="15000" android:valueFrom="0" android:valueTo="470" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
         </aapt:attr>
     </target>
 
     <target android:name="storm_cloud_2">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:startOffset="3500" android:duration="16500" android:valueFrom="0" android:valueTo="485" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+            <objectAnimator android:propertyName="translateX" android:startOffset="5000" android:duration="17500" android:valueFrom="0" android:valueTo="485" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
         </aapt:attr>
     </target>
 
     <target android:name="storm_cloud_3">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:startOffset="7200" android:duration="13500" android:valueFrom="0" android:valueTo="460" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
-        </aapt:attr>
-    </target>
-
-    <target android:name="storm_cloud_4">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:startOffset="10800" android:duration="15500" android:valueFrom="0" android:valueTo="475" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+            <objectAnimator android:propertyName="translateX" android:startOffset="10200" android:duration="14000" android:valueFrom="0" android:valueTo="460" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
         </aapt:attr>
     </target>
 </animated-vector>
