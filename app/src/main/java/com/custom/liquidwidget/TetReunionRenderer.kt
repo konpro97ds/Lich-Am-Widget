@@ -8,7 +8,11 @@ import kotlin.math.sin
 
 object TetReunionRenderer {
 
-    fun render(context: Context, aspectRatio: Float = 2.15f): Bitmap {
+    /**
+     * LỚP NỀN PHÍA SAU (nằm dưới mây):
+     * Bầu trời xuân ấm áp, mái hiên gỗ cổ truyền, câu đối đỏ chúc Tết & cành mai/đào viền trên.
+     */
+    fun renderBackground(aspectRatio: Float = 2.15f): Bitmap {
         val h = 400
         val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
         val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
@@ -17,51 +21,101 @@ object TetReunionRenderer {
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
         val sc = (0.94f + tallFactor * 0.14f).coerceIn(0.94f, 1.08f)
 
-        // 1. Nền không khí Tết ấm cúng (không có pháo hoa lớn gây rối mắt)
-        val warmBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        // 1. Nền trời xuân hoàng hôn / đêm giao thừa ấm áp (không pháo hoa)
+        val skyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, 0f, 0f, h.toFloat(),
                 intArrayOf(
-                    Color.argb(55, 153, 27, 27),
-                    Color.argb(115, 127, 29, 29),
-                    Color.argb(145, 69, 26, 3)
+                    Color.argb(120, 127, 29, 29),
+                    Color.argb(155, 153, 27, 27),
+                    Color.argb(185, 69, 26, 3)
                 ),
-                floatArrayOf(0f, 0.55f, 1f),
+                floatArrayOf(0f, 0.50f, 1f),
                 Shader.TileMode.CLAMP
             )
         }
-        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), warmBg)
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), skyPaint)
 
-        // 2. Trang trí viền trên widget: Cành mai vàng góc phải, cành đào góc trái & lồng đèn đỏ treo cao
-        drawTopCornerDecor(canvas, w.toFloat(), h.toFloat(), sc)
+        // 2. Mái hiên nhà cổ & cột gỗ ấm cúng ở hậu cảnh
+        val cx = w * 0.51f
+        val groundY = h * 0.535f
+        val roofY = groundY - 128f * sc
+
+        // Xà ngang mái hiên gỗ nâu trầm
+        val beamPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, roofY - 12f * sc, 0f, roofY + 8f * sc,
+                intArrayOf(Color.argb(190, 69, 26, 3), Color.argb(210, 120, 53, 15)),
+                null, Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRect(cx - 185f * sc, roofY, cx + 185f * sc, roofY + 9f * sc, beamPaint)
+
+        // Ngói âm dương mờ phía trên xà ngang
+        val tilePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(135, 92, 35, 14)
+        }
+        canvas.drawRect(cx - 195f * sc, roofY - 14f * sc, cx + 195f * sc, roofY, tilePaint)
+
+        // 2 cột gỗ cổ 2 bên hiên nhà + cặp câu đối đỏ viền vàng
+        val pillarPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(165, 69, 26, 3)
+        }
+        val leftPillarX = cx - 168f * sc
+        val rightPillarX = cx + 168f * sc
+        canvas.drawRect(leftPillarX - 6f * sc, roofY + 9f * sc, leftPillarX + 6f * sc, groundY, pillarPaint)
+        canvas.drawRect(rightPillarX - 6f * sc, roofY + 9f * sc, rightPillarX + 6f * sc, groundY, pillarPaint)
+
+        drawCoupletScroll(canvas, leftPillarX, roofY + 18f * sc, 64f * sc, sc)
+        drawCoupletScroll(canvas, rightPillarX, roofY + 18f * sc, 64f * sc, sc)
+
+        // 3. Cành đào góc trái trên & cành mai vàng góc phải trên
+        drawTopCornerDecor(canvas, w.toFloat(), sc)
+
+        return out
+    }
+
+    /**
+     * LỚP TIỀN CẢNH (nằm TRÊN mây):
+     * Gia đình ông bà, ba mẹ & bé sum vầy bên nồi bánh chưng đỏ lửa,
+     * chậu hoa mai vàng 3D và bộ bàn ghế gỗ xưa.
+     */
+    fun renderForeground(aspectRatio: Float = 2.15f): Bitmap {
+        val h = 400
+        val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+
+        val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
+        val sc = (0.94f + tallFactor * 0.14f).coerceIn(0.94f, 1.08f)
 
         val cx = w * 0.51f
         val groundY = h * 0.535f
 
-        // 3. Hào quang ấm áp của bếp lửa hồng hắt sáng lên cả gia đình
+        // Hào quang ấm áp của bếp lửa hồng hắt sáng lên gia đình
         val fireGlow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
-                cx, groundY - 18f * sc, 155f * sc,
+                cx, groundY - 18f * sc, 150f * sc,
                 intArrayOf(
-                    Color.argb(155, 253, 186, 116),
-                    Color.argb(80, 234, 88, 12),
+                    Color.argb(145, 253, 186, 116),
+                    Color.argb(70, 234, 88, 12),
                     Color.TRANSPARENT
                 ),
                 floatArrayOf(0f, 0.55f, 1f),
                 Shader.TileMode.CLAMP
             )
         }
-        canvas.drawCircle(cx, groundY - 18f * sc, 155f * sc, fireGlow)
+        canvas.drawCircle(cx, groundY - 18f * sc, 150f * sc, fireGlow)
 
-        // Nền sân gạch cổ & bóng đổ tiếp xúc dưới chân các nhân vật
+        // Nền sân gạch cổ & bóng đổ tiếp xúc
         val floorPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 cx - 215f * sc, groundY - 4f * sc, cx + 215f * sc, groundY + 12f * sc,
                 intArrayOf(
                     Color.TRANSPARENT,
-                    Color.argb(170, 120, 53, 15),
-                    Color.argb(200, 146, 64, 14),
-                    Color.argb(170, 120, 53, 15),
+                    Color.argb(175, 120, 53, 15),
+                    Color.argb(205, 146, 64, 14),
+                    Color.argb(175, 120, 53, 15),
                     Color.TRANSPARENT
                 ),
                 null,
@@ -76,22 +130,35 @@ object TetReunionRenderer {
         }
         canvas.drawOval(RectF(cx - 150f * sc, groundY - 2f * sc, cx + 165f * sc, groundY + 5f * sc), contactShadow)
 
-        // 4. Chậu hoa mai vàng 3D bên trái cụm sum vầy
         drawApricotPot(canvas, cx - 128f * sc, groundY, sc)
-
-        // 5. Bộ bàn ghế gỗ xưa & ấm trà Tết 3D bên phải cụm sum vầy
         drawAntiqueTableSet(canvas, cx + 130f * sc, groundY, sc)
-
-        // 6. Ông bà (bên trái) và Ba mẹ + bé (bên phải)
         drawFamilyAroundPot(canvas, cx, groundY, sc)
-
-        // 7. Nồi bánh chưng đồng 3D đỏ lửa ở trung tâm
         drawBanhChungPot(canvas, cx, groundY, sc)
 
         return out
     }
 
-    private fun drawTopCornerDecor(canvas: Canvas, w: Float, h: Float, sc: Float) {
+    private fun drawCoupletScroll(canvas: Canvas, x: Float, topY: Float, len: Float, sc: Float) {
+        val scrollRed = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(215, 220, 38, 38)
+        }
+        val scrollGold = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(253, 224, 71)
+            style = Paint.Style.STROKE
+            strokeWidth = 1.2f * sc
+        }
+        val rect = RectF(x - 6.5f * sc, topY, x + 6.5f * sc, topY + len)
+        canvas.drawRoundRect(rect, 2f * sc, 2f * sc, scrollRed)
+        canvas.drawRoundRect(rect, 2f * sc, 2f * sc, scrollGold)
+
+        val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(254, 240, 138) }
+        for (i in 1..4) {
+            val cy = topY + (len * i / 5f)
+            canvas.drawCircle(x, cy, 1.6f * sc, dotPaint)
+        }
+    }
+
+    private fun drawTopCornerDecor(canvas: Canvas, w: Float, sc: Float) {
         val branchPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.rgb(92, 43, 18)
             style = Paint.Style.STROKE
@@ -120,8 +187,8 @@ object TetReunionRenderer {
         drawYellowBlossom(canvas, w - 98f * sc, 39f * sc, 6.0f * sc)
 
         // Lồng đèn đỏ treo 2 bên mép trên
-        drawHangingLantern(canvas, 118f * sc, 6f * sc, 13f * sc)
-        drawHangingLantern(canvas, w - 124f * sc, 6f * sc, 13f * sc)
+        drawHangingLantern(canvas, 118f * sc, 6f * sc, 12f * sc)
+        drawHangingLantern(canvas, w - 124f * sc, 6f * sc, 12f * sc)
     }
 
     private fun drawHangingLantern(canvas: Canvas, lx: Float, topY: Float, r: Float) {
