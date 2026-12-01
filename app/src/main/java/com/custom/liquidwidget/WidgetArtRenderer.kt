@@ -504,17 +504,23 @@ object WidgetArtRenderer {
             xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
         })
 
-        // Phần tối mờ của mặt trăng (Earthshine)
+        // Lớp nền khối cầu đặc (che kín 100% sao & sao băng đi phía sau cả nửa tối mặt trăng)
+        val solidCorePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(238, 12, 18, 32)
+        }
+        canvas.drawCircle(cx, cy, r - 0.5f, solidCorePaint)
+
+        // Phủ vân bề mặt mờ (Earthshine) lên khối cầu tối
         val darkSidePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            alpha = 72
-            colorFilter = PorterDuffColorFilter(Color.argb(175, 15, 23, 42), PorterDuff.Mode.SRC_ATOP)
+            alpha = 68
+            colorFilter = PorterDuffColorFilter(Color.argb(185, 30, 41, 59), PorterDuff.Mode.SRC_ATOP)
         }
         canvas.drawBitmap(fullMoonDisc, 0f, 0f, darkSidePaint)
 
         val rimStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 1.4f * scale
-            color = Color.argb(65, 226, 232, 240)
+            color = Color.argb(75, 226, 232, 240)
         }
         canvas.drawCircle(cx, cy, r - 0.5f, rimStroke)
 
