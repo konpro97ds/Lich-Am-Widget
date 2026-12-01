@@ -69,10 +69,9 @@
                     android:pathData="M164,81 Q164,88 171,88 Q164,88 164,95 Q164,88 157,88 Q164,88 164,81 Z" />
             </group>
 
-            <!-- ==================== 4. SAO BĂNG ĐƯỜNG THẲNG DUY NHẤT TỪ BÊN PHẢI (CHUẨN VIDEO 2) ==================== -->
-            <!-- Vectơ hướng thẳng tắp: từ đuôi (370, -2) lao thẳng tới đầu mũi (260, 62) [dx = -110, dy = +64] -->
+            <!-- ==================== 4. SAO BĂNG ĐƯỜNG THẲNG XUYÊN SUỐT TOÀN WIDGET & XUẤT HIỆN NGẪU NHIÊN 3 VỊ TRÍ ==================== -->
+            <!-- Vectơ chuẩn đường thẳng: đuôi (370, -2) -> đầu (260, 62) [tỷ lệ dx = -110, dy = +64] -->
             <group android:name="meteor_single">
-                <!-- Vệt đuôi thẳng thuôn nhọn dần từ mũi sáng rực về đuôi tan mờ -->
                 <path
                     android:name="meteor_tail_main"
                     android:pathData="M259.3,60.8 L370,-2 L260.7,63.2 Z">
@@ -91,7 +90,6 @@
                     </aapt:attr>
                 </path>
 
-                <!-- Vệt tia phụ mảnh song song phía sau tạo độ dày tự nhiên -->
                 <path
                     android:name="meteor_tail_sub"
                     android:strokeColor="#66FDE047"
@@ -99,19 +97,16 @@
                     android:strokeLineCap="round"
                     android:pathData="M276,49 L336,14 M284,52 L344,17" />
 
-                <!-- Các hạt lửa / bụi sao nhỏ thẳng hàng ngay sau đầu sao -->
                 <path
                     android:name="meteor_sparks"
                     android:fillColor="#E6FEF9C3"
                     android:pathData="M272,53 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0 M280,52 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M288,44 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M298,42 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0 M312,31 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0" />
 
-                <!-- Quầng sáng vàng cam quanh đầu sao băng -->
                 <path
                     android:name="meteor_head_glow"
                     android:fillColor="#99FBBF24"
                     android:pathData="M260,62 m-3.6,0 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0" />
 
-                <!-- Tâm lõi trắng rực khớp chính xác tại đỉnh mũi nhọn (260, 62) -->
                 <path
                     android:name="meteor_head_core"
                     android:fillColor="#FFFFFFFF"
@@ -225,25 +220,47 @@
         </aapt:attr>
     </target>
 
-    <!-- ==================== SAO BĂNG 1 ĐƯỜNG THẲNG DUY NHẤT TỪ BÊN PHẢI (Chu kỳ 12000ms) ==================== -->
-    <!-- Tỷ lệ vectơ di chuyển: translateX = -440, translateY = +256 (tỷ lệ -110 : +64 tuyệt đối thẳng hàng với đuôi) -->
+    <!-- ==================== SAO BĂNG XẸT CHÉO FULL WIDGET TẠI 3 VỊ TRÍ NGẪU NHIÊN (Chu kỳ 20000ms) ==================== -->
+    <!-- Mọi đoạn bay đều giữ nguyên tỷ lệ vectơ (-110 : +64) để đầu sao và đuôi luôn thẳng hàng 100% -->
     <target android:name="meteor_single">
         <aapt:attr name="android:animation">
             <set android:ordering="together">
-                <objectAnimator android:propertyName="translateX" android:duration="12000" android:repeatCount="infinite" android:repeatMode="restart">
+                <objectAnimator android:propertyName="translateX" android:duration="20000" android:repeatCount="infinite" android:repeatMode="restart">
                     <propertyValuesHolder android:propertyName="translateX">
+                        <!-- Đợt 1 (0.06 -> 0.31): Xẹt chéo full widget từ góc trên phải (dx=-440) -->
                         <keyframe android:fraction="0.00" android:value="110" />
-                        <keyframe android:fraction="0.12" android:value="110" />
-                        <keyframe android:fraction="0.42" android:value="-330" />
-                        <keyframe android:fraction="1.00" android:value="-330" />
+                        <keyframe android:fraction="0.06" android:value="110" />
+                        <keyframe android:fraction="0.31" android:value="-330" />
+
+                        <!-- Đợt 2 (0.42 -> 0.65): Dịch sang vị trí xuất phát 2 cao hơn về phía giữa phải (dx=-385) -->
+                        <keyframe android:fraction="0.32" android:value="22" />
+                        <keyframe android:fraction="0.42" android:value="22" />
+                        <keyframe android:fraction="0.65" android:value="-363" />
+
+                        <!-- Đợt 3 (0.75 -> 0.96): Dịch sang vị trí xuất phát 3 thấp hơn bên mép phải (dx=-363) -->
+                        <keyframe android:fraction="0.66" android:value="132" />
+                        <keyframe android:fraction="0.75" android:value="132" />
+                        <keyframe android:fraction="0.96" android:value="-231" />
+                        <keyframe android:fraction="1.00" android:value="-231" />
                     </propertyValuesHolder>
                 </objectAnimator>
-                <objectAnimator android:propertyName="translateY" android:duration="12000" android:repeatCount="infinite" android:repeatMode="restart">
+                <objectAnimator android:propertyName="translateY" android:duration="20000" android:repeatCount="infinite" android:repeatMode="restart">
                     <propertyValuesHolder android:propertyName="translateY">
+                        <!-- Đợt 1 (dy = +256) -->
                         <keyframe android:fraction="0.00" android:value="-64" />
-                        <keyframe android:fraction="0.12" android:value="-64" />
-                        <keyframe android:fraction="0.42" android:value="192" />
-                        <keyframe android:fraction="1.00" android:value="192" />
+                        <keyframe android:fraction="0.06" android:value="-64" />
+                        <keyframe android:fraction="0.31" android:value="192" />
+
+                        <!-- Đợt 2 (dy = +224) -->
+                        <keyframe android:fraction="0.32" android:value="-76" />
+                        <keyframe android:fraction="0.42" android:value="-76" />
+                        <keyframe android:fraction="0.65" android:value="148" />
+
+                        <!-- Đợt 3 (dy = +211) -->
+                        <keyframe android:fraction="0.66" android:value="-28" />
+                        <keyframe android:fraction="0.75" android:value="-28" />
+                        <keyframe android:fraction="0.96" android:value="183" />
+                        <keyframe android:fraction="1.00" android:value="183" />
                     </propertyValuesHolder>
                 </objectAnimator>
             </set>
@@ -252,13 +269,24 @@
 
     <target android:name="meteor_tail_main">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="12000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="fillAlpha" android:duration="20000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <!-- Đợt 1 -->
                     <keyframe android:fraction="0.00" android:value="0.0" />
-                    <keyframe android:fraction="0.12" android:value="0.0" />
-                    <keyframe android:fraction="0.15" android:value="1.0" />
-                    <keyframe android:fraction="0.38" android:value="0.90" />
+                    <keyframe android:fraction="0.06" android:value="0.0" />
+                    <keyframe android:fraction="0.08" android:value="1.0" />
+                    <keyframe android:fraction="0.29" android:value="0.95" />
+                    <keyframe android:fraction="0.31" android:value="0.0" />
+                    <!-- Đợt 2 -->
                     <keyframe android:fraction="0.42" android:value="0.0" />
+                    <keyframe android:fraction="0.44" android:value="1.0" />
+                    <keyframe android:fraction="0.63" android:value="0.95" />
+                    <keyframe android:fraction="0.65" android:value="0.0" />
+                    <!-- Đợt 3 -->
+                    <keyframe android:fraction="0.75" android:value="0.0" />
+                    <keyframe android:fraction="0.77" android:value="1.0" />
+                    <keyframe android:fraction="0.94" android:value="0.95" />
+                    <keyframe android:fraction="0.96" android:value="0.0" />
                     <keyframe android:fraction="1.00" android:value="0.0" />
                 </propertyValuesHolder>
             </objectAnimator>
@@ -267,13 +295,21 @@
 
     <target android:name="meteor_tail_sub">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeAlpha" android:duration="12000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="strokeAlpha" android:duration="20000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="strokeAlpha" android:valueType="floatType">
                     <keyframe android:fraction="0.00" android:value="0.0" />
-                    <keyframe android:fraction="0.12" android:value="0.0" />
-                    <keyframe android:fraction="0.15" android:value="0.85" />
-                    <keyframe android:fraction="0.38" android:value="0.75" />
+                    <keyframe android:fraction="0.06" android:value="0.0" />
+                    <keyframe android:fraction="0.08" android:value="0.85" />
+                    <keyframe android:fraction="0.29" android:value="0.80" />
+                    <keyframe android:fraction="0.31" android:value="0.0" />
                     <keyframe android:fraction="0.42" android:value="0.0" />
+                    <keyframe android:fraction="0.44" android:value="0.85" />
+                    <keyframe android:fraction="0.63" android:value="0.80" />
+                    <keyframe android:fraction="0.65" android:value="0.0" />
+                    <keyframe android:fraction="0.75" android:value="0.0" />
+                    <keyframe android:fraction="0.77" android:value="0.85" />
+                    <keyframe android:fraction="0.94" android:value="0.80" />
+                    <keyframe android:fraction="0.96" android:value="0.0" />
                     <keyframe android:fraction="1.00" android:value="0.0" />
                 </propertyValuesHolder>
             </objectAnimator>
@@ -282,13 +318,21 @@
 
     <target android:name="meteor_sparks">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="12000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="fillAlpha" android:duration="20000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
                     <keyframe android:fraction="0.00" android:value="0.0" />
-                    <keyframe android:fraction="0.12" android:value="0.0" />
-                    <keyframe android:fraction="0.16" android:value="0.95" />
-                    <keyframe android:fraction="0.37" android:value="0.80" />
+                    <keyframe android:fraction="0.06" android:value="0.0" />
+                    <keyframe android:fraction="0.08" android:value="0.95" />
+                    <keyframe android:fraction="0.29" android:value="0.90" />
+                    <keyframe android:fraction="0.31" android:value="0.0" />
                     <keyframe android:fraction="0.42" android:value="0.0" />
+                    <keyframe android:fraction="0.44" android:value="0.95" />
+                    <keyframe android:fraction="0.63" android:value="0.90" />
+                    <keyframe android:fraction="0.65" android:value="0.0" />
+                    <keyframe android:fraction="0.75" android:value="0.0" />
+                    <keyframe android:fraction="0.77" android:value="0.95" />
+                    <keyframe android:fraction="0.94" android:value="0.90" />
+                    <keyframe android:fraction="0.96" android:value="0.0" />
                     <keyframe android:fraction="1.00" android:value="0.0" />
                 </propertyValuesHolder>
             </objectAnimator>
@@ -297,13 +341,21 @@
 
     <target android:name="meteor_head_glow">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="12000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="fillAlpha" android:duration="20000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
                     <keyframe android:fraction="0.00" android:value="0.0" />
-                    <keyframe android:fraction="0.12" android:value="0.0" />
-                    <keyframe android:fraction="0.14" android:value="0.95" />
-                    <keyframe android:fraction="0.39" android:value="0.90" />
+                    <keyframe android:fraction="0.06" android:value="0.0" />
+                    <keyframe android:fraction="0.08" android:value="0.95" />
+                    <keyframe android:fraction="0.29" android:value="0.95" />
+                    <keyframe android:fraction="0.31" android:value="0.0" />
                     <keyframe android:fraction="0.42" android:value="0.0" />
+                    <keyframe android:fraction="0.44" android:value="0.95" />
+                    <keyframe android:fraction="0.63" android:value="0.95" />
+                    <keyframe android:fraction="0.65" android:value="0.0" />
+                    <keyframe android:fraction="0.75" android:value="0.0" />
+                    <keyframe android:fraction="0.77" android:value="0.95" />
+                    <keyframe android:fraction="0.94" android:value="0.95" />
+                    <keyframe android:fraction="0.96" android:value="0.0" />
                     <keyframe android:fraction="1.00" android:value="0.0" />
                 </propertyValuesHolder>
             </objectAnimator>
@@ -312,13 +364,21 @@
 
     <target android:name="meteor_head_core">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:duration="12000" android:repeatCount="infinite" android:repeatMode="restart">
+            <objectAnimator android:propertyName="fillAlpha" android:duration="20000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
                     <keyframe android:fraction="0.00" android:value="0.0" />
-                    <keyframe android:fraction="0.12" android:value="0.0" />
-                    <keyframe android:fraction="0.14" android:value="1.0" />
-                    <keyframe android:fraction="0.39" android:value="1.0" />
+                    <keyframe android:fraction="0.06" android:value="0.0" />
+                    <keyframe android:fraction="0.08" android:value="1.0" />
+                    <keyframe android:fraction="0.29" android:value="1.0" />
+                    <keyframe android:fraction="0.31" android:value="0.0" />
                     <keyframe android:fraction="0.42" android:value="0.0" />
+                    <keyframe android:fraction="0.44" android:value="1.0" />
+                    <keyframe android:fraction="0.63" android:value="1.0" />
+                    <keyframe android:fraction="0.65" android:value="0.0" />
+                    <keyframe android:fraction="0.75" android:value="0.0" />
+                    <keyframe android:fraction="0.77" android:value="1.0" />
+                    <keyframe android:fraction="0.94" android:value="1.0" />
+                    <keyframe android:fraction="0.96" android:value="0.0" />
                     <keyframe android:fraction="1.00" android:value="0.0" />
                 </propertyValuesHolder>
             </objectAnimator>
