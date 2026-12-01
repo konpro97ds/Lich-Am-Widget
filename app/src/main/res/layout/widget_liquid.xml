@@ -33,7 +33,7 @@
             android:indeterminateDrawable="@drawable/anim_weather_moon"
             android:visibility="gone" />
 
-        <!-- Tầng 1b: Mặt Trời / Mặt Trăng / Cụm mây đứng im (luôn che sao phía sau) -->
+        <!-- Tầng 1b: Mặt Trời / Mặt Trăng / Cụm mây đứng im / Nền Tết phía sau -->
         <ImageView
             android:id="@+id/iv_weather_art"
             android:layout_width="match_parent"
@@ -50,7 +50,7 @@
             android:indeterminateDrawable="@drawable/anim_weather_thunder"
             android:visibility="gone" />
 
-        <!-- Tầng 3 (Gần hơn): Mây di chuyển trôi ĐÈ LÊN TRƯỚC cả mây đứng im lẫn sấm sét -->
+        <!-- Tầng 3 (Gần hơn): Mây di chuyển trôi ĐÈ LÊN TRƯỚC nền hậu cảnh nhưng NẰM SAU tiền cảnh gia đình Tết -->
         <ProgressBar
             android:id="@+id/pb_clouds_light_ltr"
             style="?android:attr/progressBarStyleHorizontal"
@@ -88,6 +88,24 @@
             android:visibility="gone" />
 
         <ProgressBar
+            android:id="@+id/pb_clouds_tet_ltr"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_tet_ltr"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_tet_rtl"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_tet_rtl"
+            android:visibility="gone" />
+
+        <ProgressBar
             android:id="@+id/pb_weather_mid_autumn"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
@@ -114,7 +132,7 @@
             android:indeterminateDrawable="@drawable/anim_weather_xmas"
             android:visibility="gone" />
 
-        <!-- Tầng 4 (Tiền cảnh): Đồ trang trí treo gần -> LUÔN NỔI TRƯỚC đèn bay lên -->
+        <!-- Tầng 4 (Tiền cảnh): Cảnh gia đình Tết sum vầy / Đồ trang trí Trung thu -> LUÔN NỔI TRƯỚC mây -->
         <ImageView
             android:id="@+id/iv_weather_decor"
             android:layout_width="match_parent"
@@ -216,7 +234,6 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <!-- Ô che mưa & nước ướt đồng hồ -->
                     <ProgressBar
                         android:id="@+id/pb_clock_rain_umbrella"
                         style="?android:attr/progressBarStyleHorizontal"
@@ -226,7 +243,6 @@
                         android:indeterminateDrawable="@drawable/anim_clock_rain_umbrella"
                         android:visibility="gone" />
 
-                    <!-- Hiệu ứng ngủ zZz nhỏ góc trên đồng hồ -->
                     <ProgressBar
                         android:id="@+id/pb_clock_sleep_zzz"
                         style="?android:attr/progressBarStyleHorizontal"
