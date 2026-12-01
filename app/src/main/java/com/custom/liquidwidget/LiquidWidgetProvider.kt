@@ -1026,6 +1026,130 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                         val ang = PI / 2.0 + PI * i / steps
                         val px = cx + (r * cos(ang)).toFloat()
                         val py = cy + (r * sin(ang)).toFloat()
+        fun renderDynamicLunarMoonBitmap(
+            context: Context,
+            lunarDay: Int,
+            withClouds: Boolean,
+            aspectRatio: Float = 2.15f
+        ): Bitmap {
+            val h = 400
+            val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
+            val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(out)
+
+            val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
+            val scale = (0.88f + tallFactor * 0.22f).coerceIn(0.88f, 1.12f)
+
+            val cx = w * (0.73f - tallFactor * 0.15f)
+            val cy = h * (0.19f + tallFactor * 0.03f)
+            val r = (if (withClouds) 46f else 50f) * scale
+
+            val day = lunarDay.coerceIn(1, 30)
+            val isWaxing = (day <= 15)
+            val illumination = if (day <= 15) {
+                (day - 1) / 14.0
+            } else {
+                (30 - day) / 15.0
+            }.coerceIn(0.0, 1.0)
+
+            // 1. Vẽ khối cầu mặt trăng đầy đủ (để làm nền cho cả phần sáng lẫn phần tối mờ)
+            val fullMoonDisc = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val mdCanvas = Canvas(fullMoonDisc)
+
+            val basePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.rgb(244, 243, 238)
+            }
+            mdCanvas.drawCircle(cx, cy, r, basePaint)
+
+            val mariaPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                maskFilter = BlurMaskFilter(r * 0.22f, BlurMaskFilter.Blur.NORMAL)
+            }
+            val mariaBlobs = arrayOf(
+                floatArrayOf(-0.34f, -0.14f, 0.36f, 95f),
+                floatArrayOf(-0.12f, -0.32f, 0.28f, 105f),
+                floatArrayOf(0.16f, -0.22f, 0.24f, 95f),
+                floatArrayOf(0.28f, -0.04f, 0.25f, 100f),
+                floatArrayOf(0.24f, 0.20f, 0.22f, 80f),
+                floatArrayOf(-0.22f, 0.22f, 0.26f, 75f)
+            )
+            for (blob in mariaBlobs) {
+                mariaPaint.color = Color.argb(blob[3].toInt(), 148, 154, 165)
+                mdCanvas.drawCircle(cx + blob[0] * r, cy + blob[1] * r, blob[2] * r, mariaPaint)
+            }
+
+            val rng = Random(20261129L)
+            val grainPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                maskFilter = BlurMaskFilter(r * 0.08f, BlurMaskFilter.Blur.NORMAL)
+            }
+            for (i in 0 until 45) {
+                val ang = rng.nextDouble() * 2.0 * PI
+                val dist = rng.nextDouble() * 0.85 * r
+                val px = (cx + cos(ang) * dist).toFloat()
+                val py = (cy + sin(ang) * dist).toFloat()
+                val pr = ((0.05 + rng.nextDouble() * 0.11) * r).toFloat()
+                val shade = 155 + rng.nextInt(55)
+                grainPaint.color = Color.argb(55, shade, shade, shade + 4)
+                mdCanvas.drawCircle(px, py, pr, grainPaint)
+            }
+
+            // Cắt gọn vân bề mặt đúng trong hình tròn bán kính r
+            val circleClipMask = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            Canvas(circleClipMask).drawCircle(cx, cy, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
+            mdCanvas.drawBitmap(circleClipMask, 0f, 0f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+            })
+
+            // 2. Lớp phần tối mờ của mặt trăng (Earthshine - luôn hiện trọn hình tròn tối mờ phía sau)
+            val darkSidePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                alpha = 72 // Độ mờ phần trăng tối (~28%) để lộ vân tối tự nhiên trên nền kính
+                colorFilter = PorterDuffColorFilter(Color.argb(175, 15, 23, 42), PorterDuff.Mode.SRC_ATOP)
+            }
+            canvas.drawBitmap(fullMoonDisc, 0f, 0f, darkSidePaint)
+
+            // Viền mảnh mờ bao quanh toàn bộ đĩa tròn mặt trăng
+            val rimStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = 1.4f * scale
+                color = Color.argb(65, 226, 232, 240)
+            }
+            canvas.drawCircle(cx, cy, r - 0.5f, rimStroke)
+
+            // 3. Lớp phần được chiếu sáng theo đúng pha âm lịch (cắt mềm trên bản sao fullMoonDisc)
+            val litMoonDisc = fullMoonDisc.copy(Bitmap.Config.ARGB_8888, true)
+            val litCanvas = Canvas(litMoonDisc)
+            val litMask = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val maskCanvas = Canvas(litMask)
+            val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.WHITE
+                style = Paint.Style.FILL
+                maskFilter = BlurMaskFilter(2.4f * scale, BlurMaskFilter.Blur.NORMAL)
+            }
+
+            if (illumination >= 0.98) {
+                maskCanvas.drawCircle(cx, cy, r, maskPaint)
+            } else if (illumination > 0.02) {
+                val path = Path()
+                val steps = 84
+                val rx = ((2.0 * illumination - 1.0) * r).toFloat()
+
+                if (isWaxing) {
+                    for (i in 0..steps) {
+                        val ang = -PI / 2.0 + PI * i / steps
+                        val px = cx + (r * cos(ang)).toFloat()
+                        val py = cy + (r * sin(ang)).toFloat()
+                        if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
+                    }
+                    for (i in steps downTo 0) {
+                        val ang = -PI / 2.0 + PI * i / steps
+                        val px = cx - (rx * cos(ang)).toFloat()
+                        val py = cy + (r * sin(ang)).toFloat()
+                        path.lineTo(px, py)
+                    }
+                } else {
+                    for (i in 0..steps) {
+                        val ang = PI / 2.0 + PI * i / steps
+                        val px = cx + (r * cos(ang)).toFloat()
+                        val py = cy + (r * sin(ang)).toFloat()
                         if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
                     }
                     for (i in steps downTo 0) {
@@ -1039,11 +1163,10 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 maskCanvas.drawPath(path, maskPaint)
             }
 
-            val xfer = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            litCanvas.drawBitmap(litMask, 0f, 0f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
-            }
-            mdCanvas.drawBitmap(litMask, 0f, 0f, xfer)
-            canvas.drawBitmap(moonDisc, 0f, 0f, null)
+            })
+            canvas.drawBitmap(litMoonDisc, 0f, 0f, null)
 
             if (withClouds) {
                 val cloudsBmp = load3DArtBitmap(context, "art_night_clouds")
