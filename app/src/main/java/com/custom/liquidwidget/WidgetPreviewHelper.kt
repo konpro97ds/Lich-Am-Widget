@@ -76,7 +76,7 @@ object WidgetPreviewHelper {
             }
         }
 
-        val decorBmp = if (!cfg.enableEffects) null else LiquidWidgetProvider.resolveForegroundDecorBitmap(activeEffect, aspectRatio)
+        val decorBmp = if (!cfg.enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(context, activeEffect, aspectRatio)
         root.findViewById<ImageView>(R.id.iv_weather_decor)?.apply {
             if (decorBmp != null) {
                 setImageBitmap(decorBmp)
@@ -88,6 +88,7 @@ object WidgetPreviewHelper {
 
         val windDir = prefs.getFloat("last_wind_dir", 225f)
         val isWestWind = (windDir > 180f && windDir < 360f)
+        val isTetScene = (activeEffect == "TET")
 
         val isLightCloudy = cfg.enableEffects && (
             activeEffect == "SUN_CLOUD" ||
@@ -97,13 +98,18 @@ object WidgetPreviewHelper {
             activeEffect == "CLOUD" ||
             activeEffect == "RAIN" ||
             activeEffect == "THUNDER" ||
-            ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain)
+            ((activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain)
+        )
+        val isTetCloudy = cfg.enableEffects && isTetScene && (
+            weatherEff == "SUN_CLOUD" || weatherEff == "MOON_CLOUD" || weatherEff == "CLOUD" || isRealRain
         )
 
         root.findViewById<View>(R.id.pb_clouds_light_ltr)?.visibility = if (isLightCloudy && isWestWind) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_clouds_light_rtl)?.visibility = if (isLightCloudy && !isWestWind) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_clouds_storm_ltr)?.visibility = if (isStormCloudy && isWestWind) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_clouds_storm_rtl)?.visibility = if (isStormCloudy && !isWestWind) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.pb_clouds_tet_ltr)?.visibility = if (isTetCloudy && isWestWind) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.pb_clouds_tet_rtl)?.visibility = if (isTetCloudy && !isWestWind) View.VISIBLE else View.GONE
 
         val showRain = cfg.enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
         val showThunder = cfg.enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
