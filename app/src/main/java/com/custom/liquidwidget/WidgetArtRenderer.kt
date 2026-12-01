@@ -72,6 +72,9 @@ object WidgetArtRenderer {
         if (effectType == "MID_AUTUMN") {
             return renderMidAutumnMoonBitmap(aspectRatio = aspectRatio)
         }
+        if (effectType == "TET") {
+            return renderTetReunionBitmap(aspectRatio = aspectRatio)
+        }
         if (effectType == "RAIN" || effectType == "THUNDER") {
             return renderStormCloudBitmap(isThunder = (effectType == "THUNDER"), aspectRatio = aspectRatio)
         }
@@ -80,7 +83,6 @@ object WidgetArtRenderer {
             "SUN" -> "art_sun"
             "SUN_CLOUD" -> "art_sun_cloud"
             "CLOUD" -> "art_cloud"
-            "TET" -> "art_tet"
             "NATIONAL" -> "art_national"
             "XMAS" -> "art_xmas"
             else -> null
@@ -107,6 +109,385 @@ object WidgetArtRenderer {
         }
         canvas.drawBitmap(src, matrix, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
         return out
+    }
+
+    /**
+     * Khung cảnh Tết Sum Vầy: Ông bà, ba mẹ & bé quây quần bên nồi bánh chưng đỏ lửa,
+     * bộ bàn ghế gỗ xưa và chậu cây hoa mai vàng nở rộ.
+     */
+    fun renderTetReunionBitmap(aspectRatio: Float = 2.15f): Bitmap {
+        val h = 400
+        val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+
+        val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
+        val sc = (0.92f + tallFactor * 0.14f).coerceIn(0.92f, 1.08f)
+
+        // 1. Nền ánh ấm Tết sum vầy (đỏ thẫm & vàng cam ấm dịu, không làm chói chữ)
+        val warmBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, 0f, 0f, h.toFloat(),
+                intArrayOf(
+                    Color.argb(65, 127, 29, 29),
+                    Color.argb(115, 153, 27, 27),
+                    Color.argb(145, 69, 26, 3)
+                ),
+                floatArrayOf(0f, 0.55f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), warmBgPaint)
+
+        // Tâm khung cảnh nằm ở khoảng trống giữa widget, ngay trên dải lịch tuần (groundY = h * 0.53)
+        val cx = w * 0.50f
+        val groundY = h * 0.53f
+
+        // Hào quang lửa bếp hồng tỏa ấm lên cả gia đình
+        val fireGlowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(
+                cx, groundY - 12f * sc, 150f * sc,
+                intArrayOf(
+                    Color.argb(135, 251, 146, 60),
+                    Color.argb(65, 234, 88, 12),
+                    Color.TRANSPARENT
+                ),
+                floatArrayOf(0f, 0.55f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawCircle(cx, groundY - 12f * sc, 150f * sc, fireGlowPaint)
+
+        // Sân gạch ấm nhẹ dưới chân
+        val floorPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                cx - 210f * sc, groundY, cx + 210f * sc, groundY + 12f * sc,
+                intArrayOf(
+                    Color.TRANSPARENT,
+                    Color.argb(150, 120, 53, 15),
+                    Color.argb(175, 146, 64, 14),
+                    Color.argb(150, 120, 53, 15),
+                    Color.TRANSPARENT
+                ),
+                null,
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawOval(RectF(cx - 215f * sc, groundY - 4f * sc, cx + 215f * sc, groundY + 10f * sc), floorPaint)
+
+        // 2. Chậu cây hoa mai vàng bên trái cụm sum vầy (cx - 126)
+        drawTetApricotPot(canvas, cx - 126f * sc, groundY, sc)
+
+        // 3. Bộ bàn ghế gỗ xưa bên phải cụm sum vầy (cx + 128)
+        drawAntiqueWoodTableSet(canvas, cx + 128f * sc, groundY, sc)
+
+        // 4. Ông bà ngồi bên trái nồi bánh chưng (cx - 56) & Ba mẹ + bé bên phải (cx + 58)
+        drawFamilyMembersAroundPot(canvas, cx, groundY, sc)
+
+        // 5. Nồi bánh chưng đỏ lửa đặt tại trung tâm (cx, groundY)
+        drawBanhChungPotAndFire(canvas, cx, groundY, sc)
+
+        return out
+    }
+
+    private fun drawTetApricotPot(canvas: Canvas, x: Float, groundY: Float, sc: Float) {
+        // Chậu sứ đỏ viền vàng
+        val potPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                x - 18f * sc, groundY - 26f * sc, x + 18f * sc, groundY,
+                intArrayOf(Color.rgb(220, 38, 38), Color.rgb(153, 27, 27)),
+                null, Shader.TileMode.CLAMP
+            )
+        }
+        val potPath = Path().apply {
+            moveTo(x - 17f * sc, groundY - 24f * sc)
+            lineTo(x + 17f * sc, groundY - 24f * sc)
+            lineTo(x + 12f * sc, groundY)
+            lineTo(x - 12f * sc, groundY)
+            close()
+        }
+        canvas.drawPath(potPath, potPaint)
+
+        val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(250, 204, 21) }
+        canvas.drawRoundRect(RectF(x - 19f * sc, groundY - 27f * sc, x + 19f * sc, groundY - 23f * sc), 3f * sc, 3f * sc, rimPaint)
+
+        // Thân và cành mai uốn dáng
+        val barkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(92, 45, 22)
+            style = Paint.Style.STROKE
+            strokeCap = Paint.Cap.ROUND
+            strokeWidth = 4.2f * sc
+        }
+        val trunk = Path().apply {
+            moveTo(x, groundY - 24f * sc)
+            cubicTo(x - 8f * sc, groundY - 46f * sc, x + 10f * sc, groundY - 66f * sc, x - 2f * sc, groundY - 94f * sc)
+        }
+        canvas.drawPath(trunk, barkPaint)
+
+        barkPaint.strokeWidth = 2.6f * sc
+        val branch1 = Path().apply {
+            moveTo(x - 2f * sc, groundY - 52f * sc)
+            quadTo(x - 22f * sc, groundY - 62f * sc, x - 34f * sc, groundY - 76f * sc)
+        }
+        val branch2 = Path().apply {
+            moveTo(x + 2f * sc, groundY - 64f * sc)
+            quadTo(x + 24f * sc, groundY - 74f * sc, x + 36f * sc, groundY - 88f * sc)
+        }
+        val branch3 = Path().apply {
+            moveTo(x - 1f * sc, groundY - 78f * sc)
+            quadTo(x - 18f * sc, groundY - 92f * sc, x - 24f * sc, groundY - 104f * sc)
+        }
+        canvas.drawPath(branch1, barkPaint)
+        canvas.drawPath(branch2, barkPaint)
+        canvas.drawPath(branch3, barkPaint)
+
+        // Lộc non xanh & Hoa mai vàng 5 cánh nở rộ
+        val leafPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(74, 222, 128) }
+        val buds = arrayOf(
+            floatArrayOf(-30f, -72f), floatArrayOf(-16f, -86f), floatArrayOf(12f, -94f),
+            floatArrayOf(32f, -82f), floatArrayOf(22f, -66f), floatArrayOf(-12f, -60f)
+        )
+        for (b in buds) {
+            canvas.drawOval(
+                RectF(x + (b[0] - 3f) * sc, groundY + (b[1] - 1.8f) * sc, x + (b[0] + 3f) * sc, groundY + (b[1] + 1.8f) * sc),
+                leafPaint
+            )
+        }
+
+        val blossoms = arrayOf(
+            floatArrayOf(-34f, -78f, 6.2f), floatArrayOf(-22f, -66f, 5.6f), floatArrayOf(-24f, -104f, 6.0f),
+            floatArrayOf(-10f, -92f, 6.5f), floatArrayOf(0f, -108f, 5.8f), floatArrayOf(16f, -86f, 6.4f),
+            floatArrayOf(36f, -89f, 6.0f), floatArrayOf(28f, -74f, 5.5f), floatArrayOf(4f, -70f, 5.8f),
+            floatArrayOf(-14f, -76f, 5.2f), floatArrayOf(18f, -100f, 5.4f)
+        )
+        for (fl in blossoms) {
+            drawMiniYellowBlossom(canvas, x + fl[0] * sc, groundY + fl[1] * sc, fl[2] * sc)
+        }
+    }
+
+    private fun drawMiniYellowBlossom(canvas: Canvas, bx: Float, by: Float, r: Float) {
+        val petalPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(253, 224, 71) }
+        for (i in 0 until 5) {
+            val ang = (i * 72.0 - 90.0) * PI / 180.0
+            val px = bx + (cos(ang) * r * 0.56f).toFloat()
+            val py = by + (sin(ang) * r * 0.56f).toFloat()
+            canvas.drawCircle(px, py, r * 0.44f, petalPaint)
+        }
+        canvas.drawCircle(bx, by, r * 0.26f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(234, 88, 12) })
+    }
+
+    private fun drawAntiqueWoodTableSet(canvas: Canvas, x: Float, groundY: Float, sc: Float) {
+        val woodDark = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(92, 43, 18) }
+        val woodMain = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(124, 58, 24) }
+        val woodHighlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(180, 95, 42)
+            strokeWidth = 1.4f * sc
+            style = Paint.Style.STROKE
+        }
+
+        // Ghế đẩu gỗ xưa bên trái bàn
+        val stool1X = x - 34f * sc
+        canvas.drawRect(RectF(stool1X - 9f * sc, groundY - 22f * sc, stool1X - 6f * sc, groundY), woodDark)
+        canvas.drawRect(RectF(stool1X + 6f * sc, groundY - 22f * sc, stool1X + 9f * sc, groundY), woodDark)
+        canvas.drawRoundRect(RectF(stool1X - 12f * sc, groundY - 25f * sc, stool1X + 12f * sc, groundY - 21f * sc), 2f * sc, 2f * sc, woodMain)
+
+        // Ghế tựa gỗ xưa bên phải bàn
+        val chairX = x + 36f * sc
+        canvas.drawRect(RectF(chairX - 10f * sc, groundY - 23f * sc, chairX - 7f * sc, groundY), woodDark)
+        canvas.drawRect(RectF(chairX + 8f * sc, groundY - 48f * sc, chairX + 11f * sc, groundY), woodDark)
+        canvas.drawRect(RectF(chairX - 4f * sc, groundY - 44f * sc, chairX + 9f * sc, groundY - 40f * sc), woodMain)
+        canvas.drawRect(RectF(chairX - 4f * sc, groundY - 35f * sc, chairX + 9f * sc, groundY - 32f * sc), woodMain)
+        canvas.drawRoundRect(RectF(chairX - 13f * sc, groundY - 26f * sc, chairX + 12f * sc, groundY - 22f * sc), 2f * sc, 2f * sc, woodMain)
+
+        // Bàn trà gỗ xưa chạm khắc ở giữa
+        canvas.drawRect(RectF(x - 20f * sc, groundY - 34f * sc, x - 16f * sc, groundY), woodDark)
+        canvas.drawRect(RectF(x + 16f * sc, groundY - 34f * sc, x + 20f * sc, groundY), woodDark)
+        canvas.drawRect(RectF(x - 18f * sc, groundY - 29f * sc, x + 18f * sc, groundY - 25f * sc), woodDark)
+        canvas.drawRoundRect(RectF(x - 24f * sc, groundY - 38f * sc, x + 24f * sc, groundY - 33f * sc), 3f * sc, 3f * sc, woodMain)
+        canvas.drawRoundRect(RectF(x - 24f * sc, groundY - 38f * sc, x + 24f * sc, groundY - 33f * sc), 3f * sc, 3f * sc, woodHighlight)
+
+        // Bộ ấm trà sứ & đĩa bánh mứt Tết trên mặt bàn
+        val porcelainPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(254, 249, 195) }
+        val redTrayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(220, 38, 38) }
+        canvas.drawRoundRect(RectF(x - 16f * sc, groundY - 41f * sc, x - 2f * sc, groundY - 38f * sc), 2f * sc, 2f * sc, redTrayPaint)
+        canvas.drawCircle(x - 11f * sc, groundY - 43f * sc, 2.4f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(250, 204, 21) })
+        canvas.drawCircle(x - 6f * sc, groundY - 43f * sc, 2.4f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(74, 222, 128) })
+
+        // Ấm trà & 2 chén nhỏ
+        canvas.drawOval(RectF(x + 4f * sc, groundY - 46f * sc, x + 14f * sc, groundY - 38f * sc), porcelainPaint)
+        canvas.drawCircle(x + 9f * sc, groundY - 47f * sc, 2.0f * sc, redTrayPaint)
+        canvas.drawRect(RectF(x + 15f * sc, groundY - 41f * sc, x + 18f * sc, groundY - 38f * sc), porcelainPaint)
+        canvas.drawRect(RectF(x + 19f * sc, groundY - 41f * sc, x + 22f * sc, groundY - 38f * sc), porcelainPaint)
+    }
+
+    private fun drawFamilyMembersAroundPot(canvas: Canvas, cx: Float, groundY: Float, sc: Float) {
+        val skinPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(254, 215, 170) }
+        val whiteHairPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(241, 245, 249) }
+        val darkHairPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(30, 27, 24) }
+        val smilePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(154, 52, 18)
+            style = Paint.Style.STROKE
+            strokeWidth = 1.3f * sc
+            strokeCap = Paint.Cap.ROUND
+        }
+
+        // --- BÊN TRÁI NỒI BÁNH CHƯNG: ÔNG & BÀ ---
+        // 1. Ông (cx - 72) mặc áo dài gấm xanh cổ truyền
+        val ongX = cx - 72f * sc
+        val ongRobe = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(29, 78, 216) }
+        val ongBody = Path().apply {
+            moveTo(ongX - 13f * sc, groundY)
+            quadTo(ongX - 15f * sc, groundY - 28f * sc, ongX - 6f * sc, groundY - 36f * sc)
+            lineTo(ongX + 7f * sc, groundY - 36f * sc)
+            quadTo(ongX + 15f * sc, groundY - 24f * sc, ongX + 16f * sc, groundY)
+            close()
+        }
+        canvas.drawPath(ongBody, ongRobe)
+        // Tay ông đưa về phía bếp lửa sưởi ấm
+        canvas.drawRoundRect(RectF(ongX + 4f * sc, groundY - 25f * sc, ongX + 20f * sc, groundY - 19f * sc), 3f * sc, 3f * sc, ongRobe)
+        canvas.drawCircle(ongX + 21f * sc, groundY - 22f * sc, 2.8f * sc, skinPaint)
+        // Đầu & tóc bạc của ông
+        canvas.drawCircle(ongX, groundY - 45f * sc, 9.2f * sc, skinPaint)
+        canvas.drawArc(RectF(ongX - 9.5f * sc, groundY - 55f * sc, ongX + 9.5f * sc, groundY - 39f * sc), 175f, 195f, true, whiteHairPaint)
+        canvas.drawArc(RectF(ongX - 1f * sc, groundY - 45f * sc, ongX + 6f * sc, groundY - 40f * sc), 15f, 140f, false, smilePaint)
+
+        // 2. Bà (cx - 42) mặc áo dài/bà ba vàng ấm & khăn vấn
+        val baX = cx - 42f * sc
+        val baRobe = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(217, 119, 6) }
+        val baBody = Path().apply {
+            moveTo(baX - 11f * sc, groundY)
+            quadTo(baX - 12f * sc, groundY - 24f * sc, baX - 4f * sc, groundY - 32f * sc)
+            lineTo(baX + 6f * sc, groundY - 32f * sc)
+            quadTo(baX + 13f * sc, groundY - 22f * sc, baX + 13f * sc, groundY)
+            close()
+        }
+        canvas.drawPath(baBody, baRobe)
+        canvas.drawCircle(baX, groundY - 40f * sc, 8.2f * sc, skinPaint)
+        canvas.drawCircle(baX - 7f * sc, groundY - 42f * sc, 4.2f * sc, whiteHairPaint)
+        canvas.drawArc(RectF(baX - 8.5f * sc, groundY - 49f * sc, baX + 8.5f * sc, groundY - 35f * sc), 185f, 175f, true, whiteHairPaint)
+        canvas.drawArc(RectF(baX - 1f * sc, groundY - 40f * sc, baX + 5f * sc, groundY - 36f * sc), 15f, 140f, false, smilePaint)
+
+        // --- BÊN PHẢI NỒI BÁNH CHƯNG: BÉ NHỎ, MẸ & BA ---
+        // 3. Bé nhỏ (cx + 38) ngồi cạnh bếp lửa mặc áo đỏ Tết
+        val beX = cx + 38f * sc
+        val beShirt = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(239, 68, 68) }
+        canvas.drawRoundRect(RectF(beX - 8f * sc, groundY - 22f * sc, beX + 8f * sc, groundY), 5f * sc, 5f * sc, beShirt)
+        canvas.drawCircle(beX, groundY - 28f * sc, 6.8f * sc, skinPaint)
+        canvas.drawArc(RectF(beX - 7.2f * sc, groundY - 35.5f * sc, beX + 7.2f * sc, groundY - 23f * sc), 175f, 200f, true, darkHairPaint)
+        canvas.drawArc(RectF(beX - 4f * sc, groundY - 28f * sc, beX + 1f * sc, groundY - 24.5f * sc), 25f, 140f, false, smilePaint)
+
+        // 4. Mẹ (cx + 60) mặc áo dài đỏ thắm dịu dàng
+        val meX = cx + 60f * sc
+        val meRobe = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(220, 38, 38) }
+        val meBody = Path().apply {
+            moveTo(meX - 11f * sc, groundY)
+            quadTo(meX - 11f * sc, groundY - 26f * sc, meX - 4f * sc, groundY - 34f * sc)
+            lineTo(meX + 6f * sc, groundY - 34f * sc)
+            quadTo(meX + 12f * sc, groundY - 24f * sc, meX + 12f * sc, groundY)
+            close()
+        }
+        canvas.drawPath(meBody, meRobe)
+        canvas.drawCircle(meX, groundY - 42f * sc, 8.4f * sc, skinPaint)
+        canvas.drawArc(RectF(meX - 8.8f * sc, groundY - 51f * sc, meX + 9.2f * sc, groundY - 33f * sc), 185f, 210f, true, darkHairPaint)
+        canvas.drawArc(RectF(meX - 5f * sc, groundY - 42f * sc, meX + 1f * sc, groundY - 37.5f * sc), 25f, 140f, false, smilePaint)
+
+        // 5. Ba (cx + 85) mặc áo dài/sơ mi vàng đất ấm áp
+        val ba2X = cx + 85f * sc
+        val ba2Shirt = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(202, 138, 4) }
+        val ba2Body = Path().apply {
+            moveTo(ba2X - 13f * sc, groundY)
+            quadTo(ba2X - 13f * sc, groundY - 28f * sc, ba2X - 5f * sc, groundY - 37f * sc)
+            lineTo(ba2X + 7f * sc, groundY - 37f * sc)
+            quadTo(ba2X + 14f * sc, groundY - 26f * sc, ba2X + 14f * sc, groundY)
+            close()
+        }
+        canvas.drawPath(ba2Body, ba2Shirt)
+        canvas.drawCircle(ba2X, groundY - 46f * sc, 9.2f * sc, skinPaint)
+        canvas.drawArc(RectF(ba2X - 9.5f * sc, groundY - 56f * sc, ba2X + 9.5f * sc, groundY - 40f * sc), 180f, 195f, true, darkHairPaint)
+        canvas.drawArc(RectF(ba2X - 5.5f * sc, groundY - 46f * sc, ba2X + 1f * sc, groundY - 41f * sc), 25f, 140f, false, smilePaint)
+    }
+
+    private fun drawBanhChungPotAndFire(canvas: Canvas, cx: Float, groundY: Float, sc: Float) {
+        // Mâm bánh chưng xanh gói lá dong buộc lạt đặt cạnh bếp (cx - 24)
+        val leafGreen = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(22, 163, 74) }
+        val leafLight = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(74, 222, 128) }
+        val tiePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(254, 240, 138)
+            strokeWidth = 1.0f * sc
+        }
+        val bcX = cx - 23f * sc
+        canvas.drawRoundRect(RectF(bcX - 8f * sc, groundY - 6f * sc, bcX + 4f * sc, groundY), 1.5f * sc, 1.5f * sc, leafGreen)
+        canvas.drawRoundRect(RectF(bcX - 6f * sc, groundY - 12f * sc, bcX + 6f * sc, groundY - 6f * sc), 1.5f * sc, 1.5f * sc, leafLight)
+        canvas.drawLine(bcX - 2f * sc, groundY - 12f * sc, bcX - 2f * sc, groundY - 6f * sc, tiePaint)
+        canvas.drawLine(bcX + 2f * sc, groundY - 12f * sc, bcX + 2f * sc, groundY - 6f * sc, tiePaint)
+
+        // Thanh củi & bếp lửa hồng dưới nồi bánh chưng
+        val logPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(67, 20, 7)
+            strokeWidth = 3.5f * sc
+            strokeCap = Paint.Cap.ROUND
+        }
+        canvas.drawLine(cx - 17f * sc, groundY - 2f * sc, cx + 17f * sc, groundY - 6f * sc, logPaint)
+        canvas.drawLine(cx - 15f * sc, groundY - 6f * sc, cx + 16f * sc, groundY - 2f * sc, logPaint)
+
+        // Ngọn lửa đỏ cam + lõi vàng rực
+        val flameOuter = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(249, 115, 22) }
+        val flameInner = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(253, 224, 71) }
+        val firePath = Path().apply {
+            moveTo(cx - 13f * sc, groundY - 3f * sc)
+            quadTo(cx - 16f * sc, groundY - 13f * sc, cx - 7f * sc, groundY - 16f * sc)
+            quadTo(cx, groundY - 22f * sc, cx + 7f * sc, groundY - 16f * sc)
+            quadTo(cx + 16f * sc, groundY - 13f * sc, cx + 13f * sc, groundY - 3f * sc)
+            close()
+        }
+        canvas.drawPath(firePath, flameOuter)
+        canvas.drawOval(RectF(cx - 7f * sc, groundY - 13f * sc, cx + 7f * sc, groundY - 4f * sc), flameInner)
+
+        // Nồi luộc bánh chưng bằng đồng/nhôm lớn đặt trên bếp
+        val potBodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                cx - 16f * sc, groundY - 32f * sc, cx + 16f * sc, groundY - 12f * sc,
+                intArrayOf(
+                    Color.rgb(217, 119, 6),
+                    Color.rgb(251, 191, 36),
+                    Color.rgb(180, 83, 9)
+                ),
+                floatArrayOf(0f, 0.45f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRoundRect(RectF(cx - 16f * sc, groundY - 33f * sc, cx + 16f * sc, groundY - 12f * sc), 4f * sc, 4f * sc, potBodyPaint)
+
+        // Quai nồi 2 bên & nắp nồi
+        val handlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(146, 64, 14)
+            style = Paint.Style.STROKE
+            strokeWidth = 2.0f * sc
+        }
+        canvas.drawArc(RectF(cx - 20f * sc, groundY - 28f * sc, cx - 14f * sc, groundY - 21f * sc), 90f, 180f, false, handlePaint)
+        canvas.drawArc(RectF(cx + 14f * sc, groundY - 28f * sc, cx + 20f * sc, groundY - 21f * sc), -90f, 180f, false, handlePaint)
+
+        val lidPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(253, 230, 138) }
+        canvas.drawRoundRect(RectF(cx - 17.5f * sc, groundY - 35.5f * sc, cx + 17.5f * sc, groundY - 32f * sc), 2f * sc, 2f * sc, lidPaint)
+        canvas.drawCircle(cx, groundY - 37.5f * sc, 2.5f * sc, handlePaint)
+
+        // Làn hơi khói trắng ấm bay lên từ nồi bánh chưng
+        val steamPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(115, 255, 255, 255)
+            style = Paint.Style.STROKE
+            strokeWidth = 1.8f * sc
+            strokeCap = Paint.Cap.ROUND
+        }
+        val steam1 = Path().apply {
+            moveTo(cx - 6f * sc, groundY - 40f * sc)
+            quadTo(cx - 11f * sc, groundY - 50f * sc, cx - 5f * sc, groundY - 60f * sc)
+        }
+        val steam2 = Path().apply {
+            moveTo(cx + 5f * sc, groundY - 40f * sc)
+            quadTo(cx + 10f * sc, groundY - 52f * sc, cx + 4f * sc, groundY - 63f * sc)
+        }
+        canvas.drawPath(steam1, steamPaint)
+        canvas.drawPath(steam2, steamPaint)
     }
 
     fun renderStormCloudBitmap(isThunder: Boolean, aspectRatio: Float = 2.15f): Bitmap {
