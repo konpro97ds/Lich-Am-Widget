@@ -27,6 +27,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import java.io.File
 import java.util.Calendar
+import java.util.Locale
 import java.util.Random
 import java.util.concurrent.TimeUnit
 import kotlin.math.PI
@@ -154,6 +155,72 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             return PendingIntent.getActivity(context, 13, webIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         }
 
+        fun buildSmartGreeting(hour: Int, activeEffect: String, weatherEff: String, curTemp: Int, maxTemp: Int): String {
+            val isSleepTime = (hour >= 22 || hour < 5)
+            if (isSleepTime) {
+                return when {
+                    activeEffect == "THUNDER" || weatherEff == "THUNDER" ->
+                        "Chúc ngủ ngon 💤 · Mưa bão lớn, hạn chế ra ngoài ⚙"
+                    activeEffect == "RAIN" || weatherEff == "RAIN" ->
+                        "Chúc ngủ ngon 💤 · Ngoài trời đang mưa, nhớ đóng kín cửa ⚙"
+                    else ->
+                        "Chúc ngủ ngon 💤 · Nghỉ ngơi sớm nhé ⚙"
+                }
+            }
+
+            val baseGreeting = when (hour) {
+                in 5..10 -> "Chào buổi sáng"
+                in 11..13 -> "Chào buổi trưa"
+                in 14..17 -> "Chào buổi chiều"
+                else -> "Chào buổi tối"
+            }
+
+            val weatherAdvice = when {
+                activeEffect == "THUNDER" || weatherEff == "THUNDER" ->
+                    "Mưa bão lớn, hạn chế ra ngoài khi không cần thiết"
+                activeEffect == "RAIN" || weatherEff == "RAIN" ->
+                    "Trời đang mưa, nhớ mang theo ô khi ra ngoài nhé"
+                curTemp >= 34 || maxTemp >= 35 ->
+                    "Trời nắng gắt ${maxOf(curTemp, maxTemp)}°C, nhớ che chắn & uống đủ nước"
+                else -> ""
+            }
+
+            return if (weatherAdvice.isNotEmpty()) {
+                "$baseGreeting · $weatherAdvice ⚙"
+            } else {
+                "$baseGreeting ⚙"
+            }
+        }
+
+        fun resolveGoogleCalendarEvent(prefs: android.content.SharedPreferences, cal: Calendar): String {
+            val todayKey = String.format(
+                Locale.US,
+                "gcal_vn_%04d%02d%02d",
+                cal.get(Calendar.YEAR),
+                cal.get(Calendar.MONTH) + 1,
+                cal.get(Calendar.DAY_OF_MONTH)
+            )
+            val todayEvent = prefs.getString(todayKey, null)
+            if (!todayEvent.isNullOrBlank()) return todayEvent
+
+            val checkCal = cal.clone() as Calendar
+            for (offset in 1..14) {
+                checkCal.add(Calendar.DAY_OF_MONTH, 1)
+                val key = String.format(
+                    Locale.US,
+                    "gcal_vn_%04d%02d%02d",
+                    checkCal.get(Calendar.YEAR),
+                    checkCal.get(Calendar.MONTH) + 1,
+                    checkCal.get(Calendar.DAY_OF_MONTH)
+                )
+                val ev = prefs.getString(key, null)
+                if (!ev.isNullOrBlank()) {
+                    return "Còn $offset ngày: $ev"
+                }
+            }
+            return ""
+        }
+
         fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
             val views = RemoteViews(context.packageName, R.layout.widget_liquid)
             val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
@@ -163,7 +230,9 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val minH = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 150).coerceAtLeast(110)
             val aspectRatio = (minW.toFloat() / minH.toFloat()).coerceIn(1.05f, 3.0f)
 
-            val clockSize = prefs.getInt("clock_size", 36).toFloat()
+            // Cỡ đồng hồ mặc định 46sp (lớn như màn hình khóa)
+            val rawClockSize = prefs.getInt("clock_size", 46)
+            val clockSize = if (rawClockSize == 36) 46f else rawClockSize.toFloat()
             val textScale = prefs.getInt("text_scale", 95) / 100f
             val bgAlpha = prefs.getInt("bg_alpha", 48)
             val bgColorHex = prefs.getString("bg_color", "#0F172A") ?: "#0F172A"
@@ -184,6 +253,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val yy = cal.get(Calendar.YEAR)
             val hour = cal.get(Calendar.HOUR_OF_DAY)
             val isNight = (hour >= 18 || hour < 6)
+            val isSleepTime = (hour >= 22 || hour < 5)
 
             val lunarToday = LunarCalendar.getLunarInfo(dd, mm, yy)
             val lunarDay = lunarToday.first
@@ -220,8 +290,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.iv_weather_decor, View.GONE)
             }
 
-            // Phân tách mây trắng nhẹ vs mây đen dày đặc + hướng gió từ dữ liệu dự báo thời tiết
-            val windDir = prefs.getFloat("last_wind_dir", 225f) // 180..360 = gió Tây -> Đông (LTR)
+            val windDir = prefs.getFloat("last_wind_dir", 225f)
             val isWestWind = (windDir > 180f && windDir < 360f)
 
             val isLightCloudy = enableEffects && (
@@ -255,6 +324,12 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.pb_weather_xmas, if (showXmas) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_moon, if (showMoonStars) View.VISIBLE else View.GONE)
 
+            // Hiệu ứng ô che mưa & ướt đồng hồ + hiệu ứng đi ngủ zZz trên đồng hồ
+            val umbrellaIds = intArrayOf(R.id.pb_clock_rain_umbrella, R.id.pb_clock_rain_umbrella_c, R.id.pb_clock_rain_umbrella_r)
+            val zzzIds = intArrayOf(R.id.pb_clock_sleep_zzz, R.id.pb_clock_sleep_zzz_c, R.id.pb_clock_sleep_zzz_r)
+            for (uId in umbrellaIds) views.setViewVisibility(uId, if (showRain) View.VISIBLE else View.GONE)
+            for (zId in zzzIds) views.setViewVisibility(zId, if (enableEffects && isSleepTime) View.VISIBLE else View.GONE)
+
             val hourIds = intArrayOf(R.id.tc_hour, R.id.tc_hour_c, R.id.tc_hour_r)
             val minIds = intArrayOf(R.id.tc_minute, R.id.tc_minute_c, R.id.tc_minute_r)
 
@@ -279,18 +354,21 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.layout_header_center, if (layoutMode == 1) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.layout_header_right, if (layoutMode == 2) View.VISIBLE else View.GONE)
 
-            val greeting = when (hour) {
-                in 5..10 -> "Chào buổi sáng ⚙"
-                in 11..13 -> "Chào buổi trưa ⚙"
-                in 14..17 -> "Chào buổi chiều ⚙"
-                else -> "Chào buổi tối ⚙"
-            }
+            val curTempVal = prefs.getInt("last_temp_val", 28)
+            val maxTempVal = prefs.getInt("last_max_val", 32)
+            val greeting = buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal)
+
             val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
-            val solarStr = "$dayOfWeek, $dd Thg $mm, $yy"
+            // Ghi đầy đủ chữ "tháng" thay vì "Thg"
+            val solarStr = "$dayOfWeek, $dd tháng $mm, $yy"
             val baseLunarStr = lunarToday.third
+
+            // Kết hợp sự kiện Việt Nam lấy từ Google Calendar + ngày lễ âm dương lịch
+            val gcalEvent = resolveGoogleCalendarEvent(prefs, cal)
             val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
             val displayLunarOrHoliday = when {
                 holiday.name.isNotEmpty() -> "${holiday.name} · $baseLunarStr"
+                gcalEvent.isNotEmpty() -> "$baseLunarStr · $gcalEvent"
                 upcomingStr.isNotEmpty() -> "$baseLunarStr · $upcomingStr"
                 else -> baseLunarStr
             }
@@ -299,7 +377,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val rangeStr = prefs.getString("last_range", "↑--° ↓--°") ?: "↑--° ↓--°"
 
             views.setTextViewText(R.id.tv_greeting, greeting)
-            views.setTextViewTextSize(R.id.tv_greeting, TypedValue.COMPLEX_UNIT_SP, 10.5f * textScale)
+            views.setTextViewTextSize(R.id.tv_greeting, TypedValue.COMPLEX_UNIT_SP, 12.5f * textScale)
             views.setTextColor(R.id.tv_greeting, mainColor)
 
             views.setImageViewBitmap(R.id.iv_solar_custom, drawTextBitmap(context, solarStr, 12.5f * textScale, mainColor, typeface))
@@ -352,7 +430,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 val isGoldDotDay = (lunar.first == 14 || lunar.first == 15 || lunar.first == 1 || nextLunar.first == 1)
 
                 val dayHoliday = LunarCalendar.getVietnameseHoliday(d, m, y)
-                val isMajorHoliday = dayHoliday.themeType == "TET" || dayHoliday.themeType == "NATIONAL"
+                val gcalDayKey = String.format(Locale.US, "gcal_vn_%04d%02d%02d", y, m, d)
+                val isMajorHoliday = dayHoliday.themeType == "TET" || dayHoliday.themeType == "NATIONAL" || !prefs.getString(gcalDayKey, null).isNullOrBlank()
 
                 val baseText = "${labels[i]}\n$d\n${lunar.first}/${lunar.second}"
                 if (isGoldDotDay) {
@@ -547,7 +626,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 maskFilter = BlurMaskFilter(8f * scale, BlurMaskFilter.Blur.NORMAL)
             }
 
-            // 1. Dải mây giông mở rộng bên trái & trung tâm (lấp khoảng trống phía trên đồng hồ)
             if (isThunder) {
                 val leftCx = w * 0.28f
                 val leftCy = h * 0.15f
@@ -565,7 +643,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 canvas.drawOval(RectF(leftCx - 95f * scale, leftCy - 2f * scale, leftCx + 155f * scale, leftCy + 38f * scale), deepPaint)
             }
 
-            // 2. Cụm mây giông chính bên phải
             val cx = w * (0.73f - tallFactor * 0.14f)
             val cy = h * (0.16f + tallFactor * 0.03f)
 
