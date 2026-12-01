@@ -23,7 +23,7 @@
         android:backgroundTint="#00000000"
         android:clipToOutline="true">
 
-        <!-- Tầng 1 (Xa nhất): Các vì sao & Cụm mây đứng im / Mặt Trời / Mặt Trăng -->
+        <!-- Tầng 1a (Xa nhất): Bầu trời sao & sao băng (luôn nằm SAU mặt trăng) -->
         <ProgressBar
             android:id="@+id/pb_weather_moon"
             style="?android:attr/progressBarStyleHorizontal"
@@ -33,6 +33,7 @@
             android:indeterminateDrawable="@drawable/anim_weather_moon"
             android:visibility="gone" />
 
+        <!-- Tầng 1b: Mặt Trời / Mặt Trăng / Cụm mây đứng im (luôn che sao phía sau) -->
         <ImageView
             android:id="@+id/iv_weather_art"
             android:layout_width="match_parent"
