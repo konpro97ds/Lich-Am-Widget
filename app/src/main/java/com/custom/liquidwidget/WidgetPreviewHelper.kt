@@ -13,9 +13,10 @@ import android.widget.ProgressBar
 import android.widget.TextClock
 import android.widget.TextView
 import java.util.Calendar
+import java.util.Locale
 
 data class WidgetPreviewConfig(
-    val clockSize: Float = 36f,
+    val clockSize: Float = 46f,
     val textScale: Float = 0.95f,
     val bgAlpha: Int = 48,
     val bgColorHex: String = "#0F172A",
@@ -42,6 +43,7 @@ object WidgetPreviewHelper {
         val yy = cal.get(Calendar.YEAR)
         val hour = cal.get(Calendar.HOUR_OF_DAY)
         val isNight = (hour >= 18 || hour < 6)
+        val isSleepTime = (hour >= 22 || hour < 5)
 
         val lunarToday = LunarCalendar.getLunarInfo(dd, mm, yy)
         val holiday = LunarCalendar.getVietnameseHoliday(dd, mm, yy)
@@ -118,10 +120,18 @@ object WidgetPreviewHelper {
         root.findViewById<View>(R.id.pb_weather_xmas)?.visibility = if (showXmas) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_moon)?.visibility = if (showMoonStars) View.VISIBLE else View.GONE
 
+        intArrayOf(R.id.pb_clock_rain_umbrella, R.id.pb_clock_rain_umbrella_c, R.id.pb_clock_rain_umbrella_r).forEach { id ->
+            root.findViewById<View>(id)?.visibility = if (showRain) View.VISIBLE else View.GONE
+        }
+        intArrayOf(R.id.pb_clock_sleep_zzz, R.id.pb_clock_sleep_zzz_c, R.id.pb_clock_sleep_zzz_r).forEach { id ->
+            root.findViewById<View>(id)?.visibility = if (cfg.enableEffects && isSleepTime) View.VISIBLE else View.GONE
+        }
+
+        val effectiveClockSize = if (cfg.clockSize == 36f) 46f else cfg.clockSize
         intArrayOf(R.id.tc_hour, R.id.tc_hour_c, R.id.tc_hour_r, R.id.tc_minute, R.id.tc_minute_c, R.id.tc_minute_r).forEach { id ->
             root.findViewById<TextClock>(id)?.apply {
                 setTextColor(mainColor)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, cfg.clockSize)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, effectiveClockSize)
                 this.typeface = typeface
             }
         }
@@ -134,18 +144,19 @@ object WidgetPreviewHelper {
         root.findViewById<View>(R.id.layout_header_center)?.visibility = if (cfg.layoutMode == 1) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.layout_header_right)?.visibility = if (cfg.layoutMode == 2) View.VISIBLE else View.GONE
 
-        val greeting = when (hour) {
-            in 5..10 -> "Chào buổi sáng ⚙"
-            in 11..13 -> "Chào buổi trưa ⚙"
-            in 14..17 -> "Chào buổi chiều ⚙"
-            else -> "Chào buổi tối ⚙"
-        }
+        val curTempVal = prefs.getInt("last_temp_val", 28)
+        val maxTempVal = prefs.getInt("last_max_val", 32)
+        val greeting = LiquidWidgetProvider.buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal)
+
         val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
-        val solarStr = "$dayOfWeek, $dd Thg $mm, $yy"
+        val solarStr = "$dayOfWeek, $dd tháng $mm, $yy"
         val baseLunarStr = lunarToday.third
+
+        val gcalEvent = LiquidWidgetProvider.resolveGoogleCalendarEvent(prefs, cal)
         val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
         val displayLunarOrHoliday = when {
             holiday.name.isNotEmpty() -> "${holiday.name} · $baseLunarStr"
+            gcalEvent.isNotEmpty() -> "$baseLunarStr · $gcalEvent"
             upcomingStr.isNotEmpty() -> "$baseLunarStr · $upcomingStr"
             else -> baseLunarStr
         }
@@ -155,7 +166,7 @@ object WidgetPreviewHelper {
 
         root.findViewById<TextView>(R.id.tv_greeting)?.apply {
             text = greeting
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f * cfg.textScale)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f * cfg.textScale)
             setTextColor(mainColor)
             this.typeface = typeface
         }
@@ -201,7 +212,8 @@ object WidgetPreviewHelper {
             val nextLunar = LunarCalendar.getLunarInfo(nextCal.get(Calendar.DAY_OF_MONTH), nextCal.get(Calendar.MONTH) + 1, nextCal.get(Calendar.YEAR))
             val isGoldDotDay = (lunar.first == 14 || lunar.first == 15 || lunar.first == 1 || nextLunar.first == 1)
             val dayHoliday = LunarCalendar.getVietnameseHoliday(d, m, y)
-            val isMajorHoliday = dayHoliday.themeType == "TET" || dayHoliday.themeType == "NATIONAL"
+            val gcalDayKey = String.format(Locale.US, "gcal_vn_%04d%02d%02d", y, m, d)
+            val isMajorHoliday = dayHoliday.themeType == "TET" || dayHoliday.themeType == "NATIONAL" || !prefs.getString(gcalDayKey, null).isNullOrBlank()
 
             val baseText = "${labels[i]}\n$d\n${lunar.first}/${lunar.second}"
             root.findViewById<TextView>(dayIds[i])?.apply {
