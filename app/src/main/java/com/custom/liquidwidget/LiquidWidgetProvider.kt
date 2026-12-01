@@ -252,6 +252,22 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.pb_clouds_storm_ltr, if (isStormCloudy && isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_storm_rtl, if (isStormCloudy && !isWestWind) View.VISIBLE else View.GONE)
 
+            // Riêng dịp Tết: thu nhỏ đám mây và đẩy bay sát mép trên đầu widget để không che gia đình sum vầy
+            val isTetScene = (activeEffect == "TET")
+            val cloudScale = if (isTetScene) 0.52f else 1.0f
+            val cloudOffsetY = if (isTetScene) -42f else 0f
+            val cloudViewIds = intArrayOf(
+                R.id.pb_clouds_light_ltr,
+                R.id.pb_clouds_light_rtl,
+                R.id.pb_clouds_storm_ltr,
+                R.id.pb_clouds_storm_rtl
+            )
+            for (cId in cloudViewIds) {
+                views.setFloat(cId, "setScaleX", cloudScale)
+                views.setFloat(cId, "setScaleY", cloudScale)
+                views.setFloat(cId, "setTranslationY", cloudOffsetY)
+            }
+
             val showRain = enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
             val showThunder = enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
             val showTet = enableEffects && (activeEffect == "TET" || activeEffect == "NATIONAL")
