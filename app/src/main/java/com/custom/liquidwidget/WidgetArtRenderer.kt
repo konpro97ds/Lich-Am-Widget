@@ -73,7 +73,7 @@ object WidgetArtRenderer {
             return renderMidAutumnMoonBitmap(aspectRatio = aspectRatio)
         }
         if (effectType == "TET") {
-            return TetReunionRenderer.render(context, aspectRatio = aspectRatio)
+            return TetReunionRenderer.renderBackground(aspectRatio = aspectRatio)
         }
         if (effectType == "RAIN" || effectType == "THUNDER") {
             return renderStormCloudBitmap(isThunder = (effectType == "THUNDER"), aspectRatio = aspectRatio)
@@ -341,6 +341,9 @@ object WidgetArtRenderer {
     }
 
     fun resolveForegroundDecorBitmap(effectType: String, aspectRatio: Float = 2.15f): Bitmap? {
+        if (effectType == "TET") {
+            return TetReunionRenderer.renderForeground(aspectRatio = aspectRatio)
+        }
         if (effectType != "MID_AUTUMN") return null
 
         val h = 400
@@ -506,13 +509,11 @@ object WidgetArtRenderer {
             xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
         })
 
-        // Lớp nền khối cầu đặc (che kín 100% sao & sao băng đi phía sau cả nửa tối mặt trăng)
         val solidCorePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.argb(238, 12, 18, 32)
         }
         canvas.drawCircle(cx, cy, r - 0.5f, solidCorePaint)
 
-        // Phủ vân bề mặt mờ (Earthshine) lên khối cầu tối
         val darkSidePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             alpha = 68
             colorFilter = PorterDuffColorFilter(Color.argb(185, 30, 41, 59), PorterDuff.Mode.SRC_ATOP)
@@ -526,7 +527,6 @@ object WidgetArtRenderer {
         }
         canvas.drawCircle(cx, cy, r - 0.5f, rimStroke)
 
-        // Phần được chiếu sáng theo pha âm lịch
         val litMoonDisc = fullMoonDisc.copy(Bitmap.Config.ARGB_8888, true)
         val litCanvas = Canvas(litMoonDisc)
         val litMask = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
