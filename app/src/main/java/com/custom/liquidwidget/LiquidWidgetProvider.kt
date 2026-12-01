@@ -533,21 +533,41 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
             val scale = (0.90f + tallFactor * 0.18f).coerceIn(0.90f, 1.10f)
-            val cx = w * (0.73f - tallFactor * 0.14f)
-            val cy = h * (0.16f + tallFactor * 0.03f)
 
             val deepPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = if (isThunder) Color.argb(225, 15, 23, 42) else Color.argb(205, 30, 41, 59)
-                maskFilter = BlurMaskFilter(12f * scale, BlurMaskFilter.Blur.NORMAL)
+                maskFilter = BlurMaskFilter(13f * scale, BlurMaskFilter.Blur.NORMAL)
             }
             val midPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = if (isThunder) Color.argb(210, 51, 65, 85) else Color.argb(190, 71, 85, 105)
-                maskFilter = BlurMaskFilter(9f * scale, BlurMaskFilter.Blur.NORMAL)
+                color = if (isThunder) Color.argb(205, 51, 65, 85) else Color.argb(185, 71, 85, 105)
+                maskFilter = BlurMaskFilter(10f * scale, BlurMaskFilter.Blur.NORMAL)
             }
             val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = if (isThunder) Color.argb(155, 148, 163, 184) else Color.argb(170, 203, 213, 225)
-                maskFilter = BlurMaskFilter(7f * scale, BlurMaskFilter.Blur.NORMAL)
+                color = if (isThunder) Color.argb(145, 148, 163, 184) else Color.argb(165, 203, 213, 225)
+                maskFilter = BlurMaskFilter(8f * scale, BlurMaskFilter.Blur.NORMAL)
             }
+
+            // 1. Dải mây giông mở rộng bên trái & trung tâm (lấp khoảng trống phía trên đồng hồ)
+            if (isThunder) {
+                val leftCx = w * 0.28f
+                val leftCy = h * 0.15f
+
+                canvas.drawCircle(leftCx - 45f * scale, leftCy - 8f * scale, 30f * scale, rimPaint)
+                canvas.drawCircle(leftCx + 5f * scale, leftCy - 14f * scale, 36f * scale, rimPaint)
+                canvas.drawCircle(leftCx + 55f * scale, leftCy - 9f * scale, 32f * scale, rimPaint)
+
+                canvas.drawCircle(leftCx - 72f * scale, leftCy + 6f * scale, 28f * scale, midPaint)
+                canvas.drawCircle(leftCx - 25f * scale, leftCy - 2f * scale, 38f * scale, midPaint)
+                canvas.drawCircle(leftCx + 24f * scale, leftCy - 5f * scale, 40f * scale, midPaint)
+                canvas.drawCircle(leftCx + 74f * scale, leftCy + 4f * scale, 34f * scale, midPaint)
+                canvas.drawCircle(leftCx + 125f * scale, leftCy + 2f * scale, 36f * scale, midPaint)
+
+                canvas.drawOval(RectF(leftCx - 95f * scale, leftCy - 2f * scale, leftCx + 155f * scale, leftCy + 38f * scale), deepPaint)
+            }
+
+            // 2. Cụm mây giông chính bên phải
+            val cx = w * (0.73f - tallFactor * 0.14f)
+            val cy = h * (0.16f + tallFactor * 0.03f)
 
             canvas.drawCircle(cx - 28f * scale, cy - 16f * scale, 34f * scale, rimPaint)
             canvas.drawCircle(cx + 16f * scale, cy - 22f * scale, 40f * scale, rimPaint)
