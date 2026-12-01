@@ -8,15 +8,15 @@
             android:viewportWidth="11"
             android:viewportHeight="36">
 
-            <!-- Chấm trên & chấm dưới cân đối chính giữa trục dọc (tâm Y = 19.5) -->
+            <!-- Hai chấm đối xứng tuyệt đối qua tâm dọc Y = 18.0 (Y=12.5 và Y=23.5) -->
             <path
                 android:name="colon_dots"
                 android:fillColor="#FFFFFFFF"
-                android:pathData="M5.5,14.5 m-2.1,0 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 M5.5,24.5 m-2.1,0 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0" />
+                android:pathData="M5.5,12.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M5.5,23.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
         </vector>
     </aapt:attr>
 
-    <!-- Chu kỳ 2000ms: Hiện sáng rõ 1 giây (0.00 -> 0.48), tắt 1 giây (0.52 -> 0.98) -->
+    <!-- Chu kỳ 2000ms: Hiện sáng rõ 1 giây, tắt 1 giây -->
     <target android:name="colon_dots">
         <aapt:attr name="android:animation">
             <objectAnimator
