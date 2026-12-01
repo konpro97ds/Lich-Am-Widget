@@ -231,7 +231,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.iv_weather_art, View.GONE)
             }
 
-            val decorBmp = if (!enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(activeEffect, aspectRatio)
+            val decorBmp = if (!enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(context, activeEffect, aspectRatio)
             if (decorBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_decor, decorBmp)
                 views.setViewVisibility(R.id.iv_weather_decor, View.VISIBLE)
@@ -463,8 +463,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         fun resolveArtBitmap(context: Context, effectType: String, lunarDay: Int, aspectRatio: Float = 2.15f): Bitmap? =
             WidgetArtRenderer.resolveArtBitmap(context, effectType, lunarDay, aspectRatio)
 
-        fun resolveForegroundDecorBitmap(effectType: String, aspectRatio: Float = 2.15f): Bitmap? =
-            WidgetArtRenderer.resolveForegroundDecorBitmap(effectType, aspectRatio)
+        fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f): Bitmap? =
+            WidgetArtRenderer.resolveForegroundDecorBitmap(context, effectType, aspectRatio)
 
         fun drawLiquidGlassBaseBitmap(hexColor: String, alphaPercent: Int, aspectRatio: Float = 2.15f): Bitmap =
             WidgetArtRenderer.drawLiquidGlassBaseBitmap(hexColor, alphaPercent, aspectRatio)
