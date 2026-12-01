@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
+
+            <!-- Mây nhỏ bay từ phải sang trái sát mép trên widget (Y = 6..24) -->
+            <group android:name="tet_cloud_group_1">
+                <path
+                    android:fillColor="#99CBD5E1"
+                    android:pathData="M45,22 L105,22 A11,11 0 0,0 100,11 A14,14 0 0,0 74,7 A12,12 0 0,0 53,12 A9,9 0 0,0 45,22 Z" />
+                <path
+                    android:fillColor="#6664748B"
+                    android:pathData="M47,22 L103,22 A9,9 0 0,0 98,15 A11,11 0 0,0 76,12 A10,10 0 0,0 55,15 A7,7 0 0,0 47,22 Z" />
+            </group>
+
+            <group android:name="tet_cloud_group_2">
+                <path
+                    android:fillColor="#80E2E8F0"
+                    android:pathData="M210,19 L258,19 A9,9 0 0,0 254,10 A11,11 0 0,0 234,7 A9,9 0 0,0 217,11 A7,7 0 0,0 210,19 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="tet_cloud_group_1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:duration="26000"
+                android:valueFrom="380"
+                android:valueTo="-130"
+                android:repeatCount="infinite"
+                android:repeatMode="restart" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="tet_cloud_group_2">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:duration="34000"
+                android:valueFrom="200"
+                android:valueTo="-280"
+                android:repeatCount="infinite"
+                android:repeatMode="restart" />
+        </aapt:attr>
+    </target>
+</animated-vector>
