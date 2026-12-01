@@ -10,7 +10,7 @@ object TetReunionRenderer {
 
     /**
      * LỚP NỀN PHÍA SAU (nằm dưới mây):
-     * Bầu trời xuân ấm áp, mái hiên gỗ cổ truyền, câu đối đỏ chúc Tết & cành mai/đào viền trên.
+     * Bầu trời xuân ấm áp, mái hiên gỗ cổ truyền & cặp câu đối đỏ chúc Tết.
      */
     fun renderBackground(aspectRatio: Float = 2.15f): Bitmap {
         val h = 400
@@ -21,7 +21,6 @@ object TetReunionRenderer {
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
         val sc = (0.94f + tallFactor * 0.14f).coerceIn(0.94f, 1.08f)
 
-        // 1. Nền trời xuân hoàng hôn / đêm giao thừa ấm áp (không pháo hoa)
         val skyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, 0f, 0f, h.toFloat(),
@@ -36,12 +35,10 @@ object TetReunionRenderer {
         }
         canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), skyPaint)
 
-        // 2. Mái hiên nhà cổ & cột gỗ ấm cúng ở hậu cảnh
         val cx = w * 0.51f
         val groundY = h * 0.535f
         val roofY = groundY - 128f * sc
 
-        // Xà ngang mái hiên gỗ nâu trầm
         val beamPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, roofY - 12f * sc, 0f, roofY + 8f * sc,
@@ -51,13 +48,11 @@ object TetReunionRenderer {
         }
         canvas.drawRect(cx - 185f * sc, roofY, cx + 185f * sc, roofY + 9f * sc, beamPaint)
 
-        // Ngói âm dương mờ phía trên xà ngang
         val tilePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.argb(135, 92, 35, 14)
         }
         canvas.drawRect(cx - 195f * sc, roofY - 14f * sc, cx + 195f * sc, roofY, tilePaint)
 
-        // 2 cột gỗ cổ 2 bên hiên nhà + cặp câu đối đỏ viền vàng
         val pillarPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.argb(165, 69, 26, 3)
         }
@@ -69,16 +64,12 @@ object TetReunionRenderer {
         drawCoupletScroll(canvas, leftPillarX, roofY + 18f * sc, 64f * sc, sc)
         drawCoupletScroll(canvas, rightPillarX, roofY + 18f * sc, 64f * sc, sc)
 
-        // 3. Cành đào góc trái trên & cành mai vàng góc phải trên
-        drawTopCornerDecor(canvas, w.toFloat(), sc)
-
         return out
     }
 
     /**
      * LỚP TIỀN CẢNH (nằm TRÊN mây):
-     * Gia đình ông bà, ba mẹ & bé sum vầy bên nồi bánh chưng đỏ lửa,
-     * chậu hoa mai vàng 3D và bộ bàn ghế gỗ xưa.
+     * Cành đào, cành mai vàng & lồng đèn treo viền trên + gia đình sum vầy bên nồi bánh chưng.
      */
     fun renderForeground(aspectRatio: Float = 2.15f): Bitmap {
         val h = 400
@@ -89,10 +80,12 @@ object TetReunionRenderer {
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
         val sc = (0.94f + tallFactor * 0.14f).coerceIn(0.94f, 1.08f)
 
+        // Trang trí viền trên luôn nổi bật phía trước đám mây
+        drawTopCornerDecor(canvas, w.toFloat(), sc)
+
         val cx = w * 0.51f
         val groundY = h * 0.535f
 
-        // Hào quang ấm áp của bếp lửa hồng hắt sáng lên gia đình
         val fireGlow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
                 cx, groundY - 18f * sc, 150f * sc,
@@ -107,7 +100,6 @@ object TetReunionRenderer {
         }
         canvas.drawCircle(cx, groundY - 18f * sc, 150f * sc, fireGlow)
 
-        // Nền sân gạch cổ & bóng đổ tiếp xúc
         val floorPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 cx - 215f * sc, groundY - 4f * sc, cx + 215f * sc, groundY + 12f * sc,
@@ -166,7 +158,6 @@ object TetReunionRenderer {
             strokeWidth = 3.2f * sc
         }
 
-        // Cành đào góc trên bên trái
         val peachBranch = Path().apply {
             moveTo(0f, 26f * sc)
             quadTo(48f * sc, 22f * sc, 96f * sc, 42f * sc)
@@ -176,7 +167,6 @@ object TetReunionRenderer {
         drawPinkBlossom(canvas, 64f * sc, 29f * sc, 7.0f * sc)
         drawPinkBlossom(canvas, 92f * sc, 41f * sc, 5.8f * sc)
 
-        // Cành mai vàng góc trên bên phải
         val apricotBranch = Path().apply {
             moveTo(w, 24f * sc)
             quadTo(w - 52f * sc, 20f * sc, w - 104f * sc, 40f * sc)
@@ -186,7 +176,6 @@ object TetReunionRenderer {
         drawYellowBlossom(canvas, w - 66f * sc, 28f * sc, 7.4f * sc)
         drawYellowBlossom(canvas, w - 98f * sc, 39f * sc, 6.0f * sc)
 
-        // Lồng đèn đỏ treo 2 bên mép trên
         drawHangingLantern(canvas, 118f * sc, 6f * sc, 12f * sc)
         drawHangingLantern(canvas, w - 124f * sc, 6f * sc, 12f * sc)
     }
