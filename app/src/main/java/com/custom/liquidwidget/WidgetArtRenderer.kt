@@ -73,7 +73,7 @@ object WidgetArtRenderer {
             return renderMidAutumnMoonBitmap(aspectRatio = aspectRatio)
         }
         if (effectType == "TET") {
-            return TetReunionRenderer.renderBackground(aspectRatio = aspectRatio)
+            return TetReunionRenderer.renderBackground(context, aspectRatio = aspectRatio)
         }
         if (effectType == "RAIN" || effectType == "THUNDER") {
             return renderStormCloudBitmap(isThunder = (effectType == "THUNDER"), aspectRatio = aspectRatio)
@@ -340,9 +340,9 @@ object WidgetArtRenderer {
         return out
     }
 
-    fun resolveForegroundDecorBitmap(effectType: String, aspectRatio: Float = 2.15f): Bitmap? {
+    fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f): Bitmap? {
         if (effectType == "TET") {
-            return TetReunionRenderer.renderForeground(aspectRatio = aspectRatio)
+            return TetReunionRenderer.renderForeground(context, aspectRatio = aspectRatio)
         }
         if (effectType != "MID_AUTUMN") return null
 
