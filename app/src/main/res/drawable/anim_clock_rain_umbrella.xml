@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="150dp"
+            android:height="66dp"
+            android:viewportWidth="150"
+            android:viewportHeight="66">
+
+            <!-- Vòm ô kính mờ che mưa phía trên đồng hồ -->
+            <path
+                android:fillType="nonZero"
+                android:pathData="M24,18 C36,4 114,4 126,18 C110,14 94,16 75,14 C56,16 40,14 24,18 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:startX="75"
+                        android:startY="5"
+                        android:endX="75"
+                        android:endY="18"
+                        android:type="linear">
+                        <item android:offset="0.0" android:color="#A6E0F2FE" />
+                        <item android:offset="1.0" android:color="#4D7DD3FC" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <!-- Viền sáng đỉnh ô -->
+            <path
+                android:strokeColor="#CCFFFFFF"
+                android:strokeWidth="1.2"
+                android:strokeLineCap="round"
+                android:pathData="M25,18 C38,5 112,5 125,18" />
+            <!-- Chóp ô nhỏ -->
+            <path
+                android:strokeColor="#E0F2FE"
+                android:strokeWidth="1.5"
+                android:strokeLineCap="round"
+                android:pathData="M75,4 L75,7" />
+
+            <!-- Tia nước bắn nhẹ lên đỉnh ô -->
+            <group android:name="umbrella_splash_1">
+                <path
+                    android:strokeColor="#B3E0F2FE"
+                    android:strokeWidth="1.1"
+                    android:strokeLineCap="round"
+                    android:pathData="M48,10 L44,5 M52,9 L55,4" />
+            </group>
+            <group android:name="umbrella_splash_2">
+                <path
+                    android:strokeColor="#B3BAE6FD"
+                    android:strokeWidth="1.1"
+                    android:strokeLineCap="round"
+                    android:pathData="M98,10 L95,5 M102,10 L106,5" />
+            </group>
+
+            <!-- Các giọt nước đọng chảy dọc theo bề mặt đồng hồ -->
+            <group android:name="clock_drip_1">
+                <path
+                    android:fillColor="#99E0F2FE"
+                    android:pathData="M22,18 C22,18 19.5,22 19.5,24 A2.5,2.5 0 1,0 24.5,24 C24.5,22 22,18 22,18 Z" />
+            </group>
+            <group android:name="clock_drip_2">
+                <path
+                    android:fillColor="#88BAE6FD"
+                    android:pathData="M75,16 C75,16 73,19.5 73,21.2 A2,2 0 1,0 77,21.2 C77,19.5 75,16 75,16 Z" />
+            </group>
+            <group android:name="clock_drip_3">
+                <path
+                    android:fillColor="#99E0F2FE"
+                    android:pathData="M128,18 C128,18 125.5,22 125.5,24 A2.5,2.5 0 1,0 130.5,24 C130.5,22 128,18 128,18 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="umbrella_splash_1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:duration="1400" android:valueFrom="2" android:valueTo="-3" android:repeatCount="infinite" android:repeatMode="restart" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="umbrella_splash_2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:startOffset="650" android:duration="1400" android:valueFrom="2" android:valueTo="-3" android:repeatCount="infinite" android:repeatMode="restart" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="clock_drip_1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:duration="2600" android:valueFrom="0" android:valueTo="36" android:repeatCount="infinite" android:repeatMode="restart" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="clock_drip_2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:startOffset="900" android:duration="2900" android:valueFrom="0" android:valueTo="38" android:repeatCount="infinite" android:repeatMode="restart" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="clock_drip_3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:startOffset="1600" android:duration="2500" android:valueFrom="0" android:valueTo="36" android:repeatCount="infinite" android:repeatMode="restart" />
+        </aapt:attr>
+    </target>
+</animated-vector>
