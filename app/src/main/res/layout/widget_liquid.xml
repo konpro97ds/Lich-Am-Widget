@@ -149,11 +149,13 @@
 
         <TextView
             android:id="@+id/tv_greeting"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:text="Chào buổi sáng ⚙"
             android:textColor="#FFFFFF"
-            android:textSize="10.5sp"
+            android:textSize="12.5sp"
             android:textStyle="bold" />
 
         <!-- CHẾ ĐỘ 0: Giờ bên Trái -->
@@ -168,44 +170,70 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1.35"
+                android:layout_weight="1.45"
                 android:orientation="vertical">
 
-                <LinearLayout
+                <FrameLayout
                     android:id="@+id/zone_clock_left"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:layout_height="wrap_content">
 
-                    <TextClock
-                        android:id="@+id/tc_hour"
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:format12Hour="HH"
-                        android:format24Hour="HH"
-                        android:textColor="#FFFFFF"
-                        android:textSize="36sp"
-                        android:textStyle="bold" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
+                        <TextClock
+                            android:id="@+id/tc_hour"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:format12Hour="HH"
+                            android:format24Hour="HH"
+                            android:textColor="#FFFFFF"
+                            android:textSize="46sp"
+                            android:textStyle="bold" />
+
+                        <ProgressBar
+                            android:id="@+id/pb_colon"
+                            android:layout_width="11dp"
+                            android:layout_height="36dp"
+                            android:layout_marginHorizontal="2dp"
+                            android:indeterminate="true"
+                            android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+
+                        <TextClock
+                            android:id="@+id/tc_minute"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:format12Hour="mm"
+                            android:format24Hour="mm"
+                            android:textColor="#FFFFFF"
+                            android:textSize="46sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Ô che mưa & nước ướt đồng hồ -->
                     <ProgressBar
-                        android:id="@+id/pb_colon"
-                        android:layout_width="10dp"
-                        android:layout_height="30dp"
-                        android:layout_marginHorizontal="2dp"
+                        android:id="@+id/pb_clock_rain_umbrella"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
                         android:indeterminate="true"
-                        android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+                        android:indeterminateDrawable="@drawable/anim_clock_rain_umbrella"
+                        android:visibility="gone" />
 
-                    <TextClock
-                        android:id="@+id/tc_minute"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:format12Hour="mm"
-                        android:format24Hour="mm"
-                        android:textColor="#FFFFFF"
-                        android:textSize="36sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                    <!-- Hiệu ứng ngủ zZz nhỏ góc trên đồng hồ -->
+                    <ProgressBar
+                        android:id="@+id/pb_clock_sleep_zzz"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="38dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="top|end"
+                        android:indeterminate="true"
+                        android:indeterminateDrawable="@drawable/anim_clock_sleep_zzz"
+                        android:visibility="gone" />
+                </FrameLayout>
 
                 <LinearLayout
                     android:id="@+id/zone_calendar_left"
@@ -232,7 +260,7 @@
                 android:id="@+id/zone_weather_right"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_weight="0.95"
                 android:gravity="end"
                 android:orientation="vertical">
 
@@ -279,41 +307,65 @@
             android:orientation="vertical"
             android:visibility="gone">
 
-            <LinearLayout
+            <FrameLayout
                 android:id="@+id/zone_clock_center"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_height="wrap_content">
 
-                <TextClock
-                    android:id="@+id/tc_hour_c"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:format12Hour="HH"
-                    android:format24Hour="HH"
-                    android:textColor="#FFFFFF"
-                    android:textSize="36sp"
-                    android:textStyle="bold" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextClock
+                        android:id="@+id/tc_hour_c"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:format12Hour="HH"
+                        android:format24Hour="HH"
+                        android:textColor="#FFFFFF"
+                        android:textSize="46sp"
+                        android:textStyle="bold" />
+
+                    <ProgressBar
+                        android:id="@+id/pb_colon_c"
+                        android:layout_width="11dp"
+                        android:layout_height="36dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:indeterminate="true"
+                        android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+
+                    <TextClock
+                        android:id="@+id/tc_minute_c"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:format12Hour="mm"
+                        android:format24Hour="mm"
+                        android:textColor="#FFFFFF"
+                        android:textSize="46sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
 
                 <ProgressBar
-                    android:id="@+id/pb_colon_c"
-                    android:layout_width="10dp"
-                    android:layout_height="30dp"
-                    android:layout_marginHorizontal="2dp"
+                    android:id="@+id/pb_clock_rain_umbrella_c"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:indeterminate="true"
-                    android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+                    android:indeterminateDrawable="@drawable/anim_clock_rain_umbrella"
+                    android:visibility="gone" />
 
-                <TextClock
-                    android:id="@+id/tc_minute_c"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:format12Hour="mm"
-                    android:format24Hour="mm"
-                    android:textColor="#FFFFFF"
-                    android:textSize="36sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                <ProgressBar
+                    android:id="@+id/pb_clock_sleep_zzz_c"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="38dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="top|end"
+                    android:indeterminate="true"
+                    android:indeterminateDrawable="@drawable/anim_clock_sleep_zzz"
+                    android:visibility="gone" />
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/tv_sub_center"
@@ -368,44 +420,68 @@
                 android:id="@+id/zone_clock_right"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_weight="1.05"
                 android:gravity="end"
                 android:orientation="vertical">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:layout_height="wrap_content">
 
-                    <TextClock
-                        android:id="@+id/tc_hour_r"
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:format12Hour="HH"
-                        android:format24Hour="HH"
-                        android:textColor="#FFFFFF"
-                        android:textSize="36sp"
-                        android:textStyle="bold" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextClock
+                            android:id="@+id/tc_hour_r"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:format12Hour="HH"
+                            android:format24Hour="HH"
+                            android:textColor="#FFFFFF"
+                            android:textSize="46sp"
+                            android:textStyle="bold" />
+
+                        <ProgressBar
+                            android:id="@+id/pb_colon_r"
+                            android:layout_width="11dp"
+                            android:layout_height="36dp"
+                            android:layout_marginHorizontal="2dp"
+                            android:indeterminate="true"
+                            android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+
+                        <TextClock
+                            android:id="@+id/tc_minute_r"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:format12Hour="mm"
+                            android:format24Hour="mm"
+                            android:textColor="#FFFFFF"
+                            android:textSize="46sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <ProgressBar
-                        android:id="@+id/pb_colon_r"
-                        android:layout_width="10dp"
-                        android:layout_height="30dp"
-                        android:layout_marginHorizontal="2dp"
+                        android:id="@+id/pb_clock_rain_umbrella_r"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
                         android:indeterminate="true"
-                        android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+                        android:indeterminateDrawable="@drawable/anim_clock_rain_umbrella"
+                        android:visibility="gone" />
 
-                    <TextClock
-                        android:id="@+id/tc_minute_r"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:format12Hour="mm"
-                        android:format24Hour="mm"
-                        android:textColor="#FFFFFF"
-                        android:textSize="36sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                    <ProgressBar
+                        android:id="@+id/pb_clock_sleep_zzz_r"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="38dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="top|end"
+                        android:indeterminate="true"
+                        android:indeterminateDrawable="@drawable/anim_clock_sleep_zzz"
+                        android:visibility="gone" />
+                </FrameLayout>
 
                 <TextView
                     android:id="@+id/tv_range_right_r"
