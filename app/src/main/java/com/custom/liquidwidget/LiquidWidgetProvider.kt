@@ -241,32 +241,22 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             val windDir = prefs.getFloat("last_wind_dir", 225f)
             val isWestWind = (windDir > 180f && windDir < 360f)
+            val isTetScene = (activeEffect == "TET")
             val isLightCloudy = enableEffects && (activeEffect == "SUN_CLOUD" || activeEffect == "MOON_CLOUD")
             val isStormCloudy = enableEffects && (
                 activeEffect == "CLOUD" || activeEffect == "RAIN" || activeEffect == "THUNDER" ||
-                ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain)
+                ((activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain)
+            )
+            val isTetCloudy = enableEffects && isTetScene && (
+                weatherEff == "SUN_CLOUD" || weatherEff == "MOON_CLOUD" || weatherEff == "CLOUD" || isRealRain
             )
 
             views.setViewVisibility(R.id.pb_clouds_light_ltr, if (isLightCloudy && isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_light_rtl, if (isLightCloudy && !isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_storm_ltr, if (isStormCloudy && isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_storm_rtl, if (isStormCloudy && !isWestWind) View.VISIBLE else View.GONE)
-
-            // Riêng dịp Tết: thu nhỏ đám mây và đẩy bay sát mép trên đầu widget để không che gia đình sum vầy
-            val isTetScene = (activeEffect == "TET")
-            val cloudScale = if (isTetScene) 0.52f else 1.0f
-            val cloudOffsetY = if (isTetScene) -42f else 0f
-            val cloudViewIds = intArrayOf(
-                R.id.pb_clouds_light_ltr,
-                R.id.pb_clouds_light_rtl,
-                R.id.pb_clouds_storm_ltr,
-                R.id.pb_clouds_storm_rtl
-            )
-            for (cId in cloudViewIds) {
-                views.setFloat(cId, "setScaleX", cloudScale)
-                views.setFloat(cId, "setScaleY", cloudScale)
-                views.setFloat(cId, "setTranslationY", cloudOffsetY)
-            }
+            views.setViewVisibility(R.id.pb_clouds_tet_ltr, if (isTetCloudy && isWestWind) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.pb_clouds_tet_rtl, if (isTetCloudy && !isWestWind) View.VISIBLE else View.GONE)
 
             val showRain = enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
             val showThunder = enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
