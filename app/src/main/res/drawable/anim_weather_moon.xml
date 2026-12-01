@@ -9,181 +9,374 @@
             android:viewportHeight="168">
             <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- ==================== 1. BỤI SAO LI TI PHỦ KHẮP BẦU TRỜI (2 NHÓM LỆCH NHỊP) ==================== -->
+            <!-- ==================== 1. SAO NHỎ 4 CÁNH NHỌN RẢI ĐỀU KHẮP WIDGET ==================== -->
             <path
-                android:name="star_dust_a"
-                android:fillColor="#B3E0F2FE"
-                android:pathData="M24,22 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M62,14 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M115,26 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M162,18 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M228,15 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M332,24 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M38,94 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M152,82 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M212,92 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M318,98 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M88,148 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M274,152 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+                android:name="star_small_a"
+                android:fillColor="#D9E0F2FE"
+                android:pathData="M24,20 Q24,23 27,23 Q24,23 24,26 Q24,23 21,23 Q24,23 24,20 Z M66,12 Q66,14.5 68.5,14.5 Q66,14.5 66,17 Q66,14.5 63.5,14.5 Q66,14.5 66,12 Z M118,24 Q118,27 121,27 Q118,27 118,30 Q118,27 115,27 Q118,27 118,24 Z M164,15 Q164,17.5 166.5,17.5 Q164,17.5 164,20 Q164,17.5 161.5,17.5 Q164,17.5 164,15 Z M230,13 Q230,16 233,16 Q230,16 230,19 Q230,16 227,16 Q230,16 230,13 Z M334,22 Q334,24.5 336.5,24.5 Q334,24.5 334,27 Q334,24.5 331.5,24.5 Q334,24.5 334,22 Z M38,92 Q38,95 41,95 Q38,95 38,98 Q38,95 35,95 Q38,95 38,92 Z M152,80 Q152,82.5 154.5,82.5 Q152,82.5 152,85 Q152,82.5 149.5,82.5 Q152,82.5 152,80 Z M214,90 Q214,93 217,93 Q214,93 214,96 Q214,93 211,93 Q214,93 214,90 Z M320,96 Q320,98.5 322.5,98.5 Q320,98.5 320,101 Q320,98.5 317.5,98.5 Q320,98.5 320,96 Z M88,146 Q88,148.5 90.5,148.5 Q88,148.5 88,151 Q88,148.5 85.5,148.5 Q88,148.5 88,146 Z M276,150 Q276,153 279,153 Q276,153 276,156 Q276,153 273,153 Q276,153 276,150 Z" />
 
             <path
-                android:name="star_dust_b"
-                android:fillColor="#B3BAE6FD"
-                android:pathData="M44,34 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M92,18 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M138,38 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M198,28 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M296,16 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M342,56 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M18,76 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M126,96 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M182,66 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M246,84 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M142,150 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M336,144 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0" />
+                android:name="star_small_b"
+                android:fillColor="#D9BAE6FD"
+                android:pathData="M44,32 Q44,34.5 46.5,34.5 Q44,34.5 44,37 Q44,34.5 41.5,34.5 Q44,34.5 44,32 Z M94,16 Q94,19 97,19 Q94,19 94,22 Q94,19 91,19 Q94,19 94,16 Z M140,36 Q140,38.5 142.5,38.5 Q140,38.5 140,41 Q140,38.5 137.5,38.5 Q140,38.5 140,36 Z M200,26 Q200,29 203,29 Q200,29 200,32 Q200,29 197,29 Q200,29 200,26 Z M296,14 Q296,16.5 298.5,16.5 Q296,16.5 296,19 Q296,16.5 293.5,16.5 Q296,16.5 296,14 Z M342,54 Q342,57 345,57 Q342,57 342,60 Q342,57 339,57 Q342,57 342,54 Z M18,74 Q18,76.5 20.5,76.5 Q18,76.5 18,79 Q18,76.5 15.5,76.5 Q18,76.5 18,74 Z M126,94 Q126,97 129,97 Q126,97 126,100 Q126,97 123,97 Q126,97 126,94 Z M184,64 Q184,66.5 186.5,66.5 Q184,66.5 184,69 Q184,66.5 181.5,66.5 Q184,66.5 184,64 Z M246,82 Q246,85 249,85 Q246,85 246,88 Q246,85 243,85 Q246,85 246,82 Z M142,148 Q142,150.5 144.5,150.5 Q142,150.5 142,153 Q142,150.5 139.5,150.5 Q142,150.5 142,148 Z M336,142 Q336,144.5 338.5,144.5 Q336,144.5 336,147 Q336,144.5 333.5,144.5 Q336,144.5 336,142 Z" />
 
-            <!-- ==================== 2. CÁC NGÔI SAO VỪA TỎA SÁNG RẢI ĐỀU WIDGET ==================== -->
+            <!-- ==================== 2. SAO VỪA 4 CÁNH THON NHỌN ==================== -->
             <path
                 android:name="star_mid_a"
-                android:fillColor="#E6FFFFFF"
-                android:pathData="M34,15 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M128,16 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M214,44 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M312,68 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M66,88 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M196,146 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M34,11 Q34,15.5 38.5,15.5 Q34,15.5 34,20 Q34,15.5 29.5,15.5 Q34,15.5 34,11 Z M130,12 Q130,16 134,16 Q130,16 130,20 Q130,16 126,16 Q130,16 130,12 Z M214,40 Q214,44.5 218.5,44.5 Q214,44.5 214,49 Q214,44.5 209.5,44.5 Q214,44.5 214,40 Z M314,64 Q314,68 318,68 Q314,68 314,72 Q314,68 310,68 Q314,68 314,64 Z M66,84 Q66,88 70,88 Q66,88 66,92 Q66,88 62,88 Q66,88 66,84 Z M198,142 Q198,146 202,146 Q198,146 198,150 Q198,146 194,146 Q198,146 198,142 Z" />
 
             <path
                 android:name="star_mid_b"
-                android:fillColor="#E6FEF9C3"
-                android:pathData="M78,30 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M176,34 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M238,66 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M326,38 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M106,84 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M292,90 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                android:fillColor="#FFFEF9C3"
+                android:pathData="M78,26 Q78,30 82,30 Q78,30 78,34 Q78,30 74,30 Q78,30 78,26 Z M176,30 Q176,34.5 180.5,34.5 Q176,34.5 176,39 Q176,34.5 171.5,34.5 Q176,34.5 176,30 Z M238,62 Q238,66 242,66 Q238,66 238,70 Q238,66 234,66 Q238,66 238,62 Z M326,34 Q326,38.5 330.5,38.5 Q326,38.5 326,43 Q326,38.5 321.5,38.5 Q326,38.5 326,34 Z M106,80 Q106,83.8 109.8,83.8 Q106,83.8 106,87.6 Q106,83.8 102.2,83.8 Q106,83.8 106,80 Z M292,86 Q292,90 296,90 Q292,90 292,94 Q292,90 288,90 Q292,90 292,86 Z" />
 
-            <!-- ==================== 3. 4 NGÔI SAO LẤP LÁNH 4 CÁNH CHÍNH (TRẢI ĐỀU TRÁI - GIỮA - PHẢI) ==================== -->
-            <!-- Sao 4 cánh 1: Góc trên bên trái (X=52, Y=24) -->
-            <g android:name="sparkle_1">
+            <!-- ==================== 3. 4 NGÔI SAO CHÍNH CÓ HIỆU ỨNG LÓE SÁNG PHÓNG TO/THU NHỎ ==================== -->
+            <!-- Sao lóe 1: Góc trên trái (52, 24) -->
+            <group android:name="sparkle_1" android:pivotX="52" android:pivotY="24">
                 <path
-                    android:strokeColor="#CCFFFFFF"
-                    android:strokeWidth="0.9"
-                    android:strokeLineCap="round"
-                    android:pathData="M52,17 L52,31 M45,24 L59,24 M47.5,19.5 L56.5,28.5 M56.5,19.5 L47.5,28.5" />
+                    android:name="sparkle_1_halo"
+                    android:fillColor="#4DFFFFFF"
+                    android:pathData="M52,18 Q52,24 58,24 Q52,24 52,30 Q52,24 46,24 Q52,24 52,18 Z" />
                 <path
+                    android:name="sparkle_1_core"
                     android:fillColor="#FFFFFFFF"
-                    android:pathData="M52,24 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
-            </g>
+                    android:pathData="M52,15 Q52,24 61,24 Q52,24 52,33 Q52,24 43,24 Q52,24 52,15 Z" />
+            </group>
 
-            <!-- Sao 4 cánh 2: Vùng giữa phía trên (X=186, Y=22) -->
-            <g android:name="sparkle_2">
+            <!-- Sao lóe 2: Giữa phía trên (186, 22) -->
+            <group android:name="sparkle_2" android:pivotX="186" android:pivotY="22">
                 <path
-                    android:strokeColor="#CCE0F2FE"
-                    android:strokeWidth="1.0"
-                    android:strokeLineCap="round"
-                    android:pathData="M186,14 L186,30 M178,22 L194,22 M181,17 L191,27 M191,17 L181,27" />
+                    android:name="sparkle_2_halo"
+                    android:fillColor="#59E0F2FE"
+                    android:pathData="M186,15 Q186,22 193,22 Q186,22 186,29 Q186,22 179,22 Q186,22 186,15 Z" />
                 <path
+                    android:name="sparkle_2_core"
                     android:fillColor="#FFFFFFFF"
-                    android:pathData="M186,22 m-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0" />
-            </g>
+                    android:pathData="M186,12 Q186,22 196,22 Q186,22 186,32 Q186,22 176,22 Q186,22 186,12 Z" />
+            </group>
 
-            <!-- Sao 4 cánh 3: Góc phải cạnh mặt trăng (X=306, Y=22) -->
-            <g android:name="sparkle_3">
+            <!-- Sao lóe 3: Góc phải cạnh mặt trăng (308, 22) -->
+            <group android:name="sparkle_3" android:pivotX="308" android:pivotY="22">
                 <path
-                    android:strokeColor="#CCFEF9C3"
-                    android:strokeWidth="0.95"
-                    android:strokeLineCap="round"
-                    android:pathData="M306,15 L306,29 M299,22 L313,22 M301.5,17.5 L310.5,26.5 M310.5,17.5 L301.5,26.5" />
+                    android:name="sparkle_3_halo"
+                    android:fillColor="#59FEF9C3"
+                    android:pathData="M308,16 Q308,22 314,22 Q308,22 308,28 Q308,22 302,22 Q308,22 308,16 Z" />
                 <path
+                    android:name="sparkle_3_core"
                     android:fillColor="#FFFFFFFF"
-                    android:pathData="M306,22 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" />
-            </g>
+                    android:pathData="M308,13 Q308,22 317,22 Q308,22 308,31 Q308,22 299,22 Q308,22 308,13 Z" />
+            </group>
 
-            <!-- Sao 4 cánh 4: Vùng giữa-trái phía dưới (X=164, Y=88) -->
-            <g android:name="sparkle_4">
+            <!-- Sao lóe 4: Vùng giữa-trái phía dưới (164, 88) -->
+            <group android:name="sparkle_4" android:pivotX="164" android:pivotY="88">
                 <path
-                    android:strokeColor="#B3BAE6FD"
-                    android:strokeWidth="0.85"
-                    android:strokeLineCap="round"
-                    android:pathData="M164,82 L164,94 M158,88 L170,88" />
-                <path
+                    android:name="sparkle_4_core"
                     android:fillColor="#E6FFFFFF"
-                    android:pathData="M164,88 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
-            </g>
+                    android:pathData="M164,81 Q164,88 171,88 Q164,88 164,95 Q164,88 157,88 Q164,88 164,81 Z" />
+            </group>
 
-            <!-- ==================== 4. SAO BĂNG NHỎ LƯỚT CHÉO NHẸ TRÊN TRỜI ĐÊM ==================== -->
-            <group android:name="shooting_star_group">
+            <!-- ==================== 4. 3 SAO BĂNG XẸT CHẬM RÃI, ĐÚNG HƯỚNG ĐUÔI, RA KHỎI KHUNG Ở 3 VỊ TRÍ KHÁC NHAU ==================== -->
+            <!-- Sao băng 1 (Góc phải trên -> xẹt chéo xuống trái ra khỏi mép trên/trái; góc vectơ (-32, +16)) -->
+            <group android:name="meteor_1">
                 <path
-                    android:name="shooting_star_tail"
-                    android:strokeColor="#00FFFFFF"
+                    android:name="meteor_1_tail"
+                    android:strokeColor="#00E0F2FE"
                     android:strokeWidth="1.2"
                     android:strokeLineCap="round"
-                    android:pathData="M148,14 L124,26" />
+                    android:pathData="M236,-6 L204,10" />
                 <path
-                    android:name="shooting_star_head"
+                    android:name="meteor_1_head"
                     android:fillColor="#00FFFFFF"
-                    android:pathData="M124,26 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0" />
+                    android:pathData="M204,10 Q204,12.2 206.2,12.2 Q204,12.2 204,14.4 Q204,12.2 201.8,12.2 Q204,12.2 204,10 Z" />
+            </group>
+
+            <!-- Sao băng 2 (Giữa widget -> xẹt chéo xuống phải ra khỏi đáy khung; góc vectơ (+30, +18)) -->
+            <group android:name="meteor_2">
+                <path
+                    android:name="meteor_2_tail"
+                    android:strokeColor="#00FEF9C3"
+                    android:strokeWidth="1.15"
+                    android:strokeLineCap="round"
+                    android:pathData="M110,48 L140,66" />
+                <path
+                    android:name="meteor_2_head"
+                    android:fillColor="#00FFFFFF"
+                    android:pathData="M140,66 Q140,68 142,68 Q140,68 140,70 Q140,68 138,68 Q140,68 140,66 Z" />
+            </group>
+
+            <!-- Sao băng 3 (Góc trái trên -> xẹt chéo xuống trái xuyên qua cạnh trái widget; góc vectơ (-28, +18)) -->
+            <group android:name="meteor_3">
+                <path
+                    android:name="meteor_3_tail"
+                    android:strokeColor="#00BAE6FD"
+                    android:strokeWidth="1.2"
+                    android:strokeLineCap="round"
+                    android:pathData="M118,8 L90,26" />
+                <path
+                    android:name="meteor_3_head"
+                    android:fillColor="#00FFFFFF"
+                    android:pathData="M90,26 Q90,28.2 92.2,28.2 Q90,28.2 90,30.4 Q90,28.2 87.8,28.2 Q90,28.2 90,26 Z" />
             </group>
         </vector>
     </aapt:attr>
 
-    <!-- Nhịp nhấp nháy bụi sao A -->
-    <target android:name="star_dust_a">
+    <!-- Nhịp nhấp nháy sao nhỏ A & B -->
+    <target android:name="star_small_a">
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:duration="2600" android:repeatCount="infinite" android:repeatMode="reverse">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
-                    <keyframe android:fraction="0.0" android:value="0.25" />
+                    <keyframe android:fraction="0.0" android:value="0.20" />
                     <keyframe android:fraction="0.5" android:value="0.90" />
-                    <keyframe android:fraction="1.0" android:value="0.35" />
+                    <keyframe android:fraction="1.0" android:value="0.30" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
-
-    <!-- Nhịp nhấp nháy bụi sao B -->
-    <target android:name="star_dust_b">
+    <target android:name="star_small_b">
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:startOffset="1100" android:duration="3100" android:repeatCount="infinite" android:repeatMode="reverse">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
                     <keyframe android:fraction="0.0" android:value="0.85" />
-                    <keyframe android:fraction="0.5" android:value="0.20" />
+                    <keyframe android:fraction="0.5" android:value="0.15" />
                     <keyframe android:fraction="1.0" android:value="0.80" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
 
-    <!-- Nhịp sao vừa A -->
+    <!-- Nhịp sao vừa A & B -->
     <target android:name="star_mid_a">
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:duration="2900" android:repeatCount="infinite" android:repeatMode="reverse">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
-                    <keyframe android:fraction="0.0" android:value="0.35" />
+                    <keyframe android:fraction="0.0" android:value="0.25" />
                     <keyframe android:fraction="0.5" android:value="1.0" />
-                    <keyframe android:fraction="1.0" android:value="0.45" />
+                    <keyframe android:fraction="1.0" android:value="0.35" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
-
-    <!-- Nhịp sao vừa B -->
     <target android:name="star_mid_b">
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:startOffset="1400" android:duration="3300" android:repeatCount="infinite" android:repeatMode="reverse">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
                     <keyframe android:fraction="0.0" android:value="1.0" />
-                    <keyframe android:fraction="0.5" android:value="0.30" />
-                    <keyframe android:fraction="1.0" android:value="0.95" />
+                    <keyframe android:fraction="0.5" android:value="0.25" />
+                    <keyframe android:fraction="1.0" android:value="0.90" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
 
-    <!-- Sao băng lướt chéo nhẹ mỗi 9 giây -->
-    <target android:name="shooting_star_group">
+    <!-- ==================== HIỆU ỨNG LÓE SÁNG PHÓNG TO / THU NHỎ CHO 4 NGÔI SAO CHÍNH ==================== -->
+    <target android:name="sparkle_1">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:duration="9000" android:repeatCount="infinite" android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="translateX">
-                    <keyframe android:fraction="0.00" android:value="24" />
-                    <keyframe android:fraction="0.62" android:value="24" />
-                    <keyframe android:fraction="0.74" android:value="-48" />
-                    <keyframe android:fraction="1.00" android:value="-48" />
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="scaleX" android:duration="2600" android:valueFrom="0.55" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleY" android:duration="2600" android:valueFrom="0.55" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="reverse" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="sparkle_1_core">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:duration="2600" android:valueFrom="0.35" android:valueTo="1.0" android:repeatCount="infinite" android:repeatMode="reverse" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="sparkle_2">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="scaleX" android:startOffset="700" android:duration="3100" android:valueFrom="0.50" android:valueTo="1.40" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleY" android:startOffset="700" android:duration="3100" android:valueFrom="0.50" android:valueTo="1.40" android:repeatCount="infinite" android:repeatMode="reverse" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="sparkle_2_core">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:startOffset="700" android:duration="3100" android:valueFrom="0.30" android:valueTo="1.0" android:repeatCount="infinite" android:repeatMode="reverse" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="sparkle_3">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="scaleX" android:startOffset="1300" android:duration="2800" android:valueFrom="0.55" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleY" android:startOffset="1300" android:duration="2800" android:valueFrom="0.55" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="reverse" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="sparkle_3_core">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:startOffset="1300" android:duration="2800" android:valueFrom="0.35" android:valueTo="1.0" android:repeatCount="infinite" android:repeatMode="reverse" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="sparkle_4">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="scaleX" android:startOffset="1800" android:duration="3400" android:valueFrom="0.50" android:valueTo="1.30" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleY" android:startOffset="1800" android:duration="3400" android:valueFrom="0.50" android:valueTo="1.30" android:repeatCount="infinite" android:repeatMode="reverse" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="sparkle_4_core">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:startOffset="1800" android:duration="3400" android:valueFrom="0.25" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" />
+        </aapt:attr>
+    </target>
+
+    <!-- ==================== 3 SAO BĂNG CHẬM RÃI, ĐÚNG QUỸ ĐẠO VECTƠ (Chu kỳ 18000ms) ==================== -->
+    <!-- Meteor 1 (Mốc 0.08 -> 0.24 = ~2.9 giây bay chậm, đúng tỷ lệ vectơ (-240, +120)) -->
+    <target android:name="meteor_1">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateX" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                    <propertyValuesHolder android:propertyName="translateX">
+                        <keyframe android:fraction="0.00" android:value="0" />
+                        <keyframe android:fraction="0.08" android:value="0" />
+                        <keyframe android:fraction="0.24" android:value="-240" />
+                        <keyframe android:fraction="1.00" android:value="-240" />
+                    </propertyValuesHolder>
+                </objectAnimator>
+                <objectAnimator android:propertyName="translateY" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                    <propertyValuesHolder android:propertyName="translateY">
+                        <keyframe android:fraction="0.00" android:value="0" />
+                        <keyframe android:fraction="0.08" android:value="0" />
+                        <keyframe android:fraction="0.24" android:value="120" />
+                        <keyframe android:fraction="1.00" android:value="120" />
+                    </propertyValuesHolder>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="meteor_1_tail">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeColor" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
+                    <keyframe android:fraction="0.00" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="0.08" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="0.11" android:value="#B3E0F2FE" />
+                    <keyframe android:fraction="0.21" android:value="#99E0F2FE" />
+                    <keyframe android:fraction="0.24" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="1.00" android:value="#00E0F2FE" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
-    <target android:name="shooting_star_tail">
+    <target android:name="meteor_1_head">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="strokeColor" android:duration="9000" android:repeatCount="infinite" android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
+            <objectAnimator android:propertyName="fillColor" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType">
                     <keyframe android:fraction="0.00" android:value="#00FFFFFF" />
-                    <keyframe android:fraction="0.62" android:value="#00FFFFFF" />
-                    <keyframe android:fraction="0.66" android:value="#B3E0F2FE" />
-                    <keyframe android:fraction="0.72" android:value="#44E0F2FE" />
-                    <keyframe android:fraction="0.75" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.08" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.11" android:value="#FFFFFFFF" />
+                    <keyframe android:fraction="0.21" android:value="#E6FFFFFF" />
+                    <keyframe android:fraction="0.24" android:value="#00FFFFFF" />
                     <keyframe android:fraction="1.00" android:value="#00FFFFFF" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
-    <target android:name="shooting_star_head">
+
+    <!-- Meteor 2 (Mốc 0.42 -> 0.58 = ~2.9 giây bay chậm, đúng tỷ lệ vectơ (+210, +126) ra khỏi đáy widget) -->
+    <target android:name="meteor_2">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillColor" android:duration="9000" android:repeatCount="infinite" android:repeatMode="restart">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateX" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                    <propertyValuesHolder android:propertyName="translateX">
+                        <keyframe android:fraction="0.00" android:value="0" />
+                        <keyframe android:fraction="0.42" android:value="0" />
+                        <keyframe android:fraction="0.58" android:value="210" />
+                        <keyframe android:fraction="1.00" android:value="210" />
+                    </propertyValuesHolder>
+                </objectAnimator>
+                <objectAnimator android:propertyName="translateY" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                    <propertyValuesHolder android:propertyName="translateY">
+                        <keyframe android:fraction="0.00" android:value="0" />
+                        <keyframe android:fraction="0.42" android:value="0" />
+                        <keyframe android:fraction="0.58" android:value="126" />
+                        <keyframe android:fraction="1.00" android:value="126" />
+                    </propertyValuesHolder>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="meteor_2_tail">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeColor" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
+                    <keyframe android:fraction="0.00" android:value="#00FEF9C3" />
+                    <keyframe android:fraction="0.42" android:value="#00FEF9C3" />
+                    <keyframe android:fraction="0.45" android:value="#B3FEF9C3" />
+                    <keyframe android:fraction="0.55" android:value="#99FEF9C3" />
+                    <keyframe android:fraction="0.58" android:value="#00FEF9C3" />
+                    <keyframe android:fraction="1.00" android:value="#00FEF9C3" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="meteor_2_head">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillColor" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType">
                     <keyframe android:fraction="0.00" android:value="#00FFFFFF" />
-                    <keyframe android:fraction="0.62" android:value="#00FFFFFF" />
-                    <keyframe android:fraction="0.66" android:value="#FFFFFFFF" />
-                    <keyframe android:fraction="0.73" android:value="#88FFFFFF" />
-                    <keyframe android:fraction="0.75" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.42" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.45" android:value="#FFFFFFFF" />
+                    <keyframe android:fraction="0.55" android:value="#E6FFFFFF" />
+                    <keyframe android:fraction="0.58" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="1.00" android:value="#00FFFFFF" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <!-- Meteor 3 (Mốc 0.74 -> 0.89 = ~2.7 giây bay chậm, đúng tỷ lệ vectơ (-140, +90) xuyên qua cạnh trái widget) -->
+    <target android:name="meteor_3">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateX" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                    <propertyValuesHolder android:propertyName="translateX">
+                        <keyframe android:fraction="0.00" android:value="0" />
+                        <keyframe android:fraction="0.74" android:value="0" />
+                        <keyframe android:fraction="0.89" android:value="-140" />
+                        <keyframe android:fraction="1.00" android:value="-140" />
+                    </propertyValuesHolder>
+                </objectAnimator>
+                <objectAnimator android:propertyName="translateY" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                    <propertyValuesHolder android:propertyName="translateY">
+                        <keyframe android:fraction="0.00" android:value="0" />
+                        <keyframe android:fraction="0.74" android:value="0" />
+                        <keyframe android:fraction="0.89" android:value="90" />
+                        <keyframe android:fraction="1.00" android:value="90" />
+                    </propertyValuesHolder>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="meteor_3_tail">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeColor" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
+                    <keyframe android:fraction="0.00" android:value="#00BAE6FD" />
+                    <keyframe android:fraction="0.74" android:value="#00BAE6FD" />
+                    <keyframe android:fraction="0.77" android:value="#B3BAE6FD" />
+                    <keyframe android:fraction="0.86" android:value="#99BAE6FD" />
+                    <keyframe android:fraction="0.89" android:value="#00BAE6FD" />
+                    <keyframe android:fraction="1.00" android:value="#00BAE6FD" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="meteor_3_head">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillColor" android:duration="18000" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType">
+                    <keyframe android:fraction="0.00" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.74" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.77" android:value="#FFFFFFFF" />
+                    <keyframe android:fraction="0.86" android:value="#E6FFFFFF" />
+                    <keyframe android:fraction="0.89" android:value="#00FFFFFF" />
                     <keyframe android:fraction="1.00" android:value="#00FFFFFF" />
                 </propertyValuesHolder>
             </objectAnimator>
