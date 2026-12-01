@@ -7,54 +7,51 @@
             android:height="168dp"
             android:viewportWidth="360"
             android:viewportHeight="168">
-            <!-- Clip bo góc widget + đục lỗ rỗng đúng đĩa mặt trăng (tâm ~258, 34, bán kính 24) theo evenOdd để sao luôn nằm SAU mặt trăng -->
-            <clip-path
-                android:fillType="evenOdd"
-                android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z M258,10 A24,24 0 1,0 258,58 A24,24 0 1,0 258,10 Z" />
+            <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- ==================== 1. SAO NHỎ 4 CÁNH ==================== -->
+            <!-- ==================== 1. SAO NHỎ 4 CÁNH CÂN ĐỐI ==================== -->
             <path
                 android:name="star_small_a"
                 android:fillColor="#D9E0F2FE"
-                android:pathData="M24,20 Q24,23 27,23 Q24,23 24,26 Q24,23 21,23 Q24,23 24,20 Z M66,12 Q66,14.5 68.5,14.5 Q66,14.5 66,17 Q66,14.5 63.5,14.5 Q66,14.5 66,12 Z M118,24 Q118,27 121,27 Q118,27 118,30 Q118,27 115,27 Q118,27 118,24 Z M164,15 Q164,17.5 166.5,17.5 Q164,17.5 164,20 Q164,17.5 161.5,17.5 Q164,17.5 164,15 Z M334,22 Q334,24.5 336.5,24.5 Q334,24.5 334,27 Q334,24.5 331.5,24.5 Q334,24.5 334,22 Z M38,92 Q38,95 41,95 Q38,95 38,98 Q38,95 35,95 Q38,95 38,92 Z M152,82 Q152,84.5 154.5,84.5 Q152,84.5 152,87 Q152,84.5 149.5,84.5 Q152,84.5 152,82 Z M214,94 Q214,97 217,97 Q214,97 214,100 Q214,97 211,97 Q214,97 214,94 Z M320,96 Q320,98.5 322.5,98.5 Q320,98.5 320,101 Q320,98.5 317.5,98.5 Q320,98.5 320,96 Z M88,146 Q88,148.5 90.5,148.5 Q88,148.5 88,151 Q88,148.5 85.5,148.5 Q88,148.5 88,146 Z M276,150 Q276,153 279,153 Q276,153 276,156 Q276,153 273,153 Q276,153 276,150 Z" />
+                android:pathData="M24,20 Q24,22.4 26.8,22.4 Q24,22.4 24,24.8 Q24,22.4 21.2,22.4 Q24,22.4 24,20 Z M66,12 Q66,14.2 68.5,14.2 Q66,14.2 66,16.4 Q66,14.2 63.5,14.2 Q66,14.2 66,12 Z M118,24 Q118,26.4 120.8,26.4 Q118,26.4 118,28.8 Q118,26.4 115.2,26.4 Q118,26.4 118,24 Z M164,15 Q164,17.2 166.5,17.2 Q164,17.2 164,19.4 Q164,17.2 161.5,17.2 Q164,17.2 164,15 Z M334,22 Q334,24.2 336.5,24.2 Q334,24.2 334,26.4 Q334,24.2 331.5,24.2 Q334,24.2 334,22 Z M38,92 Q38,94.4 40.8,94.4 Q38,94.4 38,96.8 Q38,94.4 35.2,94.4 Q38,94.4 38,92 Z M152,82 Q152,84.2 154.5,84.2 Q152,84.2 152,86.4 Q152,84.2 149.5,84.2 Q152,84.2 152,82 Z M214,94 Q214,96.4 216.8,96.4 Q214,96.4 214,98.8 Q214,96.4 211.2,96.4 Q214,96.4 214,94 Z M320,96 Q320,98.2 322.5,98.2 Q320,98.2 320,100.4 Q320,98.2 317.5,98.2 Q320,98.2 320,96 Z M88,146 Q88,148.2 90.5,148.2 Q88,148.2 88,150.4 Q88,148.2 85.5,148.2 Q88,148.2 88,146 Z M276,150 Q276,152.4 278.8,152.4 Q276,152.4 276,154.8 Q276,152.4 273.2,152.4 Q276,152.4 276,150 Z" />
 
             <path
                 android:name="star_small_b"
                 android:fillColor="#D9BAE6FD"
-                android:pathData="M44,32 Q44,34.5 46.5,34.5 Q44,34.5 44,37 Q44,34.5 41.5,34.5 Q44,34.5 44,32 Z M94,16 Q94,19 97,19 Q94,19 94,22 Q94,19 91,19 Q94,19 94,16 Z M140,36 Q140,38.5 142.5,38.5 Q140,38.5 140,41 Q140,38.5 137.5,38.5 Q140,38.5 140,36 Z M192,38 Q192,41 195,41 Q192,41 192,44 Q192,41 189,41 Q192,41 192,38 Z M342,54 Q342,57 345,57 Q342,57 342,60 Q342,57 339,57 Q342,57 342,54 Z M18,74 Q18,76.5 20.5,76.5 Q18,76.5 18,79 Q18,76.5 15.5,76.5 Q18,76.5 18,74 Z M126,94 Q126,97 129,97 Q126,97 126,100 Q126,97 123,97 Q126,97 126,94 Z M184,74 Q184,76.5 186.5,76.5 Q184,76.5 184,79 Q184,76.5 181.5,76.5 Q184,76.5 184,74 Z M256,88 Q256,91 259,91 Q256,91 256,94 Q256,91 253,91 Q256,91 256,88 Z M142,148 Q142,150.5 144.5,150.5 Q142,150.5 142,153 Q142,150.5 139.5,150.5 Q142,150.5 142,148 Z M336,142 Q336,144.5 338.5,144.5 Q336,144.5 336,147 Q336,144.5 333.5,144.5 Q336,144.5 336,142 Z" />
+                android:pathData="M44,32 Q44,34.2 46.5,34.2 Q44,34.2 44,36.4 Q44,34.2 41.5,34.2 Q44,34.2 44,32 Z M94,16 Q94,18.4 96.8,18.4 Q94,18.4 94,20.8 Q94,18.4 91.2,18.4 Q94,18.4 94,16 Z M140,36 Q140,38.2 142.5,38.2 Q140,38.2 140,40.4 Q140,38.2 137.5,38.2 Q140,38.2 140,36 Z M192,38 Q192,40.4 194.8,40.4 Q192,40.4 192,42.8 Q192,40.4 189.2,40.4 Q192,40.4 192,38 Z M342,54 Q342,56.4 344.8,56.4 Q342,56.4 342,58.8 Q342,56.4 339.2,56.4 Q342,56.4 342,54 Z M18,74 Q18,76.2 20.5,76.2 Q18,76.2 18,78.4 Q18,76.2 15.5,76.2 Q18,76.2 18,74 Z M126,94 Q126,96.4 128.8,96.4 Q126,96.4 126,98.8 Q126,96.4 123.2,96.4 Q126,96.4 126,94 Z M184,74 Q184,76.2 186.5,76.2 Q184,76.2 184,78.4 Q184,76.2 181.5,76.2 Q184,76.2 184,74 Z M256,88 Q256,90.4 258.8,90.4 Q256,90.4 256,92.8 Q256,90.4 253.2,90.4 Q256,90.4 256,88 Z M142,148 Q142,150.2 144.5,150.2 Q142,150.2 142,152.4 Q142,150.2 139.5,150.2 Q142,150.2 142,148 Z M336,142 Q336,144.2 338.5,144.2 Q336,144.2 336,146.4 Q336,144.2 333.5,144.2 Q336,144.2 336,142 Z" />
 
-            <!-- ==================== 2. SAO VỪA 4 CÁNH THON NHỌN ==================== -->
+            <!-- ==================== 2. SAO VỪA 4 CÁNH CÂN ĐỐI ==================== -->
             <path
                 android:name="star_mid_a"
                 android:fillColor="#FFFFFFFF"
-                android:pathData="M34,11 Q34,15.5 38.5,15.5 Q34,15.5 34,20 Q34,15.5 29.5,15.5 Q34,15.5 34,11 Z M130,12 Q130,16 134,16 Q130,16 130,20 Q130,16 126,16 Q130,16 130,12 Z M194,56 Q194,60.5 198.5,60.5 Q194,60.5 194,65 Q194,60.5 189.5,60.5 Q194,60.5 194,56 Z M314,64 Q314,68 318,68 Q314,68 314,72 Q314,68 310,68 Q314,68 314,64 Z M66,84 Q66,88 70,88 Q66,88 66,92 Q66,88 62,88 Q66,88 66,84 Z M198,142 Q198,146 202,146 Q198,146 198,150 Q198,146 194,146 Q198,146 198,142 Z" />
+                android:pathData="M34,12 Q34,15.5 38.0,15.5 Q34,15.5 34,19 Q34,15.5 30.0,15.5 Q34,15.5 34,12 Z M130,13 Q130,16.2 133.6,16.2 Q130,16.2 130,19.4 Q130,16.2 126.4,16.2 Q130,16.2 130,13 Z M194,57 Q194,60.5 198.0,60.5 Q194,60.5 194,64 Q194,60.5 190.0,60.5 Q194,60.5 194,57 Z M314,65 Q314,68.2 317.6,68.2 Q314,68.2 314,71.4 Q314,68.2 310.4,68.2 Q314,68.2 314,65 Z M66,85 Q66,88.2 69.6,88.2 Q66,88.2 66,91.4 Q66,88.2 62.4,88.2 Q66,88.2 66,85 Z M198,143 Q198,146.2 201.6,146.2 Q198,146.2 198,149.4 Q198,146.2 194.4,146.2 Q198,146.2 198,143 Z" />
 
             <path
                 android:name="star_mid_b"
                 android:fillColor="#FFFEF9C3"
-                android:pathData="M78,26 Q78,30 82,30 Q78,30 78,34 Q78,30 74,30 Q78,30 78,26 Z M176,26 Q176,30.5 180.5,30.5 Q176,30.5 176,35 Q176,30.5 171.5,30.5 Q176,30.5 176,26 Z M228,82 Q228,86 232,86 Q228,86 228,90 Q228,86 224,86 Q228,86 228,82 Z M326,34 Q326,38.5 330.5,38.5 Q326,38.5 326,43 Q326,38.5 321.5,38.5 Q326,38.5 326,34 Z M106,80 Q106,83.8 109.8,83.8 Q106,83.8 106,87.6 Q106,83.8 102.2,83.8 Q106,83.8 106,80 Z M292,86 Q292,90 296,90 Q292,90 292,94 Q292,90 288,90 Q292,90 292,86 Z" />
+                android:pathData="M78,27 Q78,30.2 81.6,30.2 Q78,30.2 78,33.4 Q78,30.2 74.4,30.2 Q78,30.2 78,27 Z M176,27 Q176,30.5 180.0,30.5 Q176,30.5 176,34 Q176,30.5 172.0,30.5 Q176,30.5 176,27 Z M228,83 Q228,86.2 231.6,86.2 Q228,86.2 228,89.4 Q228,86.2 224.4,86.2 Q228,86.2 228,83 Z M326,35 Q326,38.5 330.0,38.5 Q326,38.5 326,42 Q326,38.5 322.0,38.5 Q326,38.5 326,35 Z M106,81 Q106,84.0 109.4,84.0 Q106,84.0 106,87.0 Q106,84.0 102.6,84.0 Q106,84.0 106,81 Z M292,87 Q292,90.2 295.6,90.2 Q292,90.2 292,93.4 Q292,90.2 288.4,90.2 Q292,90.2 292,87 Z" />
 
-            <!-- ==================== 3. 4 NGÔI SAO CHÍNH LÓE SÁNG ==================== -->
+            <!-- ==================== 3. 4 NGÔI SAO CHÍNH LÓE SÁNG (CÂN ĐỐI TỶ LỆ NGANG/DỌC + TIA PHỤ 45°) ==================== -->
             <group android:name="sparkle_1" android:pivotX="52" android:pivotY="24">
-                <path android:fillColor="#4DFFFFFF" android:pathData="M52,18 Q52,24 58,24 Q52,24 52,30 Q52,24 46,24 Q52,24 52,18 Z" />
-                <path android:name="sparkle_1_core" android:fillColor="#FFFFFFFF" android:pathData="M52,15 Q52,24 61,24 Q52,24 52,33 Q52,24 43,24 Q52,24 52,15 Z" />
+                <path android:strokeColor="#66FFFFFF" android:strokeWidth="0.6" android:strokeLineCap="round" android:pathData="M48.5,20.8 L55.5,27.2 M55.5,20.8 L48.5,27.2" />
+                <path android:name="sparkle_1_core" android:fillColor="#FFFFFFFF" android:pathData="M52,17.5 Q52,24 59.5,24 Q52,24 52,30.5 Q52,24 44.5,24 Q52,24 52,17.5 Z" />
             </group>
 
-            <group android:name="sparkle_2" android:pivotX="186" android:pivotY="20">
-                <path android:fillColor="#59E0F2FE" android:pathData="M186,13 Q186,20 193,20 Q186,20 186,27 Q186,20 179,20 Q186,20 186,13 Z" />
-                <path android:name="sparkle_2_core" android:fillColor="#FFFFFFFF" android:pathData="M186,10 Q186,20 196,20 Q186,20 186,30 Q186,20 176,20 Q186,20 186,10 Z" />
+            <group android:name="sparkle_2" android:pivotX="178" android:pivotY="18">
+                <path android:strokeColor="#66E0F2FE" android:strokeWidth="0.6" android:strokeLineCap="round" android:pathData="M174.2,14.5 L181.8,21.5 M181.8,14.5 L174.2,21.5" />
+                <path android:name="sparkle_2_core" android:fillColor="#FFFFFFFF" android:pathData="M178,11 Q178,18 186.2,18 Q178,18 178,25 Q178,18 169.8,18 Q178,18 178,11 Z" />
             </group>
 
-            <group android:name="sparkle_3" android:pivotX="312" android:pivotY="22">
-                <path android:fillColor="#59FEF9C3" android:pathData="M312,16 Q312,22 318,22 Q312,22 312,28 Q312,22 306,22 Q312,22 312,16 Z" />
-                <path android:name="sparkle_3_core" android:fillColor="#FFFFFFFF" android:pathData="M312,13 Q312,22 321,22 Q312,22 312,31 Q312,22 303,22 Q312,22 312,13 Z" />
+            <group android:name="sparkle_3" android:pivotX="314" android:pivotY="22">
+                <path android:strokeColor="#66FEF9C3" android:strokeWidth="0.6" android:strokeLineCap="round" android:pathData="M310.5,18.8 L317.5,25.2 M317.5,18.8 L310.5,25.2" />
+                <path android:name="sparkle_3_core" android:fillColor="#FFFFFFFF" android:pathData="M314,15.5 Q314,22 321.5,22 Q314,22 314,28.5 Q314,22 306.5,22 Q314,22 314,15.5 Z" />
             </group>
 
             <group android:name="sparkle_4" android:pivotX="164" android:pivotY="88">
-                <path android:name="sparkle_4_core" android:fillColor="#E6FFFFFF" android:pathData="M164,81 Q164,88 171,88 Q164,88 164,95 Q164,88 157,88 Q164,88 164,81 Z" />
+                <path android:name="sparkle_4_core" android:fillColor="#E6FFFFFF" android:pathData="M164,82.5 Q164,88 170.4,88 Q164,88 164,93.5 Q164,88 157.6,88 Q164,88 164,82.5 Z" />
             </group>
 
-            <!-- ==================== 4. SAO BĂNG NGÔI SAO 4 CÁNH ĐỒNG TÂM + KIM TUYẾN XÒE HÌNH NÓN ==================== -->
+            <!-- ==================== 4. SAO BĂNG NGÔI SAO CÂN ĐỐI + KIM TUYẾN XÒE HÌNH NÓN ==================== -->
             <group android:name="meteor_single">
                 <!-- Vệt sáng lõi hội tụ mượt vào chính giữa tâm sao (260, 62) -->
                 <path
@@ -80,30 +77,30 @@
                     <path
                         android:name="meteor_glitter_1"
                         android:fillColor="#FFFDE047"
-                        android:pathData="M265.0,58.2 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M267.8,59.1 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M272.0,52.8 Q272.0,54.5 273.7,54.5 Q272.0,54.5 272.0,56.2 Q272.0,54.5 270.3,54.5 Q272.0,54.5 272.0,52.8 Z M276.5,55.2 a0.75,0.75 0 1,0 1.5,0 a0.75,0.75 0 1,0 -1.5,0 M281.4,46.6 a0.65,0.65 0 1,0 1.3,0 a0.65,0.65 0 1,0 -1.3,0 M287.2,49.4 Q287.2,51.2 289.0,51.2 Q287.2,51.2 287.2,53.0 Q287.2,51.2 285.4,51.2 Q287.2,51.2 287.2,49.4 Z M293.0,39.2 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0 M300.5,42.8 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M307.2,29.8 Q307.2,31.5 308.9,31.5 Q307.2,31.5 307.2,33.2 Q307.2,31.5 305.5,31.5 Q307.2,31.5 307.2,29.8 Z M316.8,33.4 a0.65,0.65 0 1,0 1.3,0 a0.65,0.65 0 1,0 -1.3,0 M325.4,19.2 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M337.0,22.5 a0.55,0.55 0 1,0 1.1,0 a0.55,0.55 0 1,0 -1.1,0 M348.5,6.2 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0" />
+                        android:pathData="M265.0,58.2 a0.7,0.6 0 1,0 1.4,0 a0.7,0.6 0 1,0 -1.4,0 M267.8,59.1 a0.6,0.5 0 1,0 1.2,0 a0.6,0.5 0 1,0 -1.2,0 M272.0,53.2 Q272.0,54.5 273.5,54.5 Q272.0,54.5 272.0,55.8 Q272.0,54.5 270.5,54.5 Q272.0,54.5 272.0,53.2 Z M276.5,55.2 a0.75,0.65 0 1,0 1.5,0 a0.75,0.65 0 1,0 -1.5,0 M281.4,46.6 a0.65,0.55 0 1,0 1.3,0 a0.65,0.55 0 1,0 -1.3,0 M287.2,49.8 Q287.2,51.2 288.8,51.2 Q287.2,51.2 287.2,52.6 Q287.2,51.2 285.6,51.2 Q287.2,51.2 287.2,49.8 Z M293.0,39.2 a0.8,0.7 0 1,0 1.6,0 a0.8,0.7 0 1,0 -1.6,0 M300.5,42.8 a0.7,0.6 0 1,0 1.4,0 a0.7,0.6 0 1,0 -1.4,0 M307.2,30.2 Q307.2,31.5 308.7,31.5 Q307.2,31.5 307.2,32.8 Q307.2,31.5 305.7,31.5 Q307.2,31.5 307.2,30.2 Z M316.8,33.4 a0.65,0.55 0 1,0 1.3,0 a0.65,0.55 0 1,0 -1.3,0 M325.4,19.2 a0.6,0.5 0 1,0 1.2,0 a0.6,0.5 0 1,0 -1.2,0 M337.0,22.5 a0.55,0.48 0 1,0 1.1,0 a0.55,0.48 0 1,0 -1.1,0 M348.5,6.2 a0.5,0.45 0 1,0 1.0,0 a0.5,0.45 0 1,0 -1.0,0" />
 
                     <path
                         android:name="meteor_glitter_2"
                         android:fillColor="#FFFFFFFF"
-                        android:pathData="M263.8,60.5 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M269.4,55.2 a0.75,0.75 0 1,0 1.5,0 a0.75,0.75 0 1,0 -1.5,0 M274.2,56.6 a0.65,0.65 0 1,0 1.3,0 a0.65,0.65 0 1,0 -1.3,0 M279.0,48.6 Q279.0,50.3 280.7,50.3 Q279.0,50.3 279.0,52.0 Q279.0,50.3 277.3,50.3 Q279.0,50.3 279.0,48.6 Z M284.6,51.2 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M290.8,41.0 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0 M296.4,45.2 Q296.4,47.0 298.2,47.0 Q296.4,47.0 296.4,48.8 Q296.4,47.0 294.6,47.0 Q296.4,47.0 296.4,45.2 Z M303.6,32.6 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M311.8,36.8 Q311.8,38.4 313.4,38.4 Q311.8,38.4 311.8,40.0 Q311.8,38.4 310.2,38.4 Q311.8,38.4 311.8,36.8 Z M320.5,22.4 a0.65,0.65 0 1,0 1.3,0 a0.65,0.65 0 1,0 -1.3,0 M331.2,26.8 a0.55,0.55 0 1,0 1.1,0 a0.55,0.55 0 1,0 -1.1,0 M342.4,9.8 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M355.0,11.8 a0.45,0.45 0 1,0 0.9,0 a0.45,0.45 0 1,0 -0.9,0" />
+                        android:pathData="M263.8,60.5 a0.6,0.5 0 1,0 1.2,0 a0.6,0.5 0 1,0 -1.2,0 M269.4,55.2 a0.75,0.65 0 1,0 1.5,0 a0.75,0.65 0 1,0 -1.5,0 M274.2,56.6 a0.65,0.55 0 1,0 1.3,0 a0.65,0.55 0 1,0 -1.3,0 M279.0,49.0 Q279.0,50.3 280.5,50.3 Q279.0,50.3 279.0,51.6 Q279.0,50.3 277.5,50.3 Q279.0,50.3 279.0,49.0 Z M284.6,51.2 a0.7,0.6 0 1,0 1.4,0 a0.7,0.6 0 1,0 -1.4,0 M290.8,41.0 a0.8,0.7 0 1,0 1.6,0 a0.8,0.7 0 1,0 -1.6,0 M296.4,45.6 Q296.4,47.0 298.0,47.0 Q296.4,47.0 296.4,48.4 Q296.4,47.0 294.8,47.0 Q296.4,47.0 296.4,45.6 Z M303.6,32.6 a0.7,0.6 0 1,0 1.4,0 a0.7,0.6 0 1,0 -1.4,0 M311.8,37.1 Q311.8,38.4 313.3,38.4 Q311.8,38.4 311.8,39.7 Q311.8,38.4 310.3,38.4 Q311.8,38.4 311.8,37.1 Z M320.5,22.4 a0.65,0.55 0 1,0 1.3,0 a0.65,0.55 0 1,0 -1.3,0 M331.2,26.8 a0.55,0.48 0 1,0 1.1,0 a0.55,0.48 0 1,0 -1.1,0 M342.4,9.8 a0.5,0.45 0 1,0 1.0,0 a0.5,0.45 0 1,0 -1.0,0 M355.0,11.8 a0.45,0.4 0 1,0 0.9,0 a0.45,0.4 0 1,0 -0.9,0" />
 
                     <path
                         android:name="meteor_glitter_3"
                         android:fillColor="#FFFDBA74"
-                        android:pathData="M266.2,57.1 a0.55,0.55 0 1,0 1.1,0 a0.55,0.55 0 1,0 -1.1,0 M270.8,58.4 a0.65,0.65 0 1,0 1.3,0 a0.65,0.65 0 1,0 -1.3,0 M275.8,51.0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M282.5,53.6 Q282.5,55.2 284.1,55.2 Q282.5,55.2 282.5,56.8 Q282.5,55.2 280.9,55.2 Q282.5,55.2 282.5,53.6 Z M288.4,43.2 a0.65,0.65 0 1,0 1.3,0 a0.65,0.65 0 1,0 -1.3,0 M294.6,37.8 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M301.8,44.4 Q301.8,46.0 303.4,46.0 Q301.8,46.0 301.8,47.6 Q301.8,46.0 300.2,46.0 Q301.8,46.0 301.8,44.4 Z M309.5,27.8 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M318.2,34.8 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M328.0,17.4 a0.55,0.55 0 1,0 1.1,0 a0.55,0.55 0 1,0 -1.1,0 M339.2,21.0 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M351.8,4.2 a0.45,0.45 0 1,0 0.9,0 a0.45,0.45 0 1,0 -0.9,0" />
+                        android:pathData="M266.2,57.1 a0.55,0.48 0 1,0 1.1,0 a0.55,0.48 0 1,0 -1.1,0 M270.8,58.4 a0.65,0.55 0 1,0 1.3,0 a0.65,0.55 0 1,0 -1.3,0 M275.8,51.0 a0.6,0.5 0 1,0 1.2,0 a0.6,0.5 0 1,0 -1.2,0 M282.5,53.9 Q282.5,55.2 284.0,55.2 Q282.5,55.2 282.5,56.5 Q282.5,55.2 281.0,55.2 Q282.5,55.2 282.5,53.9 Z M288.4,43.2 a0.65,0.55 0 1,0 1.3,0 a0.65,0.55 0 1,0 -1.3,0 M294.6,37.8 a0.7,0.6 0 1,0 1.4,0 a0.7,0.6 0 1,0 -1.4,0 M301.8,44.7 Q301.8,46.0 303.3,46.0 Q301.8,46.0 301.8,47.3 Q301.8,46.0 300.3,46.0 Q301.8,46.0 301.8,44.7 Z M309.5,27.8 a0.6,0.5 0 1,0 1.2,0 a0.6,0.5 0 1,0 -1.2,0 M318.2,34.8 a0.6,0.5 0 1,0 1.2,0 a0.6,0.5 0 1,0 -1.2,0 M328.0,17.4 a0.55,0.48 0 1,0 1.1,0 a0.55,0.48 0 1,0 -1.1,0 M339.2,21.0 a0.5,0.45 0 1,0 1.0,0 a0.5,0.45 0 1,0 -1.0,0 M351.8,4.2 a0.45,0.4 0 1,0 0.9,0 a0.45,0.4 0 1,0 -0.9,0" />
                 </group>
 
-                <!-- Quầng sao 4 cánh lóe sáng đối xứng đồng tâm (260, 62) -->
+                <!-- Tia sáng phụ 45° + Quầng sao 4 cánh cân đối đồng tâm (260, 62) -->
                 <path
                     android:name="meteor_head_glow"
                     android:fillColor="#73FDE047"
-                    android:pathData="M260,55.5 Q260,62 266.5,62 Q260,62 260,68.5 Q260,62 253.5,62 Q260,62 260,55.5 Z" />
+                    android:pathData="M260,56.5 Q260,62 266.2,62 Q260,62 260,67.5 Q260,62 253.8,62 Q260,62 260,56.5 Z" />
 
-                <!-- Lõi ngôi sao 4 cánh trắng rực sắc nét đồng tâm (260, 62) -->
+                <!-- Lõi ngôi sao 4 cánh trắng rực cân đối tỷ lệ (260, 62) -->
                 <path
                     android:name="meteor_head_core"
                     android:fillColor="#FFFFFFFF"
-                    android:pathData="M260,58.2 Q260,62 263.8,62 Q260,62 260,65.8 Q260,62 256.2,62 Q260,62 260,58.2 Z" />
+                    android:pathData="M260,58.8 Q260,62 263.6,62 Q260,62 260,65.2 Q260,62 256.4,62 Q260,62 260,58.8 Z" />
             </group>
         </vector>
     </aapt:attr>
@@ -157,8 +154,8 @@
     <target android:name="sparkle_1">
         <aapt:attr name="android:animation">
             <set android:ordering="together">
-                <objectAnimator android:propertyName="scaleX" android:duration="2600" android:valueFrom="0.55" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="reverse" />
-                <objectAnimator android:propertyName="scaleY" android:duration="2600" android:valueFrom="0.55" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleX" android:duration="2600" android:valueFrom="0.55" android:valueTo="1.30" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleY" android:duration="2600" android:valueFrom="0.55" android:valueTo="1.30" android:repeatCount="infinite" android:repeatMode="reverse" />
             </set>
         </aapt:attr>
     </target>
@@ -171,8 +168,8 @@
     <target android:name="sparkle_2">
         <aapt:attr name="android:animation">
             <set android:ordering="together">
-                <objectAnimator android:propertyName="scaleX" android:startOffset="700" android:duration="3100" android:valueFrom="0.50" android:valueTo="1.40" android:repeatCount="infinite" android:repeatMode="reverse" />
-                <objectAnimator android:propertyName="scaleY" android:startOffset="700" android:duration="3100" android:valueFrom="0.50" android:valueTo="1.40" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleX" android:startOffset="700" android:duration="3100" android:valueFrom="0.50" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleY" android:startOffset="700" android:duration="3100" android:valueFrom="0.50" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="reverse" />
             </set>
         </aapt:attr>
     </target>
@@ -185,8 +182,8 @@
     <target android:name="sparkle_3">
         <aapt:attr name="android:animation">
             <set android:ordering="together">
-                <objectAnimator android:propertyName="scaleX" android:startOffset="1300" android:duration="2800" android:valueFrom="0.55" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="reverse" />
-                <objectAnimator android:propertyName="scaleY" android:startOffset="1300" android:duration="2800" android:valueFrom="0.55" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleX" android:startOffset="1300" android:duration="2800" android:valueFrom="0.55" android:valueTo="1.30" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleY" android:startOffset="1300" android:duration="2800" android:valueFrom="0.55" android:valueTo="1.30" android:repeatCount="infinite" android:repeatMode="reverse" />
             </set>
         </aapt:attr>
     </target>
@@ -199,8 +196,8 @@
     <target android:name="sparkle_4">
         <aapt:attr name="android:animation">
             <set android:ordering="together">
-                <objectAnimator android:propertyName="scaleX" android:startOffset="1800" android:duration="3400" android:valueFrom="0.50" android:valueTo="1.30" android:repeatCount="infinite" android:repeatMode="reverse" />
-                <objectAnimator android:propertyName="scaleY" android:startOffset="1800" android:duration="3400" android:valueFrom="0.50" android:valueTo="1.30" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleX" android:startOffset="1800" android:duration="3400" android:valueFrom="0.50" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="reverse" />
+                <objectAnimator android:propertyName="scaleY" android:startOffset="1800" android:duration="3400" android:valueFrom="0.50" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="reverse" />
             </set>
         </aapt:attr>
     </target>
