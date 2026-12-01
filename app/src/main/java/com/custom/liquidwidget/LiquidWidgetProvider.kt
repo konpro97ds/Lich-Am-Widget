@@ -265,7 +265,13 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.pb_weather_tet, if (showTet) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_mid_autumn, if (showMidAutumn) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_xmas, if (showXmas) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_weather_moon, if (showMoonStars) View.VISIBLE else View.GONE)
+
+            if (showMoonStars) {
+                views.setViewVisibility(R.id.pb_weather_moon, View.GONE)
+                views.setViewVisibility(R.id.pb_weather_moon, View.VISIBLE)
+            } else {
+                views.setViewVisibility(R.id.pb_weather_moon, View.GONE)
+            }
 
             val umbrellaIds = intArrayOf(R.id.pb_clock_rain_umbrella, R.id.pb_clock_rain_umbrella_c, R.id.pb_clock_rain_umbrella_r)
             val zzzIds = intArrayOf(R.id.pb_clock_sleep_zzz, R.id.pb_clock_sleep_zzz_c, R.id.pb_clock_sleep_zzz_r)
@@ -442,7 +448,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             else -> if (isNight) "MOON" else "NONE"
         }
 
-        // Ủy quyền sang WidgetArtRenderer để giữ tương thích 100% với WidgetPreviewHelper
         fun loadCustomTypeface(context: Context, fontType: String): Typeface =
             WidgetArtRenderer.loadCustomTypeface(context, fontType)
 
