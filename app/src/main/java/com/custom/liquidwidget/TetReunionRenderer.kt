@@ -8,11 +8,6 @@ import kotlin.math.sin
 
 object TetReunionRenderer {
 
-    /**
-     * Giữ nguyên đồ họa trang trí 3D xung quanh viền widget (art_tet),
-     * đồng thời dựng cảnh 3D gia đình ông bà, ba mẹ & bé sum vầy bên nồi bánh chưng,
-     * bộ bàn ghế gỗ xưa và chậu mai vàng ở trung tâm.
-     */
     fun render(context: Context, aspectRatio: Float = 2.15f): Bitmap {
         val h = 400
         val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
@@ -20,34 +15,36 @@ object TetReunionRenderer {
         val canvas = Canvas(out)
 
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
-        val bgScale = (0.86f + tallFactor * 0.24f).coerceIn(0.86f, 1.12f)
-
-        // 1. Giữ nguyên lớp trang trí 3D quanh viền & pháo hoa của art_tet
-        val baseTet = WidgetArtRenderer.load3DArtBitmap(context, "art_tet")
-        if (baseTet != null) {
-            val srcCenterX = baseTet.width * 0.72f
-            val srcCenterY = baseTet.height * 0.34f
-            val targetCenterX = w * (0.72f - tallFactor * 0.14f)
-            val targetCenterY = h * (0.24f + tallFactor * 0.04f)
-            val matrix = Matrix().apply {
-                postTranslate(-srcCenterX, -srcCenterY)
-                postScale(bgScale, bgScale)
-                postTranslate(targetCenterX, targetCenterY)
-            }
-            canvas.drawBitmap(baseTet, matrix, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
-        }
-
         val sc = (0.94f + tallFactor * 0.14f).coerceIn(0.94f, 1.08f)
+
+        // 1. Nền không khí Tết ấm cúng (không có pháo hoa lớn gây rối mắt)
+        val warmBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, 0f, 0f, h.toFloat(),
+                intArrayOf(
+                    Color.argb(55, 153, 27, 27),
+                    Color.argb(115, 127, 29, 29),
+                    Color.argb(145, 69, 26, 3)
+                ),
+                floatArrayOf(0f, 0.55f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), warmBg)
+
+        // 2. Trang trí viền trên widget: Cành mai vàng góc phải, cành đào góc trái & lồng đèn đỏ treo cao
+        drawTopCornerDecor(canvas, w.toFloat(), h.toFloat(), sc)
+
         val cx = w * 0.51f
         val groundY = h * 0.535f
 
-        // 2. Hào quang ấm áp của bếp lửa hồng hắt sáng lên cả gia đình
+        // 3. Hào quang ấm áp của bếp lửa hồng hắt sáng lên cả gia đình
         val fireGlow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
                 cx, groundY - 18f * sc, 155f * sc,
                 intArrayOf(
-                    Color.argb(150, 253, 186, 116),
-                    Color.argb(75, 234, 88, 12),
+                    Color.argb(155, 253, 186, 116),
+                    Color.argb(80, 234, 88, 12),
                     Color.TRANSPARENT
                 ),
                 floatArrayOf(0f, 0.55f, 1f),
@@ -79,19 +76,91 @@ object TetReunionRenderer {
         }
         canvas.drawOval(RectF(cx - 150f * sc, groundY - 2f * sc, cx + 165f * sc, groundY + 5f * sc), contactShadow)
 
-        // 3. Chậu hoa mai vàng 3D bên trái cụm sum vầy
+        // 4. Chậu hoa mai vàng 3D bên trái cụm sum vầy
         drawApricotPot(canvas, cx - 128f * sc, groundY, sc)
 
-        // 4. Bộ bàn ghế gỗ xưa & ấm trà Tết 3D bên phải cụm sum vầy
+        // 5. Bộ bàn ghế gỗ xưa & ấm trà Tết 3D bên phải cụm sum vầy
         drawAntiqueTableSet(canvas, cx + 130f * sc, groundY, sc)
 
-        // 5. Ông bà (bên trái) và Ba mẹ + bé (bên phải) với khối 3D mềm mại & biểu cảm
+        // 6. Ông bà (bên trái) và Ba mẹ + bé (bên phải)
         drawFamilyAroundPot(canvas, cx, groundY, sc)
 
-        // 6. Nồi bánh chưng đồng 3D đỏ lửa ở trung tâm
+        // 7. Nồi bánh chưng đồng 3D đỏ lửa ở trung tâm
         drawBanhChungPot(canvas, cx, groundY, sc)
 
         return out
+    }
+
+    private fun drawTopCornerDecor(canvas: Canvas, w: Float, h: Float, sc: Float) {
+        val branchPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(92, 43, 18)
+            style = Paint.Style.STROKE
+            strokeCap = Paint.Cap.ROUND
+            strokeWidth = 3.2f * sc
+        }
+
+        // Cành đào góc trên bên trái
+        val peachBranch = Path().apply {
+            moveTo(0f, 26f * sc)
+            quadTo(48f * sc, 22f * sc, 96f * sc, 42f * sc)
+        }
+        canvas.drawPath(peachBranch, branchPaint)
+        drawPinkBlossom(canvas, 34f * sc, 24f * sc, 6.2f * sc)
+        drawPinkBlossom(canvas, 64f * sc, 29f * sc, 7.0f * sc)
+        drawPinkBlossom(canvas, 92f * sc, 41f * sc, 5.8f * sc)
+
+        // Cành mai vàng góc trên bên phải
+        val apricotBranch = Path().apply {
+            moveTo(w, 24f * sc)
+            quadTo(w - 52f * sc, 20f * sc, w - 104f * sc, 40f * sc)
+        }
+        canvas.drawPath(apricotBranch, branchPaint)
+        drawYellowBlossom(canvas, w - 32f * sc, 23f * sc, 6.8f * sc)
+        drawYellowBlossom(canvas, w - 66f * sc, 28f * sc, 7.4f * sc)
+        drawYellowBlossom(canvas, w - 98f * sc, 39f * sc, 6.0f * sc)
+
+        // Lồng đèn đỏ treo 2 bên mép trên
+        drawHangingLantern(canvas, 118f * sc, 6f * sc, 13f * sc)
+        drawHangingLantern(canvas, w - 124f * sc, 6f * sc, 13f * sc)
+    }
+
+    private fun drawHangingLantern(canvas: Canvas, lx: Float, topY: Float, r: Float) {
+        val goldPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(250, 204, 21)
+            strokeWidth = 2.0f
+        }
+        val cy = topY + r * 1.45f
+        canvas.drawLine(lx, topY, lx, cy - r, goldPaint)
+        canvas.drawLine(lx, cy + r, lx, cy + r * 1.65f, goldPaint)
+
+        val lanternPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(
+                lx - r * 0.25f, cy - r * 0.25f, r * 1.2f,
+                intArrayOf(Color.rgb(254, 202, 202), Color.rgb(220, 38, 38), Color.rgb(127, 29, 29)),
+                null, Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawOval(RectF(lx - r * 0.92f, cy - r, lx + r * 0.92f, cy + r), lanternPaint)
+        canvas.drawRect(RectF(lx - r * 0.45f, cy - r * 1.12f, lx + r * 0.45f, cy - r * 0.86f), goldPaint)
+        canvas.drawRect(RectF(lx - r * 0.45f, cy + r * 0.86f, lx + r * 0.45f, cy + r * 1.12f), goldPaint)
+    }
+
+    private fun drawPinkBlossom(canvas: Canvas, bx: Float, by: Float, r: Float) {
+        val petalPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(
+                bx, by, r,
+                intArrayOf(Color.rgb(255, 241, 242), Color.rgb(251, 113, 133), Color.rgb(225, 29, 72)),
+                floatArrayOf(0.2f, 0.75f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        for (i in 0 until 5) {
+            val ang = (i * 72.0 - 90.0) * PI / 180.0
+            val px = bx + (cos(ang) * r * 0.56f).toFloat()
+            val py = by + (sin(ang) * r * 0.56f).toFloat()
+            canvas.drawCircle(px, py, r * 0.46f, petalPaint)
+        }
+        canvas.drawCircle(bx, by, r * 0.26f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(253, 224, 71) })
     }
 
     private fun drawApricotPot(canvas: Canvas, x: Float, groundY: Float, sc: Float) {
@@ -228,13 +297,11 @@ object TetReunionRenderer {
             strokeWidth = 1.2f * sc
         }
 
-        // Ghế đẩu gỗ xưa bên trái bàn
         val s1X = x - 35f * sc
         canvas.drawRect(RectF(s1X - 9f * sc, groundY - 23f * sc, s1X - 6f * sc, groundY), woodDark)
         canvas.drawRect(RectF(s1X + 6f * sc, groundY - 23f * sc, s1X + 9f * sc, groundY), woodDark)
         canvas.drawRoundRect(RectF(s1X - 13f * sc, groundY - 26f * sc, s1X + 13f * sc, groundY - 22f * sc), 2.5f * sc, 2.5f * sc, woodRich)
 
-        // Ghế tựa gỗ xưa chạm trổ bên phải bàn
         val chX = x + 37f * sc
         canvas.drawRect(RectF(chX - 10f * sc, groundY - 24f * sc, chX - 7f * sc, groundY), woodDark)
         canvas.drawRect(RectF(chX + 8f * sc, groundY - 52f * sc, chX + 11.5f * sc, groundY), woodDark)
@@ -242,20 +309,17 @@ object TetReunionRenderer {
         canvas.drawRect(RectF(chX - 3f * sc, groundY - 37f * sc, chX + 9f * sc, groundY - 34f * sc), woodDark)
         canvas.drawRoundRect(RectF(chX - 14f * sc, groundY - 27f * sc, chX + 12f * sc, groundY - 23f * sc), 2.5f * sc, 2.5f * sc, woodRich)
 
-        // Bàn trà gỗ gụ xưa ở giữa
         canvas.drawRect(RectF(x - 21f * sc, groundY - 35f * sc, x - 17f * sc, groundY), woodDark)
         canvas.drawRect(RectF(x + 17f * sc, groundY - 35f * sc, x + 21f * sc, groundY), woodDark)
         canvas.drawRect(RectF(x - 19f * sc, groundY - 30f * sc, x + 19f * sc, groundY - 26f * sc), woodDark)
         canvas.drawRoundRect(RectF(x - 26f * sc, groundY - 40f * sc, x + 26f * sc, groundY - 34f * sc), 3.5f * sc, 3.5f * sc, woodRich)
         canvas.drawRoundRect(RectF(x - 26f * sc, groundY - 40f * sc, x + 26f * sc, groundY - 34f * sc), 3.5f * sc, 3.5f * sc, rimGold)
 
-        // Khay mứt Tết sơn mài đỏ
         val redLacquer = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(220, 38, 38) }
         canvas.drawRoundRect(RectF(x - 19f * sc, groundY - 43f * sc, x - 3f * sc, groundY - 40f * sc), 2f * sc, 2f * sc, redLacquer)
         canvas.drawCircle(x - 14f * sc, groundY - 45f * sc, 2.6f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(253, 224, 71) })
         canvas.drawCircle(x - 8f * sc, groundY - 45.5f * sc, 2.8f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(251, 146, 60) })
 
-        // Bộ ấm chén sứ men ngọc có khối tròn 3D
         val jadePot = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
                 x + 8f * sc, groundY - 45f * sc, 7f * sc,
@@ -293,8 +357,7 @@ object TetReunionRenderer {
             )
         }
 
-        // ==================== BÊN TRÁI NỒI BÁNH CHƯNG: ÔNG & BÀ ====================
-        // 1. ÔNG (cx - 74): Áo dài gấm xanh hoàng gia 3D
+        // 1. ÔNG (cx - 74)
         val ongX = cx - 74f * sc
         val ongRobe = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
@@ -326,7 +389,7 @@ object TetReunionRenderer {
         canvas.drawCircle(ongX + 4.5f * sc, ongHy + 1.8f * sc, 2.2f * sc, cheekPaint)
         canvas.drawArc(RectF(ongX, ongHy + 0.5f * sc, ongX + 6.5f * sc, ongHy + 5.2f * sc), 15f, 145f, false, smilePaint)
 
-        // 2. BÀ (cx - 43): Áo dài lụa vàng nghệ 3D
+        // 2. BÀ (cx - 43)
         val baX = cx - 43f * sc
         val baRobe = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
@@ -353,7 +416,6 @@ object TetReunionRenderer {
         canvas.drawCircle(baX + 4.0f * sc, baHy + 1.6f * sc, 2.0f * sc, cheekPaint)
         canvas.drawArc(RectF(baX, baHy + 0.5f * sc, baX + 5.8f * sc, baHy + 4.8f * sc), 15f, 145f, false, smilePaint)
 
-        // ==================== BÊN PHẢI NỒI BÁNH CHƯNG: BÉ, MẸ & BA ====================
         // 3. BÉ NHỎ (cx + 39)
         val beX = cx + 39f * sc
         val beShirt = Paint(Paint.ANTI_ALIAS_FLAG).apply {
