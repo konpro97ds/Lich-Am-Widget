@@ -51,13 +51,13 @@
                 <path android:name="sparkle_4_core" android:fillColor="#E6FFFFFF" android:pathData="M164,81 Q164,88 171,88 Q164,88 164,95 Q164,88 157,88 Q164,88 164,81 Z" />
             </group>
 
-            <!-- ==================== 4. SAO BĂNG + KIM TUYẾN RƠI NGẪU NHIÊN BẤT ĐỐI XỨNG ==================== -->
-            <!-- Trục bay thẳng: đầu (260, 62) -> đuôi (375, -5) -->
+            <!-- ==================== 4. SAO BĂNG + KIM TUYẾN BÁM CHÍNH XÁC TRÊN VỆT SÁNG ==================== -->
+            <!-- Phương trình tâm vệt sáng: X(t) = 260 + 115*t, Y(t) = 62 - 67*t (t từ 0.0 -> 1.0) -->
             <group android:name="meteor_single">
-                <!-- Vệt sáng lõi thanh mảnh -->
+                <!-- Vệt sáng lõi -->
                 <path
                     android:name="meteor_tail_main"
-                    android:pathData="M259.7,61.5 L375,-5 L260.3,62.5 Z">
+                    android:pathData="M259.6,61.3 L375,-5 L260.4,62.7 Z">
                     <aapt:attr name="android:fillColor">
                         <gradient
                             android:startX="260"
@@ -73,23 +73,23 @@
                     </aapt:attr>
                 </path>
 
-                <!-- Kim tuyến nhóm 1 (Vàng rực - rải ngẫu nhiên không đều khoảng cách, lệch trên/dưới trục) -->
+                <!-- Kim tuyến nhóm 1 (Vàng sáng rực - nằm đúng trên đường thẳng X=260+115t, Y=62-67t ± 0.7px) -->
                 <path
                     android:name="meteor_glitter_1"
                     android:fillColor="#FFFDE047"
-                    android:pathData="M264.5,58.0 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M267.2,60.3 Q267.2,61.8 268.7,61.8 Q267.2,61.8 267.2,63.3 Q267.2,61.8 265.7,61.8 Q267.2,61.8 267.2,60.3 Z M270.8,54.2 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M274.5,57.8 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M277.0,51.1 Q277.0,53.2 279.1,53.2 Q277.0,53.2 277.0,55.3 Q277.0,53.2 274.9,53.2 Q277.0,53.2 277.0,51.1 Z M282.6,47.4 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M285.9,53.6 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M291.2,41.8 Q291.2,44.1 293.5,44.1 Q291.2,44.1 291.2,46.4 Q291.2,44.1 288.9,44.1 Q291.2,44.1 291.2,41.8 Z M295.4,48.9 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M302.8,34.5 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M308.1,43.2 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M316.4,26.8 Q316.4,28.8 318.4,28.8 Q316.4,28.8 316.4,30.8 Q316.4,28.8 314.4,28.8 Q316.4,28.8 316.4,26.8 Z M327.5,31.4 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M341.0,14.2 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0" />
+                    android:pathData="M265.2,58.6 a0.75,0.75 0 1,0 1.5,0 a0.75,0.75 0 1,0 -1.5,0 M271.5,53.8 Q271.5,55.5 273.2,55.5 Q271.5,55.5 271.5,57.2 Q271.5,55.5 269.8,55.5 Q271.5,55.5 271.5,53.8 Z M279.8,50.8 a0.65,0.65 0 1,0 1.3,0 a0.65,0.65 0 1,0 -1.3,0 M287.6,44.4 Q287.6,46.2 289.4,46.2 Q287.6,46.2 287.6,48.0 Q287.6,46.2 285.8,46.2 Q287.6,46.2 287.6,44.4 Z M297.2,40.1 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0 M308.4,32.5 Q308.4,34.1 310.0,34.1 Q308.4,34.1 308.4,35.7 Q308.4,34.1 306.8,34.1 Q308.4,34.1 308.4,32.5 Z M321.0,26.8 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M335.8,18.2 a0.55,0.55 0 1,0 1.1,0 a0.55,0.55 0 1,0 -1.1,0 M352.4,8.6 a0.45,0.45 0 1,0 0.9,0 a0.45,0.45 0 1,0 -0.9,0" />
 
-                <!-- Kim tuyến nhóm 2 (Trắng ánh kim - tụ dày gần đầu sao, văng rộng ngẫu nhiên ở giữa đuôi) -->
+                <!-- Kim tuyến nhóm 2 (Trắng tinh khiết - nằm đúng trên đường thẳng vệt sáng) -->
                 <path
                     android:name="meteor_glitter_2"
                     android:fillColor="#FFFFFFFF"
-                    android:pathData="M263.8,60.9 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M266.4,55.7 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0 M269.5,58.6 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M272.3,52.0 Q272.3,53.9 274.2,53.9 Q272.3,53.9 272.3,55.8 Q272.3,53.9 270.4,53.9 Q272.3,53.9 272.3,52.0 Z M276.2,59.4 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M280.1,49.8 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M283.4,56.2 Q283.4,57.8 285.0,57.8 Q283.4,57.8 283.4,59.4 Q283.4,57.8 281.8,57.8 Q283.4,57.8 283.4,56.2 Z M288.7,45.1 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M293.9,38.6 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0 M299.6,45.8 Q299.6,47.7 301.5,47.7 Q299.6,47.7 299.6,49.6 Q299.6,47.7 297.7,47.7 Q299.6,47.7 299.6,45.8 Z M306.3,31.9 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M313.8,39.7 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0 M323.1,22.4 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M334.6,25.9 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0" />
+                    android:pathData="M263.4,59.9 a0.65,0.65 0 1,0 1.3,0 a0.65,0.65 0 1,0 -1.3,0 M268.2,57.4 a0.85,0.85 0 1,0 1.7,0 a0.85,0.85 0 1,0 -1.7,0 M275.4,51.6 Q275.4,53.4 277.2,53.4 Q275.4,53.4 275.4,55.2 Q275.4,53.4 273.6,53.4 Q275.4,53.4 275.4,51.6 Z M283.1,48.1 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M292.3,41.6 Q292.3,43.4 294.1,43.4 Q292.3,43.4 292.3,45.2 Q292.3,43.4 290.5,43.4 Q292.3,43.4 292.3,41.6 Z M302.5,37.6 a0.75,0.75 0 1,0 1.5,0 a0.75,0.75 0 1,0 -1.5,0 M314.6,29.1 Q314.6,30.7 316.2,30.7 Q314.6,30.7 314.6,32.3 Q314.6,30.7 313.0,30.7 Q314.6,30.7 314.6,29.1 Z M328.2,22.0 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M344.5,12.5 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0" />
 
-                <!-- Kim tuyến nhóm 3 (Vàng cam ấm - tàn lửa nhỏ văng xa khỏi trục tạo độ tự nhiên) -->
+                <!-- Kim tuyến nhóm 3 (Vàng cam ấm - nằm đúng trên đường thẳng vệt sáng) -->
                 <path
                     android:name="meteor_glitter_3"
                     android:fillColor="#FFFDBA74"
-                    android:pathData="M265.1,56.8 a0.45,0.45 0 1,0 0.9,0 a0.45,0.45 0 1,0 -0.9,0 M268.9,61.6 a0.65,0.65 0 1,0 1.3,0 a0.65,0.65 0 1,0 -1.3,0 M273.6,55.1 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M278.8,48.3 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M281.5,58.1 a0.55,0.55 0 1,0 1.1,0 a0.55,0.55 0 1,0 -1.1,0 M287.2,51.4 Q287.2,53.1 288.9,53.1 Q287.2,53.1 287.2,54.8 Q287.2,53.1 285.5,53.1 Q287.2,53.1 287.2,51.4 Z M292.4,35.9 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M297.8,41.7 a0.85,0.85 0 1,0 1.7,0 a0.85,0.85 0 1,0 -1.7,0 M304.9,48.2 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M311.2,28.6 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M319.7,35.2 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M331.4,19.1 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0 M348.2,17.4 a0.45,0.45 0 1,0 0.9,0 a0.45,0.45 0 1,0 -0.9,0" />
+                    android:pathData="M266.8,57.8 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M273.9,54.2 a0.75,0.75 0 1,0 1.5,0 a0.75,0.75 0 1,0 -1.5,0 M281.2,48.0 Q281.2,49.7 282.9,49.7 Q281.2,49.7 281.2,51.4 Q281.2,49.7 279.5,49.7 Q281.2,49.7 281.2,48.0 Z M290.0,44.8 a0.65,0.65 0 1,0 1.3,0 a0.65,0.65 0 1,0 -1.3,0 M299.8,37.2 Q299.8,38.9 301.5,38.9 Q299.8,38.9 299.8,40.6 Q299.8,38.9 298.1,38.9 Q299.8,38.9 299.8,37.2 Z M311.5,32.1 a0.6,0.6 0 1,0 1.2,0 a0.6,0.6 0 1,0 -1.2,0 M324.4,24.8 a0.55,0.55 0 1,0 1.1,0 a0.55,0.55 0 1,0 -1.1,0 M339.6,15.8 a0.5,0.5 0 1,0 1.0,0 a0.5,0.5 0 1,0 -1.0,0" />
 
                 <!-- Quầng sáng vàng cam quanh đầu sao băng -->
                 <path
@@ -276,12 +276,11 @@
         </aapt:attr>
     </target>
 
-    <!-- 3 nhóm kim tuyến nhấp nháy độc lập ở các nhịp khác nhau để bụi sao lấp lánh ngẫu nhiên -->
+    <!-- 3 nhóm kim tuyến nhấp nháy độc lập ngay trên thân vệt sáng -->
     <target android:name="meteor_glitter_1">
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:duration="20000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
-                    <!-- Đợt 1 -->
                     <keyframe android:fraction="0.00" android:value="0.0" />
                     <keyframe android:fraction="0.06" android:value="0.0" />
                     <keyframe android:fraction="0.08" android:value="1.0" />
@@ -293,7 +292,7 @@
                     <keyframe android:fraction="0.25" android:value="1.0" />
                     <keyframe android:fraction="0.28" android:value="0.25" />
                     <keyframe android:fraction="0.31" android:value="0.0" />
-                    <!-- Đợt 2 -->
+
                     <keyframe android:fraction="0.42" android:value="0.0" />
                     <keyframe android:fraction="0.44" android:value="1.0" />
                     <keyframe android:fraction="0.46" android:value="0.15" />
@@ -303,7 +302,7 @@
                     <keyframe android:fraction="0.58" android:value="0.15" />
                     <keyframe android:fraction="0.61" android:value="1.0" />
                     <keyframe android:fraction="0.65" android:value="0.0" />
-                    <!-- Đợt 3 -->
+
                     <keyframe android:fraction="0.75" android:value="0.0" />
                     <keyframe android:fraction="0.77" android:value="1.0" />
                     <keyframe android:fraction="0.79" android:value="0.15" />
@@ -323,7 +322,6 @@
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:duration="20000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
-                    <!-- Đợt 1 -->
                     <keyframe android:fraction="0.00" android:value="0.0" />
                     <keyframe android:fraction="0.06" android:value="0.0" />
                     <keyframe android:fraction="0.07" android:value="0.20" />
@@ -335,7 +333,7 @@
                     <keyframe android:fraction="0.24" android:value="0.15" />
                     <keyframe android:fraction="0.27" android:value="1.0" />
                     <keyframe android:fraction="0.31" android:value="0.0" />
-                    <!-- Đợt 2 -->
+
                     <keyframe android:fraction="0.42" android:value="0.0" />
                     <keyframe android:fraction="0.43" android:value="0.20" />
                     <keyframe android:fraction="0.45" android:value="1.0" />
@@ -346,7 +344,7 @@
                     <keyframe android:fraction="0.60" android:value="0.15" />
                     <keyframe android:fraction="0.63" android:value="0.95" />
                     <keyframe android:fraction="0.65" android:value="0.0" />
-                    <!-- Đợt 3 -->
+
                     <keyframe android:fraction="0.75" android:value="0.0" />
                     <keyframe android:fraction="0.76" android:value="0.20" />
                     <keyframe android:fraction="0.78" android:value="1.0" />
@@ -366,7 +364,6 @@
         <aapt:attr name="android:animation">
             <objectAnimator android:propertyName="fillAlpha" android:duration="20000" android:repeatCount="infinite" android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
-                    <!-- Đợt 1 -->
                     <keyframe android:fraction="0.00" android:value="0.0" />
                     <keyframe android:fraction="0.06" android:value="0.0" />
                     <keyframe android:fraction="0.08" android:value="0.55" />
@@ -378,7 +375,7 @@
                     <keyframe android:fraction="0.26" android:value="0.15" />
                     <keyframe android:fraction="0.29" android:value="0.90" />
                     <keyframe android:fraction="0.31" android:value="0.0" />
-                    <!-- Đợt 2 -->
+
                     <keyframe android:fraction="0.42" android:value="0.0" />
                     <keyframe android:fraction="0.44" android:value="0.55" />
                     <keyframe android:fraction="0.47" android:value="1.0" />
@@ -388,7 +385,7 @@
                     <keyframe android:fraction="0.59" android:value="1.0" />
                     <keyframe android:fraction="0.62" android:value="0.15" />
                     <keyframe android:fraction="0.65" android:value="0.0" />
-                    <!-- Đợt 3 -->
+
                     <keyframe android:fraction="0.75" android:value="0.0" />
                     <keyframe android:fraction="0.77" android:value="0.55" />
                     <keyframe android:fraction="0.80" android:value="1.0" />
