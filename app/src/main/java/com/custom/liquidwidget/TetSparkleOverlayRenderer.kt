@@ -9,34 +9,41 @@ import kotlin.random.Random
 
 object TetSparkleOverlayRenderer {
 
-    private data class BurstInstance(
+    private data class ParticleSpec(
+        val angleRad: Double,
+        val speed: Float,
+        val drag: Float,
+        val gravity: Float,
+        val size: Float,
+        val streakFactor: Float,
+        val color: Int,
+        val twinklePhase: Float
+    )
+
+    private data class ShellEvent(
         val cxRatio: Float,
         val cyRatio: Float,
         val startPhase: Float,
         val endPhase: Float,
-        val baseRadius: Float,
-        val outerRayCount: Int,
-        val innerRayCount: Int,
-        val glitterCount: Int,
-        val primaryColor: Int,
-        val secondaryColor: Int,
-        val accentColor: Int,
-        val seed: Long
+        val scaleFactor: Float,
+        val coreColor: Int,
+        val particles: List<ParticleSpec>
     )
 
     private val palettes = listOf(
-        // Vàng kim - hồng ánh sao - trắng ngà
-        Triple(Color.rgb(253, 224, 71), Color.rgb(244, 114, 182), Color.rgb(255, 251, 235)),
-        // Cam lửa - xanh ngọc - vàng sáng
-        Triple(Color.rgb(251, 146, 60), Color.rgb(103, 232, 249), Color.rgb(254, 249, 195)),
-        // Tím hoa cà - xanh dương - trắng lấp lánh
-        Triple(Color.rgb(192, 132, 252), Color.rgb(96, 165, 250), Color.rgb(255, 255, 255)),
-        // Đỏ rực - vàng chanh - kem sáng
-        Triple(Color.rgb(248, 113, 113), Color.rgb(250, 204, 21), Color.rgb(254, 240, 138)),
-        // Vàng chanh - san hô - trắng ngà
-        Triple(Color.rgb(254, 240, 138), Color.rgb(251, 113, 133), Color.rgb(255, 255, 255))
+        // Vàng kim - hổ phách - trắng nóng
+        Triple(Color.rgb(255, 236, 139), Color.rgb(251, 146, 60), Color.rgb(255, 253, 240)),
+        // Hồng ngọc - tím hoa cà - trắng sáng
+        Triple(Color.rgb(251, 113, 133), Color.rgb(192, 132, 252), Color.rgb(255, 245, 250)),
+        // Ngọc lam - vàng ánh trăng - trắng bạc
+        Triple(Color.rgb(103, 232, 249), Color.rgb(253, 224, 71), Color.rgb(240, 253, 255)),
+        // Đỏ son - vàng kim - kem sáng
+        Triple(Color.rgb(248, 113, 113), Color.rgb(250, 204, 21), Color.rgb(255, 251, 235))
     )
 
+    /**
+     * @param phase Tiến trình liên tục (ví dụ mỗi tick tăng ~0.008f; 1.0f = 1 chu kỳ pháo hoa dài hơi).
+     */
     fun renderSparkleFrame(
         context: Context,
         aspectRatio: Float = 2.15f,
@@ -53,10 +60,10 @@ object TetSparkleOverlayRenderer {
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
         val sc = (0.90f + tallFactor * 0.12f).coerceIn(0.90f, 1.02f)
 
-        // Bao lì xì đỏ-vàng chữ TẾT 2 bên đung đưa nhẹ
+        // Bao lì xì đỏ-vàng chữ TẾT 2 bên đung đưa mượt
         val swayRad = wrappedPhase.toDouble() * 2.0 * PI
-        val swayAngle = (sin(swayRad) * 6.5).toFloat()
-        val swayShiftX = (cos(swayRad) * 3.0 * sc.toDouble()).toFloat()
+        val swayAngle = (sin(swayRad) * 6.0).toFloat()
+        val swayShiftX = (cos(swayRad) * 2.8 * sc.toDouble()).toFloat()
 
         drawHangingLixiCard(
             canvas = canvas,
@@ -73,55 +80,83 @@ object TetSparkleOverlayRenderer {
             sc = sc
         )
 
-        // 7 cụm pháo hoa ngẫu nhiên to/nhỏ, vị trí và màu sắc mỗi chu kỳ
-        val bursts = buildCycleBursts(cycleIndex)
-        for (burst in bursts) {
-            drawRichCometBurst(canvas, w.toFloat(), h.toFloat(), sc, wrappedPhase, burst)
+        // Chu kỳ dài hơi với nhiều đợt nổ lớn/nhỏ nối tiếp
+        val shells = buildLongCycleShells(cycleIndex)
+        for (shell in shells) {
+            drawRealisticFireworkShell(canvas, w.toFloat(), h.toFloat(), sc, wrappedPhase, shell)
         }
 
         return out
     }
 
-    private fun buildCycleBursts(cycleIndex: Long): List<BurstInstance> {
-        val rng = Random(cycleIndex * 73856093L + 19349663L)
-        val count = 7
-        val out = ArrayList<BurstInstance>(count)
+    private fun buildLongCycleShells(cycleIndex: Long): List<ShellEvent> {
+        val rng = Random(cycleIndex * 91872341L + 49827163L)
+        val shellCount = 8
+        val result = ArrayList<ShellEvent>(shellCount)
 
-        for (i in 0 until count) {
-            val baseStart = (i.toFloat() / count.toFloat()) * 0.76f + rng.nextFloat() * 0.06f
-            val span = 0.25f + rng.nextFloat() * 0.14f
-            val startP = baseStart.coerceIn(0f, 0.84f)
+        for (i in 0 until shellCount) {
+            // Trải đều suốt chu kỳ dài, mỗi quả có thời gian cháy & rụng kim tuyến riêng
+            val baseStart = (i.toFloat() / shellCount.toFloat()) * 0.82f + rng.nextFloat() * 0.04f
+            val span = 0.22f + rng.nextFloat() * 0.12f
+            val startP = baseStart.coerceIn(0f, 0.85f)
             val endP = (startP + span).coerceAtMost(0.995f)
 
             val sizeRoll = rng.nextFloat()
-            val radius = when {
-                sizeRoll < 0.30f -> 28f + rng.nextFloat() * 12f   // Chùm nhỏ lấp lánh
-                sizeRoll < 0.72f -> 42f + rng.nextFloat() * 15f   // Chùm vừa
-                else -> 58f + rng.nextFloat() * 16f             // Chùm đại bung rộng
+            val scaleFactor = when {
+                sizeRoll < 0.28f -> 0.65f + rng.nextFloat() * 0.20f
+                sizeRoll < 0.72f -> 0.90f + rng.nextFloat() * 0.25f
+                else -> 1.20f + rng.nextFloat() * 0.30f
             }
 
-            val cxRatio = 0.15f + rng.nextFloat() * 0.70f
-            val cyRatio = 0.11f + rng.nextFloat() * 0.24f
+            val cxRatio = 0.16f + rng.nextFloat() * 0.68f
+            val cyRatio = 0.11f + rng.nextFloat() * 0.23f
             val pal = palettes[rng.nextInt(palettes.size)]
 
-            out.add(
-                BurstInstance(
+            val particleCount = (36 * scaleFactor).toInt().coerceIn(24, 58)
+            val particles = ArrayList<ParticleSpec>(particleCount)
+
+            for (pIdx in 0 until particleCount) {
+                // Góc tỏa đều có nhiễu nhẹ để giống chùm pháo hoa tự nhiên
+                val jitter = (rng.nextFloat() - 0.5f) * 0.18
+                val ang = (pIdx.toDouble() / particleCount.toDouble()) * 2.0 * PI + jitter
+                val isOuter = pIdx % 2 == 0
+                val speed = (if (isOuter) 68f else 44f) * (0.75f + rng.nextFloat() * 0.5f) * scaleFactor
+                val drag = 2.1f + rng.nextFloat() * 1.1f
+                val gravity = 46f + rng.nextFloat() * 24f
+                val size = (if (isOuter) 2.2f else 1.6f) * (0.75f + rng.nextFloat() * 0.6f)
+                val streakFactor = 0.14f + rng.nextFloat() * 0.12f
+                val col = when (pIdx % 3) {
+                    0 -> pal.first
+                    1 -> pal.second
+                    else -> pal.third
+                }
+                particles.add(
+                    ParticleSpec(
+                        angleRad = ang,
+                        speed = speed,
+                        drag = drag,
+                        gravity = gravity,
+                        size = size,
+                        streakFactor = streakFactor,
+                        color = col,
+                        twinklePhase = rng.nextFloat() * 6.28f
+                    )
+                )
+            }
+
+            result.add(
+                ShellEvent(
                     cxRatio = cxRatio,
                     cyRatio = cyRatio,
                     startPhase = startP,
                     endPhase = endP,
-                    baseRadius = radius,
-                    outerRayCount = (24 + (radius * 0.28f).toInt()).coerceIn(24, 42),
-                    innerRayCount = (14 + (radius * 0.18f).toInt()).coerceIn(14, 26),
-                    glitterCount = (16 + (radius * 0.25f).toInt()).coerceIn(16, 32),
-                    primaryColor = pal.first,
-                    secondaryColor = pal.second,
-                    accentColor = pal.third,
-                    seed = rng.nextLong()
+                    scaleFactor = scaleFactor,
+                    coreColor = pal.third,
+                    particles = particles
                 )
             )
         }
-        return out
+        return result
     }
 
     private fun drawHangingLixiCard(
@@ -201,214 +236,126 @@ object TetSparkleOverlayRenderer {
         canvas.restore()
     }
 
-    private fun drawRichCometBurst(
+    private fun drawRealisticFireworkShell(
         canvas: Canvas,
         w: Float,
         h: Float,
         sc: Float,
         wrappedPhase: Float,
-        burst: BurstInstance
+        shell: ShellEvent
     ) {
-        val span = burst.endPhase - burst.startPhase
+        val span = shell.endPhase - shell.startPhase
         if (span <= 0f) return
-        if (wrappedPhase < burst.startPhase || wrappedPhase > burst.endPhase) return
+        if (wrappedPhase < shell.startPhase || wrappedPhase > shell.endPhase) return
 
-        val t = ((wrappedPhase - burst.startPhase) / span).coerceIn(0f, 1f)
-        val bx = w * burst.cxRatio
-        val by = h * burst.cyRatio
-        val launchStartY = h * 0.66f
+        val t = ((wrappedPhase - shell.startPhase) / span).coerceIn(0f, 1f)
+        val bx = w * shell.cxRatio
+        val by = h * shell.cyRatio
+        val launchStartY = h * 0.68f
 
-        // 0.00 -> 0.20: Vệt đạn sao chổi bay lên kèm hạt lửa li ti
-        if (t < 0.20f) {
-            val lt = t / 0.20f
+        // 0.00 -> 0.18: Vệt phóng sao chổi có quầng sáng mờ
+        if (t < 0.18f) {
+            val lt = t / 0.18f
             val easeOut = 1f - (1f - lt) * (1f - lt)
             val curY = launchStartY + (by - launchStartY) * easeOut
-            val tailLen = (26f + burst.baseRadius * 0.4f) * sc * lt
+            val tailLen = 34f * sc * shell.scaleFactor * lt
 
             val trailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb(
-                    ((1f - lt * 0.25f) * 240).toInt(),
-                    Color.red(burst.primaryColor),
-                    Color.green(burst.primaryColor),
-                    Color.blue(burst.primaryColor)
-                )
-                strokeWidth = 2.6f * sc
+                strokeWidth = 3.2f * sc
                 strokeCap = Paint.Cap.ROUND
-            }
-            canvas.drawLine(bx, curY + tailLen, bx, curY, trailPaint)
-
-            val sparkRng = Random(burst.seed)
-            val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb(225,
-                    Color.red(burst.accentColor),
-                    Color.green(burst.accentColor),
-                    Color.blue(burst.accentColor)
-                )
-            }
-            for (k in 0..5) {
-                val jx = (sparkRng.nextFloat() - 0.5f) * 8f * sc
-                val jy = sparkRng.nextFloat() * tailLen
-                canvas.drawCircle(bx + jx, curY + jy, (1.1f + sparkRng.nextFloat() * 1.1f) * sc, dotPaint)
-            }
-
-            canvas.drawCircle(
-                bx, curY, 3.8f * sc,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(250, 255, 255, 255) }
-            )
-            return
-        }
-
-        // 0.20 -> 1.00: Nổ nhiều lớp tia + vệt sao chổi + kim tuyến lấp lánh rủ xuống & tan hẳn
-        val bt = ((t - 0.20f) / 0.80f).coerceIn(0f, 1f)
-        val expand = 1f - (1f - (bt / 0.50f).coerceIn(0f, 1f)).let { it * it }
-        val droopY = bt * bt * (16f + burst.baseRadius * 0.24f) * sc
-        val alphaFactor = when {
-            bt < 0.18f -> bt / 0.18f
-            else -> ((1f - bt) / 0.82f).coerceIn(0f, 1f)
-        }
-        val alpha = (alphaFactor * 250).toInt().coerceIn(0, 255)
-        if (alpha <= 4) return
-
-        val centerY = by + droopY
-        val curMaxR = burst.baseRadius * sc * (0.20f + 0.80f * expand)
-
-        // 1. Quầng sáng tỏa đều quanh tâm nổ
-        canvas.drawCircle(
-            bx, centerY, (curMaxR * 0.65f).coerceAtLeast(4f),
-            Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                shader = RadialGradient(
-                    bx, centerY, (curMaxR * 0.65f).coerceAtLeast(4f),
+                shader = LinearGradient(
+                    bx, curY + tailLen, bx, curY,
                     intArrayOf(
-                        Color.argb((alpha * 0.52f).toInt(),
-                            Color.red(burst.accentColor),
-                            Color.green(burst.accentColor),
-                            Color.blue(burst.accentColor)
-                        ),
-                        Color.argb((alpha * 0.18f).toInt(),
-                            Color.red(burst.primaryColor),
-                            Color.green(burst.primaryColor),
-                            Color.blue(burst.primaryColor)
-                        ),
-                        Color.TRANSPARENT
+                        Color.TRANSPARENT,
+                        Color.argb(130, Color.red(shell.coreColor), Color.green(shell.coreColor), Color.blue(shell.coreColor)),
+                        Color.argb(245, 255, 255, 255)
                     ),
-                    floatArrayOf(0f, 0.55f, 1f),
+                    floatArrayOf(0f, 0.65f, 1f),
                     Shader.TileMode.CLAMP
                 )
             }
-        )
+            canvas.drawLine(bx, curY + tailLen, bx, curY, trailPaint)
+            return
+        }
 
-        val rayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        // 0.18 -> 1.00: Thời gian vật lý (giây) để hạt bung, rơi rủ theo trọng lực & tản mịn
+        val simTime = ((t - 0.18f) / 0.82f) * 1.45f
+        val fadeAlpha = when {
+            simTime < 0.15f -> simTime / 0.15f
+            else -> ((1.45f - simTime) / 1.30f).coerceIn(0f, 1f)
+        }
+        val masterAlpha = (fadeAlpha * fadeAlpha * 255f).toInt().coerceIn(0, 255)
+        if (masterAlpha <= 3) return
+
+        // Quầng sáng tỏa mềm (additive) quanh tâm nổ
+        val glowRadius = (36f * sc * shell.scaleFactor * (0.4f + 0.6f * (simTime / 0.6f).coerceAtMost(1f))).coerceAtLeast(6f)
+        val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
+            shader = RadialGradient(
+                bx, by, glowRadius,
+                intArrayOf(
+                    Color.argb((masterAlpha * 0.42f).toInt(), 255, 250, 230),
+                    Color.argb((masterAlpha * 0.16f).toInt(),
+                        Color.red(shell.coreColor),
+                        Color.green(shell.coreColor),
+                        Color.blue(shell.coreColor)
+                    ),
+                    Color.TRANSPARENT
+                ),
+                floatArrayOf(0f, 0.5f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawCircle(bx, by, glowRadius, glowPaint)
+
+        // Vẽ từng hạt kim tuyến với vệt đuôi kéo dài theo vận tốc + trọng lực
+        val streakPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeCap = Paint.Cap.ROUND
+            xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
         }
-        val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val headPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
+            xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
         }
 
-        // 2. Lớp tia trong ngắn & dày màu hơn (tạo độ sâu tâm chùm như ảnh mẫu)
-        for (i in 0 until burst.innerRayCount) {
-            val ang = (i.toDouble() * (360.0 / burst.innerRayCount.toDouble()) + 7.5) * PI / 180.0
-            val cosA = cos(ang).toFloat()
-            val sinA = sin(ang).toFloat()
+        for (pt in shell.particles) {
+            val vx0 = (cos(pt.angleRad) * pt.speed.toDouble()).toFloat()
+            val vy0 = (sin(pt.angleRad) * pt.speed.toDouble()).toFloat()
 
-            val rIn = curMaxR * (0.08f + 0.14f * bt)
-            val rOut = curMaxR * 0.56f
-            val x1 = bx + cosA * rIn
-            val y1 = centerY + sinA * rIn
-            val x2 = bx + cosA * rOut
-            val y2 = centerY + sinA * rOut + (bt * 4f * sc)
+            val damp = (1f - pt.drag * simTime * 0.35f).coerceAtLeast(0.15f)
+            val px = bx + vx0 * simTime * damp * sc
+            val py = by + (vy0 * simTime * damp + 0.5f * pt.gravity * simTime * simTime) * sc
 
-            rayPaint.color = Color.argb(
-                alpha,
-                Color.red(burst.secondaryColor),
-                Color.green(burst.secondaryColor),
-                Color.blue(burst.secondaryColor)
+            // Vận tốc tức thời để hướng đuôi hạt ngược chiều chuyển động
+            val curVx = vx0 * damp * sc
+            val curVy = (vy0 * damp + pt.gravity * simTime) * sc
+            val prevX = px - curVx * pt.streakFactor
+            val prevY = py - curVy * pt.streakFactor
+
+            val twinkle = 0.65f + 0.35f * sin(simTime * 16.0 + pt.twinklePhase.toDouble()).toFloat()
+            val pAlpha = (masterAlpha * twinkle).toInt().coerceIn(0, 255)
+            if (pAlpha <= 4) continue
+
+            val r = Color.red(pt.color)
+            val g = Color.green(pt.color)
+            val b = Color.blue(pt.color)
+
+            streakPaint.strokeWidth = (pt.size * sc).coerceAtLeast(0.8f)
+            streakPaint.shader = LinearGradient(
+                prevX, prevY, px, py,
+                intArrayOf(
+                    Color.TRANSPARENT,
+                    Color.argb((pAlpha * 0.75f).toInt(), r, g, b),
+                    Color.argb(pAlpha, 255, 253, 240)
+                ),
+                floatArrayOf(0f, 0.7f, 1f),
+                Shader.TileMode.CLAMP
             )
-            rayPaint.strokeWidth = 1.6f * sc * (1f - bt * 0.3f).coerceAtLeast(0.45f)
-            canvas.drawLine(x1, y1, x2, y2, rayPaint)
-        }
+            canvas.drawLine(prevX, prevY, px, py, streakPaint)
 
-        // 3. Lớp tia ngoài dài + đuôi sao chổi hơi cong rủ + chấm sáng đầu tia
-        for (i in 0 until burst.outerRayCount) {
-            val ang = i.toDouble() * (360.0 / burst.outerRayCount.toDouble()) * PI / 180.0
-            val cosA = cos(ang).toFloat()
-            val sinA = sin(ang).toFloat()
-
-            val stagger = if (i % 2 == 0) 1.0f else 0.78f
-            val rStart = curMaxR * (0.20f + 0.25f * bt) * stagger
-            val rEnd = curMaxR * stagger
-            val x1 = bx + cosA * rStart
-            val y1 = centerY + sinA * rStart
-            val x2 = bx + cosA * rEnd
-            val y2 = centerY + sinA * rEnd + (bt * 8f * sc)
-
-            val col = if (i % 2 == 0) burst.primaryColor else burst.secondaryColor
-            rayPaint.color = Color.argb(
-                alpha,
-                Color.red(col),
-                Color.green(col),
-                Color.blue(col)
-            )
-            rayPaint.strokeWidth = (if (i % 2 == 0) 1.55f else 1.15f) * sc * (1f - bt * 0.35f).coerceAtLeast(0.4f)
-            canvas.drawLine(x1, y1, x2, y2, rayPaint)
-
-            // Đuôi sao chổi kéo dài cong nhẹ ở các tia chẵn
-            if (i % 2 == 0) {
-                val tailLen = (8f + 15f * bt) * sc
-                val xTail = x2 + cosA * (tailLen * 0.3f)
-                val yTail = y2 + tailLen
-                val midX = (x2 + xTail) * 0.5f + cosA * (2.2f * sc)
-                val midY = (y2 + yTail) * 0.5f
-
-                val tailPath = Path().apply {
-                    moveTo(x2, y2)
-                    quadTo(midX, midY, xTail, yTail)
-                }
-                rayPaint.color = Color.argb(
-                    (alpha * 0.72f).toInt(),
-                    Color.red(burst.primaryColor),
-                    Color.green(burst.primaryColor),
-                    Color.blue(burst.primaryColor)
-                )
-                rayPaint.strokeWidth = 1.05f * sc
-                canvas.drawPath(tailPath, rayPaint)
-
-                dotPaint.color = Color.argb(
-                    (alpha * 0.85f).toInt(),
-                    Color.red(burst.accentColor),
-                    Color.green(burst.accentColor),
-                    Color.blue(burst.accentColor)
-                )
-                canvas.drawCircle(xTail, yTail, 1.35f * sc, dotPaint)
-            }
-
-            // Đầu tia sáng lấp lánh
-            dotPaint.color = Color.argb(
-                alpha,
-                Color.red(burst.accentColor),
-                Color.green(burst.accentColor),
-                Color.blue(burst.accentColor)
-            )
-            canvas.drawCircle(x2, y2, (if (i % 2 == 0) 1.75f else 1.3f) * sc, dotPaint)
-        }
-
-        // 4. Hạt kim tuyến li ti rải quanh chùm nổ & rụng nhẹ
-        val gRng = Random(burst.seed xor 0x517CC1B727220A95L)
-        for (g in 0 until burst.glitterCount) {
-            val gAng = gRng.nextDouble() * 2.0 * PI
-            val gDist = curMaxR * (0.45f + gRng.nextFloat() * 0.75f) * (0.4f + 0.6f * expand)
-            val gx = bx + (cos(gAng) * gDist).toFloat()
-            val gy = centerY + (sin(gAng) * gDist).toFloat() + bt * (10f + gRng.nextFloat() * 14f) * sc
-
-            val twinkle = 0.55f + 0.45f * sin(bt * 18.0 + g.toDouble()).toFloat()
-            val gAlpha = (alpha * twinkle).toInt().coerceIn(0, 255)
-            dotPaint.color = Color.argb(
-                gAlpha,
-                Color.red(burst.accentColor),
-                Color.green(burst.accentColor),
-                Color.blue(burst.accentColor)
-            )
-            canvas.drawCircle(gx, gy, (1.0f + gRng.nextFloat() * 1.25f) * sc, dotPaint)
+            headPaint.color = Color.argb(pAlpha, 255, 253, 240)
+            canvas.drawCircle(px, py, (pt.size * 0.65f * sc).coerceAtLeast(1.0f), headPaint)
         }
     }
 }
