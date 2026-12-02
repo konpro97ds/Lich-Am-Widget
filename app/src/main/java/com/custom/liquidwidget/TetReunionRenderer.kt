@@ -14,7 +14,8 @@ object TetReunionRenderer {
         val yRatio: Float,
         val baseRadius: Float,
         val primaryColor: Int,
-        val secondaryColor: Int
+        val secondaryColor: Int,
+        val sparkColor: Int
     )
 
     fun renderBackground(
@@ -28,38 +29,55 @@ object TetReunionRenderer {
         val canvas = Canvas(out)
 
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
-        val sc = (0.90f + tallFactor * 0.14f).coerceIn(0.90f, 1.04f)
+        val sc = (0.92f + tallFactor * 0.14f).coerceIn(0.92f, 1.06f)
+
+        // 1. Nền đỏ Tết ấm áp bo góc theo khung kính widget
+        val cornerR = h * 0.142f
+        val bgRect = RectF(1f, 1f, w - 1f, h - 1f)
+        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, 0f, 0f, h.toFloat(),
+                intArrayOf(
+                    Color.argb(135, 153, 27, 27),
+                    Color.argb(165, 127, 29, 29),
+                    Color.argb(205, 69, 26, 3)
+                ),
+                floatArrayOf(0f, 0.55f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRoundRect(bgRect, cornerR, cornerR, bgPaint)
 
         val cx = w * 0.51f
         val groundY = h * 0.535f
-        val roofY = groundY - 122f * sc
+        val roofY = groundY - 124f * sc
 
-        // 1. Mây (cả mây lớn và mây nhỏ bên phải) nằm SAU cột nhà để tạo cảm giác ở xa
+        // 2. Mây (cả mây to lẫn mây nhỏ) nằm SAU cột nhà để tạo chiều sâu ở xa
         drawWeatherSyncedCloudsBehindPillars(canvas, cx, roofY, sc, weatherEffect)
 
-        // 2. Mái hiên, xà ngang, 3 cột trụ & cặp câu đối ĐÈ LÊN mây (thu gọn vào giữa, không tràn viền)
-        val cols = floatArrayOf(cx - 156f * sc, cx, cx + 156f * sc)
+        // 3. Mái hiên, xà ngang, 3 cột trụ & cặp câu đối ĐÈ LÊN mây
+        val cols = floatArrayOf(cx - 162f * sc, cx, cx + 162f * sc)
         canvas.drawRect(
-            cx - 180f * sc, roofY - 12f * sc, cx + 180f * sc, roofY,
-            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(155, 92, 35, 14) }
+            cx - 188f * sc, roofY - 13f * sc, cx + 188f * sc, roofY,
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(165, 92, 35, 14) }
         )
         canvas.drawRect(
-            cx - 170f * sc, roofY, cx + 170f * sc, roofY + 8.5f * sc,
-            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(225, 120, 53, 15) }
+            cx - 178f * sc, roofY, cx + 178f * sc, roofY + 9f * sc,
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(235, 120, 53, 15) }
         )
         for (px in cols) {
             canvas.drawRect(
-                px - 6f * sc, roofY + 8.5f * sc, px + 6f * sc, groundY,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(235, 69, 26, 3) }
+                px - 6.2f * sc, roofY + 9f * sc, px + 6.2f * sc, groundY,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(242, 69, 26, 3) }
             )
             canvas.drawRect(
-                px - 3f * sc, roofY + 8.5f * sc, px - 1.2f * sc, groundY,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(90, 217, 119, 6) }
+                px - 3.2f * sc, roofY + 9f * sc, px - 1.2f * sc, groundY,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(95, 217, 119, 6) }
             )
         }
         for (cqx in floatArrayOf((cols[0] + cols[1]) * 0.5f, (cols[1] + cols[2]) * 0.5f)) {
-            val sr = RectF(cqx - 6.5f * sc, roofY + 17f * sc, cqx + 6.5f * sc, roofY + 80f * sc)
-            canvas.drawRoundRect(sr, 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(225, 220, 38, 38) })
+            val sr = RectF(cqx - 6.8f * sc, roofY + 18f * sc, cqx + 6.8f * sc, roofY + 82f * sc)
+            canvas.drawRoundRect(sr, 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(235, 220, 38, 38) })
             canvas.drawRoundRect(sr, 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.rgb(253, 224, 71)
                 style = Paint.Style.STROKE
@@ -67,21 +85,21 @@ object TetReunionRenderer {
             })
         }
 
-        // 3. Quầng sáng ấm dịu quanh bếp & sân gạch (không phủ nền đỏ đặc tràn viền)
+        // 4. Hào quang bếp lửa & sân gạch nền
         canvas.drawCircle(
-            cx, groundY - 18f * sc, 150f * sc,
+            cx, groundY - 18f * sc, 152f * sc,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = RadialGradient(
-                    cx, groundY - 18f * sc, 150f * sc,
-                    intArrayOf(Color.argb(140, 253, 186, 116), Color.argb(65, 234, 88, 12), Color.TRANSPARENT),
-                    floatArrayOf(0f, 0.58f, 1f),
+                    cx, groundY - 18f * sc, 152f * sc,
+                    intArrayOf(Color.argb(155, 253, 186, 116), Color.argb(75, 234, 88, 12), Color.TRANSPARENT),
+                    floatArrayOf(0f, 0.55f, 1f),
                     Shader.TileMode.CLAMP
                 )
             }
         )
         canvas.drawOval(
-            RectF(cx - 195f * sc, groundY - 4f * sc, cx + 195f * sc, groundY + 9f * sc),
-            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(185, 146, 64, 14) }
+            RectF(cx - 205f * sc, groundY - 4f * sc, cx + 205f * sc, groundY + 10f * sc),
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(195, 146, 64, 14) }
         )
 
         return out
@@ -94,7 +112,7 @@ object TetReunionRenderer {
         val canvas = Canvas(out)
 
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
-        val sc = (0.90f + tallFactor * 0.14f).coerceIn(0.90f, 1.04f)
+        val sc = (0.92f + tallFactor * 0.14f).coerceIn(0.92f, 1.06f)
         val cx = w * 0.51f
         val groundY = h * 0.535f
 
@@ -117,33 +135,33 @@ object TetReunionRenderer {
         val isCloudy = isHeavy || (weatherEffect == "SUN_CLOUD" || weatherEffect == "MOON_CLOUD")
 
         val mainAlpha = when {
-            weatherEffect == "THUNDER" -> 200
-            weatherEffect == "RAIN" || weatherEffect == "CLOUD" -> 175
-            isCloudy -> 140
-            else -> 85
+            weatherEffect == "THUNDER" -> 210
+            weatherEffect == "RAIN" || weatherEffect == "CLOUD" -> 185
+            isCloudy -> 145
+            else -> 90
         }
-        val smallAlpha = if (isCloudy) 165 else 130
+        val smallAlpha = if (isCloudy) 170 else 135
 
         val darkCloud = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.argb(mainAlpha, if (isHeavy) 30 else 51, if (isHeavy) 41 else 65, if (isHeavy) 59 else 85)
             maskFilter = BlurMaskFilter(11f * sc, BlurMaskFilter.Blur.NORMAL)
         }
         val lightRim = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb((mainAlpha * 0.75f).toInt().coerceIn(50, 180), 148, 163, 184)
+            color = Color.argb((mainAlpha * 0.75f).toInt().coerceIn(50, 185), 148, 163, 184)
             maskFilter = BlurMaskFilter(9f * sc, BlurMaskFilter.Blur.NORMAL)
         }
 
         for (p in arrayOf(
-            floatArrayOf(cx - 172f, 8f, 20f),
-            floatArrayOf(cx - 150f, 4f, 25f),
-            floatArrayOf(cx + 8f, 5f, 26f),
-            floatArrayOf(cx + 32f, 9f, 19f)
+            floatArrayOf(cx - 182f, 8f, 21f),
+            floatArrayOf(cx - 158f, 4f, 26f),
+            floatArrayOf(cx + 8f, 5f, 27f),
+            floatArrayOf(cx + 33f, 9f, 20f)
         )) {
             canvas.drawCircle(p[0] * sc, (roofY + p[1]) * sc, p[2] * sc, darkCloud)
             canvas.drawCircle(p[0] * sc, (roofY + p[1] - 4.5f) * sc, p[2] * 0.78f * sc, lightRim)
         }
 
-        // Đám mây nhỏ bên phải ở xa phía sau cột
+        // Giữ đám mây nhỏ bên phải ở xa phía sau cột
         val smallDark = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.argb(smallAlpha, 100, 116, 139)
             maskFilter = BlurMaskFilter(8f * sc, BlurMaskFilter.Blur.NORMAL)
@@ -152,123 +170,154 @@ object TetReunionRenderer {
             color = Color.argb(smallAlpha, 226, 232, 240)
             maskFilter = BlurMaskFilter(7f * sc, BlurMaskFilter.Blur.NORMAL)
         }
-        canvas.drawCircle((cx + 136f) * sc, (roofY + 10f) * sc, 13.5f * sc, smallDark)
-        canvas.drawCircle((cx + 152f) * sc, (roofY + 8f) * sc, 16f * sc, smallDark)
-        canvas.drawCircle((cx + 150f) * sc, (roofY + 4f) * sc, 12.5f * sc, smallBright)
+        canvas.drawCircle((cx + 144f) * sc, (roofY + 10f) * sc, 14f * sc, smallDark)
+        canvas.drawCircle((cx + 161f) * sc, (roofY + 8f) * sc, 17f * sc, smallDark)
+        canvas.drawCircle((cx + 159f) * sc, (roofY + 4f) * sc, 13f * sc, smallBright)
     }
 
     private fun drawDetailedFireworks(canvas: Canvas, w: Float, h: Float, sc: Float) {
         val rng = Random(20261202L)
         val bursts = listOf(
-            FireworkBurst(0.28f, 0.17f, 32f, Color.rgb(253, 224, 71), Color.rgb(248, 113, 113)),
-            FireworkBurst(0.72f, 0.18f, 30f, Color.rgb(251, 146, 60), Color.rgb(254, 240, 138)),
-            FireworkBurst(0.50f, 0.12f, 27f, Color.rgb(244, 114, 182), Color.rgb(254, 249, 195))
+            FireworkBurst(0.24f, 0.17f, 44f, Color.rgb(253, 224, 71), Color.rgb(251, 113, 133), Color.rgb(254, 249, 195)),
+            FireworkBurst(0.74f, 0.18f, 42f, Color.rgb(251, 146, 60), Color.rgb(253, 224, 71), Color.rgb(125, 211, 252)),
+            FireworkBurst(0.49f, 0.12f, 38f, Color.rgb(244, 114, 182), Color.rgb(250, 204, 21), Color.rgb(254, 240, 138))
         )
+
+        val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+        val rayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeCap = Paint.Cap.ROUND
+        }
+        val sparkPaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
         for (b in bursts) {
             val bx = w * b.xRatio
             val by = h * b.yRatio
             val rMax = b.baseRadius * sc
-            val c1 = b.primaryColor
-            val c2 = b.secondaryColor
 
-            canvas.drawCircle(
-                bx, by, rMax * 1.15f,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    shader = RadialGradient(
-                        bx, by, rMax * 1.15f,
-                        intArrayOf(Color.argb(65, Color.red(c1), Color.green(c1), Color.blue(c1)), Color.TRANSPARENT),
-                        floatArrayOf(0f, 1f),
-                        Shader.TileMode.CLAMP
-                    )
-                }
+            // 1. Quầng sáng tỏa rộng 2 lớp
+            glowPaint.shader = RadialGradient(
+                bx, by, rMax * 1.45f,
+                intArrayOf(
+                    Color.argb(115, Color.red(b.primaryColor), Color.green(b.primaryColor), Color.blue(b.primaryColor)),
+                    Color.argb(45, Color.red(b.secondaryColor), Color.green(b.secondaryColor), Color.blue(b.secondaryColor)),
+                    Color.TRANSPARENT
+                ),
+                floatArrayOf(0f, 0.55f, 1f),
+                Shader.TileMode.CLAMP
             )
+            canvas.drawCircle(bx, by, rMax * 1.45f, glowPaint)
 
-            val rayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE
-                strokeCap = Paint.Cap.ROUND
-            }
-            val tipPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-            val rays = 24
+            // 2. Chùm tia pháo hoa dày (48 tia) với độ dài, độ cong nhẹ và vệt sáng chuyển sắc
+            val rays = 48
             for (i in 0 until rays) {
-                val ang = (i * (360.0 / rays)) * PI / 180.0
-                val ratio = if (i % 2 == 0) (0.72f + rng.nextFloat() * 0.28f) else (0.45f + rng.nextFloat() * 0.25f)
-                val innerR = rMax * 0.18f
-                val outerR = rMax * ratio
-                val x1 = bx + (cos(ang) * innerR).toFloat()
-                val y1 = by + (sin(ang) * innerR).toFloat()
-                val x2 = bx + (cos(ang) * outerR).toFloat()
-                val y2 = by + (sin(ang) * outerR).toFloat()
+                val baseAng = (i * (360.0 / rays) + rng.nextFloat() * 4f) * PI / 180.0
+                val isLong = (i % 2 == 0)
+                val lengthFactor = if (isLong) (0.78f + rng.nextFloat() * 0.26f) else (0.42f + rng.nextFloat() * 0.28f)
+                val innerR = rMax * (0.10f + rng.nextFloat() * 0.08f)
+                val outerR = rMax * lengthFactor
 
-                val col = if (i % 3 == 0) c2 else c1
-                rayPaint.strokeWidth = (if (i % 2 == 0) 1.5f else 1.0f) * sc
+                val x1 = bx + (cos(baseAng) * innerR).toFloat()
+                val y1 = by + (sin(baseAng) * innerR).toFloat()
+                val ctrlAng = baseAng + 0.05
+                val midR = (innerR + outerR) * 0.55f
+                val cx1 = bx + (cos(ctrlAng) * midR).toFloat()
+                val cy1 = by + (sin(ctrlAng) * midR).toFloat() + (1.8f * sc)
+                val x2 = bx + (cos(baseAng + 0.09) * outerR).toFloat()
+                val y2 = by + (sin(baseAng + 0.09) * outerR).toFloat() + (2.4f * sc)
+
+                val col = when (i % 3) {
+                    0 -> b.primaryColor
+                    1 -> b.secondaryColor
+                    else -> b.sparkColor
+                }
+
+                rayPaint.strokeWidth = (if (isLong) 1.8f else 1.15f) * sc
                 rayPaint.shader = LinearGradient(
                     x1, y1, x2, y2,
-                    intArrayOf(Color.argb(220, 255, 255, 255), col, Color.argb(40, Color.red(col), Color.green(col), Color.blue(col))),
-                    floatArrayOf(0f, 0.55f, 1f),
+                    intArrayOf(
+                        Color.argb(245, 255, 255, 255),
+                        Color.argb(220, Color.red(col), Color.green(col), Color.blue(col)),
+                        Color.argb(30, Color.red(col), Color.green(col), Color.blue(col))
+                    ),
+                    floatArrayOf(0f, 0.58f, 1f),
                     Shader.TileMode.CLAMP
                 )
-                canvas.drawLine(x1, y1, x2, y2, rayPaint)
+                val trail = Path().apply {
+                    moveTo(x1, y1)
+                    quadTo(cx1, cy1, x2, y2)
+                }
+                canvas.drawPath(trail, rayPaint)
 
-                tipPaint.color = Color.argb(210, Color.red(col), Color.green(col), Color.blue(col))
-                canvas.drawCircle(x2, y2, 1.35f * sc, tipPaint)
+                // Hạt tàn lấp lánh ở đầu tia và quanh rìa
+                sparkPaint.color = Color.argb(225, Color.red(col), Color.green(col), Color.blue(col))
+                canvas.drawCircle(x2, y2, (if (isLong) 1.7f else 1.25f) * sc, sparkPaint)
+
+                if (i % 4 == 0) {
+                    val driftR = outerR * (1.08f + rng.nextFloat() * 0.14f)
+                    val sx = bx + (cos(baseAng + 0.12) * driftR).toFloat()
+                    val sy = by + (sin(baseAng + 0.12) * driftR).toFloat() + (3.5f * sc)
+                    sparkPaint.color = Color.argb(165, 254, 249, 195)
+                    canvas.drawCircle(sx, sy, 1.1f * sc, sparkPaint)
+                }
             }
 
-            canvas.drawCircle(bx, by, 3.0f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(235, 255, 251, 235) })
+            // 3. Tâm nổ sáng rực
+            canvas.drawCircle(bx, by, 4.2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(245, 255, 255, 255) })
         }
     }
 
     private fun drawTopDecor(canvas: Canvas, w: Float, sc: Float) {
-        val leftPad = w * 0.08f
-        val rightPad = w * 0.92f
-        val topPad = 24f * sc
-
+        val topEdge = 8f * sc
         val bp = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.rgb(92, 43, 18)
             style = Paint.Style.STROKE
-            strokeWidth = 2.6f * sc
+            strokeWidth = 3f * sc
             strokeCap = Paint.Cap.ROUND
         }
+
+        // Cành đào & mai bám sát viền trên và hai mép trái/phải
         canvas.drawPath(
             Path().apply {
-                moveTo(leftPad, topPad + 6f * sc)
-                quadTo(leftPad + 36f * sc, topPad + 2f * sc, leftPad + 74f * sc, topPad + 18f * sc)
+                moveTo(0f, topEdge + 10f * sc)
+                quadTo(44f * sc, topEdge + 2f * sc, 92f * sc, topEdge + 22f * sc)
             },
             bp
         )
         canvas.drawPath(
             Path().apply {
-                moveTo(rightPad, topPad + 4f * sc)
-                quadTo(rightPad - 38f * sc, topPad, rightPad - 78f * sc, topPad + 16f * sc)
+                moveTo(w, topEdge + 8f * sc)
+                quadTo(w - 46f * sc, topEdge + 2f * sc, w - 96f * sc, topEdge + 20f * sc)
             },
             bp
         )
 
         for (p in arrayOf(
-            floatArrayOf(leftPad + 24f * sc, topPad + 4f * sc, 5.2f * sc),
-            floatArrayOf(leftPad + 50f * sc, topPad + 8f * sc, 5.8f * sc),
-            floatArrayOf(leftPad + 72f * sc, topPad + 17f * sc, 4.8f * sc)
+            floatArrayOf(14f * sc, topEdge + 8f * sc, 5.8f * sc),
+            floatArrayOf(46f * sc, topEdge + 6f * sc, 6.6f * sc),
+            floatArrayOf(78f * sc, topEdge + 16f * sc, 5.5f * sc)
         )) {
             drawFlower(canvas, p[0], p[1], p[2], Color.rgb(251, 113, 133))
         }
 
         for (p in arrayOf(
-            floatArrayOf(rightPad - 24f * sc, topPad + 3f * sc, 5.5f * sc),
-            floatArrayOf(rightPad - 52f * sc, topPad + 7f * sc, 6.0f * sc),
-            floatArrayOf(rightPad - 76f * sc, topPad + 15f * sc, 5.0f * sc)
+            floatArrayOf(w - 14f * sc, topEdge + 7f * sc, 6.0f * sc),
+            floatArrayOf(w - 48f * sc, topEdge + 5f * sc, 6.8f * sc),
+            floatArrayOf(w - 82f * sc, topEdge + 15f * sc, 5.8f * sc)
         )) {
             drawFlower(canvas, p[0], p[1], p[2], Color.rgb(253, 224, 71))
         }
 
-        for (lx in floatArrayOf(w * 0.21f, w * 0.79f)) {
-            val cy = topPad + 6f * sc
-            canvas.drawLine(lx, topPad - 8f * sc, lx, cy - 9f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(250, 204, 21); strokeWidth = 1.8f })
-            canvas.drawOval(RectF(lx - 9.5f * sc, cy - 9.5f * sc, lx + 9.5f * sc, cy + 9.5f * sc), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(220, 38, 38) })
+        // Đèn lồng treo sát viền trên
+        for (lx in floatArrayOf(w * 0.15f, w * 0.85f)) {
+            val cy = topEdge + 12f * sc
+            canvas.drawLine(lx, 0f, lx, cy - 9f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(250, 204, 21); strokeWidth = 2f })
+            canvas.drawOval(RectF(lx - 10.5f * sc, cy - 10.5f * sc, lx + 10.5f * sc, cy + 10.5f * sc), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(220, 38, 38) })
         }
     }
 
     private fun drawMaiAndTable(canvas: Canvas, cx: Float, groundY: Float, sc: Float) {
-        val mx = cx - 122f * sc
+        val mx = cx - 124f * sc
         canvas.drawPath(
             Path().apply {
                 moveTo(mx - 17f * sc, groundY - 25f * sc)
@@ -293,7 +342,7 @@ object TetReunionRenderer {
             drawFlower(canvas, mx + fl[0] * sc, groundY + fl[1] * sc, fl[2] * sc, Color.rgb(253, 224, 71))
         }
 
-        val tx = cx + 124f * sc
+        val tx = cx + 126f * sc
         val wp = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(120, 53, 15) }
         canvas.drawRect(RectF(tx - 20f * sc, groundY - 34f * sc, tx - 16f * sc, groundY), wp)
         canvas.drawRect(RectF(tx + 16f * sc, groundY - 34f * sc, tx + 20f * sc, groundY), wp)
