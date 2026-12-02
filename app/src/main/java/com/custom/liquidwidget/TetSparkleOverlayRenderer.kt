@@ -66,9 +66,9 @@ object TetSparkleOverlayRenderer {
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
         val sc = (0.90f + tallFactor * 0.12f).coerceIn(0.90f, 1.02f)
 
-        // Đung đưa nhẹ nhàng theo nhịp sine mượt (không giật, không treo)
-        val swayAngle = (sin(p * 2.0 * PI) * 6.5).toFloat()
-        val swayShiftX = (cos(p * 2.0 * PI) * 3.0f * sc)
+        val angleRad = p.toDouble() * 2.0 * PI
+        val swayAngle = (sin(angleRad) * 6.5).toFloat()
+        val swayShiftX = (cos(angleRad) * 3.0 * sc.toDouble()).toFloat()
 
         drawHangingLixiCard(
             canvas = canvas,
@@ -107,7 +107,6 @@ object TetSparkleOverlayRenderer {
         canvas.translate(anchorX, anchorY)
         canvas.rotate(angleDeg)
 
-        // Dây treo mảnh ánh vàng
         canvas.drawLine(
             0f, 0f, 0f, cordLen,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -120,7 +119,6 @@ object TetSparkleOverlayRenderer {
         val rect = RectF(-cardW * 0.5f, cordLen, cardW * 0.5f, cordLen + cardH)
         val r = 6f * sc
 
-        // Nền đỏ chuyển sắc ấm kiểu bao lì xì Tết
         canvas.drawRoundRect(
             rect, r, r,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -137,7 +135,6 @@ object TetSparkleOverlayRenderer {
             }
         )
 
-        // Viền vàng kim
         canvas.drawRoundRect(
             rect, r, r,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -147,7 +144,6 @@ object TetSparkleOverlayRenderer {
             }
         )
 
-        // Nắp bao lì xì cong nhẹ
         val flapPath = Path().apply {
             moveTo(-cardW * 0.46f, cordLen + cardH * 0.22f)
             quadTo(0f, cordLen + cardH * 0.34f, cardW * 0.46f, cordLen + cardH * 0.22f)
@@ -161,7 +157,6 @@ object TetSparkleOverlayRenderer {
             }
         )
 
-        // Chữ "TẾT" nổi bật màu vàng kem
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.rgb(254, 249, 195)
             textSize = 15.5f * sc
@@ -184,8 +179,6 @@ object TetSparkleOverlayRenderer {
     ) {
         val span = spec.endPhase - spec.startPhase
         if (span <= 0f) return
-
-        // Xử lý vòng wrap-around nếu cần, hiện tại giữ trong [startPhase, endPhase] để tắt sạch
         if (phase < spec.startPhase || phase > spec.endPhase) return
 
         val t = ((phase - spec.startPhase) / span).coerceIn(0f, 1f)
@@ -193,7 +186,6 @@ object TetSparkleOverlayRenderer {
         val by = h * spec.cyRatio
         val launchStartY = h * 0.64f
 
-        // 0.00 -> 0.24: Vệt sáng phóng lên
         if (t < 0.24f) {
             val lt = t / 0.24f
             val curY = launchStartY + (by - launchStartY) * (1f - (1f - lt) * (1f - lt))
@@ -213,12 +205,11 @@ object TetSparkleOverlayRenderer {
             return
         }
 
-        // 0.24 -> 1.00: Nở tia nhiều lớp + rủ nhẹ theo trọng lực + tan dần sạch sẽ về 0
         val bt = ((t - 0.24f) / 0.76f).coerceIn(0f, 1f)
         val expand = 1f - (1f - (bt / 0.55f).coerceIn(0f, 1f)).let { it * it }
         val droopY = bt * bt * 18f * sc
         val alphaFactor = when {
-            bt < 0.25f -> (bt / 0.25f)
+            bt < 0.25f -> bt / 0.25f
             else -> ((1f - bt) / 0.75f).coerceIn(0f, 1f)
         }
         val alpha = (alphaFactor * 245).toInt().coerceIn(0, 255)
@@ -227,7 +218,6 @@ object TetSparkleOverlayRenderer {
         val centerY = by + droopY
         val maxR = spec.maxRadius * sc * (0.25f + 0.75f * expand)
 
-        // Quầng sáng mềm quanh tâm nổ
         canvas.drawCircle(
             bx, centerY, maxR * 0.55f,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -253,17 +243,19 @@ object TetSparkleOverlayRenderer {
         }
 
         for (i in 0 until spec.rayCount) {
-            val ang = (i * (360.0 / spec.rayCount)) * PI / 180.0
+            val ang = i.toDouble() * (360.0 / spec.rayCount.toDouble()) * PI / 180.0
+            val cosA = cos(ang).toFloat()
+            val sinA = sin(ang).toFloat()
+
             val isLong = i % 2 == 0
             val lenFactor = if (isLong) 1.0f else 0.72f
             val rEnd = maxR * lenFactor
             val rStart = rEnd * (0.18f + 0.22f * bt)
 
-            val x1 = bx + (cos(ang) * rStart).toFloat()
-            val y1 = centerY + (sin(ang) * rStart).toFloat()
-            // Đầu tia hơi cong rủ xuống như kim tuyến sao chổi
-            val x2 = bx + (cos(ang) * rEnd).toFloat()
-            val y2 = centerY + (sin(ang) * rEnd).toFloat() + (bt * 7f * sc)
+            val x1 = bx + cosA * rStart
+            val y1 = centerY + sinA * rStart
+            val x2 = bx + cosA * rEnd
+            val y2 = centerY + sinA * rEnd + (bt * 7f * sc)
 
             val baseColor = if (isLong) spec.primaryColor else spec.secondaryColor
             rayPaint.color = Color.argb(
@@ -275,7 +267,6 @@ object TetSparkleOverlayRenderer {
             rayPaint.strokeWidth = (if (isLong) 1.8f else 1.35f) * sc * (1f - bt * 0.35f).coerceAtLeast(0.4f)
             canvas.drawLine(x1, y1, x2, y2, rayPaint)
 
-            // Đầu chấm kim tuyến sáng lấp lánh ở đầu tia
             sparkPaint.color = Color.argb(
                 alpha,
                 if (i % 3 == 0) 255 else Color.red(spec.primaryColor),
