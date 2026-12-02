@@ -9,12 +9,6 @@ import kotlin.math.sin
 
 object TetReunionRenderer {
 
-    private fun safeLoadBitmap(context: Context, resName: String): Bitmap? {
-        val bmp = WidgetArtRenderer.load3DArtBitmap(context, resName) ?: return null
-        // Tránh trường hợp file ảnh mẫu/placeholder quá nhỏ gây méo hoặc lỗi hiển thị
-        return if (bmp.width >= 32 && bmp.height >= 32) bmp else null
-    }
-
     fun renderBackground(
         context: Context,
         aspectRatio: Float = 2.15f,
@@ -22,8 +16,6 @@ object TetReunionRenderer {
     ): Bitmap {
         val h = 400
         val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
-
-        val cachedBg = safeLoadBitmap(context, "art_tet_bg")
         val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
 
@@ -37,9 +29,9 @@ object TetReunionRenderer {
                 shader = LinearGradient(
                     0f, 0f, 0f, h.toFloat(),
                     intArrayOf(
-                        Color.argb(140, 127, 29, 29),
-                        Color.argb(175, 153, 27, 27),
-                        Color.argb(215, 69, 26, 3)
+                        Color.argb(145, 127, 29, 29),
+                        Color.argb(180, 153, 27, 27),
+                        Color.argb(220, 69, 26, 3)
                     ),
                     floatArrayOf(0f, 0.52f, 1f),
                     Shader.TileMode.CLAMP
@@ -47,39 +39,33 @@ object TetReunionRenderer {
             }
         )
 
-        if (cachedBg != null) {
-            drawFittedBitmap(canvas, cachedBg, w, h, alpha = 150)
-        }
-
         val cx = w * 0.51f
         val groundY = h * 0.535f
         val roofY = groundY - 128f * sc
 
-        // 2. Vẽ mây (cả mây lớn và mây nhỏ) ở xa — đồng bộ theo thời tiết & nằm SAU cột nhà
+        // 2. Mây (cả mây lớn và mây nhỏ bên phải) nằm SAU cột nhà để tạo cảm giác ở xa
         drawWeatherSyncedCloudsBehindPillars(canvas, cx, roofY, sc, weatherEffect)
 
-        // 3. Vẽ mái hiên, xà ngang, 3 cột trụ & cặp câu đối ĐÈ LÊN mây
+        // 3. Mái hiên, xà ngang, 3 cột trụ & cặp câu đối ĐÈ LÊN mây
         val cols = floatArrayOf(cx - 168f * sc, cx, cx + 168f * sc)
         canvas.drawRect(
             cx - 195f * sc, roofY - 14f * sc, cx + 195f * sc, roofY,
-            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(165, 92, 35, 14) }
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(170, 92, 35, 14) }
         )
         canvas.drawRect(
             cx - 185f * sc, roofY, cx + 185f * sc, roofY + 9f * sc,
             Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(235, 120, 53, 15) }
         )
-
         for (px in cols) {
             canvas.drawRect(
                 px - 6.5f * sc, roofY + 9f * sc, px + 6.5f * sc, groundY,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(240, 69, 26, 3) }
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(242, 69, 26, 3) }
             )
             canvas.drawRect(
                 px - 3.5f * sc, roofY + 9f * sc, px - 1.5f * sc, groundY,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(90, 217, 119, 6) }
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(95, 217, 119, 6) }
             )
         }
-
         for (cqx in floatArrayOf((cols[0] + cols[1]) * 0.5f, (cols[1] + cols[2]) * 0.5f)) {
             val sr = RectF(cqx - 7f * sc, roofY + 18f * sc, cqx + 7f * sc, roofY + 84f * sc)
             canvas.drawRoundRect(sr, 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(235, 220, 38, 38) })
@@ -90,10 +76,7 @@ object TetReunionRenderer {
             })
         }
 
-        // 4. Pháo hoa nhiều tầng tia & quầng sáng ở khoảng trời trên
-        drawDetailedFireworks(canvas, w.toFloat(), h.toFloat(), sc)
-
-        // 5. Hào quang bếp lửa, sân gạch & tiền cảnh gia đình sum vầy
+        // 4. Hào quang bếp lửa & sân gạch nền
         canvas.drawCircle(
             cx, groundY - 18f * sc, 155f * sc,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -110,20 +93,26 @@ object TetReunionRenderer {
             Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(195, 146, 64, 14) }
         )
 
+        return out
+    }
+
+    fun renderForeground(context: Context, aspectRatio: Float = 2.15f): Bitmap {
+        val h = 400
+        val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+
+        val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
+        val sc = (0.94f + tallFactor * 0.14f).coerceIn(0.94f, 1.08f)
+        val cx = w * 0.51f
+        val groundY = h * 0.535f
+
+        drawDetailedFireworks(canvas, w.toFloat(), h.toFloat(), sc)
         drawTopDecor(canvas, w.toFloat(), sc)
         drawMaiAndTable(canvas, cx, groundY, sc)
         drawFamilyAndPot(canvas, cx, groundY, sc)
 
-        val cachedFg = safeLoadBitmap(context, "art_tet_fg")
-        if (cachedFg != null) {
-            drawFittedBitmap(canvas, cachedFg, w, h, alpha = 255)
-        }
-
         return out
-    }
-
-    fun renderForeground(context: Context, aspectRatio: Float = 2.15f): Bitmap? {
-        return null
     }
 
     private fun drawWeatherSyncedCloudsBehindPillars(
@@ -139,10 +128,10 @@ object TetReunionRenderer {
         val mainAlpha = when {
             weatherEffect == "THUNDER" -> 215
             weatherEffect == "RAIN" || weatherEffect == "CLOUD" -> 190
-            isCloudy -> 145
+            isCloudy -> 150
             else -> 95
         }
-        val smallAlpha = if (isCloudy) 170 else 135
+        val smallAlpha = if (isCloudy) 175 else 140
 
         val darkCloud = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.argb(mainAlpha, if (isHeavy) 30 else 51, if (isHeavy) 41 else 65, if (isHeavy) 59 else 85)
@@ -153,7 +142,6 @@ object TetReunionRenderer {
             maskFilter = BlurMaskFilter(9f * sc, BlurMaskFilter.Blur.NORMAL)
         }
 
-        // Cụm mây trái & giữa ở xa phía sau cột
         for (p in arrayOf(
             floatArrayOf(cx - 190f, 8f, 22f),
             floatArrayOf(cx - 166f, 4f, 28f),
@@ -164,7 +152,7 @@ object TetReunionRenderer {
             canvas.drawCircle(p[0] * sc, (roofY + p[1] - 5f) * sc, p[2] * 0.78f * sc, lightRim)
         }
 
-        // Đám mây nhỏ bên phải vẫn giữ lại ở xa sau cột
+        // Giữ đám mây nhỏ bên phải ở xa phía sau cột
         val smallDark = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.argb(smallAlpha, 100, 116, 139)
             maskFilter = BlurMaskFilter(8f * sc, BlurMaskFilter.Blur.NORMAL)
@@ -193,7 +181,6 @@ object TetReunionRenderer {
             val c1 = b[3].toInt()
             val c2 = b[4].toInt()
 
-            // Quầng sáng tỏa dịu
             canvas.drawCircle(
                 bx, by, rMax * 1.15f,
                 Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -206,7 +193,6 @@ object TetReunionRenderer {
                 }
             )
 
-            // Tia pháo hoa 2 lớp độ dài + chấm đầu tia
             val rayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
                 strokeCap = Paint.Cap.ROUND
@@ -239,16 +225,6 @@ object TetReunionRenderer {
 
             canvas.drawCircle(bx, by, 3.2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(235, 255, 251, 235) })
         }
-    }
-
-    private fun drawFittedBitmap(canvas: Canvas, src: Bitmap, w: Int, h: Int, alpha: Int) {
-        val scale = minOf(w.toFloat() / src.width.toFloat(), h.toFloat() / src.height.toFloat())
-        val m = Matrix().apply {
-            postScale(scale, scale)
-            postTranslate((w - src.width * scale) * 0.5f, (h - src.height * scale) * 0.5f)
-        }
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply { this.alpha = alpha }
-        canvas.drawBitmap(src, m, paint)
     }
 
     private fun drawTopDecor(canvas: Canvas, w: Float, sc: Float) {
