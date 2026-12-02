@@ -43,7 +43,6 @@ object TetReunionRenderer {
         val groundY = h * 0.535f
         val roofY = groundY - 118f * sc
 
-        // Mây đa tầng có chiều sâu, nằm dưới lớp mây trôi XML và cột nhà
         drawLayeredCloudsBehindPillars(canvas, w.toFloat(), cx, roofY, sc, weatherEffect)
 
         canvas.drawCircle(
@@ -157,7 +156,6 @@ object TetReunionRenderer {
             maskFilter = BlurMaskFilter(5f * sc, BlurMaskFilter.Blur.NORMAL)
         }
 
-        // Tầng mây xa phía sau mái hiên
         for (p in arrayOf(
             floatArrayOf(cx - 185f, 12f, 22f),
             floatArrayOf(cx - 155f, 5f, 28f),
@@ -170,7 +168,6 @@ object TetReunionRenderer {
             canvas.drawCircle(p[0] * sc, (roofY + p[1] - 4f) * sc, p[2] * 0.65f * sc, warmHighlight)
         }
 
-        // Cụm mây cuộn nhỏ bên phải có ánh bạc nhẹ
         val rx = cx + 138f
         val ry = roofY + 9f
         canvas.drawCircle((rx - 12f) * sc, (ry + 2f) * sc, 13f * sc, midCloud)
@@ -178,7 +175,6 @@ object TetReunionRenderer {
         canvas.drawCircle((rx + 22f) * sc, (ry + 4f) * sc, 11f * sc, backShadow)
         canvas.drawCircle((rx + 5f) * sc, (ry - 3f) * sc, 11.5f * sc, coolHighlight)
 
-        // Gợn mây mờ nhẹ sát rìa 2 bên tăng độ dày lớp không khí
         canvas.drawOval(
             RectF(-24f * sc, (roofY - 10f) * sc, w * 0.22f, (roofY + 26f) * sc),
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -201,7 +197,6 @@ object TetReunionRenderer {
             strokeCap = Paint.Cap.ROUND
         }
 
-        // 2 góc trên
         canvas.drawPath(
             Path().apply {
                 moveTo(leftX, topY + 26f * sc)
@@ -224,7 +219,6 @@ object TetReunionRenderer {
         drawFlower(canvas, rightX - 38f * sc, topY + 9f * sc, 8.4f * sc, Color.rgb(253, 224, 71))
         drawFlower(canvas, rightX - 60f * sc, topY + 11f * sc, 7.2f * sc, Color.rgb(251, 113, 133))
 
-        // Nhánh hoa nhỏ 2 góc dưới (khu vực ngay dưới âm lịch / phía trên dải lịch tuần)
         canvas.drawPath(
             Path().apply {
                 moveTo(leftX, midLowY)
