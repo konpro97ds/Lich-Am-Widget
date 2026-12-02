@@ -9,6 +9,14 @@ import kotlin.math.sin
 
 object TetReunionRenderer {
 
+    private data class FireworkBurst(
+        val xRatio: Float,
+        val yRatio: Float,
+        val baseRadius: Float,
+        val primaryColor: Int,
+        val secondaryColor: Int
+    )
+
     fun renderBackground(
         context: Context,
         aspectRatio: Float = 2.15f,
@@ -168,18 +176,18 @@ object TetReunionRenderer {
 
     private fun drawDetailedFireworks(canvas: Canvas, w: Float, h: Float, sc: Float) {
         val rng = Random(20261202L)
-        val bursts = arrayOf(
-            floatArrayOf(w * 0.24f, h * 0.16f, 36f, Color.rgb(253, 224, 71), Color.rgb(248, 113, 113)),
-            floatArrayOf(w * 0.76f, h * 0.17f, 34f, Color.rgb(251, 146, 60), Color.rgb(254, 240, 138)),
-            floatArrayOf(w * 0.50f, h * 0.11f, 30f, Color.rgb(244, 114, 182), Color.rgb(254, 249, 195))
+        val bursts = listOf(
+            FireworkBurst(0.24f, 0.16f, 36f, Color.rgb(253, 224, 71), Color.rgb(248, 113, 113)),
+            FireworkBurst(0.76f, 0.17f, 34f, Color.rgb(251, 146, 60), Color.rgb(254, 240, 138)),
+            FireworkBurst(0.50f, 0.11f, 30f, Color.rgb(244, 114, 182), Color.rgb(254, 249, 195))
         )
 
         for (b in bursts) {
-            val bx = b[0]
-            val by = b[1]
-            val rMax = b[2] * sc
-            val c1 = b[3].toInt()
-            val c2 = b[4].toInt()
+            val bx = w * b.xRatio
+            val by = h * b.yRatio
+            val rMax = b.baseRadius * sc
+            val c1 = b.primaryColor
+            val c2 = b.secondaryColor
 
             canvas.drawCircle(
                 bx, by, rMax * 1.15f,
@@ -187,7 +195,7 @@ object TetReunionRenderer {
                     shader = RadialGradient(
                         bx, by, rMax * 1.15f,
                         intArrayOf(Color.argb(65, Color.red(c1), Color.green(c1), Color.blue(c1)), Color.TRANSPARENT),
-                        null,
+                        floatArrayOf(0f, 1f),
                         Shader.TileMode.CLAMP
                     )
                 }
