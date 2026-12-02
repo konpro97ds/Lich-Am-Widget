@@ -249,7 +249,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 activeEffect == "CLOUD" || activeEffect == "RAIN" || activeEffect == "THUNDER" ||
                 ((activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain)
             )
-            val isTetCloudy = false
+            val isCloudyWeather = (weatherEff == "SUN_CLOUD" || weatherEff == "MOON_CLOUD" || weatherEff == "CLOUD" || isRealRain)
+val isTetCloudy = enableEffects && isTetScene && isCloudyWeather
 
             views.setViewVisibility(R.id.pb_clouds_light_ltr, if (isLightCloudy && isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_light_rtl, if (isLightCloudy && !isWestWind) View.VISIBLE else View.GONE)
