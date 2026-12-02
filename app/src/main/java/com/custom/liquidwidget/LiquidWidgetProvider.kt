@@ -214,6 +214,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             val weatherEff = detectWeatherEffect(descStr, isNight)
             val isRealRain = (weatherEff == "RAIN" || weatherEff == "THUNDER")
+            val isCloudyWeather = (weatherEff == "SUN_CLOUD" || weatherEff == "MOON_CLOUD" || weatherEff == "CLOUD" || isRealRain)
 
             val activeEffect = if (!enableEffects) "NONE"
             else if (testEffectMode != "AUTO") testEffectMode
@@ -243,13 +244,11 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val isWestWind = (windDir > 180f && windDir < 360f)
             val isTetScene = (activeEffect == "TET")
 
-            // Không bật lớp mây động đè lên cột/pháo hoa khi đang ở cảnh Tết
             val isLightCloudy = enableEffects && !isTetScene && (activeEffect == "SUN_CLOUD" || activeEffect == "MOON_CLOUD")
             val isStormCloudy = enableEffects && !isTetScene && (
                 activeEffect == "CLOUD" || activeEffect == "RAIN" || activeEffect == "THUNDER" ||
                 ((activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain)
             )
-            val isCloudyWeather = (weatherEff == "SUN_CLOUD" || weatherEff == "MOON_CLOUD" || weatherEff == "CLOUD" || isRealRain)
             val isTetCloudy = enableEffects && isTetScene && isCloudyWeather
 
             views.setViewVisibility(R.id.pb_clouds_light_ltr, if (isLightCloudy && isWestWind) View.VISIBLE else View.GONE)
@@ -313,13 +312,13 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val greeting = buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal)
 
             val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
-            val solarStr = "$dayOfWeek, $dd tháng $mm, $yy"
+            val solarStr = "$dayOfWeek,$dd tháng $mm,$yy"
             val baseLunarStr = lunarToday.third
 
             val gcalEvent = resolveGoogleCalendarEvent(prefs, cal)
             val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
             val displayLunarOrHoliday = when {
-                holiday.name.isNotEmpty() -> "${holiday.name} · $baseLunarStr"
+                holiday.name.isNotEmpty() -> "${holiday.name} ·$baseLunarStr"
                 gcalEvent.isNotEmpty() -> "$baseLunarStr · $gcalEvent"
                 upcomingStr.isNotEmpty() -> "$baseLunarStr · $upcomingStr"
                 else -> baseLunarStr
@@ -345,7 +344,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setTextColor(R.id.tv_city, mainColor)
             views.setTextColor(R.id.tv_temp_range, mainColor)
 
-            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr $descStr")
+            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr$descStr")
             views.setTextViewTextSize(R.id.tv_sub_center, TypedValue.COMPLEX_UNIT_SP, 11.5f * textScale)
             views.setTextColor(R.id.tv_sub_center, mainColor)
 
