@@ -21,7 +21,6 @@ object TetReunionRenderer {
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
         val sc = (0.90f + tallFactor * 0.12f).coerceIn(0.90f, 1.02f)
 
-        // 1. Nền đỏ Tết bo góc gọn trong khung kính
         val cornerR = h * 0.142f
         val bgRect = RectF(1f, 1f, w - 1f, h - 1f)
         canvas.drawRoundRect(
@@ -44,10 +43,9 @@ object TetReunionRenderer {
         val groundY = h * 0.535f
         val roofY = groundY - 118f * sc
 
-        // 2. Mây nền xa (nằm dưới cả lớp mây trôi XML và lớp cột ở foreground)
-        drawWeatherSyncedCloudsBehindPillars(canvas, cx, roofY, sc, weatherEffect)
+        // Mây đa tầng có chiều sâu, nằm dưới lớp mây trôi XML và cột nhà
+        drawLayeredCloudsBehindPillars(canvas, w.toFloat(), cx, roofY, sc, weatherEffect)
 
-        // 3. Hào quang bếp lửa & sân gạch nền
         canvas.drawCircle(
             cx, groundY - 18f * sc, 148f * sc,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -79,13 +77,8 @@ object TetReunionRenderer {
         val groundY = h * 0.535f
         val roofY = groundY - 118f * sc
 
-        // Vẽ mái hiên, xà ngang, 3 cột trụ & câu đối ở tầng foreground (trên mây trôi XML)
         drawHousePillarsAndCouplets(canvas, cx, roofY, groundY, sc)
-
-        // Trang trí 4 góc sát viền bo góc widget
         drawFourCornersBranches(canvas, w.toFloat(), h.toFloat(), sc)
-
-        // Tiền cảnh gia đình, nồi bánh chưng, mai, bàn trà
         drawMaiAndTable(canvas, cx, groundY, sc)
         drawFamilyAndPot(canvas, cx, groundY, sc)
 
@@ -129,8 +122,9 @@ object TetReunionRenderer {
         }
     }
 
-    private fun drawWeatherSyncedCloudsBehindPillars(
+    private fun drawLayeredCloudsBehindPillars(
         canvas: Canvas,
+        w: Float,
         cx: Float,
         roofY: Float,
         sc: Float,
@@ -139,61 +133,75 @@ object TetReunionRenderer {
         val isHeavy = (weatherEffect == "RAIN" || weatherEffect == "THUNDER" || weatherEffect == "CLOUD")
         val isCloudy = isHeavy || (weatherEffect == "SUN_CLOUD" || weatherEffect == "MOON_CLOUD")
 
-        val mainAlpha = when {
+        val baseAlpha = when {
             weatherEffect == "THUNDER" -> 215
             weatherEffect == "RAIN" || weatherEffect == "CLOUD" -> 190
-            isCloudy -> 155
-            else -> 105
+            isCloudy -> 160
+            else -> 115
         }
-        val smallAlpha = if (isCloudy) 180 else 140
 
-        val darkCloud = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(mainAlpha, if (isHeavy) 30 else 51, if (isHeavy) 41 else 65, if (isHeavy) 59 else 85)
+        val backShadow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb((baseAlpha * 0.72f).toInt(), 30, 41, 59)
+            maskFilter = BlurMaskFilter(11f * sc, BlurMaskFilter.Blur.NORMAL)
+        }
+        val midCloud = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(baseAlpha, 71, 85, 105)
             maskFilter = BlurMaskFilter(7f * sc, BlurMaskFilter.Blur.NORMAL)
         }
-        val lightRim = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb((mainAlpha * 0.85f).toInt().coerceIn(70, 210), 203, 213, 225)
+        val warmHighlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb((baseAlpha * 0.85f).toInt(), 254, 215, 170)
+            maskFilter = BlurMaskFilter(5f * sc, BlurMaskFilter.Blur.NORMAL)
+        }
+        val coolHighlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb((baseAlpha * 0.9f).toInt(), 226, 232, 240)
             maskFilter = BlurMaskFilter(5f * sc, BlurMaskFilter.Blur.NORMAL)
         }
 
+        // Tầng mây xa phía sau mái hiên
         for (p in arrayOf(
-            floatArrayOf(cx - 172f, 8f, 20f),
-            floatArrayOf(cx - 148f, 4f, 26f),
-            floatArrayOf(cx + 8f, 5f, 27f),
-            floatArrayOf(cx + 32f, 9f, 19f)
+            floatArrayOf(cx - 185f, 12f, 22f),
+            floatArrayOf(cx - 155f, 5f, 28f),
+            floatArrayOf(cx - 65f, 10f, 20f),
+            floatArrayOf(cx + 12f, 4f, 28f),
+            floatArrayOf(cx + 42f, 11f, 21f)
         )) {
-            canvas.drawCircle(p[0] * sc, (roofY + p[1]) * sc, p[2] * sc, darkCloud)
-            canvas.drawCircle(p[0] * sc, (roofY + p[1] - 4f) * sc, p[2] * 0.76f * sc, lightRim)
+            canvas.drawCircle(p[0] * sc, (roofY + p[1] + 3f) * sc, p[2] * sc, backShadow)
+            canvas.drawCircle(p[0] * sc, (roofY + p[1]) * sc, p[2] * 0.9f * sc, midCloud)
+            canvas.drawCircle(p[0] * sc, (roofY + p[1] - 4f) * sc, p[2] * 0.65f * sc, warmHighlight)
         }
 
-        val smallDark = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(smallAlpha, 100, 116, 139)
-            maskFilter = BlurMaskFilter(5f * sc, BlurMaskFilter.Blur.NORMAL)
-        }
-        val smallBright = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(smallAlpha, 241, 245, 249)
-            maskFilter = BlurMaskFilter(4f * sc, BlurMaskFilter.Blur.NORMAL)
-        }
-        canvas.drawCircle((cx + 132f) * sc, (roofY + 10f) * sc, 13f * sc, smallDark)
-        canvas.drawCircle((cx + 148f) * sc, (roofY + 8f) * sc, 16f * sc, smallDark)
-        canvas.drawCircle((cx + 146f) * sc, (roofY + 4f) * sc, 12f * sc, smallBright)
+        // Cụm mây cuộn nhỏ bên phải có ánh bạc nhẹ
+        val rx = cx + 138f
+        val ry = roofY + 9f
+        canvas.drawCircle((rx - 12f) * sc, (ry + 2f) * sc, 13f * sc, midCloud)
+        canvas.drawCircle((rx + 8f) * sc, (ry + 1f) * sc, 16f * sc, midCloud)
+        canvas.drawCircle((rx + 22f) * sc, (ry + 4f) * sc, 11f * sc, backShadow)
+        canvas.drawCircle((rx + 5f) * sc, (ry - 3f) * sc, 11.5f * sc, coolHighlight)
+
+        // Gợn mây mờ nhẹ sát rìa 2 bên tăng độ dày lớp không khí
+        canvas.drawOval(
+            RectF(-24f * sc, (roofY - 10f) * sc, w * 0.22f, (roofY + 26f) * sc),
+            Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb((baseAlpha * 0.45f).toInt(), 148, 163, 184)
+                maskFilter = BlurMaskFilter(14f * sc, BlurMaskFilter.Blur.NORMAL)
+            }
+        )
     }
 
-    // Cành đào & cành mai bám sát 4 góc bo tròn của widget (lồng đèn & bao lì xì động sẽ treo từ đầu cành trong anim_weather_tet.xml)
     private fun drawFourCornersBranches(canvas: Canvas, w: Float, h: Float, sc: Float) {
         val leftX = 6f * sc
         val rightX = w - 6f * sc
         val topY = 8f * sc
-        val botY = h - 8f * sc
+        val midLowY = h * 0.62f
 
         val branchPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.rgb(92, 43, 18)
             style = Paint.Style.STROKE
-            strokeWidth = 3.4f * sc
+            strokeWidth = 3.2f * sc
             strokeCap = Paint.Cap.ROUND
         }
 
-        // Góc trên-trái
+        // 2 góc trên
         canvas.drawPath(
             Path().apply {
                 moveTo(leftX, topY + 26f * sc)
@@ -205,7 +213,6 @@ object TetReunionRenderer {
         drawFlower(canvas, leftX + 38f * sc, topY + 9f * sc, 8.2f * sc, Color.rgb(251, 113, 133))
         drawFlower(canvas, leftX + 60f * sc, topY + 11f * sc, 7.0f * sc, Color.rgb(253, 224, 71))
 
-        // Góc trên-phải
         canvas.drawPath(
             Path().apply {
                 moveTo(rightX, topY + 26f * sc)
@@ -217,29 +224,26 @@ object TetReunionRenderer {
         drawFlower(canvas, rightX - 38f * sc, topY + 9f * sc, 8.4f * sc, Color.rgb(253, 224, 71))
         drawFlower(canvas, rightX - 60f * sc, topY + 11f * sc, 7.2f * sc, Color.rgb(251, 113, 133))
 
-        // Góc dưới-trái
+        // Nhánh hoa nhỏ 2 góc dưới (khu vực ngay dưới âm lịch / phía trên dải lịch tuần)
         canvas.drawPath(
             Path().apply {
-                moveTo(leftX, botY - 26f * sc)
-                quadTo(leftX + 18f * sc, botY - 6f * sc, leftX + 64f * sc, botY - 10f * sc)
+                moveTo(leftX, midLowY)
+                quadTo(leftX + 16f * sc, midLowY - 10f * sc, leftX + 46f * sc, midLowY - 6f * sc)
             },
             branchPaint
         )
-        drawFlower(canvas, leftX + 14f * sc, botY - 14f * sc, 7.6f * sc, Color.rgb(253, 224, 71))
-        drawFlower(canvas, leftX + 38f * sc, botY - 9f * sc, 8.2f * sc, Color.rgb(251, 113, 133))
-        drawFlower(canvas, leftX + 60f * sc, botY - 11f * sc, 7.0f * sc, Color.rgb(253, 224, 71))
+        drawFlower(canvas, leftX + 14f * sc, midLowY - 5f * sc, 6.2f * sc, Color.rgb(253, 224, 71))
+        drawFlower(canvas, leftX + 36f * sc, midLowY - 7f * sc, 6.6f * sc, Color.rgb(251, 113, 133))
 
-        // Góc dưới-phải
         canvas.drawPath(
             Path().apply {
-                moveTo(rightX, botY - 26f * sc)
-                quadTo(rightX - 18f * sc, botY - 6f * sc, rightX - 64f * sc, botY - 10f * sc)
+                moveTo(rightX, midLowY)
+                quadTo(rightX - 16f * sc, midLowY - 10f * sc, rightX - 46f * sc, midLowY - 6f * sc)
             },
             branchPaint
         )
-        drawFlower(canvas, rightX - 14f * sc, botY - 14f * sc, 7.8f * sc, Color.rgb(251, 113, 133))
-        drawFlower(canvas, rightX - 38f * sc, botY - 9f * sc, 8.4f * sc, Color.rgb(253, 224, 71))
-        drawFlower(canvas, rightX - 60f * sc, botY - 11f * sc, 7.0f * sc, Color.rgb(251, 113, 133))
+        drawFlower(canvas, rightX - 14f * sc, midLowY - 5f * sc, 6.2f * sc, Color.rgb(251, 113, 133))
+        drawFlower(canvas, rightX - 36f * sc, midLowY - 7f * sc, 6.6f * sc, Color.rgb(253, 224, 71))
     }
 
     private fun drawMaiAndTable(canvas: Canvas, cx: Float, groundY: Float, sc: Float) {
