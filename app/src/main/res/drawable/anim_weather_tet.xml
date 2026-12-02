@@ -2,318 +2,290 @@
 <animation-list xmlns:android="http://schemas.android.com/apk/res/android"
     android:oneshot="false">
 
-    <!-- 1. Đạn phóng lên + bao lì xì chữ TẾT bắt đầu bay lượn -->
-    <item android:duration="40">
+    <!-- 1 -->
+    <item android:duration="33">
         <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <!-- Lồng đèn mảnh góc trên -->
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
             <path android:pathData="M24,6 L22.5,13 M336,6 L334.5,13" android:strokeColor="#FDE047" android:strokeWidth="0.65" android:strokeLineCap="round" />
             <ellipse cx="22" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="20" y="12.8" width="4" height="1.6" fill="#FACC15" />
             <ellipse cx="334" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="332" y="12.8" width="4" height="1.6" fill="#FACC15" />
-
-            <!-- Bao lì xì chữ TẾT bay nhẹ bên trái (dưới dải âm lịch) -->
-            <path android:pathData="M18,112 L16.5,118" android:strokeColor="#FDE047" android:strokeWidth="0.65" android:strokeLineCap="round" />
-            <rect x="10" y="118" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="10" y="118" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <!-- Chữ T-E-T cách điệu nét vàng -->
-            <path android:pathData="M12.2,123.5 H15.2 M13.7,123.5 V128.5 M16.4,123.5 H19.2 M16.4,126 H18.6 M16.4,128.5 H19.2 M19.8,123.5 H22.4 M21.1,123.5 V128.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <!-- Đạn pháo bay lên -->
-            <path android:pathData="M104,136 L104,116" android:strokeColor="#FDE047" android:strokeWidth="1.9" android:strokeLineCap="round" />
-            <circle cx="104" cy="113" r="2.5" fill="#FFFBEB" />
+            <rect x="12" y="118" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="12" y="118" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M14.2,123.5 H17.2 M15.7,123.5 V128.5 M18.4,123.5 H21.2 M18.4,126 H20.6 M18.4,128.5 H21.2 M21.8,123.5 H24.4 M23.1,123.5 V128.5" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <path android:pathData="M104,136 L104,122" android:strokeColor="#FDE047" android:strokeWidth="1.9" android:strokeLineCap="round" />
+            <circle cx="104" cy="119" r="2.5" fill="#FFFBEB" />
         </vector>
     </item>
 
     <!-- 2 -->
-    <item android:duration="40">
+    <item android:duration="33">
         <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <path android:pathData="M24,6 L24,13 M336,6 L336,13" android:strokeColor="#FDE047" android:strokeWidth="0.65" android:strokeLineCap="round" />
-            <ellipse cx="24" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="22" y="12.8" width="4" height="1.6" fill="#FACC15" />
-            <ellipse cx="336" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="334" y="12.8" width="4" height="1.6" fill="#FACC15" />
-
-            <!-- Lì xì chữ TẾT bay lượn nhích sang phải & lên nhẹ -->
-            <rect x="13" y="116" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="13" y="116" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M15.2,121.5 H18.2 M16.7,121.5 V126.5 M19.4,121.5 H22.2 M19.4,124 H21.6 M19.4,126.5 H22.2 M22.8,121.5 H25.4 M24.1,121.5 V126.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <path android:pathData="M104,118 L104,92" android:strokeColor="#FEF08A" android:strokeWidth="2.1" android:strokeLineCap="round" />
-            <circle cx="104" cy="89" r="2.8" fill="#FFFBEB" />
-            <circle cx="108" cy="106" r="1.1" fill="#FDE047" />
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <path android:pathData="M24,6 L23.5,13 M336,6 L335.5,13" android:strokeColor="#FDE047" android:strokeWidth="0.65" android:strokeLineCap="round" />
+            <ellipse cx="23" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
+            <ellipse cx="335" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
+            <rect x="14" y="117" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="14" y="117" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M16.2,122.5 H19.2 M17.7,122.5 V127.5 M20.4,122.5 H23.2 M20.4,125 H22.6 M20.4,127.5 H23.2 M23.8,122.5 H26.4 M25.1,122.5 V127.5" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <path android:pathData="M104,124 L104,104" android:strokeColor="#FEF08A" android:strokeWidth="2.0" android:strokeLineCap="round" />
+            <circle cx="104" cy="101" r="2.7" fill="#FFFBEB" />
         </vector>
     </item>
 
     <!-- 3 -->
-    <item android:duration="40">
+    <item android:duration="33">
         <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <path android:pathData="M24,6 L25.5,13 M336,6 L337.5,13" android:strokeColor="#FDE047" android:strokeWidth="0.65" android:strokeLineCap="round" />
-            <ellipse cx="26" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="24" y="12.8" width="4" height="1.6" fill="#FACC15" />
-            <ellipse cx="338" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="336" y="12.8" width="4" height="1.6" fill="#FACC15" />
-
-            <rect x="16" y="115" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="16" y="115" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M18.2,120.5 H21.2 M19.7,120.5 V125.5 M22.4,120.5 H25.2 M22.4,123 H24.6 M22.4,125.5 H25.2 M25.8,120.5 H28.4 M27.1,120.5 V125.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <path android:pathData="M104,92 L104,64" android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" />
-            <circle cx="104" cy="60" r="3.2" fill="#FFFFFF" />
-            <path android:pathData="M258,136 L258,116" android:strokeColor="#FB923C" android:strokeWidth="1.9" android:strokeLineCap="round" />
-            <circle cx="258" cy="113" r="2.5" fill="#FEF9C3" />
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <path android:pathData="M24,6 L24.5,13 M336,6 L336.5,13" android:strokeColor="#FDE047" android:strokeWidth="0.65" android:strokeLineCap="round" />
+            <ellipse cx="24.5" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
+            <ellipse cx="336.5" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
+            <rect x="16.5" y="116" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="16.5" y="116" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M18.7,121.5 H21.7 M20.2,121.5 V126.5 M22.9,121.5 H25.7 M22.9,124 H25.1 M22.9,126.5 H25.7 M26.3,121.5 H28.9 M27.6,121.5 V126.5" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <path android:pathData="M104,106 L104,82" android:strokeColor="#FFFFFF" android:strokeWidth="2.1" android:strokeLineCap="round" />
+            <circle cx="104" cy="79" r="3.0" fill="#FFFFFF" />
         </vector>
     </item>
 
-    <!-- 4. Chớm xòe -->
-    <item android:duration="40">
+    <!-- 4 -->
+    <item android:duration="33">
         <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <path android:pathData="M24,6 L26.5,13 M336,6 L338.5,13" android:strokeColor="#FDE047" android:strokeWidth="0.65" android:strokeLineCap="round" />
-            <ellipse cx="27" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="25" y="12.8" width="4" height="1.6" fill="#FACC15" />
-            <ellipse cx="339" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="337" y="12.8" width="4" height="1.6" fill="#FACC15" />
-
-            <!-- Lì xì chữ TẾT lượn sang phải thêm chút -->
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <path android:pathData="M24,6 L25.5,13 M336,6 L337.5,13" android:strokeColor="#FDE047" android:strokeWidth="0.65" android:strokeLineCap="round" />
+            <ellipse cx="26" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
+            <ellipse cx="338" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
             <rect x="19" y="117" width="13" height="17" rx="2" fill="#DC2626" />
             <rect x="19" y="117" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M21.2,122.5 H24.2 M22.7,122.5 V127.5 M25.4,122.5 H28.2 M25.4,125 H27.6 M25.4,127.5 H28.2 M28.8,122.5 H31.4 M30.1,122.5 V127.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <circle cx="104" cy="52" r="12" fill="#38FDE047" />
-            <path android:pathData="M104,52 L104,40 M104,52 L113,43 M104,52 L116,52 M104,52 L113,61 M104,52 L104,64 M104,52 L95,61 M104,52 L92,52 M104,52 L95,43"
-                android:strokeColor="#FFFBEB" android:strokeWidth="2.0" android:strokeLineCap="round" />
-            <circle cx="104" cy="52" r="3.6" fill="#FFFFFF" />
-
-            <path android:pathData="M258,116 L258,90" android:strokeColor="#FB923C" android:strokeWidth="2.1" android:strokeLineCap="round" />
-            <circle cx="258" cy="87" r="2.8" fill="#FEF9C3" />
+            <path android:pathData="M21.2,122.5 H24.2 M22.7,122.5 V127.5 M25.4,122.5 H28.2 M25.4,125 H27.6 M25.4,127.5 H28.2 M28.8,122.5 H31.4 M30.1,122.5 V127.5" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <path android:pathData="M104,86 L104,60" android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" />
+            <circle cx="104" cy="56" r="3.3" fill="#FFFFFF" />
+            <path android:pathData="M258,136 L258,118" android:strokeColor="#FB923C" android:strokeWidth="1.9" android:strokeLineCap="round" />
+            <circle cx="258" cy="115" r="2.5" fill="#FEF9C3" />
         </vector>
     </item>
 
-    <!-- 5. Xòe tầng 1 -->
+    <!-- 5: Xòe nhẹ bước 1 -->
+    <item android:duration="35">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="20.5" y="118.5" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="20.5" y="118.5" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M22.7,124 H25.7 M24.2,124 V129 M26.9,124 H29.7 M26.9,126.5 H29.1 M26.9,129 H29.7 M30.3,124 H32.9 M31.6,124 V129" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <circle cx="104" cy="52" r="10" fill="#38FDE047" />
+            <path android:pathData="M104,52 L104,42 M104,52 L111,45 M104,52 L114,52 M104,52 L111,59 M104,52 L104,62 M104,52 L97,59 M104,52 L94,52 M104,52 L97,45" android:strokeColor="#FFFBEB" android:strokeWidth="1.9" android:strokeLineCap="round" />
+            <circle cx="104" cy="52" r="3.4" fill="#FFFFFF" />
+            <path android:pathData="M258,118 L258,96" android:strokeColor="#FB923C" android:strokeWidth="2.0" android:strokeLineCap="round" />
+            <circle cx="258" cy="93" r="2.7" fill="#FEF9C3" />
+        </vector>
+    </item>
+
+    <!-- 6: Xòe nhẹ bước 2 -->
+    <item android:duration="35">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="19" y="120" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="19" y="120" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M21.2,125.5 H24.2 M22.7,125.5 V130.5 M25.4,125.5 H28.2 M25.4,128 H27.6 M25.4,130.5 H28.2 M28.8,125.5 H31.4 M30.1,125.5 V130.5" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <circle cx="104" cy="52" r="16" fill="#32FDE047" />
+            <path android:pathData="M104,52 L104,35 M104,52 L116,40 M104,52 L121,52 M104,52 L116,64 M104,52 L104,69 M104,52 L92,64 M104,52 L87,52 M104,52 L92,40" android:strokeColor="#FDE047" android:strokeWidth="2.0" android:strokeLineCap="round" />
+            <path android:pathData="M258,96 L258,72" android:strokeColor="#FEF08A" android:strokeWidth="2.1" android:strokeLineCap="round" />
+            <circle cx="258" cy="69" r="3.0" fill="#FFFFFF" />
+        </vector>
+    </item>
+
+    <!-- 7: Xòe bung đầy đủ -->
+    <item android:duration="38">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="16.5" y="120.5" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="16.5" y="120.5" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M18.7,126 H21.7 M20.2,126 V131 M22.9,126 H25.7 M22.9,128.5 H25.1 M22.9,131 H25.7 M26.3,126 H28.9 M27.6,126 V131" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <circle cx="104" cy="52" r="23" fill="#28FDE047" />
+            <path android:pathData="M104,52 L104,27 M104,52 L121,35 M104,52 L129,52 M104,52 L121,69 M104,52 L104,77 M104,52 L87,69 M104,52 L79,52 M104,52 L87,35" android:strokeColor="#FDE047" android:strokeWidth="2.0" android:strokeLineCap="round" />
+            <path android:pathData="M104,52 L113,32 M104,52 L124,43 M104,52 L124,61 M104,52 L113,72 M104,52 L95,72 M104,52 L84,61 M104,52 L84,43 M104,52 L95,32" android:strokeColor="#FB7185" android:strokeWidth="1.5" android:strokeLineCap="round" />
+        </vector>
+    </item>
+
+    <!-- 8: Xòe rộng + rải dải kim tuyến nấc 1 -->
+    <item android:duration="38">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="14" y="119.5" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="14" y="119.5" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M16.2,125 H19.2 M17.7,125 V130 M20.4,125 H23.2 M20.4,127.5 H22.6 M20.4,130 H23.2 M23.8,125 H26.4 M25.1,125 V130" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <circle cx="104" cy="52" r="25" fill="#20FDE047" />
+            <path android:pathData="M104,25 L104,35 M125,34 L117,42 M134,52 L124,52 M125,70 L117,62 M104,79 L104,69 M83,70 L91,62 M74,52 L84,52 M83,34 L91,42" android:strokeColor="#FEF08A" android:strokeWidth="1.6" android:strokeLineCap="round" />
+            <path android:pathData="M85,57 L83,68 M96,63 L95,75 M104,66 L104,79 M112,63 L113,75 M123,57 L125,68" android:strokeColor="#FDE047" android:strokeWidth="1.15" android:strokeLineCap="round" />
+            <circle cx="82.8" cy="70" r="1.5" fill="#FFFBEB" />
+            <circle cx="94.8" cy="77" r="1.6" fill="#FB7185" />
+            <circle cx="104" cy="81" r="1.7" fill="#FDE047" />
+            <circle cx="113.2" cy="77" r="1.6" fill="#7DD3FC" />
+            <circle cx="125.2" cy="70" r="1.5" fill="#FEF08A" />
+            <circle cx="258" cy="54" r="15" fill="#2AFB923C" />
+            <path android:pathData="M258,54 L258,38 M258,54 L270,42 M258,54 L275,54 M258,54 L270,66 M258,54 L258,70 M258,54 L246,66 M258,54 L241,54 M258,54 L246,42" android:strokeColor="#FB923C" android:strokeWidth="1.8" android:strokeLineCap="round" />
+        </vector>
+    </item>
+
+    <!-- 9: Dải kim tuyến dài thêm nấc 2 -->
+    <item android:duration="40">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="12" y="118" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="12" y="118" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M14.2,123.5 H17.2 M15.7,123.5 V128.5 M18.4,123.5 H21.2 M18.4,126 H20.6 M18.4,128.5 H21.2 M21.8,123.5 H24.4 M23.1,123.5 V128.5" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <path android:pathData="M78,61 L75,75 M91,69 L89,84 M104,74 L104,90 M117,69 L119,84 M130,61 L133,75" android:strokeColor="#FEF08A" android:strokeWidth="1.15" android:strokeLineCap="round" />
+            <circle cx="74.5" cy="78" r="1.6" fill="#FDE047" />
+            <circle cx="88.8" cy="87" r="1.6" fill="#FB7185" />
+            <circle cx="104" cy="93" r="1.7" fill="#FFFBEB" />
+            <circle cx="119.2" cy="87" r="1.6" fill="#7DD3FC" />
+            <circle cx="133.5" cy="78" r="1.6" fill="#FDE047" />
+            <circle cx="258" cy="54" r="21" fill="#20FB923C" />
+            <path android:pathData="M258,31 L258,40 M275,38 L268,45 M282,54 L273,54 M275,70 L268,63 M258,77 L258,68 M241,70 L248,63 M234,54 L243,54 M241,38 L248,45" android:strokeColor="#FEF08A" android:strokeWidth="1.5" android:strokeLineCap="round" />
+        </vector>
+    </item>
+
+    <!-- 10: Dải kim tuyến dài thêm nấc 3 -->
+    <item android:duration="40">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="13" y="116.5" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="13" y="116.5" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M15.2,122 H18.2 M16.7,122 V127 M19.4,122 H22.2 M19.4,124.5 H21.6 M19.4,127 H22.2 M22.8,122 H25.4 M24.1,122 V127" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <path android:pathData="M72,68 L68,85 M86,77 L83,95 M104,83 L104,102 M122,77 L125,95 M136,68 L140,85" android:strokeColor="#FDE047" android:strokeWidth="1.1" android:strokeLineCap="round" />
+            <circle cx="67.5" cy="88" r="1.6" fill="#FDE047" />
+            <circle cx="82.5" cy="98" r="1.7" fill="#FB7185" />
+            <circle cx="104" cy="105" r="1.7" fill="#FEF9C3" />
+            <circle cx="125.5" cy="98" r="1.7" fill="#7DD3FC" />
+            <circle cx="140.5" cy="88" r="1.6" fill="#FDE047" />
+            <path android:pathData="M242,61 L239,75 M258,67 L258,83 M274,61 L277,75" android:strokeColor="#FDE047" android:strokeWidth="1.1" android:strokeLineCap="round" />
+            <circle cx="238.5" cy="78" r="1.6" fill="#7DD3FC" />
+            <circle cx="258" cy="86" r="1.7" fill="#FDE047" />
+            <circle cx="277.5" cy="78" r="1.6" fill="#FB923C" />
+        </vector>
+    </item>
+
+    <!-- 11..14: Đợi 1 hồi giữ dải kim tuyến rơi đều lấp lánh trước khi rải tan -->
     <item android:duration="45">
         <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <path android:pathData="M24,6 L25.5,13 M336,6 L337.5,13" android:strokeColor="#FDE047" android:strokeWidth="0.65" android:strokeLineCap="round" />
-            <ellipse cx="26" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="24" y="12.8" width="4" height="1.6" fill="#FACC15" />
-            <ellipse cx="338" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="336" y="12.8" width="4" height="1.6" fill="#FACC15" />
-
-            <rect x="17" y="119" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="17" y="119" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M19.2,124.5 H22.2 M20.7,124.5 V129.5 M23.4,124.5 H26.2 M23.4,127 H25.6 M23.4,129.5 H26.2 M26.8,124.5 H29.4 M28.1,124.5 V129.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <circle cx="104" cy="52" r="19" fill="#32FDE047" />
-            <path android:pathData="M104,52 L104,32 M104,52 L118,38 M104,52 L124,52 M104,52 L118,66 M104,52 L104,72 M104,52 L90,66 M104,52 L84,52 M104,52 L90,38"
-                android:strokeColor="#FDE047" android:strokeWidth="2.0" android:strokeLineCap="round" />
-            <path android:pathData="M104,52 L112,35 M104,52 L121,44 M104,52 L121,60 M104,52 L112,69 M104,52 L96,69 M104,52 L87,60 M104,52 L87,44 M104,52 L96,35"
-                android:strokeColor="#FB7185" android:strokeWidth="1.5" android:strokeLineCap="round" />
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="15" y="116" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="15" y="116" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M17.2,121.5 H20.2 M18.7,121.5 V126.5 M21.4,121.5 H24.2 M21.4,124 H23.6 M21.4,126.5 H24.2 M24.8,121.5 H27.4 M26.1,121.5 V126.5" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <path android:pathData="M68,74 L64,92 M83,83 L80,102 M104,89 L104,109 M125,83 L128,102 M140,74 L144,92" android:strokeColor="#FDE047" android:strokeWidth="1.05" android:strokeLineCap="round" />
+            <circle cx="63.5" cy="95" r="1.6" fill="#FDE047" />
+            <circle cx="79.5" cy="105" r="1.7" fill="#FB7185" />
+            <circle cx="104" cy="112" r="1.7" fill="#FEF08A" />
+            <circle cx="128.5" cy="105" r="1.7" fill="#7DD3FC" />
+            <circle cx="144.5" cy="95" r="1.6" fill="#FDE047" />
+            <circle cx="236" cy="83" r="1.6" fill="#7DD3FC" />
+            <circle cx="258" cy="91" r="1.7" fill="#FDE047" />
+            <circle cx="280" cy="83" r="1.6" fill="#FB923C" />
         </vector>
     </item>
 
-    <!-- 6. Xòe rộng tối đa -->
     <item android:duration="45">
         <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <path android:pathData="M24,6 L24,13 M336,6 L336,13" android:strokeColor="#FDE047" android:strokeWidth="0.65" android:strokeLineCap="round" />
-            <ellipse cx="24" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="22" y="12.8" width="4" height="1.6" fill="#FACC15" />
-            <ellipse cx="336" cy="18.5" rx="5" ry="5.5" fill="#DC2626" />
-            <rect x="334" y="12.8" width="4" height="1.6" fill="#FACC15" />
-
-            <rect x="14" y="120" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="14" y="120" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M16.2,125.5 H19.2 M17.7,125.5 V130.5 M20.4,125.5 H23.2 M20.4,128 H22.6 M20.4,130.5 H23.2 M23.8,125.5 H26.4 M25.1,125.5 V130.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <circle cx="104" cy="52" r="25" fill="#26FDE047" />
-            <path android:pathData="M104,25 L104,35 M125,34 L117,42 M134,52 L124,52 M125,70 L117,62 M104,79 L104,69 M83,70 L91,62 M74,52 L84,52 M83,34 L91,42"
-                android:strokeColor="#FEF08A" android:strokeWidth="1.7" android:strokeLineCap="round" />
-
-            <!-- Chùm pháo 2 bên phải xòe -->
-            <circle cx="258" cy="54" r="16" fill="#2AFB923C" />
-            <path android:pathData="M258,54 L258,36 M258,54 L271,41 M258,54 L276,54 M258,54 L271,67 M258,54 L258,72 M258,54 L245,67 M258,54 L240,54 M258,54 L245,41"
-                android:strokeColor="#FB923C" android:strokeWidth="1.8" android:strokeLineCap="round" />
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="17" y="116.5" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="17" y="116.5" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M19.2,122 H22.2 M20.7,122 V127 M23.4,122 H26.2 M23.4,124.5 H25.6 M23.4,127 H26.2 M26.8,122 H29.4 M28.1,122 V127" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <path android:pathData="M66,78 L62,96 M82,87 L79,106 M104,93 L104,113 M126,87 L129,106 M142,78 L146,96" android:strokeColor="#FEF08A" android:strokeWidth="1.0" android:strokeLineCap="round" />
+            <circle cx="61.5" cy="99" r="1.6" fill="#FEF08A" />
+            <circle cx="78.5" cy="109" r="1.7" fill="#FB7185" />
+            <circle cx="104" cy="116" r="1.7" fill="#FFFBEB" />
+            <circle cx="129.5" cy="109" r="1.7" fill="#7DD3FC" />
+            <circle cx="146.5" cy="99" r="1.6" fill="#FDE047" />
+            <circle cx="234" cy="87" r="1.6" fill="#7DD3FC" />
+            <circle cx="258" cy="95" r="1.7" fill="#FDE047" />
+            <circle cx="282" cy="87" r="1.6" fill="#FB923C" />
         </vector>
     </item>
 
-    <!-- 7. Bắt đầu rải dải kim tuyến rơi từ đầu tia -->
+    <!-- 15..18: Bắt đầu rải tách hạt và lan sang 2 bên -->
     <item android:duration="45">
         <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <rect x="11" y="118" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="11" y="118" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M13.2,123.5 H16.2 M14.7,123.5 V128.5 M17.4,123.5 H20.2 M17.4,126 H19.6 M17.4,128.5 H20.2 M20.8,123.5 H23.4 M22.1,123.5 V128.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <path android:pathData="M82,56 L79,70 M95,63 L93,78 M104,67 L104,83 M113,63 L115,78 M126,56 L129,70"
-                android:strokeColor="#FDE047" android:strokeWidth="1.2" android:strokeLineCap="round" />
-            <circle cx="78.5" cy="73" r="1.5" fill="#FEF9C3" />
-            <circle cx="92.8" cy="81" r="1.6" fill="#FB7185" />
-            <circle cx="104" cy="86" r="1.7" fill="#FDE047" />
-            <circle cx="115.2" cy="81" r="1.6" fill="#7DD3FC" />
-            <circle cx="129.5" cy="73" r="1.5" fill="#FEF08A" />
-
-            <circle cx="258" cy="54" r="22" fill="#22FB923C" />
-            <path android:pathData="M258,30 L258,39 M276,37 L269,44 M283,54 L274,54 M276,71 L269,64 M258,78 L258,69 M240,71 L247,64 M233,54 L242,54 M240,37 L247,44"
-                android:strokeColor="#FEF08A" android:strokeWidth="1.6" android:strokeLineCap="round" />
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="18" y="117.5" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="18" y="117.5" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M20.2,123 H23.2 M21.7,123 V128 M24.4,123 H27.2 M24.4,125.5 H26.6 M24.4,128 H27.2 M27.8,123 H30.4 M29.1,123 V128" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <circle cx="58" cy="98" r="1.6" fill="#FEF08A" />
+            <circle cx="75" cy="109" r="1.6" fill="#FDE047" />
+            <circle cx="93" cy="116" r="1.6" fill="#FB7185" />
+            <circle cx="114" cy="118" r="1.7" fill="#FFFBEB" />
+            <circle cx="133" cy="111" r="1.6" fill="#7DD3FC" />
+            <circle cx="150" cy="100" r="1.6" fill="#FDE047" />
+            <circle cx="230" cy="90" r="1.6" fill="#FDE047" />
+            <circle cx="256" cy="98" r="1.6" fill="#7DD3FC" />
+            <circle cx="285" cy="90" r="1.6" fill="#FEF08A" />
         </vector>
     </item>
 
-    <!-- 8. Dải kim tuyến dài xuống thêm -->
     <item android:duration="45">
         <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <rect x="12" y="116" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="12" y="116" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M14.2,121.5 H17.2 M15.7,121.5 V126.5 M18.4,121.5 H21.2 M18.4,124 H20.6 M18.4,126.5 H21.2 M21.8,121.5 H24.4 M23.1,121.5 V126.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <path android:pathData="M75,64 L71,82 M89,73 L86,92 M104,78 L104,98 M119,73 L122,92 M133,64 L137,82"
-                android:strokeColor="#FEF08A" android:strokeWidth="1.15" android:strokeLineCap="round" />
-            <circle cx="70.5" cy="86" r="1.6" fill="#FDE047" />
-            <circle cx="85.5" cy="96" r="1.7" fill="#FB7185" />
-            <circle cx="104" cy="102" r="1.8" fill="#FFFBEB" />
-            <circle cx="122.5" cy="96" r="1.7" fill="#7DD3FC" />
-            <circle cx="137.5" cy="86" r="1.6" fill="#FDE047" />
-
-            <path android:pathData="M241,62 L238,78 M258,68 L258,86 M275,62 L278,78"
-                android:strokeColor="#FDE047" android:strokeWidth="1.1" android:strokeLineCap="round" />
-            <circle cx="237.5" cy="82" r="1.6" fill="#7DD3FC" />
-            <circle cx="258" cy="90" r="1.7" fill="#FDE047" />
-            <circle cx="278.5" cy="82" r="1.6" fill="#FB923C" />
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="16.5" y="118.5" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="16.5" y="118.5" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M18.7,124 H21.7 M20.2,124 V129 M22.9,124 H25.7 M22.9,126.5 H25.1 M22.9,129 H25.7 M26.3,124 H28.9 M27.6,124 V129" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <circle cx="53" cy="103" r="1.5" fill="#CCFEF08A" />
+            <circle cx="71" cy="114" r="1.5" fill="#CCFDE047" />
+            <circle cx="95" cy="120" r="1.5" fill="#BBFB7185" />
+            <circle cx="118" cy="121" r="1.5" fill="#BBFFFBEB" />
+            <circle cx="138" cy="115" r="1.5" fill="#BB7DD3FC" />
+            <circle cx="155" cy="105" r="1.4" fill="#AAFDE047" />
+            <circle cx="225" cy="94" r="1.5" fill="#AAFDE047" />
+            <circle cx="253" cy="103" r="1.5" fill="#AA7DD3FC" />
+            <circle cx="289" cy="94" r="1.5" fill="#AAFB923C" />
         </vector>
     </item>
 
-    <!-- 9. Đợi 1 nhịp 1: dải kim tuyến rơi chậm & giữ độ rực -->
+    <!-- 19..22: Dãi tản rộng và mờ dần tự nhiên -->
     <item android:duration="50">
         <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <rect x="15" y="115" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="15" y="115" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M17.2,120.5 H20.2 M18.7,120.5 V125.5 M21.4,120.5 H24.2 M21.4,123 H23.6 M21.4,125.5 H24.2 M24.8,120.5 H27.4 M26.1,120.5 V125.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <path android:pathData="M69,74 L65,94 M84,84 L81,105 M104,90 L104,111 M124,84 L127,105 M139,74 L143,94"
-                android:strokeColor="#FDE047" android:strokeWidth="1.05" android:strokeLineCap="round" />
-            <circle cx="64.5" cy="98" r="1.6" fill="#FDE047" />
-            <circle cx="80.5" cy="109" r="1.7" fill="#FB7185" />
-            <circle cx="104" cy="115" r="1.7" fill="#FEF08A" />
-            <circle cx="127.5" cy="109" r="1.7" fill="#7DD3FC" />
-            <circle cx="143.5" cy="98" r="1.6" fill="#FDE047" />
-
-            <circle cx="235" cy="88" r="1.6" fill="#7DD3FC" />
-            <circle cx="258" cy="96" r="1.7" fill="#FDE047" />
-            <circle cx="281" cy="88" r="1.6" fill="#FB923C" />
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="14.5" y="119" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="14.5" y="119" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M16.7,124.5 H19.7 M18.2,124.5 V129.5 M20.9,124.5 H23.7 M20.9,127 H23.1 M20.9,129.5 H23.7 M24.3,124.5 H26.9 M25.6,124.5 V129.5" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <circle cx="49" cy="108" r="1.3" fill="#88FEF08A" />
+            <circle cx="68" cy="118" r="1.3" fill="#88FDE047" />
+            <circle cx="97" cy="123" r="1.3" fill="#77FB7185" />
+            <circle cx="122" cy="124" r="1.3" fill="#77FFFBEB" />
+            <circle cx="143" cy="119" r="1.3" fill="#777DD3FC" />
+            <circle cx="220" cy="98" r="1.3" fill="#77FDE047" />
+            <circle cx="250" cy="108" r="1.3" fill="#777DD3FC" />
+            <circle cx="293" cy="98" r="1.3" fill="#77FB923C" />
         </vector>
     </item>
 
-    <!-- 10. Đợi 1 nhịp 2: kim tuyến bắt đầu tách khỏi vệt dây -->
     <item android:duration="50">
         <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <rect x="18" y="117" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="18" y="117" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M20.2,122.5 H23.2 M21.7,122.5 V127.5 M24.4,122.5 H27.2 M24.4,125 H26.6 M24.4,127.5 H27.2 M27.8,122.5 H30.4 M29.1,122.5 V127.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <circle cx="62" cy="96" r="1.6" fill="#FEF08A" />
-            <circle cx="78" cy="108" r="1.7" fill="#FDE047" />
-            <circle cx="94" cy="115" r="1.6" fill="#FB7185" />
-            <circle cx="114" cy="117" r="1.7" fill="#FFFBEB" />
-            <circle cx="132" cy="110" r="1.6" fill="#7DD3FC" />
-            <circle cx="148" cy="98" r="1.6" fill="#FDE047" />
-
-            <circle cx="230" cy="92" r="1.6" fill="#FDE047" />
-            <circle cx="255" cy="100" r="1.7" fill="#7DD3FC" />
-            <circle cx="285" cy="92" r="1.6" fill="#FEF08A" />
-        </vector>
-    </item>
-
-    <!-- 11. Dãi tản rộng ra 2 bên -->
-    <item android:duration="50">
-        <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <rect x="16" y="119" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="16" y="119" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M18.2,124.5 H21.2 M19.7,124.5 V129.5 M22.4,124.5 H25.2 M22.4,127 H24.6 M22.4,129.5 H25.2 M25.8,124.5 H28.4 M27.1,124.5 V129.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <circle cx="56" cy="102" r="1.5" fill="#BBFEF08A" />
-            <circle cx="74" cy="114" r="1.5" fill="#BBFDE047" />
-            <circle cx="96" cy="120" r="1.4" fill="#AAFB7185" />
-            <circle cx="120" cy="121" r="1.5" fill="#AAFFFBEB" />
-            <circle cx="140" cy="115" r="1.5" fill="#AA7DD3FC" />
-            <circle cx="156" cy="104" r="1.4" fill="#99FDE047" />
-
-            <circle cx="224" cy="96" r="1.5" fill="#99FDE047" />
-            <circle cx="252" cy="106" r="1.5" fill="#997DD3FC" />
-            <circle cx="290" cy="96" r="1.5" fill="#99FB923C" />
-        </vector>
-    </item>
-
-    <!-- 12. Tan nhạt dần như tàn pháo thật -->
-    <item android:duration="55">
-        <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="360dp"
-            android:height="180dp"
-            android:viewportWidth="360"
-            android:viewportHeight="180">
-            <rect x="13" y="119" width="13" height="17" rx="2" fill="#DC2626" />
-            <rect x="13" y="119" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
-            <path android:pathData="M15.2,124.5 H18.2 M16.7,124.5 V129.5 M19.4,124.5 H22.2 M19.4,127 H21.6 M19.4,129.5 H22.2 M22.8,124.5 H25.4 M24.1,124.5 V129.5"
-                android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
-
-            <circle cx="50" cy="108" r="1.3" fill="#77FEF08A" />
-            <circle cx="70" cy="119" r="1.3" fill="#77FDE047" />
-            <circle cx="98" cy="124" r="1.2" fill="#66FB7185" />
-            <circle cx="126" cy="124" r="1.2" fill="#66FFFBEB" />
-            <circle cx="148" cy="119" r="1.2" fill="#667DD3FC" />
-            <circle cx="218" cy="100" r="1.2" fill="#66FDE047" />
-            <circle cx="248" cy="110" r="1.2" fill="#667DD3FC" />
-            <circle cx="294" cy="100" r="1.2" fill="#66FB923C" />
+            android:width="360dp" android:height="180dp"
+            android:viewportWidth="360" android:viewportHeight="180">
+            <rect x="13" y="118.5" width="13" height="17" rx="2" fill="#DC2626" />
+            <rect x="13" y="118.5" width="13" height="17" rx="2" fill="#00000000" android:strokeColor="#FDE047" android:strokeWidth="0.9" />
+            <path android:pathData="M15.2,124 H18.2 M16.7,124 V129 M19.4,124 H22.2 M19.4,126.5 H21.6 M19.4,129 H22.2 M22.8,124 H25.4 M24.1,124 V129" android:strokeColor="#FEF08A" android:strokeWidth="0.9" android:strokeLineCap="round" />
+            <circle cx="46" cy="112" r="1.1" fill="#55FEF08A" />
+            <circle cx="66" cy="121" r="1.1" fill="#55FDE047" />
+            <circle cx="99" cy="125" r="1.1" fill="#44FB7185" />
+            <circle cx="125" cy="125" r="1.1" fill="#44FFFBEB" />
+            <circle cx="146" cy="121" r="1.1" fill="#447DD3FC" />
+            <circle cx="217" cy="101" r="1.1" fill="#44FDE047" />
+            <circle cx="248" cy="111" r="1.1" fill="#447DD3FC" />
+            <circle cx="295" cy="101" r="1.1" fill="#44FB923C" />
         </vector>
     </item>
 
