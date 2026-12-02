@@ -28,16 +28,36 @@ object TetReunionRenderer {
                 )
             }
         )
+
         val cx = w * 0.51f
         val groundY = h * 0.535f
         val roofY = groundY - 128f * sc
-        canvas.drawRect(cx - 195f * sc, roofY - 14f * sc, cx + 195f * sc, roofY, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(135, 92, 35, 14) })
-        canvas.drawRect(cx - 185f * sc, roofY, cx + 185f * sc, roofY + 9f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(210, 120, 53, 15) })
 
-        for (px in floatArrayOf(cx - 168f * sc, cx + 168f * sc)) {
-            canvas.drawRect(px - 6f * sc, roofY + 9f * sc, px + 6f * sc, groundY, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(170, 69, 26, 3) })
-            val sr = RectF(px - 6.5f * sc, roofY + 18f * sc, px + 6.5f * sc, roofY + 82f * sc)
-            canvas.drawRoundRect(sr, 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(220, 220, 38, 38) })
+        // Mây vẽ TRƯỚC để nằm sau cột (kể cả đám mây nhỏ bên phải)
+        val cloudPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(165, 71, 85, 105)
+            maskFilter = BlurMaskFilter(9f * sc, BlurMaskFilter.Blur.NORMAL)
+        }
+        val smallCloudPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(145, 148, 163, 184)
+            maskFilter = BlurMaskFilter(7f * sc, BlurMaskFilter.Blur.NORMAL)
+        }
+        canvas.drawCircle(cx - 185f * sc, roofY + 8f * sc, 24f * sc, cloudPaint)
+        canvas.drawCircle(cx - 162f * sc, roofY + 4f * sc, 28f * sc, cloudPaint)
+        canvas.drawCircle(cx + 10f * sc, roofY + 6f * sc, 28f * sc, cloudPaint)
+        canvas.drawCircle(cx + 152f * sc, roofY + 10f * sc, 16f * sc, smallCloudPaint)
+        canvas.drawCircle(cx + 168f * sc, roofY + 8f * sc, 19f * sc, smallCloudPaint)
+
+        // Xà & cột vẽ ĐÈ LÊN mây
+        val cols = floatArrayOf(cx - 168f * sc, cx, cx + 168f * sc)
+        canvas.drawRect(cx - 195f * sc, roofY - 14f * sc, cx + 195f * sc, roofY, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(145, 92, 35, 14) })
+        canvas.drawRect(cx - 185f * sc, roofY, cx + 185f * sc, roofY + 9f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(225, 120, 53, 15) })
+        for (px in cols) {
+            canvas.drawRect(px - 6.5f * sc, roofY + 9f * sc, px + 6.5f * sc, groundY, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(225, 69, 26, 3) })
+        }
+        for (cqx in floatArrayOf((cols[0] + cols[1]) * 0.5f, (cols[1] + cols[2]) * 0.5f)) {
+            val sr = RectF(cqx - 7f * sc, roofY + 18f * sc, cqx + 7f * sc, roofY + 84f * sc)
+            canvas.drawRoundRect(sr, 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(225, 220, 38, 38) })
             canvas.drawRoundRect(sr, 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(253, 224, 71); style = Paint.Style.STROKE; strokeWidth = 1.2f * sc })
         }
         return out
@@ -55,7 +75,6 @@ object TetReunionRenderer {
         val cx = w * 0.51f
         val groundY = h * 0.535f
 
-        // Hào quang bếp lửa & sân gạch
         canvas.drawCircle(
             cx, groundY - 18f * sc, 150f * sc,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -67,12 +86,8 @@ object TetReunionRenderer {
             }
         )
         canvas.drawOval(RectF(cx - 215f * sc, groundY - 4f * sc, cx + 215f * sc, groundY + 10f * sc), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(190, 146, 64, 14) })
-
-        // Trang trí viền trên (nổi trước mây)
         drawTopDecor(canvas, w.toFloat(), sc)
-        // Chậu mai vàng (trái) & bàn ghế gỗ xưa (phải)
         drawMaiAndTable(canvas, cx, groundY, sc)
-        // Gia đình 5 người & nồi bánh chưng đỏ lửa (giữa)
         drawFamilyAndPot(canvas, cx, groundY, sc)
         return out
     }
@@ -146,7 +161,6 @@ object TetReunionRenderer {
             canvas.drawArc(RectF(ex - 3f * sc, hy + 0.5f * sc, ex + 3f * sc, hy + 4.5f * sc), 15f, 150f, false, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(180, 45, 24); style = Paint.Style.STROKE; strokeWidth = 1.3f * sc; strokeCap = Paint.Cap.ROUND })
         }
 
-        // Bánh chưng xanh & Nồi bánh chưng đồng đỏ lửa
         canvas.drawRoundRect(RectF(cx - 31f * sc, groundY - 13f * sc, cx - 17f * sc, groundY), 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(34, 197, 94) })
         canvas.drawPath(Path().apply { moveTo(cx - 14f * sc, groundY - 3f * sc); quadTo(cx, groundY - 22f * sc, cx + 14f * sc, groundY - 3f * sc); close() }, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(249, 115, 22) })
         canvas.drawRoundRect(RectF(cx - 17f * sc, groundY - 35f * sc, cx + 17f * sc, groundY - 12f * sc), 4.5f * sc, 4.5f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(234, 179, 8) })
