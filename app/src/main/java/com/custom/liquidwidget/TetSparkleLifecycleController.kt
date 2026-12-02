@@ -1,18 +1,18 @@
 package com.custom.liquidwidget
 
-import android.app.ActivityManager
 import android.appwidget.AppWidgetManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.widget.RemoteViews
 
 class TetSparkleLifecycleController(
-    private val context: Context,
+    context: Context,
     private val appWidgetId: Int,
     private val buildRemoteViews: (phase: Float) -> RemoteViews,
     private val frameIntervalMs: Long = 90L,
@@ -25,13 +25,13 @@ class TetSparkleLifecycleController(
     private var phase: Float = 0.0f
     private var isRunning: Boolean = false
     private var isScreenInteractive: Boolean = isDeviceInteractive()
-    private var isExternalAppActive: Boolean = false
+    private var isAppPausedOrOpened: Boolean = false
     private var receiverRegistered: Boolean = false
 
     private val tickRunnable = object : Runnable {
         override fun run() {
             if (!canAnimate()) {
-                stopLoopOnly()
+                stopLoop()
                 return
             }
             phase = (phase + phaseStep) % 100000f
@@ -46,7 +46,7 @@ class TetSparkleLifecycleController(
             when (intent?.action) {
                 Intent.ACTION_SCREEN_OFF -> {
                     isScreenInteractive = false
-                    pause("SCREEN_OFF")
+                    stopLoop()
                 }
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
                     isScreenInteractive = true
@@ -63,30 +63,31 @@ class TetSparkleLifecycleController(
     }
 
     fun destroy() {
-        pause("DESTROY")
+        stopLoop()
         unregisterScreenReceiverIfNeeded()
     }
 
-    /** Gọi khi khóa màn hình hoặc tạm dừng */
+    /** Gọi khi khóa màn hình */
     fun onScreenLocked() {
         isScreenInteractive = false
-        pause("LOCKED")
+        stopLoop()
     }
 
-    /** Gọi khi người dùng mở một ứng dụng khác (ví dụ trong Activity.onStop() / onUserLeaveHint()) */
+    /** Gọi khi mở ứng dụng (tạm nghỉ pháo hoa) */
     fun onAppOpened() {
-        isExternalAppActive = true
-        pause("APP_OPENED")
+        isAppPausedOrOpened = true
+        stopLoop()
     }
 
-    /** Gọi khi thoát ứng dụng / quay lại launcher */
+    /** Gọi khi thoát ứng dụng / quay lại màn hình chính (bắn tiếp) */
     fun onAppClosedOrReturned() {
-        isExternalAppActive = false
+        isAppPausedOrOpened = false
+        isScreenInteractive = isDeviceInteractive()
         resumeIfAllowed()
     }
 
     private fun canAnimate(): Boolean {
-        return isScreenInteractive && !isExternalAppActive && isDeviceInteractive()
+        return isScreenInteractive && !isAppPausedOrOpened && isDeviceInteractive()
     }
 
     private fun resumeIfAllowed() {
@@ -96,11 +97,7 @@ class TetSparkleLifecycleController(
         handler.post(tickRunnable)
     }
 
-    private fun pause(reason: String) {
-        stopLoopOnly()
-    }
-
-    private fun stopLoopOnly() {
+    private fun stopLoop() {
         isRunning = false
         handler.removeCallbacks(tickRunnable)
     }
@@ -117,7 +114,12 @@ class TetSparkleLifecycleController(
             addAction(Intent.ACTION_SCREEN_ON)
             addAction(Intent.ACTION_USER_PRESENT)
         }
-        appContext.registerReceiver(screenReceiver, filter)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            appContext.registerReceiver(screenReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            appContext.registerReceiver(screenReceiver, filter)
+        }
         receiverRegistered = true
     }
 
@@ -128,13 +130,5 @@ class TetSparkleLifecycleController(
         } catch (_: IllegalArgumentException) {
         }
         receiverRegistered = false
-    }
-
-    companion object {
-        fun isAnyOtherAppInForeground(context: Context): Boolean {
-            val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return false
-            val tasks = am.appTasks ?: return false
-            return tasks.none { it.taskInfo.topActivity != null }
-        }
     }
 }
