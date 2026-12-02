@@ -1,6 +1,6 @@
 import math
 import os
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 OUT_DIR = "app/src/main/res/drawable"
 W, H = 1720, 800  # Supersampling 2x (tỷ lệ 2.15:1)
@@ -35,6 +35,44 @@ def radial_glow(size, center, radius, colors_stops):
     return layer
 
 
+def draw_weather_cloud_cluster(canvas_size, puffs, is_storm=True, blur_radius=14.0):
+    """
+    Vẽ cụm mây theo đúng phong cách mây thời tiết: nhiều múi tròn xếp lớp,
+    sáng nhẹ ở đỉnh, đậm dần ở bụng mây, làm mềm viền bằng GaussianBlur.
+    puffs: danh sách (dx, dy, rx, ry)
+    """
+    w, h = canvas_size
+    rim_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    mid_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    base_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+
+    d_rim = ImageDraw.Draw(rim_layer)
+    d_mid = ImageDraw.Draw(mid_layer)
+    d_base = ImageDraw.Draw(base_layer)
+
+    rim_col = (148, 163, 184, 155) if is_storm else (241, 245, 249, 175)
+    mid_col = (51, 65, 85, 195) if is_storm else (148, 163, 184, 170)
+    base_col = (24, 34, 52, 220) if is_storm else (100, 116, 139, 185)
+
+    for dx, dy, rx, ry in puffs:
+        # Đỉnh sáng nhẹ
+        d_rim.ellipse([dx - rx * 0.92, dy - ry * 1.05, dx + rx * 0.92, dy + ry * 0.45], fill=rim_col)
+        # Thân giữa
+        d_mid.ellipse([dx - rx, dy - ry * 0.65, dx + rx, dy + ry * 0.85], fill=mid_col)
+        # Đáy đậm tạo khối chiều sâu
+        d_base.ellipse([dx - rx * 1.04, dy - ry * 0.15, dx + rx * 1.04, dy + ry * 1.02], fill=base_col)
+
+    rim_blurred = rim_layer.filter(ImageFilter.GaussianBlur(radius=blur_radius * 0.85))
+    mid_blurred = mid_layer.filter(ImageFilter.GaussianBlur(radius=blur_radius))
+    base_blurred = base_layer.filter(ImageFilter.GaussianBlur(radius=blur_radius * 1.15))
+
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    out = Image.alpha_composite(out, base_blurred)
+    out = Image.alpha_composite(out, mid_blurred)
+    out = Image.alpha_composite(out, rim_blurred)
+    return out
+
+
 def draw_blossom(draw, bx, by, r, is_peach=False):
     petal_main = (251, 113, 133, 255) if is_peach else (253, 224, 71, 255)
     petal_tip = (255, 228, 230, 255) if is_peach else (254, 249, 195, 255)
@@ -64,6 +102,7 @@ def build_tet_background():
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
+    # Nền bầu trời xuân ấm áp
     for y in range(H):
         t = y / H
         r = int(127 * (1 - t) + 69 * t)
@@ -74,16 +113,60 @@ def build_tet_background():
 
     cx, ground_y = W * 0.51, H * 0.535
     roof_y = ground_y - 256
-    draw.rectangle([cx - 390, roof_y - 28, cx + 390, roof_y], fill=(92, 35, 14, 145))
-    draw.rectangle([cx - 370, roof_y, cx + 370, roof_y + 18], fill=(120, 53, 15, 210))
 
-    for px in (cx - 336, cx + 336):
-        draw.rectangle([px - 12, roof_y + 18, px + 12, ground_y], fill=(69, 26, 3, 175))
-        rect = [px - 13, roof_y + 36, px + 13, roof_y + 164]
-        draw.rounded_rectangle(rect, radius=4, fill=(220, 38, 38, 220), outline=(253, 224, 71, 255), width=2)
+    # 1. Vẽ MÂY TRƯỚC (nằm sau cột & xà nhà để tạo cảm giác ở xa)
+    cloud_left = draw_weather_cloud_cluster(
+        (W, H),
+        puffs=[
+            (cx - 430, roof_y + 18, 56, 36),
+            (cx - 375, roof_y + 6, 72, 46),
+            (cx - 315, roof_y + 14, 62, 40),
+        ],
+        is_storm=True,
+        blur_radius=16.0,
+    )
+    cloud_mid = draw_weather_cloud_cluster(
+        (W, H),
+        puffs=[
+            (cx - 55, roof_y + 12, 64, 42),
+            (cx + 5, roof_y + 2, 82, 52),
+            (cx + 68, roof_y + 12, 66, 42),
+        ],
+        is_storm=True,
+        blur_radius=16.0,
+    )
+    # Giữ đám mây nhỏ bên phải ở xa phía sau cột
+    cloud_small_right = draw_weather_cloud_cluster(
+        (W, H),
+        puffs=[
+            (cx + 265, roof_y + 22, 34, 22),
+            (cx + 300, roof_y + 15, 44, 28),
+            (cx + 335, roof_y + 22, 32, 21),
+        ],
+        is_storm=False,
+        blur_radius=12.0,
+    )
+
+    img = Image.alpha_composite(img, cloud_left)
+    img = Image.alpha_composite(img, cloud_mid)
+    img = Image.alpha_composite(img, cloud_small_right)
+
+    # 2. Vẽ Mái hiên, Xà ngang, 3 Cột trụ & Câu đối ĐÈ LÊN MÂY (mây nằm sau cột)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([cx - 390, roof_y - 28, cx + 390, roof_y], fill=(92, 35, 14, 185))
+    draw.rectangle([cx - 370, roof_y, cx + 370, roof_y + 18], fill=(120, 53, 15, 235))
+
+    cols = [cx - 336, cx, cx + 336]
+    for clx in cols:
+        draw.rectangle([clx - 13, roof_y + 18, clx + 13, ground_y], fill=(69, 26, 3, 230))
+        draw.rectangle([clx - 8, roof_y + 18, clx - 3, ground_y], fill=(120, 53, 15, 140))
+
+    for cqx in ((cols[0] + cols[1]) / 2.0, (cols[1] + cols[2]) / 2.0):
+        rect = [cqx - 14, roof_y + 36, cqx + 14, roof_y + 168]
+        draw.rounded_rectangle(rect, radius=4, fill=(220, 38, 38, 230), outline=(253, 224, 71, 255), width=2)
         for i in range(1, 5):
-            dy = roof_y + 36 + (128 * i / 5)
-            draw.ellipse([px - 3, dy - 3, px + 3, dy + 3], fill=(254, 240, 138, 255))
+            dy = roof_y + 36 + (132 * i / 5)
+            draw.ellipse([cqx - 3, dy - 3, cqx + 3, dy + 3], fill=(254, 240, 138, 255))
 
     return img.resize((860, 400), Image.Resampling.LANCZOS)
 
@@ -99,7 +182,7 @@ def build_tet_foreground():
     img = Image.alpha_composite(img, glow)
     draw = ImageDraw.Draw(img)
 
-    # Trang trí viền trên (nổi trước đám mây)
+    # Trang trí viền trên
     draw.line([(0, 52), (96, 44), (192, 84)], fill=(92, 43, 18, 255), width=6)
     for bx, by, br in [(68, 48, 12), (128, 58, 14), (184, 82, 12)]:
         draw_blossom(draw, bx, by, br, is_peach=True)
