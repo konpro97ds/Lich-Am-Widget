@@ -1,56 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt">
-    <aapt:attr name="android:drawable">
-        <vector
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:oneshot="false">
+
+    <item android:duration="180">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
             android:width="360dp"
-            android:height="168dp"
+            android:height="180dp"
             android:viewportWidth="360"
-            android:viewportHeight="168">
-            <clip-path android:pathData="M24,0 L336,0 A24,24 0 0,1 360,24 L360,144 A24,24 0 0,1 336,168 L24,168 A24,24 0 0,1 0,144 L0,24 A24,24 0 0,1 24,0 Z" />
+            android:viewportHeight="180">
+            <path
+                android:pathData="M90,152 L90,104"
+                android:strokeColor="#FDE047"
+                android:strokeWidth="2.4"
+                android:strokeLineCap="round" />
+            <circle cx="90" cy="100" r="3.2" fill="#FFFBEB" />
 
-            <!-- Hoa mai vàng & cánh đào rơi lất phất -->
-            <group android:name="petals_fall_1">
-                <path
-                    android:fillColor="#FACC15"
-                    android:pathData="M45,-10 C48,-12 51,-9 49,-6 C47,-3 43,-7 45,-10 Z M132,-18 C135,-20 138,-17 136,-14 C134,-11 130,-15 132,-18 Z M228,-8 C231,-10 234,-7 232,-4 C230,-1 226,-5 228,-8 Z M314,-16 C317,-18 320,-15 318,-12 C316,-9 312,-13 314,-16 Z" />
-                <path
-                    android:fillColor="#FDA4AF"
-                    android:pathData="M88,-14 C91,-16 94,-13 92,-10 C90,-7 86,-11 88,-14 Z M184,-6 C187,-8 190,-5 188,-2 C186,1 182,-3 184,-6 Z M274,-20 C277,-22 280,-19 278,-16 C276,-13 272,-17 274,-20 Z" />
-            </group>
+            <path
+                android:pathData="M268,156 L268,112"
+                android:strokeColor="#FB923C"
+                android:strokeWidth="2.2"
+                android:strokeLineCap="round" />
+            <circle cx="268" cy="108" r="3" fill="#FEF9C3" />
 
-            <!-- Tia pháo hoa nở bung góc trên phải -->
-            <group android:name="firework_burst">
-                <path
-                    android:name="fw_rays"
-                    android:strokeColor="#FDE047"
-                    android:strokeWidth="1.2"
-                    android:strokeAlpha="0.0"
-                    android:strokeLineCap="round"
-                    android:pathData="M250,36 L236,24 M250,36 L250,18 M250,36 L264,24 M250,36 L268,36 M250,36 L264,48 M250,36 L250,54 M250,36 L236,48 M250,36 L232,36" />
-            </group>
+            <circle cx="112" cy="128" r="1.4" fill="#FDE047" />
+            <circle cx="246" cy="134" r="1.4" fill="#F472B6" />
+            <circle cx="180" cy="120" r="1.3" fill="#7DD3FC" />
         </vector>
-    </aapt:attr>
+    </item>
 
-    <target android:name="petals_fall_1">
-        <aapt:attr name="android:animation">
-            <set android:ordering="together">
-                <objectAnimator android:propertyName="translateY" android:duration="5200" android:valueFrom="0" android:valueTo="185" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
-                <objectAnimator android:propertyName="translateX" android:duration="2600" android:valueFrom="-8" android:valueTo="10" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
-            </set>
-        </aapt:attr>
-    </target>
+    <item android:duration="200">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="360dp"
+            android:height="180dp"
+            android:viewportWidth="360"
+            android:viewportHeight="180">
+            <circle cx="90" cy="54" r="24" fill="#26FDE047" />
+            <path
+                android:pathData="M90,54 L90,26 M90,54 L110,34 M90,54 L118,54 M90,54 L110,74 M90,54 L90,82 M90,54 L70,74 M90,54 L62,54 M90,54 L70,34"
+                android:strokeColor="#FDE047"
+                android:strokeWidth="2.0"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M90,54 L104,41 M90,54 L104,67 M90,54 L76,67 M90,54 L76,41"
+                android:strokeColor="#FB7185"
+                android:strokeWidth="1.6"
+                android:strokeLineCap="round" />
+            <circle cx="90" cy="54" r="3.5" fill="#FFFFFF" />
 
-    <target android:name="fw_rays">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:duration="3400" android:repeatCount="infinite" android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="strokeAlpha">
-                    <keyframe android:fraction="0.0" android:value="0.0" />
-                    <keyframe android:fraction="0.15" android:value="0.95" />
-                    <keyframe android:fraction="0.45" android:value="0.0" />
-                    <keyframe android:fraction="1.0" android:value="0.0" />
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-</animated-vector>
+            <circle cx="268" cy="58" r="20" fill="#22FB923C" />
+            <path
+                android:pathData="M268,58 L268,34 M268,58 L285,41 M268,58 L292,58 M268,58 L285,75 M268,58 L268,82 M268,58 L251,75 M268,58 L244,58 M268,58 L251,41"
+                android:strokeColor="#FB923C"
+                android:strokeWidth="1.8"
+                android:strokeLineCap="round" />
+            <circle cx="268" cy="58" r="3" fill="#FEF08A" />
+
+            <circle cx="66" cy="36" r="1.8" fill="#FEF08A" />
+            <circle cx="116" cy="38" r="1.7" fill="#FB7185" />
+            <circle cx="122" cy="70" r="1.6" fill="#7DD3FC" />
+            <circle cx="62" cy="74" r="1.7" fill="#FDE047" />
+            <circle cx="242" cy="40" r="1.7" fill="#7DD3FC" />
+            <circle cx="294" cy="44" r="1.8" fill="#FDE047" />
+            <circle cx="290" cy="78" r="1.6" fill="#F472B6" />
+            <circle cx="180" cy="32" r="1.6" fill="#FEF9C3" />
+        </vector>
+    </item>
+
+    <item android:duration="220">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="360dp"
+            android:height="180dp"
+            android:viewportWidth="360"
+            android:viewportHeight="180">
+            <circle cx="90" cy="54" r="30" fill="#18FDE047" />
+            <path
+                android:pathData="M90,22 L90,32 M114,30 L107,37 M123,54 L113,54 M114,78 L107,71 M90,86 L90,76 M66,78 L73,71 M57,54 L67,54 M66,30 L73,37"
+                android:strokeColor="#FEF08A"
+                android:strokeWidth="1.7"
+                android:strokeLineCap="round" />
+
+            <circle cx="56" cy="46" r="2.0" fill="#FDE047" />
+            <circle cx="78" cy="24" r="1.7" fill="#FB7185" />
+            <circle cx="124" cy="46" r="1.9" fill="#7DD3FC" />
+            <circle cx="118" cy="84" r="1.8" fill="#FDE047" />
+            <circle cx="68" cy="88" r="1.7" fill="#F472B6" />
+            <circle cx="152" cy="42" r="1.6" fill="#FEF08A" />
+            <circle cx="206" cy="36" r="1.8" fill="#FB7185" />
+            <circle cx="236" cy="52" r="1.9" fill="#FDE047" />
+            <circle cx="298" cy="54" r="2.0" fill="#7DD3FC" />
+            <circle cx="286" cy="88" r="1.8" fill="#FEF08A" />
+            <circle cx="246" cy="86" r="1.7" fill="#FB7185" />
+
+            <path
+                android:pathData="M182,156 L182,118"
+                android:strokeColor="#F472B6"
+                android:strokeWidth="2.2"
+                android:strokeLineCap="round" />
+            <circle cx="182" cy="114" r="3" fill="#FFFBEB" />
+        </vector>
+    </item>
+
+</animation-list>
