@@ -51,7 +51,8 @@ object WidgetArtRenderer {
         val resId = context.resources.getIdentifier(resName, "drawable", context.packageName)
         if (resId == 0) return null
         return try {
-            BitmapFactory.decodeResource(context.resources, resId)
+            val bmp = BitmapFactory.decodeResource(context.resources, resId)
+            if (bmp != null && bmp.width >= 32 && bmp.height >= 32) bmp else null
         } catch (_: Exception) {
             null
         }
@@ -61,7 +62,8 @@ object WidgetArtRenderer {
         context: Context,
         effectType: String,
         lunarDay: Int,
-        aspectRatio: Float = 2.15f
+        aspectRatio: Float = 2.15f,
+        weatherEffect: String = "NONE"
     ): Bitmap? {
         if (effectType == "MOON") {
             return renderDynamicLunarMoonBitmap(context, lunarDay, withClouds = false, aspectRatio = aspectRatio)
@@ -73,7 +75,7 @@ object WidgetArtRenderer {
             return renderMidAutumnMoonBitmap(aspectRatio = aspectRatio)
         }
         if (effectType == "TET") {
-            return TetReunionRenderer.renderBackground(context, aspectRatio = aspectRatio)
+            return TetReunionRenderer.renderBackground(context, aspectRatio = aspectRatio, weatherEffect = weatherEffect)
         }
         if (effectType == "RAIN" || effectType == "THUNDER") {
             return renderStormCloudBitmap(isThunder = (effectType == "THUNDER"), aspectRatio = aspectRatio)
