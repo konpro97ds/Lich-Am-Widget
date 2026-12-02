@@ -214,7 +214,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             val weatherEff = detectWeatherEffect(descStr, isNight)
             val isRealRain = (weatherEff == "RAIN" || weatherEff == "THUNDER")
-            val isCloudyWeather = (weatherEff == "SUN_CLOUD" || weatherEff == "MOON_CLOUD" || weatherEff == "CLOUD" || isRealRain)
 
             val activeEffect = if (!enableEffects) "NONE"
             else if (testEffectMode != "AUTO") testEffectMode
@@ -243,12 +242,14 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val windDir = prefs.getFloat("last_wind_dir", 225f)
             val isWestWind = (windDir > 180f && windDir < 360f)
             val isTetScene = (activeEffect == "TET")
-            val isLightCloudy = enableEffects && (activeEffect == "SUN_CLOUD" || activeEffect == "MOON_CLOUD")
-            val isStormCloudy = enableEffects && (
+
+            // Không bật lớp mây động đè lên cột/pháo hoa khi đang ở cảnh Tết
+            val isLightCloudy = enableEffects && !isTetScene && (activeEffect == "SUN_CLOUD" || activeEffect == "MOON_CLOUD")
+            val isStormCloudy = enableEffects && !isTetScene && (
                 activeEffect == "CLOUD" || activeEffect == "RAIN" || activeEffect == "THUNDER" ||
                 ((activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain)
             )
-            val isTetCloudy = enableEffects && isTetScene && isCloudyWeather
+            val isTetCloudy = false
 
             views.setViewVisibility(R.id.pb_clouds_light_ltr, if (isLightCloudy && isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_light_rtl, if (isLightCloudy && !isWestWind) View.VISIBLE else View.GONE)
