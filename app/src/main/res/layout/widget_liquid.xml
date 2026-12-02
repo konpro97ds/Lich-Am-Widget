@@ -50,7 +50,7 @@
             android:indeterminateDrawable="@drawable/anim_weather_thunder"
             android:visibility="gone" />
 
-        <!-- Tầng 3 (Gần hơn): Mây di chuyển trôi -->
+        <!-- Tầng 3 (Gần hơn): Mây di chuyển trôi giữ đúng tỉ lệ khung clip -->
         <ProgressBar
             android:id="@+id/pb_clouds_light_ltr"
             style="?android:attr/progressBarStyleHorizontal"
@@ -87,13 +87,11 @@
             android:indeterminateDrawable="@drawable/anim_clouds_storm_rtl"
             android:visibility="gone" />
 
-        <!-- Mây trôi chế độ Tết ở vùng trời trên -->
         <ProgressBar
             android:id="@+id/pb_clouds_tet_ltr"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="110dp"
-            android:layout_gravity="top"
+            android:layout_height="match_parent"
             android:indeterminate="true"
             android:indeterminateDrawable="@drawable/anim_clouds_tet_ltr"
             android:visibility="gone" />
@@ -102,8 +100,7 @@
             android:id="@+id/pb_clouds_tet_rtl"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="110dp"
-            android:layout_gravity="top"
+            android:layout_height="match_parent"
             android:indeterminate="true"
             android:indeterminateDrawable="@drawable/anim_clouds_tet_rtl"
             android:visibility="gone" />
