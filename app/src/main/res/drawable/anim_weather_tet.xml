@@ -9,7 +9,7 @@
             android:viewportHeight="168">
             <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
 
-            <!-- Lồng đèn & bao lì xì chữ "TẾT" đung đưa nhẹ bằng dây mảnh -->
+            <!-- Lồng đèn & bao lì xì kiểu mẫu đỏ-vàng có chữ TẾT đung đưa nhẹ -->
             <group
                 android:name="lantern_left"
                 android:pivotX="22"
@@ -38,129 +38,144 @@
 
             <group
                 android:name="lixi_left"
-                android:pivotX="20"
-                android:pivotY="74">
+                android:pivotX="21"
+                android:pivotY="73">
                 <path
-                    android:pathData="M20,74 L20,79"
+                    android:pathData="M21,73 L21,78.5"
                     android:strokeColor="#FDE047"
                     android:strokeLineCap="round"
-                    android:strokeWidth="0.65" />
-                <rect x="13" y="79" width="14" height="18" rx="2.2" fill="#DC2626" />
-                <rect
-                    x="13"
-                    y="79"
-                    width="14"
-                    height="18"
-                    rx="2.2"
-                    fill="#00000000"
-                    android:strokeColor="#FDE047"
-                    android:strokeWidth="0.95" />
+                    android:strokeWidth="0.7" />
                 <path
-                    android:pathData="M14.8,85 H18.2 M16.5,85 V91 M19.0,85 H21.8 M19.0,88 H21.3 M19.0,91 H21.8 M22.6,85 H25.6 M24.1,85 V91"
+                    android:pathData="M13.5,80.5 A2.2,2.2 0 0,1 15.7,78.5 H26.3 A2.2,2.2 0 0,1 28.5,80.5 V97.5 A2.2,2.2 0 0,1 26.3,99.5 H15.7 A2.2,2.2 0 0,1 13.5,97.5 Z"
+                    fill="#B91C1C" />
+                <path
+                    android:pathData="M13.5,80.5 A2.2,2.2 0 0,1 15.7,78.5 H26.3 A2.2,2.2 0 0,1 28.5,80.5 V97.5 A2.2,2.2 0 0,1 26.3,99.5 H15.7 A2.2,2.2 0 0,1 13.5,97.5 Z"
+                    fill="#00000000"
+                    android:strokeColor="#FACC15"
+                    android:strokeWidth="1.05" />
+                <path
+                    android:pathData="M14.2,82.5 Q21,86.2 27.8,82.5"
+                    android:fillColor="#00000000"
+                    android:strokeColor="#FDE047"
+                    android:strokeWidth="0.85" />
+                <path
+                    android:pathData="M15.6,87.5 H18.6 M17.1,87.5 V94 M19.5,87.5 H22.1 M19.5,90.7 H21.6 M19.5,94 H22.1 M23.0,87.5 H26.0 M24.5,87.5 V94"
                     android:strokeColor="#FEF08A"
                     android:strokeLineCap="round"
-                    android:strokeWidth="0.95" />
+                    android:strokeWidth="1.0" />
             </group>
 
             <group
                 android:name="lixi_right"
-                android:pivotX="340"
-                android:pivotY="74">
+                android:pivotX="339"
+                android:pivotY="73">
                 <path
-                    android:pathData="M340,74 L340,79"
+                    android:pathData="M339,73 L339,78.5"
                     android:strokeColor="#FDE047"
                     android:strokeLineCap="round"
-                    android:strokeWidth="0.65" />
-                <rect x="333" y="79" width="14" height="18" rx="2.2" fill="#DC2626" />
-                <rect
-                    x="333"
-                    y="79"
-                    width="14"
-                    height="18"
-                    rx="2.2"
-                    fill="#00000000"
-                    android:strokeColor="#FDE047"
-                    android:strokeWidth="0.95" />
+                    android:strokeWidth="0.7" />
                 <path
-                    android:pathData="M334.8,85 H338.2 M336.5,85 V91 M339.0,85 H341.8 M339.0,88 H341.3 M339.0,91 H341.8 M342.6,85 H345.6 M344.1,85 V91"
+                    android:pathData="M331.5,80.5 A2.2,2.2 0 0,1 333.7,78.5 H344.3 A2.2,2.2 0 0,1 346.5,80.5 V97.5 A2.2,2.2 0 0,1 344.3,99.5 H333.7 A2.2,2.2 0 0,1 331.5,97.5 Z"
+                    fill="#B91C1C" />
+                <path
+                    android:pathData="M331.5,80.5 A2.2,2.2 0 0,1 333.7,78.5 H344.3 A2.2,2.2 0 0,1 346.5,80.5 V97.5 A2.2,2.2 0 0,1 344.3,99.5 H333.7 A2.2,2.2 0 0,1 331.5,97.5 Z"
+                    fill="#00000000"
+                    android:strokeColor="#FACC15"
+                    android:strokeWidth="1.05" />
+                <path
+                    android:pathData="M332.2,82.5 Q339,86.2 345.8,82.5"
+                    android:fillColor="#00000000"
+                    android:strokeColor="#FDE047"
+                    android:strokeWidth="0.85" />
+                <path
+                    android:pathData="M333.6,87.5 H336.6 M335.1,87.5 V94 M337.5,87.5 H340.1 M337.5,90.7 H339.6 M337.5,94 H340.1 M341.0,87.5 H344.0 M342.5,87.5 V94"
                     android:strokeColor="#FEF08A"
                     android:strokeLineCap="round"
-                    android:strokeWidth="0.95" />
+                    android:strokeWidth="1.0" />
             </group>
 
-            <!-- Pháo hoa 1 (trái): Đạn bay lên + chùm tia + đuôi kim tuyến như sao chổi -->
+            <!-- Pháo hoa 1 (trái): Vệt sáng phóng lên + chùm tia có đầu chấm sáng + kim tuyến sao chổi rơi rủ -->
             <path
                 android:name="fw1_rocket"
-                android:pathData="M108,118 L108,42"
+                android:pathData="M106,116 L106,40"
+                android:strokeAlpha="0.0"
                 android:strokeColor="#FEF08A"
                 android:strokeLineCap="round"
-                android:strokeWidth="2.0"
+                android:strokeWidth="2.1"
                 android:trimPathEnd="0.0" />
 
             <group
                 android:name="fw1_burst"
-                android:pivotX="108"
-                android:pivotY="40"
+                android:fillAlpha="0.0"
+                android:pivotX="106"
+                android:pivotY="38"
                 android:scaleX="0.05"
                 android:scaleY="0.05">
                 <path
                     android:fillColor="#26FDE047"
-                    android:pathData="M108,40 m-22,0 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0" />
+                    android:pathData="M106,38 m-24,0 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0" />
                 <path
-                    android:pathData="M108,40 L108,17 M108,40 L124,24 M108,40 L131,40 M108,40 L124,56 M108,40 L108,63 M108,40 L92,56 M108,40 L85,40 M108,40 L92,24"
+                    android:pathData="M106,38 L106,14 M106,38 L123,21 M106,38 L130,38 M106,38 L123,55 M106,38 L106,62 M106,38 L89,55 M106,38 L82,38 M106,38 L89,21"
                     android:strokeColor="#FDE047"
                     android:strokeLineCap="round"
-                    android:strokeWidth="1.9" />
+                    android:strokeWidth="1.7" />
                 <path
-                    android:pathData="M108,40 L116,21 M108,40 L127,32 M108,40 L127,48 M108,40 L116,59 M108,40 L100,59 M108,40 L89,48 M108,40 L89,32 M108,40 L100,21"
+                    android:pathData="M106,38 L115,18 M106,38 L126,29 M106,38 L126,47 M106,38 L115,58 M106,38 L97,58 M106,38 L86,47 M106,38 L86,29 M106,38 L97,18"
                     android:strokeColor="#FB7185"
                     android:strokeLineCap="round"
-                    android:strokeWidth="1.4" />
+                    android:strokeWidth="1.3" />
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M106,14 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M123,21 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M130,38 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M123,55 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M106,62 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M89,55 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M82,38 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M89,21 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
             </group>
 
-            <!-- Đuôi kim tuyến sao chổi kéo dài & rơi lướt theo cung -->
             <group
                 android:name="fw1_comet_tail"
                 android:fillAlpha="0.0">
                 <path
                     android:fillColor="#00000000"
-                    android:pathData="M88,46 Q78,66 66,86 M100,52 Q93,74 85,96 M108,54 Q108,78 108,102 M116,52 Q123,74 131,96 M128,46 Q138,66 150,86"
+                    android:pathData="M86,44 Q74,64 62,84 M98,50 Q90,72 82,94 M106,52 Q106,76 106,100 M114,50 Q122,72 130,94 M126,44 Q138,64 150,84"
                     android:strokeColor="#FEF08A"
                     android:strokeLineCap="round"
-                    android:strokeWidth="1.3" />
+                    android:strokeWidth="1.25" />
                 <path
-                    android:fillColor="#FFFFFF"
-                    android:pathData="M66,86 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 M85,96 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M108,102 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 M131,96 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M150,86 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0" />
+                    android:fillColor="#FFFBEB"
+                    android:pathData="M62,84 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M82,94 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 M106,100 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M130,94 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 M150,84 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
             </group>
 
-            <!-- Pháo hoa 2 (phải, lệch pha): Đạn bay lên + chùm tia + đuôi sao chổi -->
+            <!-- Pháo hoa 2 (phải, lệch pha) -->
             <path
                 android:name="fw2_rocket"
-                android:pathData="M254,118 L254,44"
+                android:pathData="M254,116 L254,42"
+                android:strokeAlpha="0.0"
                 android:strokeColor="#FB923C"
                 android:strokeLineCap="round"
-                android:strokeWidth="1.9"
+                android:strokeWidth="2.0"
                 android:trimPathEnd="0.0" />
 
             <group
                 android:name="fw2_burst"
+                android:fillAlpha="0.0"
                 android:pivotX="254"
-                android:pivotY="42"
+                android:pivotY="40"
                 android:scaleX="0.05"
                 android:scaleY="0.05">
                 <path
                     android:fillColor="#22FB923C"
-                    android:pathData="M254,42 m-20,0 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0" />
+                    android:pathData="M254,40 m-22,0 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0" />
                 <path
-                    android:pathData="M254,42 L254,21 M254,42 L269,27 M254,42 L275,42 M254,42 L269,57 M254,42 L254,63 M254,42 L239,57 M254,42 L233,42 M254,42 L239,27"
+                    android:pathData="M254,40 L254,18 M254,40 L270,24 M254,40 L276,40 M254,40 L270,56 M254,40 L254,62 M254,40 L238,56 M254,40 L232,40 M254,40 L238,24"
                     android:strokeColor="#FB923C"
                     android:strokeLineCap="round"
-                    android:strokeWidth="1.8" />
+                    android:strokeWidth="1.65" />
                 <path
-                    android:pathData="M254,42 L262,24 M254,42 L271,34 M254,42 L271,50 M254,42 L262,60 M254,42 L246,60 M254,42 L237,50 M254,42 L237,34 M254,42 L246,24"
+                    android:pathData="M254,40 L262,21 M254,40 L273,32 M254,40 L273,48 M254,40 L262,59 M254,40 L246,59 M254,40 L235,48 M254,40 L235,32 M254,40 L246,21"
                     android:strokeColor="#7DD3FC"
                     android:strokeLineCap="round"
-                    android:strokeWidth="1.4" />
+                    android:strokeWidth="1.3" />
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M254,18 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M270,24 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M276,40 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M270,56 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M254,62 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M238,56 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M232,40 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 M238,24 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
             </group>
 
             <group
@@ -168,18 +183,18 @@
                 android:fillAlpha="0.0">
                 <path
                     android:fillColor="#00000000"
-                    android:pathData="M236,48 Q226,68 215,86 M254,54 Q254,76 254,98 M272,48 Q282,68 293,86"
+                    android:pathData="M235,46 Q224,66 213,84 M254,52 Q254,74 254,96 M273,46 Q284,66 295,84"
                     android:strokeColor="#FDE047"
                     android:strokeLineCap="round"
-                    android:strokeWidth="1.25" />
+                    android:strokeWidth="1.2" />
                 <path
                     android:fillColor="#7DD3FC"
-                    android:pathData="M215,86 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M254,98 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M293,86 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+                    android:pathData="M213,84 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M254,96 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 M295,84 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0" />
             </group>
         </vector>
     </aapt:attr>
 
-    <!-- Đung đưa nhẹ lồng đèn & bao lì xì -->
+    <!-- Đung đưa lồng đèn & bao lì xì -->
     <target android:name="lantern_left">
         <aapt:attr name="android:animation">
             <objectAnimator
@@ -252,12 +267,12 @@
         </aapt:attr>
     </target>
 
-    <!-- Pháo 1: bay lên -> xòe -> đuôi kim tuyến sao chổi lướt xuống & mờ dần -->
+    <!-- Pháo 1 (chu kỳ 4600ms): phóng lên -> xòe & tắt hẳn về 0 để không treo -->
     <target android:name="fw1_rocket">
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator
-                    android:duration="700"
+                    android:duration="650"
                     android:interpolator="@android:anim/decelerate_interpolator"
                     android:propertyName="trimPathEnd"
                     android:valueFrom="0.0"
@@ -268,8 +283,30 @@
                     android:valueFrom="1.0"
                     android:valueTo="0.0" />
                 <objectAnimator
-                    android:duration="3500"
+                    android:duration="3750"
                     android:propertyName="trimPathEnd"
+                    android:valueFrom="0.0"
+                    android:valueTo="0.0" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="fw1_rocket">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="650"
+                    android:propertyName="strokeAlpha"
+                    android:valueFrom="1.0"
+                    android:valueTo="1.0" />
+                <objectAnimator
+                    android:duration="200"
+                    android:propertyName="strokeAlpha"
+                    android:valueFrom="1.0"
+                    android:valueTo="0.0" />
+                <objectAnimator
+                    android:duration="3750"
+                    android:propertyName="strokeAlpha"
                     android:valueFrom="0.0"
                     android:valueTo="0.0" />
             </set>
@@ -280,21 +317,27 @@
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator
-                    android:duration="700"
-                    android:propertyName="scaleX"
-                    android:valueFrom="0.05"
-                    android:valueTo="0.05" />
+                    android:duration="650"
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="0.0"
+                    android:valueTo="0.0" />
                 <objectAnimator
-                    android:duration="600"
+                    android:duration="550"
                     android:interpolator="@android:anim/decelerate_interpolator"
-                    android:propertyName="scaleX"
-                    android:valueFrom="0.05"
-                    android:valueTo="1.15" />
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="0.2"
+                    android:valueTo="1.0" />
                 <objectAnimator
-                    android:duration="3100"
-                    android:propertyName="scaleX"
-                    android:valueFrom="1.15"
-                    android:valueTo="1.15" />
+                    android:duration="950"
+                    android:interpolator="@android:anim/accelerate_interpolator"
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="1.0"
+                    android:valueTo="0.0" />
+                <objectAnimator
+                    android:duration="2450"
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="0.0"
+                    android:valueTo="0.0" />
             </set>
         </aapt:attr>
     </target>
@@ -303,7 +346,35 @@
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator
-                    android:duration="700"
+                    android:duration="650"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.05"
+                    android:valueTo="0.05" />
+                <objectAnimator
+                    android:duration="600"
+                    android:interpolator="@android:anim/decelerate_interpolator"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.05"
+                    android:valueTo="1.15" />
+                <objectAnimator
+                    android:duration="900"
+                    android:propertyName="scaleX"
+                    android:valueFrom="1.15"
+                    android:valueTo="1.25" />
+                <objectAnimator
+                    android:duration="2450"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.05"
+                    android:valueTo="0.05" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="fw1_burst">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="650"
                     android:propertyName="scaleY"
                     android:valueFrom="0.05"
                     android:valueTo="0.05" />
@@ -314,10 +385,15 @@
                     android:valueFrom="0.05"
                     android:valueTo="1.15" />
                 <objectAnimator
-                    android:duration="3100"
+                    android:duration="900"
                     android:propertyName="scaleY"
                     android:valueFrom="1.15"
-                    android:valueTo="1.15" />
+                    android:valueTo="1.25" />
+                <objectAnimator
+                    android:duration="2450"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.05"
+                    android:valueTo="0.05" />
             </set>
         </aapt:attr>
     </target>
@@ -326,7 +402,7 @@
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator
-                    android:duration="1100"
+                    android:duration="950"
                     android:propertyName="fillAlpha"
                     android:valueFrom="0.0"
                     android:valueTo="0.0" />
@@ -336,14 +412,15 @@
                     android:valueFrom="0.0"
                     android:valueTo="0.95" />
                 <objectAnimator
-                    android:duration="1250"
+                    android:duration="1300"
+                    android:interpolator="@android:anim/accelerate_interpolator"
                     android:propertyName="fillAlpha"
                     android:valueFrom="0.95"
-                    android:valueTo="0.7" />
+                    android:valueTo="0.0" />
                 <objectAnimator
-                    android:duration="1600"
+                    android:duration="1900"
                     android:propertyName="fillAlpha"
-                    android:valueFrom="0.7"
+                    android:valueFrom="0.0"
                     android:valueTo="0.0" />
             </set>
         </aapt:attr>
@@ -353,31 +430,36 @@
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator
-                    android:duration="1100"
+                    android:duration="950"
                     android:propertyName="translateY"
                     android:valueFrom="-6"
                     android:valueTo="-6" />
                 <objectAnimator
-                    android:duration="3300"
+                    android:duration="1750"
                     android:interpolator="@android:anim/linear_interpolator"
                     android:propertyName="translateY"
                     android:valueFrom="-6"
                     android:valueTo="16" />
+                <objectAnimator
+                    android:duration="1900"
+                    android:propertyName="translateY"
+                    android:valueFrom="-6"
+                    android:valueTo="-6" />
             </set>
         </aapt:attr>
     </target>
 
-    <!-- Pháo 2 (lệch pha 1650ms) -->
+    <!-- Pháo 2 (lệch pha 1750ms, chu kỳ 4600ms) -->
     <target android:name="fw2_rocket">
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator
-                    android:duration="1650"
+                    android:duration="1750"
                     android:propertyName="trimPathEnd"
                     android:valueFrom="0.0"
                     android:valueTo="0.0" />
                 <objectAnimator
-                    android:duration="700"
+                    android:duration="650"
                     android:interpolator="@android:anim/decelerate_interpolator"
                     android:propertyName="trimPathEnd"
                     android:valueFrom="0.0"
@@ -388,8 +470,35 @@
                     android:valueFrom="1.0"
                     android:valueTo="0.0" />
                 <objectAnimator
-                    android:duration="1850"
+                    android:duration="2000"
                     android:propertyName="trimPathEnd"
+                    android:valueFrom="0.0"
+                    android:valueTo="0.0" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="fw2_rocket">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="1750"
+                    android:propertyName="strokeAlpha"
+                    android:valueFrom="0.0"
+                    android:valueTo="0.0" />
+                <objectAnimator
+                    android:duration="650"
+                    android:propertyName="strokeAlpha"
+                    android:valueFrom="1.0"
+                    android:valueTo="1.0" />
+                <objectAnimator
+                    android:duration="200"
+                    android:propertyName="strokeAlpha"
+                    android:valueFrom="1.0"
+                    android:valueTo="0.0" />
+                <objectAnimator
+                    android:duration="2000"
+                    android:propertyName="strokeAlpha"
                     android:valueFrom="0.0"
                     android:valueTo="0.0" />
             </set>
@@ -400,21 +509,27 @@
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator
-                    android:duration="2350"
-                    android:propertyName="scaleX"
-                    android:valueFrom="0.05"
-                    android:valueTo="0.05" />
+                    android:duration="2400"
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="0.0"
+                    android:valueTo="0.0" />
                 <objectAnimator
-                    android:duration="600"
+                    android:duration="550"
                     android:interpolator="@android:anim/decelerate_interpolator"
-                    android:propertyName="scaleX"
-                    android:valueFrom="0.05"
-                    android:valueTo="1.12" />
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="0.2"
+                    android:valueTo="1.0" />
                 <objectAnimator
-                    android:duration="1450"
-                    android:propertyName="scaleX"
-                    android:valueFrom="1.12"
-                    android:valueTo="1.12" />
+                    android:duration="900"
+                    android:interpolator="@android:anim/accelerate_interpolator"
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="1.0"
+                    android:valueTo="0.0" />
+                <objectAnimator
+                    android:duration="750"
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="0.0"
+                    android:valueTo="0.0" />
             </set>
         </aapt:attr>
     </target>
@@ -423,7 +538,35 @@
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator
-                    android:duration="2350"
+                    android:duration="2400"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.05"
+                    android:valueTo="0.05" />
+                <objectAnimator
+                    android:duration="600"
+                    android:interpolator="@android:anim/decelerate_interpolator"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.05"
+                    android:valueTo="1.12" />
+                <objectAnimator
+                    android:duration="850"
+                    android:propertyName="scaleX"
+                    android:valueFrom="1.12"
+                    android:valueTo="1.22" />
+                <objectAnimator
+                    android:duration="750"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.05"
+                    android:valueTo="0.05" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="fw2_burst">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="2400"
                     android:propertyName="scaleY"
                     android:valueFrom="0.05"
                     android:valueTo="0.05" />
@@ -434,10 +577,15 @@
                     android:valueFrom="0.05"
                     android:valueTo="1.12" />
                 <objectAnimator
-                    android:duration="1450"
+                    android:duration="850"
                     android:propertyName="scaleY"
                     android:valueFrom="1.12"
-                    android:valueTo="1.12" />
+                    android:valueTo="1.22" />
+                <objectAnimator
+                    android:duration="750"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.05"
+                    android:valueTo="0.05" />
             </set>
         </aapt:attr>
     </target>
@@ -446,7 +594,7 @@
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator
-                    android:duration="2750"
+                    android:duration="2700"
                     android:propertyName="fillAlpha"
                     android:valueFrom="0.0"
                     android:valueTo="0.0" />
@@ -456,9 +604,15 @@
                     android:valueFrom="0.0"
                     android:valueTo="0.9" />
                 <objectAnimator
-                    android:duration="1200"
+                    android:duration="1150"
+                    android:interpolator="@android:anim/accelerate_interpolator"
                     android:propertyName="fillAlpha"
                     android:valueFrom="0.9"
+                    android:valueTo="0.0" />
+                <objectAnimator
+                    android:duration="300"
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="0.0"
                     android:valueTo="0.0" />
             </set>
         </aapt:attr>
@@ -468,16 +622,21 @@
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator
-                    android:duration="2750"
+                    android:duration="2700"
                     android:propertyName="translateY"
                     android:valueFrom="-5"
                     android:valueTo="-5" />
                 <objectAnimator
-                    android:duration="1650"
+                    android:duration="1600"
                     android:interpolator="@android:anim/linear_interpolator"
                     android:propertyName="translateY"
                     android:valueFrom="-5"
                     android:valueTo="15" />
+                <objectAnimator
+                    android:duration="300"
+                    android:propertyName="translateY"
+                    android:valueFrom="-5"
+                    android:valueTo="-5" />
             </set>
         </aapt:attr>
     </target>
