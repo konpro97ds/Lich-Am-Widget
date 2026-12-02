@@ -51,6 +51,7 @@ object WidgetPreviewHelper {
 
         val weatherEff = LiquidWidgetProvider.detectWeatherEffect(descStr, isNight)
         val isRealRain = (weatherEff == "RAIN" || weatherEff == "THUNDER")
+        val isCloudyWeather = (weatherEff == "SUN_CLOUD" || weatherEff == "MOON_CLOUD" || weatherEff == "CLOUD" || isRealRain)
 
         val activeEffect = if (!cfg.enableEffects) "NONE"
         else if (cfg.testEffectMode != "AUTO") cfg.testEffectMode
@@ -66,7 +67,7 @@ object WidgetPreviewHelper {
         )
         root.findViewById<ProgressBar>(R.id.pb_glass_shimmer)?.visibility = if (cfg.enableEffects) View.VISIBLE else View.GONE
 
-        val artBmp = if (!cfg.enableEffects) null else LiquidWidgetProvider.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio)
+        val artBmp = if (!cfg.enableEffects) null else LiquidWidgetProvider.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff)
         root.findViewById<ImageView>(R.id.iv_weather_art)?.apply {
             if (artBmp != null) {
                 setImageBitmap(artBmp)
@@ -90,19 +91,17 @@ object WidgetPreviewHelper {
         val isWestWind = (windDir > 180f && windDir < 360f)
         val isTetScene = (activeEffect == "TET")
 
-        val isLightCloudy = cfg.enableEffects && (
+        val isLightCloudy = cfg.enableEffects && !isTetScene && (
             activeEffect == "SUN_CLOUD" ||
             activeEffect == "MOON_CLOUD"
         )
-        val isStormCloudy = cfg.enableEffects && (
+        val isStormCloudy = cfg.enableEffects && !isTetScene && (
             activeEffect == "CLOUD" ||
             activeEffect == "RAIN" ||
             activeEffect == "THUNDER" ||
             ((activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain)
         )
-        val isTetCloudy = cfg.enableEffects && isTetScene && (
-            weatherEff == "SUN_CLOUD" || weatherEff == "MOON_CLOUD" || weatherEff == "CLOUD" || isRealRain
-        )
+        val isTetCloudy = cfg.enableEffects && isTetScene && isCloudyWeather
 
         root.findViewById<View>(R.id.pb_clouds_light_ltr)?.visibility = if (isLightCloudy && isWestWind) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_clouds_light_rtl)?.visibility = if (isLightCloudy && !isWestWind) View.VISIBLE else View.GONE
