@@ -214,6 +214,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             val weatherEff = detectWeatherEffect(descStr, isNight)
             val isRealRain = (weatherEff == "RAIN" || weatherEff == "THUNDER")
+            val isCloudyWeather = (weatherEff == "SUN_CLOUD" || weatherEff == "MOON_CLOUD" || weatherEff == "CLOUD" || isRealRain)
 
             val activeEffect = if (!enableEffects) "NONE"
             else if (testEffectMode != "AUTO") testEffectMode
@@ -223,7 +224,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setImageViewBitmap(R.id.iv_glass_bg, WidgetArtRenderer.drawLiquidGlassBaseBitmap(bgColorHex, bgAlpha, aspectRatio))
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            val artBmp = if (!enableEffects) null else WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio)
+            val artBmp = if (!enableEffects) null else WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff)
             if (artBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
                 views.setViewVisibility(R.id.iv_weather_art, View.VISIBLE)
@@ -247,9 +248,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 activeEffect == "CLOUD" || activeEffect == "RAIN" || activeEffect == "THUNDER" ||
                 ((activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain)
             )
-            val isTetCloudy = enableEffects && isTetScene && (
-                weatherEff == "SUN_CLOUD" || weatherEff == "MOON_CLOUD" || weatherEff == "CLOUD" || isRealRain
-            )
+            val isTetCloudy = enableEffects && isTetScene && isCloudyWeather
 
             views.setViewVisibility(R.id.pb_clouds_light_ltr, if (isLightCloudy && isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_light_rtl, if (isLightCloudy && !isWestWind) View.VISIBLE else View.GONE)
@@ -460,8 +459,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         fun drawTextBitmap(context: Context, text: String, spSize: Float, color: Int, tf: Typeface): Bitmap =
             WidgetArtRenderer.drawTextBitmap(context, text, spSize, color, tf)
 
-        fun resolveArtBitmap(context: Context, effectType: String, lunarDay: Int, aspectRatio: Float = 2.15f): Bitmap? =
-            WidgetArtRenderer.resolveArtBitmap(context, effectType, lunarDay, aspectRatio)
+        fun resolveArtBitmap(context: Context, effectType: String, lunarDay: Int, aspectRatio: Float = 2.15f, weatherEffect: String = "NONE"): Bitmap? =
+            WidgetArtRenderer.resolveArtBitmap(context, effectType, lunarDay, aspectRatio, weatherEffect)
 
         fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f): Bitmap? =
             WidgetArtRenderer.resolveForegroundDecorBitmap(context, effectType, aspectRatio)
