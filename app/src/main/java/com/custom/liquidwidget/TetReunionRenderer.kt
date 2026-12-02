@@ -43,7 +43,6 @@ object TetReunionRenderer {
         val groundY = h * 0.535f
         val roofY = groundY - 118f * sc
 
-        // Nền tĩnh đám mây như cũ
         drawStaticClouds(canvas, cx, roofY, sc, weatherEffect)
 
         canvas.drawCircle(
