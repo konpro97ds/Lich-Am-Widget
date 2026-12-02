@@ -19,20 +19,19 @@ object TetReunionRenderer {
         val canvas = Canvas(out)
 
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
-        val sc = (0.88f + tallFactor * 0.12f).coerceIn(0.88f, 1.0f)
+        val sc = (0.90f + tallFactor * 0.12f).coerceIn(0.90f, 1.02f)
 
-        // 1. Nền đỏ Tết bo góc gọn trong khung kính
         val cornerR = h * 0.142f
-        val bgRect = RectF(2f, 2f, w - 2f, h - 2f)
+        val bgRect = RectF(1f, 1f, w - 1f, h - 1f)
         canvas.drawRoundRect(
             bgRect, cornerR, cornerR,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = LinearGradient(
                     0f, 0f, 0f, h.toFloat(),
                     intArrayOf(
-                        Color.argb(130, 153, 27, 27),
-                        Color.argb(160, 127, 29, 29),
-                        Color.argb(200, 69, 26, 3)
+                        Color.argb(135, 153, 27, 27),
+                        Color.argb(165, 127, 29, 29),
+                        Color.argb(205, 69, 26, 3)
                     ),
                     floatArrayOf(0f, 0.55f, 1f),
                     Shader.TileMode.CLAMP
@@ -44,10 +43,8 @@ object TetReunionRenderer {
         val groundY = h * 0.535f
         val roofY = groundY - 118f * sc
 
-        // 2. Vẽ mây (cả mây to lẫn mây nhỏ) ở xa — nằm SAU cột nhà
         drawWeatherSyncedCloudsBehindPillars(canvas, cx, roofY, sc, weatherEffect)
 
-        // 3. Vẽ mái hiên, xà ngang, 3 cột trụ & cặp câu đối ĐÈ LÊN mây
         val cols = floatArrayOf(cx - 154f * sc, cx, cx + 154f * sc)
         canvas.drawRect(
             cx - 178f * sc, roofY - 12f * sc, cx + 178f * sc, roofY,
@@ -77,7 +74,6 @@ object TetReunionRenderer {
             })
         }
 
-        // 4. Hào quang bếp lửa & sân gạch nền
         canvas.drawCircle(
             cx, groundY - 18f * sc, 148f * sc,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -104,7 +100,7 @@ object TetReunionRenderer {
         val canvas = Canvas(out)
 
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
-        val sc = (0.88f + tallFactor * 0.12f).coerceIn(0.88f, 1.0f)
+        val sc = (0.90f + tallFactor * 0.12f).coerceIn(0.90f, 1.02f)
         val cx = w * 0.51f
         val groundY = h * 0.535f
 
@@ -165,59 +161,67 @@ object TetReunionRenderer {
         canvas.drawCircle((cx + 145f) * sc, (roofY + 4f) * sc, 11.5f * sc, smallBright)
     }
 
-    // Trang trí nằm gọn quanh 4 góc bên trong khung bo góc widget
+    // Trang trí bám sát 4 góc widget & to hơn để dễ nhìn rõ
     private fun drawFourCornersDecor(canvas: Canvas, w: Float, h: Float, sc: Float) {
-        val topY = 34f * sc
-        val botY = h - 32f * sc
-        val leftX = w * 0.08f
-        val rightX = w * 0.92f
+        val leftEdge = w * 0.03f
+        val rightEdge = w * 0.97f
+        val topEdge = 12f * sc
+        val botEdge = h - 12f * sc
 
         val branchPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.rgb(92, 43, 18)
             style = Paint.Style.STROKE
-            strokeWidth = 2.2f * sc
+            strokeWidth = 3.2f * sc
             strokeCap = Paint.Cap.ROUND
         }
 
-        // Góc trên trái & trên phải
+        // Góc trên trái
         canvas.drawPath(
             Path().apply {
-                moveTo(leftX, topY + 4f * sc)
-                quadTo(leftX + 26f * sc, topY - 2f * sc, leftX + 50f * sc, topY + 10f * sc)
+                moveTo(leftEdge, topEdge + 6f * sc)
+                quadTo(leftEdge + 38f * sc, topEdge - 2f * sc, leftEdge + 76f * sc, topEdge + 18f * sc)
             },
             branchPaint
         )
-        canvas.drawPath(
-            Path().apply {
-                moveTo(rightX, topY + 4f * sc)
-                quadTo(rightX - 26f * sc, topY - 2f * sc, rightX - 50f * sc, topY + 10f * sc)
-            },
-            branchPaint
-        )
-        drawFlower(canvas, leftX + 12f * sc, topY + 2f * sc, 4.5f * sc, Color.rgb(251, 113, 133))
-        drawFlower(canvas, leftX + 34f * sc, topY + 4f * sc, 5.0f * sc, Color.rgb(251, 113, 133))
-        drawFlower(canvas, rightX - 12f * sc, topY + 2f * sc, 4.6f * sc, Color.rgb(253, 224, 71))
-        drawFlower(canvas, rightX - 34f * sc, topY + 4f * sc, 5.2f * sc, Color.rgb(253, 224, 71))
+        drawFlower(canvas, leftEdge + 14f * sc, topEdge + 4f * sc, 7.2f * sc, Color.rgb(251, 113, 133))
+        drawFlower(canvas, leftEdge + 44f * sc, topEdge + 6f * sc, 8.0f * sc, Color.rgb(251, 113, 133))
+        drawFlower(canvas, leftEdge + 72f * sc, topEdge + 17f * sc, 6.8f * sc, Color.rgb(253, 224, 71))
 
-        // Góc dưới trái & dưới phải
+        // Góc trên phải
         canvas.drawPath(
             Path().apply {
-                moveTo(leftX, botY - 4f * sc)
-                quadTo(leftX + 24f * sc, botY + 2f * sc, leftX + 46f * sc, botY - 8f * sc)
+                moveTo(rightEdge, topEdge + 6f * sc)
+                quadTo(rightEdge - 38f * sc, topEdge - 2f * sc, rightEdge - 76f * sc, topEdge + 18f * sc)
             },
             branchPaint
         )
+        drawFlower(canvas, rightEdge - 14f * sc, topEdge + 4f * sc, 7.4f * sc, Color.rgb(253, 224, 71))
+        drawFlower(canvas, rightEdge - 44f * sc, topEdge + 6f * sc, 8.2f * sc, Color.rgb(253, 224, 71))
+        drawFlower(canvas, rightEdge - 72f * sc, topEdge + 17f * sc, 7.0f * sc, Color.rgb(251, 113, 133))
+
+        // Góc dưới trái
         canvas.drawPath(
             Path().apply {
-                moveTo(rightX, botY - 4f * sc)
-                quadTo(rightX - 24f * sc, botY + 2f * sc, rightX - 46f * sc, botY - 8f * sc)
+                moveTo(leftEdge, botEdge - 6f * sc)
+                quadTo(leftEdge + 36f * sc, botEdge + 2f * sc, leftEdge + 72f * sc, botEdge - 16f * sc)
             },
             branchPaint
         )
-        drawFlower(canvas, leftX + 14f * sc, botY - 2f * sc, 4.4f * sc, Color.rgb(253, 224, 71))
-        drawFlower(canvas, leftX + 34f * sc, botY - 4f * sc, 4.8f * sc, Color.rgb(251, 113, 133))
-        drawFlower(canvas, rightX - 14f * sc, botY - 2f * sc, 4.5f * sc, Color.rgb(251, 113, 133))
-        drawFlower(canvas, rightX - 34f * sc, botY - 4f * sc, 4.8f * sc, Color.rgb(253, 224, 71))
+        drawFlower(canvas, leftEdge + 16f * sc, botEdge - 4f * sc, 7.2f * sc, Color.rgb(253, 224, 71))
+        drawFlower(canvas, leftEdge + 44f * sc, botEdge - 6f * sc, 7.8f * sc, Color.rgb(251, 113, 133))
+        drawFlower(canvas, leftEdge + 68f * sc, botEdge - 15f * sc, 6.8f * sc, Color.rgb(253, 224, 71))
+
+        // Góc dưới phải
+        canvas.drawPath(
+            Path().apply {
+                moveTo(rightEdge, botEdge - 6f * sc)
+                quadTo(rightEdge - 36f * sc, botEdge + 2f * sc, rightEdge - 72f * sc, botEdge - 16f * sc)
+            },
+            branchPaint
+        )
+        drawFlower(canvas, rightEdge - 16f * sc, botEdge - 4f * sc, 7.4f * sc, Color.rgb(251, 113, 133))
+        drawFlower(canvas, rightEdge - 44f * sc, botEdge - 6f * sc, 8.0f * sc, Color.rgb(253, 224, 71))
+        drawFlower(canvas, rightEdge - 68f * sc, botEdge - 15f * sc, 6.8f * sc, Color.rgb(251, 113, 133))
     }
 
     private fun drawMaiAndTable(canvas: Canvas, cx: Float, groundY: Float, sc: Float) {
