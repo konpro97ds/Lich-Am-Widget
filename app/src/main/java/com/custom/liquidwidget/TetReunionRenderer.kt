@@ -29,9 +29,9 @@ object TetReunionRenderer {
                 shader = LinearGradient(
                     0f, 0f, 0f, h.toFloat(),
                     intArrayOf(
-                        Color.argb(145, 153, 27, 27),
-                        Color.argb(175, 127, 29, 29),
-                        Color.argb(215, 69, 26, 3)
+                        Color.argb(165, 153, 27, 27),
+                        Color.argb(185, 127, 29, 29),
+                        Color.argb(220, 69, 26, 3)
                     ),
                     floatArrayOf(0f, 0.55f, 1f),
                     Shader.TileMode.CLAMP
@@ -94,25 +94,25 @@ object TetReunionRenderer {
         val cols = floatArrayOf(cx - 154f * sc, cx, cx + 154f * sc)
         canvas.drawRect(
             cx - 178f * sc, roofY - 12f * sc, cx + 178f * sc, roofY,
-            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(185, 92, 35, 14) }
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(190, 92, 35, 14) }
         )
         canvas.drawRect(
             cx - 168f * sc, roofY, cx + 168f * sc, roofY + 8.5f * sc,
-            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(245, 120, 53, 15) }
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(250, 120, 53, 15) }
         )
         for (px in cols) {
             canvas.drawRect(
                 px - 6f * sc, roofY + 8.5f * sc, px + 6f * sc, groundY,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(250, 69, 26, 3) }
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(255, 69, 26, 3) }
             )
             canvas.drawRect(
                 px - 3f * sc, roofY + 8.5f * sc, px - 1.2f * sc, groundY,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(105, 217, 119, 6) }
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(115, 217, 119, 6) }
             )
         }
         for (cqx in floatArrayOf((cols[0] + cols[1]) * 0.5f, (cols[1] + cols[2]) * 0.5f)) {
             val sr = RectF(cqx - 6.5f * sc, roofY + 17f * sc, cqx + 6.5f * sc, roofY + 78f * sc)
-            canvas.drawRoundRect(sr, 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(240, 220, 38, 38) })
+            canvas.drawRoundRect(sr, 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(245, 220, 38, 38) })
             canvas.drawRoundRect(sr, 2f * sc, 2f * sc, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.rgb(253, 224, 71)
                 style = Paint.Style.STROKE
@@ -133,53 +133,48 @@ object TetReunionRenderer {
         val isCloudy = isHeavy || (weatherEffect == "SUN_CLOUD" || weatherEffect == "MOON_CLOUD")
 
         val baseAlpha = when {
-            weatherEffect == "THUNDER" -> 215
-            weatherEffect == "RAIN" || weatherEffect == "CLOUD" -> 190
-            isCloudy -> 160
-            else -> 115
+            weatherEffect == "THUNDER" -> 235
+            weatherEffect == "RAIN" || weatherEffect == "CLOUD" -> 215
+            isCloudy -> 195
+            else -> 165
         }
 
         val backShadow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb((baseAlpha * 0.72f).toInt(), 30, 41, 59)
-            maskFilter = BlurMaskFilter(11f * sc, BlurMaskFilter.Blur.NORMAL)
+            color = Color.argb((baseAlpha * 0.85f).toInt(), 51, 65, 85)
         }
         val midCloud = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(baseAlpha, 71, 85, 105)
-            maskFilter = BlurMaskFilter(7f * sc, BlurMaskFilter.Blur.NORMAL)
+            color = Color.argb(baseAlpha, 148, 163, 184)
         }
         val warmHighlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb((baseAlpha * 0.85f).toInt(), 254, 215, 170)
-            maskFilter = BlurMaskFilter(5f * sc, BlurMaskFilter.Blur.NORMAL)
+            color = Color.argb((baseAlpha * 0.92f).toInt(), 254, 243, 199)
         }
         val coolHighlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb((baseAlpha * 0.9f).toInt(), 226, 232, 240)
-            maskFilter = BlurMaskFilter(5f * sc, BlurMaskFilter.Blur.NORMAL)
+            color = Color.argb((baseAlpha * 0.95f).toInt(), 241, 245, 249)
         }
 
         for (p in arrayOf(
-            floatArrayOf(cx - 185f, 12f, 22f),
-            floatArrayOf(cx - 155f, 5f, 28f),
-            floatArrayOf(cx - 65f, 10f, 20f),
-            floatArrayOf(cx + 12f, 4f, 28f),
-            floatArrayOf(cx + 42f, 11f, 21f)
+            floatArrayOf(cx - 190f, 14f, 24f),
+            floatArrayOf(cx - 156f, 6f, 30f),
+            floatArrayOf(cx - 72f, 12f, 22f),
+            floatArrayOf(cx + 8f, 5f, 30f),
+            floatArrayOf(cx + 42f, 13f, 23f)
         )) {
             canvas.drawCircle(p[0] * sc, (roofY + p[1] + 3f) * sc, p[2] * sc, backShadow)
             canvas.drawCircle(p[0] * sc, (roofY + p[1]) * sc, p[2] * 0.9f * sc, midCloud)
             canvas.drawCircle(p[0] * sc, (roofY + p[1] - 4f) * sc, p[2] * 0.65f * sc, warmHighlight)
         }
 
-        val rx = cx + 138f
-        val ry = roofY + 9f
-        canvas.drawCircle((rx - 12f) * sc, (ry + 2f) * sc, 13f * sc, midCloud)
-        canvas.drawCircle((rx + 8f) * sc, (ry + 1f) * sc, 16f * sc, midCloud)
-        canvas.drawCircle((rx + 22f) * sc, (ry + 4f) * sc, 11f * sc, backShadow)
-        canvas.drawCircle((rx + 5f) * sc, (ry - 3f) * sc, 11.5f * sc, coolHighlight)
+        val rx = cx + 140f
+        val ry = roofY + 10f
+        canvas.drawCircle((rx - 14f) * sc, (ry + 2f) * sc, 15f * sc, midCloud)
+        canvas.drawCircle((rx + 8f) * sc, (ry + 1f) * sc, 18f * sc, midCloud)
+        canvas.drawCircle((rx + 24f) * sc, (ry + 4f) * sc, 13f * sc, backShadow)
+        canvas.drawCircle((rx + 6f) * sc, (ry - 3f) * sc, 13f * sc, coolHighlight)
 
         canvas.drawOval(
-            RectF(-24f * sc, (roofY - 10f) * sc, w * 0.22f, (roofY + 26f) * sc),
+            RectF(-20f * sc, (roofY - 8f) * sc, w * 0.24f, (roofY + 28f) * sc),
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb((baseAlpha * 0.45f).toInt(), 148, 163, 184)
-                maskFilter = BlurMaskFilter(14f * sc, BlurMaskFilter.Blur.NORMAL)
+                color = Color.argb((baseAlpha * 0.72f).toInt(), 226, 232, 240)
             }
         )
     }
