@@ -188,7 +188,7 @@ object TetReunionRenderer {
         val leftX = 6f * sc
         val rightX = w - 6f * sc
         val topY = 8f * sc
-        val midLowY = h * 0.62f
+        val midLowY = h * 0.60f
 
         val branchPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.rgb(92, 43, 18)
