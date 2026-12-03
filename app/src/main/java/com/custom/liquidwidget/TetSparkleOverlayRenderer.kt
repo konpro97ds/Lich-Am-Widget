@@ -91,7 +91,6 @@ object TetSparkleOverlayRenderer {
         )
     )
 
-    // Tái sử dụng Paint để giảm áp lực GC khi chạy liên tục
     private val streakPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
@@ -130,13 +129,11 @@ object TetSparkleOverlayRenderer {
         val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
 
-        // Dùng mốc thời gian thực để animation chạy liên tục không bao giờ kẹt/tạch theo index
         val nowSec = SystemClock.elapsedRealtime() / 1000.0 + (phase.toDouble() * 0.01)
 
         val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
         val sc = (0.90f + tallFactor * 0.12f).coerceIn(0.90f, 1.02f)
 
-        // Bao lì xì đỏ-vàng chữ TẾT 2 bên đung đưa nhẹ
         val swayRad = nowSec * 1.6
         val swayAngle = (sin(swayRad) * 6.0).toFloat()
         val swayShiftX = (cos(swayRad) * 2.8 * sc.toDouble()).toFloat()
@@ -156,10 +153,10 @@ object TetSparkleOverlayRenderer {
             sc = sc
         )
 
-        // Cứ mỗi 0.52s sinh 1 cụm pháo hoa mới, mỗi cụm sống 1.65s -> lúc nào cũng có ~3 cụm nối nhau
-        val burstStepSec = 0.52
+        // Nhịp sinh pháo dày hơn (0.28s) & kéo dài 1.80s để luôn có nhiều chùm nối tiếp không hẫng
+        val burstStepSec = 0.28
         val currentBurstIdx = floor(nowSec / burstStepSec).toLong()
-        for (idx in (currentBurstIdx - 4L)..currentBurstIdx) {
+        for (idx in (currentBurstIdx - 7L)..currentBurstIdx) {
             if (idx < 0L) continue
             val event = buildBurstEvent(idx, burstStepSec)
             if (nowSec >= event.startSec && nowSec <= event.startSec + event.durationSec) {
@@ -168,8 +165,8 @@ object TetSparkleOverlayRenderer {
             }
         }
 
-        // Cứ mỗi 0.78s sinh 1 vệt sao chổi lướt ngẫu nhiên, mỗi vệt sống 1.15s
-        val cometStepSec = 0.78
+        // Sao băng / sao chổi chạy song song đều đặn
+        val cometStepSec = 0.65
         val currentCometIdx = floor(nowSec / cometStepSec).toLong()
         for (cIdx in (currentCometIdx - 3L)..currentCometIdx) {
             if (cIdx < 0L) continue
@@ -185,18 +182,23 @@ object TetSparkleOverlayRenderer {
 
     private fun buildBurstEvent(index: Long, stepSec: Double): BurstEvent {
         val rng = Random(index * 73856093L + 19349663L + 83492791L)
-        val jitterSec = rng.nextDouble() * 0.14
+        val jitterSec = rng.nextDouble() * 0.06
         val startSec = index.toDouble() * stepSec + jitterSec
-        val durationSec = 1.45 + rng.nextDouble() * 0.45
+        val durationSec = 1.65 + rng.nextDouble() * 0.35
 
         val sizeRoll = rng.nextFloat()
         val scaleFactor = when {
-            sizeRoll < 0.28f -> 0.68f + rng.nextFloat() * 0.20f
+            sizeRoll < 0.28f -> 0.70f + rng.nextFloat() * 0.20f
             sizeRoll < 0.72f -> 0.92f + rng.nextFloat() * 0.28f
             else -> 1.22f + rng.nextFloat() * 0.34f
         }
 
-        val cxRatio = 0.15f + rng.nextFloat() * 0.70f
+        // Xen kẽ trái - giữa - phải qua từng index để không dồn một chỗ
+        val cxRatio = when ((index % 3L).toInt()) {
+            0 -> 0.16f + rng.nextFloat() * 0.22f
+            1 -> 0.40f + rng.nextFloat() * 0.22f
+            else -> 0.64f + rng.nextFloat() * 0.20f
+        }
         val cyRatio = 0.11f + rng.nextFloat() * 0.23f
         val palette = modernPalettes[rng.nextInt(modernPalettes.size)]
         val style = ShellStyle.entries[rng.nextInt(ShellStyle.entries.size)]
@@ -254,7 +256,7 @@ object TetSparkleOverlayRenderer {
 
     private fun buildCometEvent(index: Long, stepSec: Double, sc: Float): CometEvent {
         val rng = Random(index * 54627819L + 10293847L + 29384756L)
-        val startSec = index.toDouble() * stepSec + rng.nextDouble() * 0.18
+        val startSec = index.toDouble() * stepSec + rng.nextDouble() * 0.12
         val durationSec = 0.95 + rng.nextDouble() * 0.35
 
         val sxRatio = 0.12f + rng.nextFloat() * 0.76f
@@ -334,7 +336,6 @@ object TetSparkleOverlayRenderer {
         val progressRatio = (simTime / 0.65f).coerceIn(0f, 1f)
         val easeExpand = 1f - (1f - progressRatio) * (1f - progressRatio)
 
-        // 1. Quầng sáng hào quang tỏa rộng đa lớp
         val outerHaloRadius = (64f * sc * event.scaleFactor * (0.35f + 0.75f * easeExpand)).coerceAtLeast(12f)
         glowPaint.shader = RadialGradient(
             bx, by, outerHaloRadius,
@@ -364,7 +365,6 @@ object TetSparkleOverlayRenderer {
         canvas.drawCircle(bx, driftGlowY, driftGlowR, glowPaint)
         glowPaint.shader = null
 
-        // 2. Vòng sáng xung kích mảnh
         if (simTime < 0.58f) {
             val ringT = simTime / 0.58f
             val ringRadius = (14f + 50f * event.scaleFactor * ringT) * sc
@@ -381,7 +381,6 @@ object TetSparkleOverlayRenderer {
             }
         }
 
-        // 3. Vệt liễu dày + tia lửa + ngôi sao 4 cánh lấp lánh
         for (pt in event.particles) {
             val vx0 = (cos(pt.angleRad) * pt.speed.toDouble()).toFloat()
             val vy0 = (sin(pt.angleRad) * pt.speed.toDouble()).toFloat()
