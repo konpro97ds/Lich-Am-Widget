@@ -15,8 +15,8 @@ class TetSparkleLifecycleController(
     context: Context,
     private val appWidgetId: Int,
     private val buildRemoteViews: (phase: Float) -> RemoteViews,
-    private val frameIntervalMs: Long = 90L,
-    private val phaseStep: Float = 0.006f
+    private val frameIntervalMs: Long = 140L,
+    private val phaseStep: Float = 0.012f
 ) {
     private val appContext = context.applicationContext
     private val handler = Handler(Looper.getMainLooper())
@@ -30,14 +30,25 @@ class TetSparkleLifecycleController(
 
     private val tickRunnable = object : Runnable {
         override fun run() {
+            isRunning = false
             if (!canAnimate()) {
-                stopLoop()
                 return
             }
+
             phase = (phase + phaseStep).coerceAtMost(1_000_000f)
-            val views = buildRemoteViews(phase)
-            appWidgetManager.updateAppWidget(appWidgetId, views)
-            handler.postDelayed(this, frameIntervalMs)
+            try {
+                val views = buildRemoteViews(phase)
+                if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                    appWidgetManager.updateAppWidget(appWidgetId, views)
+                }
+            } catch (_: Throwable) {
+                // Giữ vòng lặp sống tiếp dù một frame gặp lỗi
+            }
+
+            if (canAnimate()) {
+                isRunning = true
+                handler.postDelayed(this, frameIntervalMs)
+            }
         }
     }
 
@@ -50,7 +61,7 @@ class TetSparkleLifecycleController(
                 }
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
                     isScreenInteractive = true
-                    resumeIfAllowed()
+                    ensureRunning()
                 }
             }
         }
@@ -59,7 +70,20 @@ class TetSparkleLifecycleController(
     fun start() {
         registerScreenReceiverIfNeeded()
         isScreenInteractive = isDeviceInteractive()
-        resumeIfAllowed()
+        ensureRunning()
+    }
+
+    fun ensureRunning() {
+        isScreenInteractive = isDeviceInteractive()
+        if (!canAnimate()) {
+            stopLoop()
+            return
+        }
+        if (!isRunning) {
+            isRunning = true
+            handler.removeCallbacks(tickRunnable)
+            handler.post(tickRunnable)
+        }
     }
 
     fun destroy() {
@@ -82,17 +106,12 @@ class TetSparkleLifecycleController(
     /** Gọi khi thoát ứng dụng / quay lại màn hình chính (chạy tiếp nếu đúng khung giờ Tết) */
     fun onAppClosedOrReturned() {
         isAppPausedOrOpened = false
-        isScreenInteractive = isDeviceInteractive()
-        resumeIfAllowed()
+        ensureRunning()
     }
 
     /** Gọi lại khi qua giờ/ngày mới để đồng bộ trạng thái theo lịch Tết */
     fun refreshScheduleState() {
-        if (canAnimate()) {
-            resumeIfAllowed()
-        } else {
-            stopLoop()
-        }
+        ensureRunning()
     }
 
     private fun canAnimate(): Boolean {
@@ -100,13 +119,6 @@ class TetSparkleLifecycleController(
             isScreenInteractive &&
             !isAppPausedOrOpened &&
             isDeviceInteractive()
-    }
-
-    private fun resumeIfAllowed() {
-        if (!canAnimate() || isRunning) return
-        isRunning = true
-        handler.removeCallbacks(tickRunnable)
-        handler.post(tickRunnable)
     }
 
     private fun stopLoop() {
