@@ -16,7 +16,7 @@ class TetSparkleLifecycleController(
     private val appWidgetId: Int,
     private val buildRemoteViews: (phase: Float) -> RemoteViews,
     private val frameIntervalMs: Long = 90L,
-    private val phaseStep: Float = 0.022f
+    private val phaseStep: Float = 0.006f
 ) {
     private val appContext = context.applicationContext
     private val handler = Handler(Looper.getMainLooper())
@@ -34,7 +34,7 @@ class TetSparkleLifecycleController(
                 stopLoop()
                 return
             }
-            phase = (phase + phaseStep) % 100000f
+            phase = (phase + phaseStep).coerceAtMost(1_000_000f)
             val views = buildRemoteViews(phase)
             appWidgetManager.updateAppWidget(appWidgetId, views)
             handler.postDelayed(this, frameIntervalMs)
@@ -79,15 +79,27 @@ class TetSparkleLifecycleController(
         stopLoop()
     }
 
-    /** Gọi khi thoát ứng dụng / quay lại màn hình chính (bắn tiếp) */
+    /** Gọi khi thoát ứng dụng / quay lại màn hình chính (chạy tiếp nếu đúng khung giờ Tết) */
     fun onAppClosedOrReturned() {
         isAppPausedOrOpened = false
         isScreenInteractive = isDeviceInteractive()
         resumeIfAllowed()
     }
 
+    /** Gọi lại khi qua giờ/ngày mới để đồng bộ trạng thái theo lịch Tết */
+    fun refreshScheduleState() {
+        if (canAnimate()) {
+            resumeIfAllowed()
+        } else {
+            stopLoop()
+        }
+    }
+
     private fun canAnimate(): Boolean {
-        return isScreenInteractive && !isAppPausedOrOpened && isDeviceInteractive()
+        return TetScheduleWindow.isTetActive() &&
+            isScreenInteractive &&
+            !isAppPausedOrOpened &&
+            isDeviceInteractive()
     }
 
     private fun resumeIfAllowed() {
