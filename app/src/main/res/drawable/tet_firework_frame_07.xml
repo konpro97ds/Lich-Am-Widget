@@ -1,0 +1,32 @@
+<!-- res/drawable/tet_firework_frame_07.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="160dp"
+    android:viewportWidth="360"
+    android:viewportHeight="160">
+
+    <!-- Vệt rủ nhẹ ở giữa -->
+    <path
+        android:strokeColor="#FFA726"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M204,24 L216,18 M212,48 L226,54 M202,70 L212,84 M158,70 L148,84 M148,48 L134,54 M156,24 L144,18" />
+
+    <!-- Kim tuyến nhấp nháy báo hiệu chu kỳ mới -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M95,18 L97.5,23 L103,25.5 L97.5,28 L95,33 L92.5,28 L87,25.5 L92.5,23 Z" />
+    <path
+        android:fillColor="#FFD740"
+        android:pathData="M265,18 L267.5,23 L273,25.5 L267.5,28 L265,33 L262.5,28 L257,25.5 L262.5,23 Z" />
+    <path
+        android:fillColor="#FF80AB"
+        android:pathData="M180,22 L182,26 L186,28 L182,30 L180,34 L178,30 L174,28 L178,26 Z" />
+    <path
+        android:fillColor="#40C4FF"
+        android:pathData="M122,44 L124,48 L128,50 L124,52 L122,56 L120,52 L116,50 L120,48 Z" />
+    <path
+        android:fillColor="#69F0AE"
+        android:pathData="M238,44 L240,48 L244,50 L240,52 L238,56 L236,52 L232,50 L236,48 Z" />
+</vector>
