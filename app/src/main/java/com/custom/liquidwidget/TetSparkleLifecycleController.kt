@@ -9,14 +9,15 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.util.Log
 import android.widget.RemoteViews
 
 class TetSparkleLifecycleController(
     context: Context,
     private val appWidgetId: Int,
     private val buildRemoteViews: (phase: Float) -> RemoteViews,
-    private val frameIntervalMs: Long = 140L,
-    private val phaseStep: Float = 0.012f
+    private val frameIntervalMs: Long = 220L,
+    private val phaseStep: Float = 0.015f
 ) {
     private val appContext = context.applicationContext
     private val handler = Handler(Looper.getMainLooper())
@@ -24,6 +25,7 @@ class TetSparkleLifecycleController(
 
     private var phase: Float = 0.0f
     private var isRunning: Boolean = false
+    private var isDestroyed: Boolean = false
     private var isScreenInteractive: Boolean = isDeviceInteractive()
     private var isAppPausedOrOpened: Boolean = false
     private var receiverRegistered: Boolean = false
@@ -31,7 +33,8 @@ class TetSparkleLifecycleController(
     private val tickRunnable = object : Runnable {
         override fun run() {
             isRunning = false
-            if (!canAnimate()) {
+            if (isDestroyed || !canAnimate()) {
+                Log.d(TAG, "Stop tick: destroyed=$isDestroyed, canAnimate=${canAnimate()}")
                 return
             }
 
@@ -41,11 +44,11 @@ class TetSparkleLifecycleController(
                 if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
                     appWidgetManager.updateAppWidget(appWidgetId, views)
                 }
-            } catch (_: Throwable) {
-                // Giữ vòng lặp sống tiếp dù một frame gặp lỗi
+            } catch (t: Throwable) {
+                Log.e(TAG, "Error updating widget frame", t)
             }
 
-            if (canAnimate()) {
+            if (!isDestroyed && canAnimate()) {
                 isRunning = true
                 handler.postDelayed(this, frameIntervalMs)
             }
@@ -57,7 +60,7 @@ class TetSparkleLifecycleController(
             when (intent?.action) {
                 Intent.ACTION_SCREEN_OFF -> {
                     isScreenInteractive = false
-                    stopLoop()
+                    stopLoop("ACTION_SCREEN_OFF")
                 }
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
                     isScreenInteractive = true
@@ -68,15 +71,17 @@ class TetSparkleLifecycleController(
     }
 
     fun start() {
+        if (isDestroyed) return
         registerScreenReceiverIfNeeded()
         isScreenInteractive = isDeviceInteractive()
         ensureRunning()
     }
 
     fun ensureRunning() {
+        if (isDestroyed) return
         isScreenInteractive = isDeviceInteractive()
         if (!canAnimate()) {
-            stopLoop()
+            stopLoop("canAnimate=false")
             return
         }
         if (!isRunning) {
@@ -87,29 +92,26 @@ class TetSparkleLifecycleController(
     }
 
     fun destroy() {
-        stopLoop()
+        isDestroyed = true
+        stopLoop("destroy()")
         unregisterScreenReceiverIfNeeded()
     }
 
-    /** Gọi khi khóa màn hình */
     fun onScreenLocked() {
         isScreenInteractive = false
-        stopLoop()
+        stopLoop("onScreenLocked()")
     }
 
-    /** Gọi khi mở ứng dụng (tạm nghỉ pháo hoa) */
     fun onAppOpened() {
         isAppPausedOrOpened = true
-        stopLoop()
+        stopLoop("onAppOpened()")
     }
 
-    /** Gọi khi thoát ứng dụng / quay lại màn hình chính (chạy tiếp nếu đúng khung giờ Tết) */
     fun onAppClosedOrReturned() {
         isAppPausedOrOpened = false
         ensureRunning()
     }
 
-    /** Gọi lại khi qua giờ/ngày mới để đồng bộ trạng thái theo lịch Tết */
     fun refreshScheduleState() {
         ensureRunning()
     }
@@ -121,7 +123,8 @@ class TetSparkleLifecycleController(
             isDeviceInteractive()
     }
 
-    private fun stopLoop() {
+    private fun stopLoop(reason: String) {
+        Log.d(TAG, "stopLoop: $reason")
         isRunning = false
         handler.removeCallbacks(tickRunnable)
     }
@@ -154,5 +157,9 @@ class TetSparkleLifecycleController(
         } catch (_: IllegalArgumentException) {
         }
         receiverRegistered = false
+    }
+
+    companion object {
+        private const val TAG = "TetSparkleCtrl"
     }
 }
