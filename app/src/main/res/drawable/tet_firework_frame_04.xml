@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="160dp"
+    android:viewportWidth="360"
+    android:viewportHeight="160">
+
+    <!-- Chùm trái rủ nhẹ -->
+    <path
+        android:strokeColor="#FFA726"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:pathData="M132,26 L142,20 M142,56 L156,62 M128,88 L138,100 M62,88 L52,100 M48,56 L34,62 M60,26 L50,20" />
+
+    <!-- Chùm phải bung 2 lớp -->
+    <path
+        android:fillColor="#33EA80FC"
+        android:pathData="M265,44m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
+    <path
+        android:strokeColor="#40C4FF"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M265,44 L265,12 M265,44 L290,20 M265,44 L299,44 M265,44 L290,68 M265,44 L265,76 M265,44 L240,68 M265,44 L231,44 M265,44 L240,20" />
+    <path
+        android:strokeColor="#EA80FC"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M265,44 L278,16 M265,44 L295,32 M265,44 L295,56 M265,44 L278,72 M265,44 L252,72 M265,44 L235,56 M265,44 L235,32 M265,44 L252,16" />
+
+    <!-- Kim tuyến nhấp nháy -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M304,42 L307,48 L313,51 L307,54 L304,60 L301,54 L295,51 L301,48 Z" />
+    <path
+        android:fillColor="#FFD740"
+        android:pathData="M236,64 L238.5,69 L244,71.5 L238.5,74 L236,79 L233.5,74 L228,71.5 L233.5,69 Z" />
+    <path
+        android:fillColor="#FF80AB"
+        android:pathData="M265,78 L267.5,83 L273,85.5 L267.5,88 L265,93 L262.5,88 L257,85.5 L262.5,83 Z" />
+    <path
+        android:fillColor="#69F0AE"
+        android:pathData="M226,20 L228,24 L232,26 L228,28 L226,32 L224,28 L220,26 L224,24 Z" />
+</vector>
