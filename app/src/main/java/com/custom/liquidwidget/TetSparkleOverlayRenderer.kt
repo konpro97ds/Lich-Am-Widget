@@ -163,14 +163,14 @@ object TetSparkleOverlayRenderer {
     ): BurstSlot {
         val rng = Random(index * 73856093L + lane * 19349663L + 83492791L)
         val startP = (index.toDouble() * baseStep - laneOffset) + (rng.nextFloat() * 0.035)
-        val durationP = 0.25 + rng.nextFloat() * 0.14
+        val durationP = 0.26 + rng.nextFloat() * 0.15
         val endP = startP + durationP
 
         val sizeRoll = rng.nextFloat()
         val scaleFactor = when {
-            sizeRoll < 0.28f -> 0.65f + rng.nextFloat() * 0.20f
-            sizeRoll < 0.72f -> 0.90f + rng.nextFloat() * 0.28f
-            else -> 1.20f + rng.nextFloat() * 0.32f
+            sizeRoll < 0.28f -> 0.68f + rng.nextFloat() * 0.20f
+            sizeRoll < 0.72f -> 0.92f + rng.nextFloat() * 0.28f
+            else -> 1.22f + rng.nextFloat() * 0.34f
         }
 
         val cxRatio = 0.15f + rng.nextFloat() * 0.70f
@@ -178,7 +178,8 @@ object TetSparkleOverlayRenderer {
         val palette = modernPalettes[rng.nextInt(modernPalettes.size)]
         val style = ShellStyle.entries[rng.nextInt(ShellStyle.entries.size)]
 
-        val particleCount = (40 * scaleFactor).toInt().coerceIn(26, 64)
+        // Tăng mật độ hạt để chùm nổ và vệt liễu dày dặn hơn
+        val particleCount = (48 * scaleFactor).toInt().coerceIn(32, 76)
         val particles = ArrayList<ParticleSpec>(particleCount)
 
         for (i in 0 until particleCount) {
@@ -186,15 +187,17 @@ object TetSparkleOverlayRenderer {
             val jitter = (rng.nextFloat() - 0.5f) * 0.14
             val ang = baseAngle + jitter
 
-            val isWillow = style == ShellStyle.WILLOW_CASCADE || (i % 4 == 0 && rng.nextFloat() < 0.45f)
+            // Tỷ lệ vệt liễu cao hơn hẳn để rủ xuống dày mượt
+            val isWillow = style == ShellStyle.WILLOW_CASCADE || (i % 2 == 0 && rng.nextFloat() < 0.65f)
             val isRingBoost = style == ShellStyle.DUAL_RING_STAR && i % 2 == 0
 
-            val speed = (if (isRingBoost) 78f else if (isWillow) 58f else 66f) *
+            val speed = (if (isRingBoost) 78f else if (isWillow) 60f else 66f) *
                 (0.76f + rng.nextFloat() * 0.48f) * scaleFactor
-            val drag = if (isWillow) 1.55f + rng.nextFloat() * 0.6f else 2.15f + rng.nextFloat() * 1.0f
-            val gravity = if (isWillow) 64f + rng.nextFloat() * 26f else 42f + rng.nextFloat() * 22f
-            val size = (if (isRingBoost) 2.3f else 1.85f) * (0.78f + rng.nextFloat() * 0.58f)
-            val streakFactor = if (isWillow) 0.22f + rng.nextFloat() * 0.12f else 0.15f + rng.nextFloat() * 0.11f
+            val drag = if (isWillow) 1.48f + rng.nextFloat() * 0.55f else 2.10f + rng.nextFloat() * 0.95f
+            val gravity = if (isWillow) 72f + rng.nextFloat() * 28f else 44f + rng.nextFloat() * 22f
+            val size = (if (isRingBoost) 2.4f else if (isWillow) 2.15f else 1.9f) *
+                (0.80f + rng.nextFloat() * 0.58f)
+            val streakFactor = if (isWillow) 0.30f + rng.nextFloat() * 0.14f else 0.16f + rng.nextFloat() * 0.11f
 
             particles.add(
                 ParticleSpec(
@@ -260,8 +263,8 @@ object TetSparkleOverlayRenderer {
             startYRatio = syRatio,
             dx = dx,
             dy = dy,
-            tailLength = (30f + rng.nextFloat() * 36f) * sc,
-            thickness = (1.6f + rng.nextFloat() * 1.35f) * sc,
+            tailLength = (32f + rng.nextFloat() * 38f) * sc,
+            thickness = (1.75f + rng.nextFloat() * 1.4f) * sc,
             headColor = palette.core,
             tailColor = palette.primary,
             accentColor = palette.secondary,
@@ -285,23 +288,22 @@ object TetSparkleOverlayRenderer {
         val by = h * slot.cyRatio
         val launchStartY = h * 0.68f
 
-        // 0.00 -> 0.17: Vệt phóng sao chổi có quầng sáng chuyển sắc
         if (t < 0.17f) {
             val lt = t / 0.17f
             val easeOut = 1f - (1f - lt) * (1f - lt)
             val curY = launchStartY + (by - launchStartY) * easeOut
-            val tailLen = 36f * sc * slot.scaleFactor * lt
+            val tailLen = 38f * sc * slot.scaleFactor * lt
 
             val trailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                strokeWidth = 3.2f * sc
+                strokeWidth = 3.4f * sc
                 strokeCap = Paint.Cap.ROUND
                 xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
                 shader = LinearGradient(
                     bx, curY + tailLen, bx, curY,
                     intArrayOf(
                         Color.TRANSPARENT,
-                        Color.argb(135, Color.red(slot.primaryColor), Color.green(slot.primaryColor), Color.blue(slot.primaryColor)),
-                        Color.argb(250, 255, 253, 245)
+                        Color.argb(150, Color.red(slot.primaryColor), Color.green(slot.primaryColor), Color.blue(slot.primaryColor)),
+                        Color.argb(255, 255, 253, 245)
                     ),
                     floatArrayOf(0f, 0.65f, 1f),
                     Shader.TileMode.CLAMP
@@ -311,10 +313,10 @@ object TetSparkleOverlayRenderer {
             return
         }
 
-        val simTime = ((t - 0.17f) / 0.83f) * 1.45f
+        val simTime = ((t - 0.17f) / 0.83f) * 1.50f
         val fadeAlpha = when {
             simTime < 0.14f -> simTime / 0.14f
-            else -> ((1.45f - simTime) / 1.31f).coerceIn(0f, 1f)
+            else -> ((1.50f - simTime) / 1.36f).coerceIn(0f, 1f)
         }
         val masterAlpha = (fadeAlpha * fadeAlpha * 255f).toInt().coerceIn(0, 255)
         if (masterAlpha <= 3) return
@@ -322,35 +324,53 @@ object TetSparkleOverlayRenderer {
         val progressRatio = (simTime / 0.65f).coerceIn(0f, 1f)
         val easeExpand = 1f - (1f - progressRatio) * (1f - progressRatio)
 
-        // 1. Quầng sáng trung tâm đa lớp (cộng sáng mịn)
-        val glowRadius = (42f * sc * slot.scaleFactor * (0.35f + 0.65f * easeExpand)).coerceAtLeast(8f)
-        val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        // 1. Quầng sáng hào quang tỏa rộng đa lớp (cộng sáng mịn & rực hơn)
+        val outerHaloRadius = (64f * sc * slot.scaleFactor * (0.35f + 0.75f * easeExpand)).coerceAtLeast(12f)
+        val outerHaloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
             shader = RadialGradient(
-                bx, by, glowRadius,
+                bx, by, outerHaloRadius,
                 intArrayOf(
-                    Color.argb((masterAlpha * 0.55f).toInt(), 255, 252, 240),
-                    Color.argb((masterAlpha * 0.24f).toInt(), Color.red(slot.primaryColor), Color.green(slot.primaryColor), Color.blue(slot.primaryColor)),
-                    Color.argb((masterAlpha * 0.08f).toInt(), Color.red(slot.secondaryColor), Color.green(slot.secondaryColor), Color.blue(slot.secondaryColor)),
+                    Color.argb((masterAlpha * 0.68f).toInt(), 255, 253, 242),
+                    Color.argb((masterAlpha * 0.36f).toInt(), Color.red(slot.primaryColor), Color.green(slot.primaryColor), Color.blue(slot.primaryColor)),
+                    Color.argb((masterAlpha * 0.18f).toInt(), Color.red(slot.secondaryColor), Color.green(slot.secondaryColor), Color.blue(slot.secondaryColor)),
                     Color.TRANSPARENT
                 ),
-                floatArrayOf(0f, 0.35f, 0.7f, 1f),
+                floatArrayOf(0f, 0.28f, 0.65f, 1f),
                 Shader.TileMode.CLAMP
             )
         }
-        canvas.drawCircle(bx, by, glowRadius, glowPaint)
+        canvas.drawCircle(bx, by, outerHaloRadius, outerHaloPaint)
+
+        // Lớp hào quang thứ hai hơi lệch xuống theo hướng vệt liễu rủ
+        val driftGlowY = by + simTime * 10f * sc
+        val driftGlowR = (44f * sc * slot.scaleFactor * (0.4f + 0.6f * easeExpand)).coerceAtLeast(8f)
+        val driftGlowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
+            shader = RadialGradient(
+                bx, driftGlowY, driftGlowR,
+                intArrayOf(
+                    Color.argb((masterAlpha * 0.28f).toInt(), Color.red(slot.primaryColor), Color.green(slot.primaryColor), Color.blue(slot.primaryColor)),
+                    Color.argb((masterAlpha * 0.10f).toInt(), Color.red(slot.secondaryColor), Color.green(slot.secondaryColor), Color.blue(slot.secondaryColor)),
+                    Color.TRANSPARENT
+                ),
+                floatArrayOf(0f, 0.55f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawCircle(bx, driftGlowY, driftGlowR, driftGlowPaint)
 
         // 2. Vòng sáng xung kích mảnh lan tỏa khi pháo vừa bung
-        if (simTime < 0.55f) {
-            val ringT = simTime / 0.55f
-            val ringRadius = (12f + 46f * slot.scaleFactor * ringT) * sc
-            val ringAlpha = ((1f - ringT) * masterAlpha * 0.45f).toInt().coerceIn(0, 255)
+        if (simTime < 0.58f) {
+            val ringT = simTime / 0.58f
+            val ringRadius = (14f + 50f * slot.scaleFactor * ringT) * sc
+            val ringAlpha = ((1f - ringT) * masterAlpha * 0.52f).toInt().coerceIn(0, 255)
             if (ringAlpha > 4) {
                 canvas.drawCircle(
                     bx, by, ringRadius,
                     Paint(Paint.ANTI_ALIAS_FLAG).apply {
                         style = Paint.Style.STROKE
-                        strokeWidth = (1.6f * (1f - ringT * 0.6f) * sc).coerceAtLeast(0.6f)
+                        strokeWidth = (1.8f * (1f - ringT * 0.55f) * sc).coerceAtLeast(0.7f)
                         xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
                         color = Color.argb(
                             ringAlpha,
@@ -363,8 +383,13 @@ object TetSparkleOverlayRenderer {
             }
         }
 
-        // 3. Các hạt tia lửa, đuôi liễu rủ & ngôi sao 4 cánh lấp lánh
+        // 3. Vệt liễu dày + tia lửa + ngôi sao 4 cánh lấp lánh
         val streakPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeCap = Paint.Cap.ROUND
+            xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
+        }
+        val willowSubPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeCap = Paint.Cap.ROUND
             xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
@@ -389,44 +414,60 @@ object TetSparkleOverlayRenderer {
 
             val curVx = vx0 * damp * sc
             val curVy = (vy0 * damp + pt.gravity * simTime) * sc
-            val streakScale = if (pt.isWillow) pt.streakFactor * 1.45f else pt.streakFactor
+            val streakScale = if (pt.isWillow) pt.streakFactor * 1.75f else pt.streakFactor
             val prevX = px - curVx * streakScale
             val prevY = py - curVy * streakScale
 
-            val twinkle = 0.62f + 0.38f * sin(simTime * 18.0 + pt.twinklePhase.toDouble()).toFloat()
+            val twinkle = 0.65f + 0.35f * sin(simTime * 18.0 + pt.twinklePhase.toDouble()).toFloat()
             val pAlpha = (masterAlpha * twinkle).toInt().coerceIn(0, 255)
             if (pAlpha <= 4) continue
 
-            // Chuyển sắc dần từ primary sang secondary khi cháy về cuối
-            val blend = (simTime / 1.3f).coerceIn(0f, 1f)
+            val blend = (simTime / 1.35f).coerceIn(0f, 1f)
             val c1 = pt.primaryColor
             val c2 = pt.secondaryColor
             val r = (Color.red(c1) * (1f - blend) + Color.red(c2) * blend).toInt().coerceIn(0, 255)
             val g = (Color.green(c1) * (1f - blend) + Color.green(c2) * blend).toInt().coerceIn(0, 255)
             val b = (Color.blue(c1) * (1f - blend) + Color.blue(c2) * blend).toInt().coerceIn(0, 255)
 
-            streakPaint.strokeWidth = (pt.size * sc).coerceAtLeast(0.8f)
+            val mainWidth = (pt.size * (if (pt.isWillow) 1.25f else 1.0f) * sc).coerceAtLeast(0.9f)
+            streakPaint.strokeWidth = mainWidth
             streakPaint.shader = LinearGradient(
                 prevX, prevY, px, py,
                 intArrayOf(
                     Color.TRANSPARENT,
-                    Color.argb((pAlpha * 0.8f).toInt(), r, g, b),
+                    Color.argb((pAlpha * 0.85f).toInt(), r, g, b),
                     Color.argb(pAlpha, 255, 253, 245)
                 ),
-                floatArrayOf(0f, 0.68f, 1f),
+                floatArrayOf(0f, 0.65f, 1f),
                 Shader.TileMode.CLAMP
             )
             canvas.drawLine(prevX, prevY, px, py, streakPaint)
 
-            val dotR = (pt.size * 0.62f * sc).coerceAtLeast(1.0f)
+            // Vệt liễu phụ cong rủ mảnh nối tiếp để chùm liễu dày & mượt hơn
+            if (pt.isWillow && simTime > 0.12f) {
+                val tailDrop = (9f + 16f * simTime) * sc
+                val curveX = px + curVx * 0.08f
+                val curveY = py + tailDrop * 0.55f
+                val endWillowX = px + curVx * 0.14f
+                val endWillowY = py + tailDrop
+
+                val willowPath = Path().apply {
+                    moveTo(px, py)
+                    quadTo(curveX, curveY, endWillowX, endWillowY)
+                }
+                willowSubPaint.color = Color.argb((pAlpha * 0.58f).toInt(), r, g, b)
+                willowSubPaint.strokeWidth = (mainWidth * 0.65f).coerceAtLeast(0.65f)
+                canvas.drawPath(willowPath, willowSubPaint)
+            }
+
+            val dotR = (pt.size * 0.65f * sc).coerceAtLeast(1.0f)
             headPaint.color = Color.argb(pAlpha, 255, 253, 245)
             canvas.drawCircle(px, py, dotR, headPaint)
 
-            // Tia nhấp nháy 4 cánh chéo cho các hạt sáng nổi bật
             if (pt.hasStarGlint && twinkle > 0.72f) {
-                val arm = (4.2f * sc * ((twinkle - 0.72f) / 0.28f)).coerceAtLeast(1.2f)
-                glintPaint.color = Color.argb((pAlpha * 0.78f).toInt(), r, g, b)
-                glintPaint.strokeWidth = (0.95f * sc).coerceAtLeast(0.6f)
+                val arm = (4.5f * sc * ((twinkle - 0.72f) / 0.28f)).coerceAtLeast(1.3f)
+                glintPaint.color = Color.argb((pAlpha * 0.82f).toInt(), r, g, b)
+                glintPaint.strokeWidth = (1.0f * sc).coerceAtLeast(0.65f)
                 canvas.drawLine(px - arm, py - arm, px + arm, py + arm, glintPaint)
                 canvas.drawLine(px - arm, py + arm, px + arm, py - arm, glintPaint)
             }
@@ -468,36 +509,34 @@ object TetSparkleOverlayRenderer {
         val alpha = (fade * 255f).toInt().coerceIn(0, 255)
         if (alpha <= 4) return
 
-        // Quầng sáng tỏa quanh đầu sao chổi
-        val glowR = (11f + comet.thickness * 3f).coerceAtLeast(6f)
+        val glowR = (15f + comet.thickness * 3.6f).coerceAtLeast(8f)
         val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
             shader = RadialGradient(
                 hx, hy, glowR,
                 intArrayOf(
-                    Color.argb((alpha * 0.72f).toInt(), 255, 255, 255),
-                    Color.argb((alpha * 0.30f).toInt(), Color.red(comet.tailColor), Color.green(comet.tailColor), Color.blue(comet.tailColor)),
-                    Color.argb((alpha * 0.10f).toInt(), Color.red(comet.accentColor), Color.green(comet.accentColor), Color.blue(comet.accentColor)),
+                    Color.argb((alpha * 0.78f).toInt(), 255, 255, 255),
+                    Color.argb((alpha * 0.36f).toInt(), Color.red(comet.tailColor), Color.green(comet.tailColor), Color.blue(comet.tailColor)),
+                    Color.argb((alpha * 0.14f).toInt(), Color.red(comet.accentColor), Color.green(comet.accentColor), Color.blue(comet.accentColor)),
                     Color.TRANSPARENT
                 ),
-                floatArrayOf(0f, 0.42f, 0.75f, 1f),
+                floatArrayOf(0f, 0.38f, 0.72f, 1f),
                 Shader.TileMode.CLAMP
             )
         }
         canvas.drawCircle(hx, hy, glowR, glowPaint)
 
-        // Dải đuôi sao chổi chuyển màu mượt
         val tailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeCap = Paint.Cap.ROUND
-            strokeWidth = comet.thickness
+            strokeWidth = comet.thickness * 1.15f
             xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
             shader = LinearGradient(
                 tx, ty, hx, hy,
                 intArrayOf(
                     Color.TRANSPARENT,
-                    Color.argb((alpha * 0.45f).toInt(), Color.red(comet.accentColor), Color.green(comet.accentColor), Color.blue(comet.accentColor)),
-                    Color.argb((alpha * 0.80f).toInt(), Color.red(comet.tailColor), Color.green(comet.tailColor), Color.blue(comet.tailColor)),
+                    Color.argb((alpha * 0.48f).toInt(), Color.red(comet.accentColor), Color.green(comet.accentColor), Color.blue(comet.accentColor)),
+                    Color.argb((alpha * 0.84f).toInt(), Color.red(comet.tailColor), Color.green(comet.tailColor), Color.blue(comet.tailColor)),
                     Color.argb(alpha, Color.red(comet.headColor), Color.green(comet.headColor), Color.blue(comet.headColor))
                 ),
                 floatArrayOf(0f, 0.35f, 0.72f, 1f),
@@ -506,26 +545,24 @@ object TetSparkleOverlayRenderer {
         }
         canvas.drawLine(tx, ty, hx, hy, tailPaint)
 
-        // Hạt bụi sáng lấp lánh rải dọc đuôi sao chổi
         val sRng = Random(comet.seed)
         val sparkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
         }
-        for (i in 0 until 8) {
+        for (i in 0 until 9) {
             val backFrac = 0.12f + sRng.nextFloat() * 0.88f
-            val perpX = -uy * ((sRng.nextFloat() - 0.5f) * 7.5f * sc)
-            val perpY = ux * ((sRng.nextFloat() - 0.5f) * 7.5f * sc)
+            val perpX = -uy * ((sRng.nextFloat() - 0.5f) * 8f * sc)
+            val perpY = ux * ((sRng.nextFloat() - 0.5f) * 8f * sc)
             val sx = hx - ux * actualTailLen * backFrac + perpX
             val sy = hy - uy * actualTailLen * backFrac + perpY + t * 4f * sc
             val sparkAlpha = (alpha * (1f - backFrac * 0.55f) * 0.88f).toInt().coerceIn(0, 255)
             val col = if (i % 2 == 0) comet.tailColor else comet.accentColor
             sparkPaint.color = Color.argb(sparkAlpha, Color.red(col), Color.green(col), Color.blue(col))
-            canvas.drawCircle(sx, sy, (0.95f + sRng.nextFloat() * 1.25f) * sc, sparkPaint)
+            canvas.drawCircle(sx, sy, (1.0f + sRng.nextFloat() * 1.3f) * sc, sparkPaint)
         }
 
-        // Lõi đầu sao chổi sáng nét
         canvas.drawCircle(
-            hx, hy, (comet.thickness * 0.9f).coerceAtLeast(1.5f),
+            hx, hy, (comet.thickness * 0.95f).coerceAtLeast(1.6f),
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
                 color = Color.argb(alpha, 255, 255, 255)
