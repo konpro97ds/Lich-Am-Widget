@@ -124,6 +124,15 @@
             android:visibility="gone" />
 
         <ProgressBar
+            android:id="@+id/pb_weather_firework"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_firework"
+            android:visibility="gone" />
+
+        <ProgressBar
             android:id="@+id/pb_weather_xmas"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
