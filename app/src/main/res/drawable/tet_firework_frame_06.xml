@@ -1,0 +1,32 @@
+<!-- res/drawable/tet_firework_frame_06.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="160dp"
+    android:viewportWidth="360"
+    android:viewportHeight="160">
+
+    <path
+        android:fillColor="#33FF80AB"
+        android:pathData="M180,42m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0" />
+    <path
+        android:strokeColor="#FFCA28"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M180,42 L180,12 M180,42 L203,19 M180,42 L212,42 M180,42 L203,65 M180,42 L180,72 M180,42 L157,65 M180,42 L148,42 M180,42 L157,19" />
+    <path
+        android:strokeColor="#FF80AB"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:pathData="M180,42 L192,15 M180,42 L208,30 M180,42 L208,54 M180,42 L192,69 M180,42 L168,69 M180,42 L152,54 M180,42 L152,30 M180,42 L168,15" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M218,40 L221,46 L227,49 L221,52 L218,58 L215,52 L209,49 L215,46 Z" />
+    <path
+        android:fillColor="#FFD740"
+        android:pathData="M144,60 L146.5,65 L152,67.5 L146.5,70 L144,75 L141.5,70 L136,67.5 L141.5,65 Z" />
+    <path
+        android:fillColor="#EA80FC"
+        android:pathData="M180,74 L182.5,79 L188,81.5 L182.5,84 L180,89 L177.5,84 L172,81.5 L177.5,79 Z" />
+</vector>
