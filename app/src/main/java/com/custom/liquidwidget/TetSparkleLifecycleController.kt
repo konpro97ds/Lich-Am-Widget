@@ -16,7 +16,7 @@ class TetSparkleLifecycleController(
     context: Context,
     private val appWidgetId: Int,
     private val buildRemoteViews: (phase: Float) -> RemoteViews,
-    private val frameIntervalMs: Long = 220L,
+    private val frameIntervalMs: Long = 160L,
     private val phaseStep: Float = 0.015f
 ) {
     private val appContext = context.applicationContext
@@ -40,8 +40,8 @@ class TetSparkleLifecycleController(
 
             phase = (phase + phaseStep).coerceAtMost(1_000_000f)
             try {
-                val views = buildRemoteViews(phase)
                 if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                    val views = buildRemoteViews(phase)
                     appWidgetManager.updateAppWidget(appWidgetId, views)
                 }
             } catch (t: Throwable) {
