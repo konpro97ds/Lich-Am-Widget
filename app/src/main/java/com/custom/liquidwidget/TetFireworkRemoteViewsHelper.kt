@@ -31,7 +31,7 @@ object TetFireworkRemoteViewsHelper {
 
     fun buildBaseWidgetRemoteViews(
         context: Context,
-        layoutResId: Int = R.layout.widget_layout,
+        layoutResId: Int = R.layout.widget_liquid,
         configureViews: (RemoteViews) -> Unit = {}
     ): RemoteViews {
         val views = RemoteViews(context.packageName, layoutResId)
@@ -42,7 +42,7 @@ object TetFireworkRemoteViewsHelper {
     fun updateWidgetFirework(
         context: Context,
         appWidgetId: Int,
-        layoutResId: Int = R.layout.widget_layout,
+        layoutResId: Int = R.layout.widget_liquid,
         active: Boolean = isTetWindowActive()
     ) {
         if (appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) return
