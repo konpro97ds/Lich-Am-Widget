@@ -5,223 +5,173 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.RadialGradient
-import android.graphics.Shader
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.random.Random
 
 object TetSparkleOverlayRenderer {
 
-    private data class SparklePoint(
-        val x: Float,
-        val y: Float,
-        val radius: Float,
-        val color: Int,
-        val alpha: Int,
-        val isStar: Boolean
-    )
-
-    private data class BurstCluster(
-        val cx: Float,
-        val cy: Float,
-        val launchProgress: Float,
-        val burstProgress: Float,
-        val primaryColor: Int,
-        val secondaryColor: Int,
-        val sparkles: List<SparklePoint>
-    )
-
-    private val sparklePaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         strokeCap = Paint.Cap.ROUND
         style = Paint.Style.STROKE
     }
-    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
     }
 
     private val palette = intArrayOf(
+        Color.parseColor("#FFFDE047"),
         Color.parseColor("#FFD54F"),
-        Color.parseColor("#FF8A80"),
+        Color.parseColor("#FF80AB"),
         Color.parseColor("#80D8FF"),
-        Color.parseColor("#FFCC80"),
-        Color.parseColor("#EA80FC"),
+        Color.parseColor("#69F0AE"),
         Color.parseColor("#FFFFFF")
     )
 
-    fun renderSparkleFrame(
-        width: Int,
-        height: Int,
-        frameIndex: Long,
-        stepSec: Double = 0.085
-    ): Bitmap {
-        val safeW = width.coerceAtLeast(1)
-        val safeH = height.coerceAtLeast(1)
-        val bitmap = Bitmap.createBitmap(safeW, safeH, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
+    /**
+     * Vẽ pháo hoa (tia bắn lên + bung tia + kim tuyến nhấp nháy) lên bản sao của [baseBitmap]
+     * tại vị trí ngẫu nhiên trên vùng trời phía trên.
+     * [shotIndex] xác định lượt bắn (0..19) và [subStep] (0..2) xác định pha trong lượt đó.
+     */
+    fun drawRandomFireworkOnBitmap(
+        baseBitmap: Bitmap?,
+        shotIndex: Int,
+        subStep: Int,
+        seed: Long = 2026L
+    ): Bitmap? {
+        if (baseBitmap == null || baseBitmap.isRecycled) return baseBitmap
 
-        // Tỉ lệ thu gọn cỡ đám mây trên vùng trời phía trên
-        val sc = (min(safeW, safeH) / 160f).coerceIn(0.55f, 1.35f)
-        val clusters = listOf(
-            buildCluster(safeW.toFloat(), safeH.toFloat(), frameIndex, stepSec, sc, 0.24f, 0.22f, 0L),
-            buildCluster(safeW.toFloat(), safeH.toFloat(), frameIndex, stepSec, sc, 0.76f, 0.20f, 5L),
-            buildCluster(safeW.toFloat(), safeH.toFloat(), frameIndex, stepSec, sc, 0.50f, 0.25f, 10L)
-        )
+        val out = baseBitmap.copy(Bitmap.Config.ARGB_8888, true)
+        val canvas = Canvas(out)
+        val w = out.width.toFloat()
+        val h = out.height.toFloat()
 
-        for (cluster in clusters) {
-            drawCluster(canvas, cluster, sc)
+        // Kích thước gọn gàng, nổi bật trên nền Tết
+        val sc = (min(w, h) / 220f).coerceIn(0.6f, 1.5f)
+
+        // Vị trí ngẫu nhiên có kiểm soát theo từng lượt bắn trên dải trời phía trên
+        val rng = Random(seed + shotIndex * 9973L)
+        val cx = w * (0.14f + rng.nextFloat() * 0.72f)
+        val cy = h * (0.12f + rng.nextFloat() * 0.20f)
+        val launchStartY = (cy + (26f + rng.nextFloat() * 14f) * sc).coerceAtMost(h * 0.52f)
+
+        val primaryColor = palette[rng.nextInt(palette.size)]
+        val secondaryColor = palette[rng.nextInt(palette.size)]
+
+        when (subStep.coerceIn(0, 2)) {
+            0 -> {
+                // Pha 0: Tia sáng bắn từ dưới lên điểm nổ
+                val curY = launchStartY - (launchStartY - cy) * 0.65f
+                rayPaint.color = primaryColor
+                rayPaint.alpha = 245
+                rayPaint.strokeWidth = (2.4f * sc).coerceAtLeast(1.5f)
+                canvas.drawLine(cx, launchStartY, cx, curY, rayPaint)
+
+                // Đầu đạn sáng trắng + quầng sáng nhẹ
+                fillPaint.color = secondaryColor
+                fillPaint.alpha = 110
+                canvas.drawCircle(cx, curY, 6.5f * sc, fillPaint)
+
+                fillPaint.color = Color.WHITE
+                fillPaint.alpha = 255
+                canvas.drawCircle(cx, curY, 2.8f * sc, fillPaint)
+            }
+
+            1 -> {
+                // Pha 1: Bung tia sáng chính + kim tuyến nhấp nháy dày đặc
+                val radius = 16f * sc
+                val rays = 12
+                rayPaint.strokeWidth = (2.1f * sc).coerceAtLeast(1.3f)
+
+                for (i in 0 until rays) {
+                    val angle = 2.0 * PI * i / rays + shotIndex * 0.25
+                    val len = if (i % 2 == 0) radius else radius * 0.72f
+                    val x2 = cx + cos(angle).toFloat() * len
+                    val y2 = cy + sin(angle).toFloat() * len
+
+                    rayPaint.color = if (i % 2 == 0) primaryColor else secondaryColor
+                    rayPaint.alpha = 240
+                    canvas.drawLine(cx, cy, x2, y2, rayPaint)
+                }
+
+                // Tâm sáng
+                fillPaint.color = Color.WHITE
+                fillPaint.alpha = 245
+                canvas.drawCircle(cx, cy, 3.2f * sc, fillPaint)
+
+                // Kim tuyến nhấp nháy quanh vùng bung
+                drawGlitterParticles(canvas, cx, cy, radius * 1.25f, sc, rng, primaryColor, secondaryColor, pulse = 0)
+            }
+
+            else -> {
+                // Pha 2: Tia tỏa rộng hơn + kim tuyến đổi nhịp nhấp nháy
+                val radius = 21f * sc
+                val rays = 12
+                rayPaint.strokeWidth = (1.6f * sc).coerceAtLeast(1.1f)
+
+                for (i in 0 until rays) {
+                    val angle = 2.0 * PI * i / rays + shotIndex * 0.25
+                    val rStart = radius * 0.35f
+                    val rEnd = if (i % 2 == 0) radius else radius * 0.82f
+                    val x1 = cx + cos(angle).toFloat() * rStart
+                    val y1 = cy + sin(angle).toFloat() * rStart
+                    val x2 = cx + cos(angle).toFloat() * rEnd
+                    val y2 = cy + sin(angle).toFloat() * rEnd
+
+                    rayPaint.color = if (i % 2 == 0) secondaryColor else Color.WHITE
+                    rayPaint.alpha = 185
+                    canvas.drawLine(x1, y1, x2, y2, rayPaint)
+                }
+
+                // Kim tuyến lấp lánh pha 2 (đổi vị trí & kích thước li ti)
+                drawGlitterParticles(canvas, cx, cy, radius * 1.38f, sc, rng, secondaryColor, primaryColor, pulse = 1)
+            }
         }
 
-        return bitmap
+        return out
     }
 
-    private fun buildCluster(
-        w: Float,
-        h: Float,
-        index: Long,
-        stepSec: Double,
+    private fun drawGlitterParticles(
+        canvas: Canvas,
+        cx: Float,
+        cy: Float,
+        spread: Float,
         sc: Float,
-        xRatio: Float,
-        yRatio: Float,
-        phaseOffset: Long
-    ): BurstCluster {
-        val cycleFrames = 16L
-        val localStep = ((index + phaseOffset) % cycleFrames + cycleFrames) % cycleFrames
+        rng: Random,
+        colorA: Int,
+        colorB: Int,
+        pulse: Int
+    ) {
+        val count = 16
+        for (i in 0 until count) {
+            val angle = rng.nextDouble() * 2.0 * PI
+            val dist = spread * (0.35f + rng.nextFloat() * 0.75f)
+            val px = cx + cos(angle).toFloat() * dist
+            val py = cy + sin(angle).toFloat() * dist
 
-        val launchProgress = (localStep / 4f).coerceIn(0f, 1f)
-        val burstProgress = when {
-            localStep < 3L -> 0f
-            localStep <= 10L -> ((localStep - 3L) / 7f).coerceIn(0f, 1f)
-            else -> (1f - (localStep - 10L) / 5f).coerceIn(0f, 1f)
-        }
+            val isBright = ((i + pulse) % 2 == 0)
+            val r = (if (isBright) 2.2f else 1.4f) * sc
+            val alpha = if (isBright) 255 else 145
 
-        val cx = w * xRatio
-        val cy = h * yRatio
-
-        val colorIdx = (((index + phaseOffset) / cycleFrames) % palette.size).toInt()
-        val primaryColor = palette[colorIdx]
-        val secondaryColor = palette[(colorIdx + 1) % palette.size]
-
-        val sparkles = mutableListOf<SparklePoint>()
-        if (burstProgress > 0.02f) {
-            val rayCount = 24
-            val maxRadius = 21f * sc * burstProgress
-            val t = (index + phaseOffset) * stepSec
-
-            for (i in 0 until rayCount) {
-                val angle = (2.0 * PI * i / rayCount) + sin(t * 2.0 + i).toDouble() * 0.04
-                val outerFactor = if (i % 2 == 0) 1.0f else 0.78f
-                val dist = maxRadius * outerFactor
-                val sx = cx + cos(angle).toFloat() * dist
-                val sy = cy + sin(angle).toFloat() * dist
-
-                val twinkle = ((sin(t * 6.5 + i * 1.4) + 1.0) * 0.5)
-                val alpha = (burstProgress * (120 + (twinkle * 135).toInt()))
-                    .toInt()
-                    .coerceIn(0, 255)
-
-                sparkles.add(
-                    SparklePoint(
-                        x = sx,
-                        y = sy,
-                        radius = (1.6f + twinkle.toFloat() * 1.3f) * sc,
-                        color = if (i % 3 == 0) Color.WHITE else if (i % 2 == 0) primaryColor else secondaryColor,
-                        alpha = alpha,
-                        isStar = (i % 6 == 0)
-                    )
-                )
+            fillPaint.color = when (i % 3) {
+                0 -> Color.WHITE
+                1 -> colorA
+                else -> colorB
             }
-        }
+            fillPaint.alpha = alpha
 
-        return BurstCluster(
-            cx = cx,
-            cy = cy,
-            launchProgress = launchProgress,
-            burstProgress = burstProgress,
-            primaryColor = primaryColor,
-            secondaryColor = secondaryColor,
-            sparkles = sparkles
-        )
-    }
-
-    private fun drawCluster(canvas: Canvas, cluster: BurstCluster, sc: Float) {
-        // 1. Vệt phóng lên từ dưới cụm nổ
-        if (cluster.launchProgress > 0f && cluster.burstProgress < 0.85f) {
-            val startY = (cluster.cy + 22f * sc).coerceAtMost(canvas.height - 2f)
-            val endY = startY - (startY - cluster.cy) * cluster.launchProgress
-            val trailAlpha = ((1f - cluster.burstProgress) * 210f).toInt().coerceIn(0, 255)
-
-            rayPaint.color = cluster.primaryColor
-            rayPaint.alpha = trailAlpha
-            rayPaint.strokeWidth = (1.8f * sc).coerceAtLeast(1.1f)
-            canvas.drawLine(cluster.cx, startY, cluster.cx, endY, rayPaint)
-
-            if (cluster.burstProgress < 0.25f) {
-                sparklePaint.style = Paint.Style.FILL
-                sparklePaint.color = Color.WHITE
-                sparklePaint.alpha = trailAlpha
-                canvas.drawCircle(cluster.cx, endY, (2.2f * sc).coerceAtLeast(1.3f), sparklePaint)
-            }
-        }
-
-        if (cluster.burstProgress <= 0.02f) return
-
-        // 2. Tâm tỏa sáng mềm (Radial glow)
-        val glowRadius = (16f * sc * (0.45f + 0.65f * cluster.burstProgress)).coerceAtLeast(4f)
-        val glowAlpha = (cluster.burstProgress * 150f).toInt().coerceIn(0, 255)
-        val centerCol = Color.argb(glowAlpha, 255, 253, 231)
-        val midCol = Color.argb((glowAlpha * 0.55f).toInt(), Color.red(cluster.primaryColor), Color.green(cluster.primaryColor), Color.blue(cluster.primaryColor))
-        glowPaint.shader = RadialGradient(
-            cluster.cx,
-            cluster.cy,
-            glowRadius,
-            intArrayOf(centerCol, midCol, Color.TRANSPARENT),
-            floatArrayOf(0f, 0.5f, 1f),
-            Shader.TileMode.CLAMP
-        )
-        canvas.drawCircle(cluster.cx, cluster.cy, glowRadius, glowPaint)
-        glowPaint.shader = null
-
-        // 3. Chùm tia xếp dày nhiều hướng
-        val rayCount = 24
-        val innerR = 3f * sc
-        val outerR = (19f * sc * cluster.burstProgress).coerceAtLeast(innerR + 1f)
-        val rayAlpha = (cluster.burstProgress * 220f).toInt().coerceIn(0, 255)
-
-        for (i in 0 until rayCount) {
-            val angle = 2.0 * PI * i / rayCount
-            val lenScale = if (i % 2 == 0) 1.0f else 0.76f
-            val rEnd = innerR + (outerR - innerR) * lenScale
-            val rStart = rEnd * 0.35f
-
-            val x1 = cluster.cx + cos(angle).toFloat() * rStart
-            val y1 = cluster.cy + sin(angle).toFloat() * rStart
-            val x2 = cluster.cx + cos(angle).toFloat() * rEnd
-            val y2 = cluster.cy + sin(angle).toFloat() * rEnd
-
-            rayPaint.color = if (i % 2 == 0) cluster.primaryColor else cluster.secondaryColor
-            rayPaint.alpha = rayAlpha
-            rayPaint.strokeWidth = ((if (i % 2 == 0) 1.6f else 1.2f) * sc).coerceAtLeast(1.0f)
-            canvas.drawLine(x1, y1, x2, y2, rayPaint)
-        }
-
-        // 4. Đầu tia sáng / hạt lấp lánh
-        for (sp in cluster.sparkles) {
-            sparklePaint.style = Paint.Style.FILL
-            sparklePaint.color = sp.color
-            sparklePaint.alpha = sp.alpha
-            if (sp.isStar) {
-                canvas.drawPath(buildFourPointSparklePath(sp.x, sp.y, sp.radius * 1.25f), sparklePaint)
+            if (i % 4 == 0) {
+                canvas.drawPath(buildSparkleStar(px, py, r * 1.4f), fillPaint)
             } else {
-                canvas.drawCircle(sp.x, sp.y, sp.radius, sparklePaint)
+                canvas.drawCircle(px, py, r, fillPaint)
             }
         }
     }
 
-    private fun buildFourPointSparklePath(cx: Float, cy: Float, r: Float): Path {
-        val inner = r * 0.3f
+    private fun buildSparkleStar(cx: Float, cy: Float, r: Float): Path {
+        val inner = r * 0.28f
         return Path().apply {
             moveTo(cx, cy - r)
             lineTo(cx + inner, cy - inner)
