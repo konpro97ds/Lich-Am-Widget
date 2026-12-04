@@ -14,8 +14,6 @@ import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.provider.AlarmClock
 import android.provider.CalendarContract
 import android.text.SpannableString
@@ -32,8 +30,6 @@ import androidx.work.WorkManager
 import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicInteger
-import kotlin.random.Random
 
 class LiquidWidgetProvider : AppWidgetProvider() {
 
@@ -42,55 +38,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         val manager = AppWidgetManager.getInstance(context)
         val ids = manager.getAppWidgetIds(ComponentName(context, LiquidWidgetProvider::class.java))
 
-        if (intent.action == "com.custom.liquidwidget.PLAY_EFFECT") {
-            val gen = effectGeneration.incrementAndGet()
-            val handler = mainHandler
-            handler.removeCallbacksAndMessages(null)
-
-            val rng = Random(System.nanoTime())
-            val totalShots = rng.nextInt(6, 9)
-            val stepsPerShot = 5
-            val stepIntervalMs = 420L
-            val baseSeed = System.currentTimeMillis()
-
-            var globalStep = 0
-            val runnable = object : Runnable {
-                override fun run() {
-                    if (effectGeneration.get() != gen) return
-                    val shotIdx = globalStep / stepsPerShot
-                    val stepInShot = globalStep % stepsPerShot
-
-                    if (shotIdx < totalShots) {
-                        for (id in ids) {
-                            updateFireworkArtOnly(
-                                context = context,
-                                appWidgetManager = manager,
-                                appWidgetId = id,
-                                shotIndex = shotIdx,
-                                stepInShot = stepInShot,
-                                stepsPerShot = stepsPerShot,
-                                seed = baseSeed
-                            )
-                        }
-                        globalStep++
-                        val nextDelay = if (stepInShot == stepsPerShot - 1) {
-                            stepIntervalMs + rng.nextLong(150L, 300L)
-                        } else {
-                            stepIntervalMs
-                        }
-                        handler.postDelayed(this, nextDelay)
-                    } else {
-                        for (id in ids) {
-                            updateAppWidget(context, manager, id)
-                        }
-                    }
-                }
-            }
-            handler.post(runnable)
-            return
-        }
-
         when (intent.action) {
+            "com.custom.liquidwidget.PLAY_EFFECT",
             Intent.ACTION_USER_PRESENT,
             Intent.ACTION_SCREEN_ON,
             Intent.ACTION_BOOT_COMPLETED,
@@ -123,9 +72,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
-        private val effectGeneration = AtomicInteger(0)
-        private val mainHandler = Handler(Looper.getMainLooper())
-
         private fun buildClockPendingIntent(context: Context): PendingIntent {
             val clockPackages = listOf(
                 "com.coloros.alarmclock", "com.oplus.alarmclock", "com.oneplus.deskclock",
@@ -229,62 +175,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             return ""
         }
 
-        private fun updateFireworkArtOnly(
-            context: Context,
-            appWidgetManager: AppWidgetManager,
-            appWidgetId: Int,
-            shotIndex: Int,
-            stepInShot: Int,
-            stepsPerShot: Int,
-            seed: Long
-        ) {
-            val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
-            val enableEffects = prefs.getBoolean("enable_effects", true)
-            if (!enableEffects) return
-
-            val cal = Calendar.getInstance()
-            val dd = cal.get(Calendar.DAY_OF_MONTH)
-            val mm = cal.get(Calendar.MONTH) + 1
-            val yy = cal.get(Calendar.YEAR)
-            val hour = cal.get(Calendar.HOUR_OF_DAY)
-            val isNight = (hour >= 18 || hour < 6)
-
-            val lunarToday = LunarCalendar.getLunarInfo(dd, mm, yy)
-            val holiday = LunarCalendar.getVietnameseHoliday(dd, mm, yy)
-            val descStr = prefs.getString("last_desc", "Đang tải...") ?: "Đang tải..."
-            val weatherEff = detectWeatherEffect(descStr, isNight)
-            val testEffectMode = prefs.getString("test_effect", "AUTO") ?: "AUTO"
-
-            val activeEffect = if (testEffectMode != "AUTO") testEffectMode
-            else if (holiday.themeType != "NONE") holiday.themeType
-            else weatherEff
-
-            val showTet = (activeEffect == "TET" || activeEffect == "NATIONAL")
-            if (!showTet) return
-
-            val opts = appWidgetManager.getAppWidgetOptions(appWidgetId)
-            val minW = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320).coerceAtLeast(220)
-            val minH = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 150).coerceAtLeast(110)
-            val aspectRatio = (minW.toFloat() / minH.toFloat()).coerceIn(1.05f, 3.0f)
-
-            val rawArtBmp = WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff)
-            val silkBmp = TetSparkleOverlayRenderer.drawSilkFireworkBitmap(
-                width = rawArtBmp?.width ?: 420,
-                height = rawArtBmp?.height ?: 160,
-                shotIndex = shotIndex,
-                stepInShot = stepInShot,
-                stepsPerShot = stepsPerShot,
-                seed = seed,
-                baseBitmap = rawArtBmp
-            )
-
-            val views = RemoteViews(context.packageName, R.layout.widget_liquid)
-            views.setViewVisibility(R.id.pb_weather_firework, View.GONE)
-            views.setImageViewBitmap(R.id.iv_weather_art, silkBmp)
-            views.setViewVisibility(R.id.iv_weather_art, View.VISIBLE)
-            appWidgetManager.partiallyUpdateAppWidget(appWidgetId, views)
-        }
-
         fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
             val views = RemoteViews(context.packageName, R.layout.widget_liquid)
             val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
@@ -342,23 +232,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
 
-            val finalArtBmp = if (showTet) {
-                val shotIdx = ((System.currentTimeMillis() / 2100L) % 8L).toInt()
-                TetSparkleOverlayRenderer.drawSilkFireworkBitmap(
-                    width = rawArtBmp?.width ?: 420,
-                    height = rawArtBmp?.height ?: 160,
-                    shotIndex = shotIdx,
-                    stepInShot = 2,
-                    stepsPerShot = 5,
-                    seed = 2026L,
-                    baseBitmap = rawArtBmp
-                )
-            } else {
-                rawArtBmp
-            }
-
-            if (finalArtBmp != null) {
-                views.setImageViewBitmap(R.id.iv_weather_art, finalArtBmp)
+            if (rawArtBmp != null) {
+                views.setImageViewBitmap(R.id.iv_weather_art, rawArtBmp)
                 views.setViewVisibility(R.id.iv_weather_art, View.VISIBLE)
             } else {
                 views.setViewVisibility(R.id.iv_weather_art, View.GONE)
@@ -390,7 +265,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.pb_clouds_tet_ltr, if (isTetCloudy && isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_tet_rtl, if (isTetCloudy && !isWestWind) View.VISIBLE else View.GONE)
 
-            views.setViewVisibility(R.id.pb_weather_firework, View.GONE)
+            // Tự chạy mượt như lì xì đung đưa qua drawable của Launcher, không cần chạm và không gửi Bitmap lặp
+            views.setViewVisibility(R.id.pb_weather_firework, if (showTet) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_rain, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_week_rain_splash, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_thunder, if (showThunder) View.VISIBLE else View.GONE)
