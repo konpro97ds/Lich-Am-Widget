@@ -38,6 +38,12 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         val manager = AppWidgetManager.getInstance(context)
         val ids = manager.getAppWidgetIds(ComponentName(context, LiquidWidgetProvider::class.java))
 
+        if (intent.action == "com.custom.liquidwidget.PLAY_EFFECT") {
+            val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
+            val nextFrame = prefs.getLong("firework_frame", 0L) + 1L
+            prefs.edit().putLong("firework_frame", nextFrame).apply()
+        }
+
         when (intent.action) {
             Intent.ACTION_USER_PRESENT,
             Intent.ACTION_SCREEN_ON,
@@ -265,11 +271,19 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
 
+            val fireworkFrame = prefs.getLong("firework_frame", 0L)
+            TetFireworkRemoteViewsHelper.bindFireworkViews(
+                views = views,
+                active = showTet,
+                frameIndex = fireworkFrame,
+                bitmapWidth = 360,
+                bitmapHeight = 120
+            )
+
             views.setViewVisibility(R.id.pb_weather_rain, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_week_rain_splash, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_thunder, if (showThunder) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_tet, if (showTet) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_weather_firework, if (showTet) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_mid_autumn, if (showMidAutumn) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_xmas, if (showXmas) View.VISIBLE else View.GONE)
 
