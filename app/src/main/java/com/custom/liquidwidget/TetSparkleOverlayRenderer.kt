@@ -71,7 +71,6 @@ object TetSparkleOverlayRenderer {
         val safeSteps = stepsPerShot.coerceAtLeast(3)
         val p = stepInShot.coerceIn(0, safeSteps - 1).toFloat() / (safeSteps - 1).toFloat()
 
-        // Bước đầu: Tia sáng bắn từ dưới lên điểm nổ
         if (stepInShot == 0) {
             val tailY = launchBottomY - (launchBottomY - cy) * 0.35f
             silkPaint.color = mainColor
@@ -89,7 +88,6 @@ object TetSparkleOverlayRenderer {
             return out
         }
 
-        // Các bước sau: Bung lụa xòe đều và rủ xuống mềm mại + kim tuyến nhấp nháy
         val bp = ((p - 0.25f) / 0.75f).coerceIn(0.25f, 1f)
         val bloom = 1f - (1f - min(bp * 1.35f, 1f)) * (1f - min(bp * 1.35f, 1f))
         val droop = bp * bp
@@ -222,6 +220,6 @@ object TetSparkleOverlayRenderer {
         path.lineTo(cx + w, cy)
         path.lineTo(cx, cy + r)
         path.lineTo(cx - w, cy)
-        close()
+        path.close()
     }
 }
