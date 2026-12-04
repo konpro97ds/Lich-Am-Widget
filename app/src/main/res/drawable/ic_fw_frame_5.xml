@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="140dp"
+    android:viewportWidth="260"
+    android:viewportHeight="140">
+
+    <path
+        android:pathData="M130,50 Q90,22 42,84 M130,50 Q170,22 218,84"
+        android:strokeColor="#FFFDE047"
+        android:strokeAlpha="0.62"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,50 Q108,20 74,94 M130,50 Q152,20 186,94"
+        android:strokeColor="#FFD54F"
+        android:strokeAlpha="0.58"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,50 Q130,18 130,100"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.64"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Đảo pha nhấp nháy kim tuyến (cụm A mờ, cụm B sáng) -->
+    <path
+        android:pathData="M52,58 A1.7,1.7 0 1,1 51.9,58 Z
+                        M86,86 A1.6,1.6 0 1,1 85.9,86 Z
+                        M174,86 A1.6,1.6 0 1,1 173.9,86 Z
+                        M208,58 A1.7,1.7 0 1,1 207.9,58 Z"
+        android:fillColor="#FFFDE047"
+        android:fillAlpha="0.35" />
+    <path
+        android:pathData="M62,74 A2.2,2.2 0 1,1 61.9,74 Z
+                        M106,88 A2.1,2.1 0 1,1 105.9,88 Z
+                        M154,88 A2.1,2.1 0 1,1 153.9,88 Z
+                        M198,74 A2.2,2.2 0 1,1 197.9,74 Z
+                        M130,102 A2.0,2.0 0 1,1 129.9,102 Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.95" />
+    <path
+        android:pathData="M130,76 L131.5,79.8 L135.3,81.3 L131.5,82.8 L130,86.6 L128.5,82.8 L124.7,81.3 L128.5,79.8 Z"
+        android:fillColor="#FFFDE047"
+        android:fillAlpha="0.95" />
+</vector>
