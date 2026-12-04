@@ -45,14 +45,15 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             Thread {
                 try {
                     val totalShots = 20
-                    val stepsPerShot = 3
+                    val stepsPerShot = 15 // 15 * 200ms = ~3000ms (3s cho mỗi phát pháo hoa)
+                    val stepDelayMs = 200L
                     val totalTicks = totalShots * stepsPerShot
                     val baseSeed = System.currentTimeMillis()
                     val handler = Handler(Looper.getMainLooper())
 
                     for (tick in 0 until totalTicks) {
                         val shotIdx = tick / stepsPerShot
-                        val subStep = tick % stepsPerShot
+                        val stepInShot = tick % stepsPerShot
                         handler.post {
                             for (id in ids) {
                                 updateAppWidget(
@@ -60,13 +61,14 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                                     appWidgetManager = manager,
                                     appWidgetId = id,
                                     fireworkShotIndex = shotIdx,
-                                    fireworkSubStep = subStep,
+                                    fireworkStepInShot = stepInShot,
+                                    fireworkStepsPerShot = stepsPerShot,
                                     fireworkSeed = baseSeed
                                 )
                             }
                         }
                         try {
-                            Thread.sleep(140L)
+                            Thread.sleep(stepDelayMs)
                         } catch (_: InterruptedException) {
                             break
                         }
@@ -225,7 +227,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             appWidgetManager: AppWidgetManager,
             appWidgetId: Int,
             fireworkShotIndex: Int = -1,
-            fireworkSubStep: Int = 0,
+            fireworkStepInShot: Int = 4,
+            fireworkStepsPerShot: Int = 15,
             fireworkSeed: Long = 2026L
         ) {
             val views = RemoteViews(context.packageName, R.layout.widget_liquid)
@@ -284,15 +287,25 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
 
-            val effectiveShot = if (fireworkShotIndex >= 0) fireworkShotIndex else ((System.currentTimeMillis() / 140L) % 20L).toInt()
-            val effectiveStep = if (fireworkShotIndex >= 0) fireworkSubStep else (((System.currentTimeMillis() / 140L) % 3L).toInt())
+            val shotDurationMs = fireworkStepsPerShot * 200L
+            val effectiveShot = if (fireworkShotIndex >= 0) {
+                fireworkShotIndex
+            } else {
+                ((System.currentTimeMillis() / shotDurationMs) % 20L).toInt()
+            }
+            val effectiveStep = if (fireworkShotIndex >= 0) {
+                fireworkStepInShot
+            } else {
+                (((System.currentTimeMillis() % shotDurationMs) / 200L).toInt()).coerceIn(0, fireworkStepsPerShot - 1)
+            }
 
             val finalArtBmp = if (showTet) {
                 TetSparkleOverlayRenderer.drawSilkFireworkBitmap(
                     width = rawArtBmp?.width ?: 540,
                     height = rawArtBmp?.height ?: 220,
                     shotIndex = effectiveShot,
-                    subStep = effectiveStep,
+                    stepInShot = effectiveStep,
+                    stepsPerShot = fireworkStepsPerShot,
                     seed = fireworkSeed,
                     baseBitmap = rawArtBmp
                 )
