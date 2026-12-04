@@ -46,13 +46,13 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             Thread {
                 try {
                     val loopRng = Random(System.nanoTime())
-                    val totalShots = loopRng.nextInt(12, 21)
+                    val totalShots = loopRng.nextInt(8, 13)
                     val baseSeed = System.currentTimeMillis()
                     val handler = Handler(Looper.getMainLooper())
 
                     for (shotIdx in 0 until totalShots) {
-                        val stepsInThisShot = loopRng.nextInt(8, 13)
-                        val stepDelay = loopRng.nextLong(220L, 340L)
+                        val stepsInThisShot = loopRng.nextInt(6, 9)
+                        val stepDelay = loopRng.nextLong(260L, 340L)
 
                         for (stepInShot in 0 until stepsInThisShot) {
                             handler.post {
@@ -76,7 +76,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                         }
 
                         try {
-                            Thread.sleep(loopRng.nextLong(120L, 320L))
+                            Thread.sleep(loopRng.nextLong(180L, 300L))
                         } catch (_: InterruptedException) {
                             return@Thread
                         }
@@ -235,8 +235,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             appWidgetManager: AppWidgetManager,
             appWidgetId: Int,
             fireworkShotIndex: Int = -1,
-            fireworkStepInShot: Int = 3,
-            fireworkStepsPerShot: Int = 10,
+            fireworkStepInShot: Int = 2,
+            fireworkStepsPerShot: Int = 7,
             fireworkSeed: Long = 2026L
         ) {
             val views = RemoteViews(context.packageName, R.layout.widget_liquid)
@@ -299,7 +299,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val effectiveShot = if (fireworkShotIndex >= 0) {
                 fireworkShotIndex
             } else {
-                ((System.currentTimeMillis() / shotDurationMs) % 20L).toInt()
+                ((System.currentTimeMillis() / shotDurationMs) % 12L).toInt()
             }
             val effectiveStep = if (fireworkShotIndex >= 0) {
                 fireworkStepInShot
