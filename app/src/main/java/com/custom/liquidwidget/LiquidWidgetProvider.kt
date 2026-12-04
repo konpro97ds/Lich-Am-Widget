@@ -66,7 +66,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                             }
                         }
                         try {
-                            Thread.sleep(130L)
+                            Thread.sleep(140L)
                         } catch (_: InterruptedException) {
                             break
                         }
@@ -284,15 +284,17 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
 
-            val effectiveShot = if (fireworkShotIndex >= 0) fireworkShotIndex else ((System.currentTimeMillis() / 130L) % 20L).toInt()
-            val effectiveStep = if (fireworkShotIndex >= 0) fireworkSubStep else (((System.currentTimeMillis() / 130L) % 3L).toInt())
+            val effectiveShot = if (fireworkShotIndex >= 0) fireworkShotIndex else ((System.currentTimeMillis() / 140L) % 20L).toInt()
+            val effectiveStep = if (fireworkShotIndex >= 0) fireworkSubStep else (((System.currentTimeMillis() / 140L) % 3L).toInt())
 
-            val finalArtBmp = if (showTet && rawArtBmp != null) {
-                TetSparkleOverlayRenderer.drawRandomFireworkOnBitmap(
-                    baseBitmap = rawArtBmp,
+            val finalArtBmp = if (showTet) {
+                TetSparkleOverlayRenderer.drawSilkFireworkBitmap(
+                    width = rawArtBmp?.width ?: 540,
+                    height = rawArtBmp?.height ?: 220,
                     shotIndex = effectiveShot,
                     subStep = effectiveStep,
-                    seed = fireworkSeed
+                    seed = fireworkSeed,
+                    baseBitmap = rawArtBmp
                 )
             } else {
                 rawArtBmp
