@@ -32,6 +32,7 @@ import androidx.work.WorkManager
 import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.random.Random
 
 class LiquidWidgetProvider : AppWidgetProvider() {
@@ -42,29 +43,33 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         val ids = manager.getAppWidgetIds(ComponentName(context, LiquidWidgetProvider::class.java))
 
         if (intent.action == "com.custom.liquidwidget.PLAY_EFFECT") {
+            val gen = effectGeneration.incrementAndGet()
             val pendingResult = goAsync()
             Thread {
                 try {
                     val loopRng = Random(System.nanoTime())
-                    val totalShots = loopRng.nextInt(8, 13)
+                    val totalShots = loopRng.nextInt(8, 12)
+                    val stepsPerShot = 4
                     val baseSeed = System.currentTimeMillis()
                     val handler = Handler(Looper.getMainLooper())
 
                     for (shotIdx in 0 until totalShots) {
-                        val stepsInThisShot = loopRng.nextInt(6, 9)
-                        val stepDelay = loopRng.nextLong(260L, 340L)
+                        if (effectGeneration.get() != gen) return@Thread
+                        val stepDelay = loopRng.nextLong(280L, 360L)
 
-                        for (stepInShot in 0 until stepsInThisShot) {
+                        for (stepInShot in 0 until stepsPerShot) {
+                            if (effectGeneration.get() != gen) return@Thread
                             handler.post {
+                                if (effectGeneration.get() != gen) return@post
                                 for (id in ids) {
-                                    updateAppWidget(
+                                    updateFireworkArtOnly(
                                         context = context,
                                         appWidgetManager = manager,
                                         appWidgetId = id,
-                                        fireworkShotIndex = shotIdx,
-                                        fireworkStepInShot = stepInShot,
-                                        fireworkStepsPerShot = stepsInThisShot,
-                                        fireworkSeed = baseSeed
+                                        shotIndex = shotIdx,
+                                        stepInShot = stepInShot,
+                                        stepsPerShot = stepsPerShot,
+                                        seed = baseSeed
                                     )
                                 }
                             }
@@ -76,15 +81,18 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                         }
 
                         try {
-                            Thread.sleep(loopRng.nextLong(180L, 300L))
+                            Thread.sleep(loopRng.nextLong(180L, 280L))
                         } catch (_: InterruptedException) {
                             return@Thread
                         }
                     }
 
-                    handler.post {
-                        for (id in ids) {
-                            updateAppWidget(context, manager, id)
+                    if (effectGeneration.get() == gen) {
+                        handler.post {
+                            if (effectGeneration.get() != gen) return@post
+                            for (id in ids) {
+                                updateAppWidget(context, manager, id)
+                            }
                         }
                     }
                 } finally {
@@ -127,6 +135,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
+        private val effectGeneration = AtomicInteger(0)
+
         private fun buildClockPendingIntent(context: Context): PendingIntent {
             val clockPackages = listOf(
                 "com.coloros.alarmclock", "com.oplus.alarmclock", "com.oneplus.deskclock",
@@ -230,15 +240,63 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             return ""
         }
 
-        fun updateAppWidget(
+        private fun updateFireworkArtOnly(
             context: Context,
             appWidgetManager: AppWidgetManager,
             appWidgetId: Int,
-            fireworkShotIndex: Int = -1,
-            fireworkStepInShot: Int = 2,
-            fireworkStepsPerShot: Int = 7,
-            fireworkSeed: Long = 2026L
+            shotIndex: Int,
+            stepInShot: Int,
+            stepsPerShot: Int,
+            seed: Long
         ) {
+            val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
+            val enableEffects = prefs.getBoolean("enable_effects", true)
+            if (!enableEffects) return
+
+            val cal = Calendar.getInstance()
+            val dd = cal.get(Calendar.DAY_OF_MONTH)
+            val mm = cal.get(Calendar.MONTH) + 1
+            val yy = cal.get(Calendar.YEAR)
+            val hour = cal.get(Calendar.HOUR_OF_DAY)
+            val isNight = (hour >= 18 || hour < 6)
+
+            val lunarToday = LunarCalendar.getLunarInfo(dd, mm, yy)
+            val holiday = LunarCalendar.getVietnameseHoliday(dd, mm, yy)
+            val descStr = prefs.getString("last_desc", "Đang tải...") ?: "Đang tải..."
+            val weatherEff = detectWeatherEffect(descStr, isNight)
+            val testEffectMode = prefs.getString("test_effect", "AUTO") ?: "AUTO"
+
+            val activeEffect = if (testEffectMode != "AUTO") testEffectMode
+            else if (holiday.themeType != "NONE") holiday.themeType
+            else weatherEff
+
+            val showTet = (activeEffect == "TET" || activeEffect == "NATIONAL")
+            if (!showTet) return
+
+            val opts = appWidgetManager.getAppWidgetOptions(appWidgetId)
+            val minW = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320).coerceAtLeast(220)
+            val minH = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 150).coerceAtLeast(110)
+            val aspectRatio = (minW.toFloat() / minH.toFloat()).coerceIn(1.05f, 3.0f)
+
+            val rawArtBmp = WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff)
+            val silkBmp = TetSparkleOverlayRenderer.drawSilkFireworkBitmap(
+                width = rawArtBmp?.width ?: 540,
+                height = rawArtBmp?.height ?: 220,
+                shotIndex = shotIndex,
+                stepInShot = stepInShot,
+                stepsPerShot = stepsPerShot,
+                seed = seed,
+                baseBitmap = rawArtBmp
+            )
+
+            val views = RemoteViews(context.packageName, R.layout.widget_liquid)
+            views.setViewVisibility(R.id.pb_weather_firework, View.GONE)
+            views.setImageViewBitmap(R.id.iv_weather_art, silkBmp)
+            views.setViewVisibility(R.id.iv_weather_art, View.VISIBLE)
+            appWidgetManager.partiallyUpdateAppWidget(appWidgetId, views)
+        }
+
+        fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
             val views = RemoteViews(context.packageName, R.layout.widget_liquid)
             val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
 
@@ -295,26 +353,15 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
 
-            val shotDurationMs = fireworkStepsPerShot * 280L
-            val effectiveShot = if (fireworkShotIndex >= 0) {
-                fireworkShotIndex
-            } else {
-                ((System.currentTimeMillis() / shotDurationMs) % 12L).toInt()
-            }
-            val effectiveStep = if (fireworkShotIndex >= 0) {
-                fireworkStepInShot
-            } else {
-                (((System.currentTimeMillis() % shotDurationMs) / 280L).toInt()).coerceIn(0, fireworkStepsPerShot - 1)
-            }
-
             val finalArtBmp = if (showTet) {
+                val shotIdx = ((System.currentTimeMillis() / 1200L) % 12L).toInt()
                 TetSparkleOverlayRenderer.drawSilkFireworkBitmap(
                     width = rawArtBmp?.width ?: 540,
                     height = rawArtBmp?.height ?: 220,
-                    shotIndex = effectiveShot,
-                    stepInShot = effectiveStep,
-                    stepsPerShot = fireworkStepsPerShot,
-                    seed = fireworkSeed,
+                    shotIndex = shotIdx,
+                    stepInShot = 2,
+                    stepsPerShot = 4,
+                    seed = 2026L,
                     baseBitmap = rawArtBmp
                 )
             } else {
