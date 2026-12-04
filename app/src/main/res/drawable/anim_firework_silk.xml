@@ -2,68 +2,22 @@
 <animation-list xmlns:android="http://schemas.android.com/apk/res/android"
     android:oneshot="false">
 
-    <item android:duration="180">
-        <rotate
-            android:drawable="@drawable/ic_firework_silk_layer"
-            android:fromDegrees="-9"
-            android:pivotX="50%"
-            android:pivotY="43%"
-            android:toDegrees="-4" />
-    </item>
-    <item android:duration="180">
-        <rotate
-            android:drawable="@drawable/ic_firework_silk_layer"
-            android:fromDegrees="-4"
-            android:pivotX="50%"
-            android:pivotY="43%"
-            android:toDegrees="0" />
-    </item>
-    <item android:duration="180">
-        <rotate
-            android:drawable="@drawable/ic_firework_silk_layer"
-            android:fromDegrees="0"
-            android:pivotX="50%"
-            android:pivotY="43%"
-            android:toDegrees="4" />
-    </item>
-    <item android:duration="180">
-        <rotate
-            android:drawable="@drawable/ic_firework_silk_layer"
-            android:fromDegrees="4"
-            android:pivotX="50%"
-            android:pivotY="43%"
-            android:toDegrees="9" />
-    </item>
-    <item android:duration="180">
-        <rotate
-            android:drawable="@drawable/ic_firework_silk_layer"
-            android:fromDegrees="9"
-            android:pivotX="50%"
-            android:pivotY="43%"
-            android:toDegrees="4" />
-    </item>
-    <item android:duration="180">
-        <rotate
-            android:drawable="@drawable/ic_firework_silk_layer"
-            android:fromDegrees="4"
-            android:pivotX="50%"
-            android:pivotY="43%"
-            android:toDegrees="0" />
-    </item>
-    <item android:duration="180">
-        <rotate
-            android:drawable="@drawable/ic_firework_silk_layer"
-            android:fromDegrees="0"
-            android:pivotX="50%"
-            android:pivotY="43%"
-            android:toDegrees="-4" />
-    </item>
-    <item android:duration="180">
-        <rotate
-            android:drawable="@drawable/ic_firework_silk_layer"
-            android:fromDegrees="-4"
-            android:pivotX="50%"
-            android:pivotY="43%"
-            android:toDegrees="-9" />
-    </item>
+    <item
+        android:drawable="@drawable/ic_fw_frame_1"
+        android:duration="160" />
+    <item
+        android:drawable="@drawable/ic_fw_frame_2"
+        android:duration="180" />
+    <item
+        android:drawable="@drawable/ic_fw_frame_3"
+        android:duration="240" />
+    <item
+        android:drawable="@drawable/ic_fw_frame_4"
+        android:duration="260" />
+    <item
+        android:drawable="@drawable/ic_fw_frame_5"
+        android:duration="260" />
+    <item
+        android:drawable="@drawable/ic_fw_frame_6"
+        android:duration="240" />
 </animation-list>
