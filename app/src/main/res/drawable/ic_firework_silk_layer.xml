@@ -37,12 +37,19 @@
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
 
-    <!-- Hạt kim tuyến lấp lánh quanh chùm lụa -->
-    <circle android:cx="64" android:cy="34" android:r="2.2" android:fillColor="#FFFDE047" />
-    <circle android:cx="88" android:cy="24" android:r="1.8" android:fillColor="#FFFFFF" />
-    <circle android:cx="132" android:cy="24" android:r="1.8" android:fillColor="#FF80AB" />
-    <circle android:cx="156" android:cy="34" android:r="2.2" android:fillColor="#80D8FF" />
-    <circle android:cx="72" android:cy="68" android:r="2.0" android:fillColor="#FFD54F" />
-    <circle android:cx="148" android:cy="68" android:r="2.0" android:fillColor="#FFFFFF" />
-    <circle android:cx="110" cy="48" android:r="2.8" android:fillColor="#FFFFFF" />
+    <!-- Hạt kim tuyến vàng / trắng -->
+    <path
+        android:pathData="M64,32 A2.2,2.2 0 1,1 63.9,32 Z M72,66 A2.0,2.0 0 1,1 71.9,66 Z"
+        android:fillColor="#FFFDE047" />
+    <path
+        android:pathData="M88,22.2 A1.8,1.8 0 1,1 87.9,22.2 Z M110,45.2 A2.8,2.8 0 1,1 109.9,45.2 Z M148,66 A2.0,2.0 0 1,1 147.9,66 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Hạt kim tuyến hồng / xanh -->
+    <path
+        android:pathData="M132,22.2 A1.8,1.8 0 1,1 131.9,22.2 Z"
+        android:fillColor="#FF80AB" />
+    <path
+        android:pathData="M156,31.8 A2.2,2.2 0 1,1 155.9,31.8 Z"
+        android:fillColor="#80D8FF" />
 </vector>
