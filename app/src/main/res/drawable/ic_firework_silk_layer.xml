@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp"
+    android:height="120dp"
+    android:viewportWidth="220"
+    android:viewportHeight="120">
+
+    <!-- Tia lụa bung xòe và rủ nhẹ xuống -->
+    <path
+        android:pathData="M110,48 Q84,22 56,56"
+        android:strokeColor="#FFFDE047"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M110,48 Q95,18 76,62"
+        android:strokeColor="#FFD54F"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M110,48 Q110,16 110,66"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M110,48 Q125,18 144,62"
+        android:strokeColor="#FF8A80"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M110,48 Q136,22 164,56"
+        android:strokeColor="#80D8FF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Hạt kim tuyến lấp lánh quanh chùm lụa -->
+    <circle android:cx="64" android:cy="34" android:r="2.2" android:fillColor="#FFFDE047" />
+    <circle android:cx="88" android:cy="24" android:r="1.8" android:fillColor="#FFFFFF" />
+    <circle android:cx="132" android:cy="24" android:r="1.8" android:fillColor="#FF80AB" />
+    <circle android:cx="156" android:cy="34" android:r="2.2" android:fillColor="#80D8FF" />
+    <circle android:cx="72" android:cy="68" android:r="2.0" android:fillColor="#FFD54F" />
+    <circle android:cx="148" android:cy="68" android:r="2.0" android:fillColor="#FFFFFF" />
+    <circle android:cx="110" cy="48" android:r="2.8" android:fillColor="#FFFFFF" />
+</vector>
