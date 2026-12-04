@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="140dp"
+    android:viewportWidth="260"
+    android:viewportHeight="140">
+
+    <!-- Dải lụa rủ dài xuống mềm mại -->
+    <path
+        android:pathData="M130,48 Q90,18 44,78 M130,48 Q170,18 216,78"
+        android:strokeColor="#FFFDE047"
+        android:strokeAlpha="0.74"
+        android:strokeWidth="2.1"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,48 Q108,16 76,88 M130,48 Q152,16 184,88"
+        android:strokeColor="#FFD54F"
+        android:strokeAlpha="0.70"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,48 Q130,14 130,94"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.76"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,48 Q160,22 198,84 M130,48 Q100,22 62,84"
+        android:strokeColor="#FF8A80"
+        android:strokeAlpha="0.68"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Kim tuyến sáng mạnh ở cụm A -->
+    <path
+        android:pathData="M52,58 A2.2,2.2 0 1,1 51.9,58 Z
+                        M86,86 A2.1,2.1 0 1,1 85.9,86 Z
+                        M130,92 A2.0,2.0 0 1,1 129.9,92 Z
+                        M174,86 A2.1,2.1 0 1,1 173.9,86 Z
+                        M208,58 A2.2,2.2 0 1,1 207.9,58 Z"
+        android:fillColor="#FFFDE047"
+        android:fillAlpha="0.95" />
+    <path
+        android:pathData="M112,26 A1.9,1.9 0 1,1 111.9,26 Z
+                        M148,26 A1.9,1.9 0 1,1 147.9,26 Z
+                        M102,68 A1.8,1.8 0 1,1 101.9,68 Z
+                        M158,68 A1.8,1.8 0 1,1 157.9,68 Z"
+        android:fillColor="#80D8FF"
+        android:fillAlpha="0.88" />
+    <path
+        android:pathData="M74,40 L75.4,43.6 L79,45 L75.4,46.4 L74,50 L72.6,46.4 L69,45 L72.6,43.6 Z
+                        M186,40 L187.4,43.6 L191,45 L187.4,46.4 L186,50 L184.6,46.4 L181,45 L184.6,43.6 Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.92" />
+</vector>
