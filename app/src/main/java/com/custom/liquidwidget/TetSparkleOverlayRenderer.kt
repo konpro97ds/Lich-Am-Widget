@@ -23,6 +23,9 @@ object TetSparkleOverlayRenderer {
         style = Paint.Style.FILL
     }
 
+    private val silkPath = Path()
+    private val sparklePath = Path()
+
     private val silkColors = intArrayOf(
         Color.parseColor("#FFFDE047"),
         Color.parseColor("#FFD54F"),
@@ -36,8 +39,8 @@ object TetSparkleOverlayRenderer {
         width: Int = 540,
         height: Int = 220,
         shotIndex: Int = 0,
-        stepInShot: Int = 3,
-        stepsPerShot: Int = 10,
+        stepInShot: Int = 2,
+        stepsPerShot: Int = 7,
         seed: Long = 2026L,
         baseBitmap: Bitmap? = null
     ): Bitmap {
@@ -53,61 +56,63 @@ object TetSparkleOverlayRenderer {
         val canvas = Canvas(out)
         val wf = out.width.toFloat()
         val hf = out.height.toFloat()
-        val sc = (min(wf, hf) / 200f).coerceIn(0.75f, 1.75f)
+        val sc = (min(wf, hf) / 200f).coerceIn(0.75f, 1.65f)
 
-        // Sinh tọa độ, độ cao & màu ngẫu nhiên riêng cho từng phát
         val shotRng = Random(seed xor (shotIndex * -7046029254386353131L))
-        val cx = wf * shotRng.nextFloat().coerceIn(0.10f, 0.90f)
-        val cy = hf * (0.10f + shotRng.nextFloat() * 0.28f)
-        val launchBottomY = (cy + (30f + shotRng.nextFloat() * 26f) * sc).coerceAtMost(hf * 0.68f)
-        val tilt = (shotRng.nextFloat() - 0.5f) * 0.28f
-        val scaleJitter = 0.82f + shotRng.nextFloat() * 0.36f
+        val cx = wf * (0.14f + shotRng.nextFloat() * 0.72f)
+        val cy = hf * (0.13f + shotRng.nextFloat() * 0.22f)
+        val launchBottomY = (cy + (34f + shotRng.nextFloat() * 20f) * sc).coerceAtMost(hf * 0.62f)
+        val tilt = (shotRng.nextFloat() - 0.5f) * 0.22f
+        val scaleJitter = 0.85f + shotRng.nextFloat() * 0.30f
 
         val mainColor = silkColors[shotRng.nextInt(silkColors.size)]
         val subColor = silkColors[shotRng.nextInt(silkColors.size)]
 
-        val safeSteps = stepsPerShot.coerceAtLeast(5)
+        val safeSteps = stepsPerShot.coerceAtLeast(4)
         val p = stepInShot.coerceIn(0, safeSteps - 1).toFloat() / (safeSteps - 1).toFloat()
 
-        // Pha phóng lên: 15% - 30% đầu của mỗi phát (ngẫu nhiên theo shotRng)
-        val launchEnd = 0.15f + shotRng.nextFloat() * 0.15f
+        // Pha 1: Tia phóng lên mượt từ dưới lên điểm nổ
+        val launchEnd = 0.24f
         if (p < launchEnd) {
             val lp = p / launchEnd
-            val tailY = launchBottomY - (launchBottomY - cy) * (lp * 0.55f)
+            val tailY = launchBottomY - (launchBottomY - cy) * (lp * 0.5f)
             val headY = launchBottomY - (launchBottomY - cy) * lp
 
             silkPaint.color = mainColor
-            silkPaint.alpha = 245
-            silkPaint.strokeWidth = (2.3f * sc).coerceAtLeast(1.4f)
+            silkPaint.alpha = 240
+            silkPaint.strokeWidth = (2.2f * sc).coerceAtLeast(1.4f)
             canvas.drawLine(cx, tailY, cx, headY, silkPaint)
 
             glitterPaint.color = subColor
-            glitterPaint.alpha = 120
-            canvas.drawCircle(cx, headY, 6.8f * sc * scaleJitter, glitterPaint)
+            glitterPaint.alpha = 110
+            canvas.drawCircle(cx, headY, 6.2f * sc * scaleJitter, glitterPaint)
 
             glitterPaint.color = Color.WHITE
             glitterPaint.alpha = 255
-            canvas.drawCircle(cx, headY, 2.9f * sc * scaleJitter, glitterPaint)
+            canvas.drawCircle(cx, headY, 2.7f * sc * scaleJitter, glitterPaint)
             return out
         }
 
+        // Pha 2: Bung lụa xòe đều và rủ xuống khớp nhau theo một nhịp tiến triển chung
         val bp = ((p - launchEnd) / (1f - launchEnd)).coerceIn(0f, 1f)
-        val bloom = 1f - (1f - min(bp * 1.35f, 1f)) * (1f - min(bp * 1.35f, 1f))
+        val bloom = 1f - (1f - min(bp * 1.4f, 1f)) * (1f - min(bp * 1.4f, 1f))
         val droop = bp * bp
 
-        val spreadX = (13f + 27f * bloom) * sc * scaleJitter
-        val droopY = (9f + 30f * (0.4f * bloom + 0.6f * droop)) * sc * scaleJitter
-        val fadeAlpha = if (bp > 0.72f) {
-            ((1f - (bp - 0.72f) / 0.28f) * 0.78f + 0.22f).coerceIn(0.22f, 1f)
+        val spreadX = (12f + 26f * bloom) * sc * scaleJitter
+        val riseY = (10f + 12f * bloom) * sc * scaleJitter
+        val droopY = (8f + 28f * droop) * sc * scaleJitter
+        val fadeAlpha = if (bp > 0.75f) {
+            ((1f - (bp - 0.75f) / 0.25f) * 0.75f + 0.25f).coerceIn(0.25f, 1f)
         } else {
             1f
         }
 
-        drawSilkBouquet(
+        drawUnifiedSilkBouquet(
             canvas = canvas,
             cx = cx,
-            cy = cy + droopY * 0.18f,
+            cy = cy + droopY * 0.15f,
             spreadX = spreadX,
+            riseY = riseY,
             droopY = droopY,
             sc = sc,
             tilt = tilt,
@@ -116,14 +121,13 @@ object TetSparkleOverlayRenderer {
             alphaScale = fadeAlpha
         )
 
-        // Kim tuyến nhấp nháy ngẫu nhiên mỗi bước
         val glitterRng = Random(seed + shotIndex * 7919L + stepInShot * 977L)
         drawGlitterField(
             canvas = canvas,
             cx = cx,
-            cy = cy + droopY * 0.58f,
-            radiusX = spreadX * 1.28f,
-            radiusY = droopY * 1.38f,
+            cy = cy + droopY * 0.55f,
+            radiusX = spreadX * 1.2f,
+            radiusY = droopY * 1.25f,
             sc = sc,
             rng = glitterRng,
             colorA = mainColor,
@@ -135,11 +139,12 @@ object TetSparkleOverlayRenderer {
         return out
     }
 
-    private fun drawSilkBouquet(
+    private fun drawUnifiedSilkBouquet(
         canvas: Canvas,
         cx: Float,
         cy: Float,
         spreadX: Float,
+        riseY: Float,
         droopY: Float,
         sc: Float,
         tilt: Float,
@@ -147,35 +152,39 @@ object TetSparkleOverlayRenderer {
         subColor: Int,
         alphaScale: Float
     ) {
-        val strands = 16
+        val strands = 14
         for (i in 0 until strands) {
-            val t = (i.toFloat() / (strands - 1)) * 2f - 1f
-            val angle = t * (PI * 0.52).toFloat() + tilt
-            val endX = cx + sin(angle) * spreadX
-            val arcTop = -cos(angle) * (spreadX * 0.65f)
-            val endY = cy + arcTop + droopY * (0.55f + 0.45f * (1f - abs(t) * 0.25f))
+            val t = (i.toFloat() / (strands - 1)) * 2f - 1f // -1.0 .. +1.0
+            val angle = t * (PI * 0.5).toFloat() + tilt
+            val horizDir = sin(angle)
+            val vertLift = cos(angle)
 
-            val ctrlX = (cx + endX) * 0.5f + sin(angle) * (spreadX * 0.22f)
-            val ctrlY = (cy + endY) * 0.5f + droopY * 0.48f
+            // Đỉnh cung vút lên theo cos(angle), sau đó rủ đều xuống theo (1 - 0.35*|t|)
+            val endX = cx + horizDir * spreadX
+            val peakY = cy - vertLift * riseY
+            val endY = peakY + droopY * (0.65f + 0.35f * (1f - abs(t)))
 
-            val path = Path().apply {
-                moveTo(cx, cy)
-                quadTo(ctrlX, ctrlY, endX, endY)
-            }
+            // Điểm uốn nằm ngay trên đường nối tâm -> đỉnh -> đuôi rủ để đường lụa không bị gãy góc
+            val ctrlX = cx + horizDir * (spreadX * 0.68f)
+            val ctrlY = peakY + droopY * 0.18f
+
+            silkPath.reset()
+            silkPath.moveTo(cx, cy)
+            silkPath.quadTo(ctrlX, ctrlY, endX, endY)
 
             silkPaint.color = when (i % 3) {
                 0 -> mainColor
                 1 -> subColor
                 else -> Color.WHITE
             }
-            silkPaint.alpha = ((if (i % 2 == 0) 235 else 185) * alphaScale).toInt().coerceIn(35, 255)
-            silkPaint.strokeWidth = ((if (i % 2 == 0) 2.0f else 1.4f) * sc).coerceAtLeast(1.1f)
-            canvas.drawPath(path, silkPaint)
+            silkPaint.alpha = ((if (i % 2 == 0) 230 else 180) * alphaScale).toInt().coerceIn(35, 255)
+            silkPaint.strokeWidth = ((if (i % 2 == 0) 1.9f else 1.35f) * sc).coerceAtLeast(1.1f)
+            canvas.drawPath(silkPath, silkPaint)
         }
 
         glitterPaint.color = Color.WHITE
-        glitterPaint.alpha = (245 * alphaScale).toInt().coerceIn(40, 255)
-        canvas.drawCircle(cx, cy, 2.6f * sc, glitterPaint)
+        glitterPaint.alpha = (240 * alphaScale).toInt().coerceIn(40, 255)
+        canvas.drawCircle(cx, cy, 2.5f * sc, glitterPaint)
     }
 
     private fun drawGlitterField(
@@ -191,38 +200,38 @@ object TetSparkleOverlayRenderer {
         stepInShot: Int,
         alphaScale: Float
     ) {
-        val count = 22
+        val count = 14
         for (i in 0 until count) {
             val a = rng.nextDouble() * 2.0 * PI
             val rFactor = 0.25f + rng.nextFloat() * 0.85f
             val px = cx + cos(a).toFloat() * radiusX * rFactor
             val py = cy + sin(a).toFloat() * radiusY * rFactor
 
-            val twinkleOn = rng.nextBoolean() || ((i + stepInShot) % 2 == 0)
+            val twinkleOn = ((i + stepInShot) % 2 == 0)
             glitterPaint.color = when (i % 3) {
                 0 -> Color.WHITE
                 1 -> colorA
                 else -> colorB
             }
-            glitterPaint.alpha = ((if (twinkleOn) 255 else 110) * alphaScale).toInt().coerceIn(30, 255)
-            val dotR = (if (twinkleOn) 2.1f else 1.3f) * sc
+            glitterPaint.alpha = ((if (twinkleOn) 255 else 115) * alphaScale).toInt().coerceIn(30, 255)
+            val dotR = (if (twinkleOn) 1.9f else 1.25f) * sc
 
             if (i % 4 == 0) {
-                canvas.drawPath(buildDiamondSparkle(px, py, dotR * 1.5f), glitterPaint)
+                buildDiamondSparkle(sparklePath, px, py, dotR * 1.45f)
+                canvas.drawPath(sparklePath, glitterPaint)
             } else {
                 canvas.drawCircle(px, py, dotR, glitterPaint)
             }
         }
     }
 
-    private fun buildDiamondSparkle(cx: Float, cy: Float, r: Float): Path {
+    private fun buildDiamondSparkle(path: Path, cx: Float, cy: Float, r: Float) {
         val w = r * 0.45f
-        return Path().apply {
-            moveTo(cx, cy - r)
-            lineTo(cx + w, cy)
-            lineTo(cx, cy + r)
-            lineTo(cx - w, cy)
-            close()
-        }
+        path.reset()
+        path.moveTo(cx, cy - r)
+        path.lineTo(cx + w, cy)
+        path.lineTo(cx, cy + r)
+        path.lineTo(cx - w, cy)
+        path.close()
     }
 }
