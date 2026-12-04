@@ -132,14 +132,6 @@
             android:indeterminateDrawable="@drawable/anim_weather_firework"
             android:visibility="gone" />
 
-        <ImageView
-            android:id="@+id/iv_firework_overlay"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@null"
-            android:scaleType="fitXY"
-            android:visibility="gone" />
-
         <ProgressBar
             android:id="@+id/pb_weather_xmas"
             style="?android:attr/progressBarStyleHorizontal"
