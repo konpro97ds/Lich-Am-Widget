@@ -40,7 +40,7 @@ object TetSparkleOverlayRenderer {
         height: Int = 220,
         shotIndex: Int = 0,
         stepInShot: Int = 2,
-        stepsPerShot: Int = 7,
+        stepsPerShot: Int = 4,
         seed: Long = 2026L,
         baseBitmap: Bitmap? = null
     ): Bitmap {
@@ -61,51 +61,43 @@ object TetSparkleOverlayRenderer {
         val shotRng = Random(seed xor (shotIndex * -7046029254386353131L))
         val cx = wf * (0.14f + shotRng.nextFloat() * 0.72f)
         val cy = hf * (0.13f + shotRng.nextFloat() * 0.22f)
-        val launchBottomY = (cy + (34f + shotRng.nextFloat() * 20f) * sc).coerceAtMost(hf * 0.62f)
+        val launchBottomY = (cy + (34f + shotRng.nextFloat() * 18f) * sc).coerceAtMost(hf * 0.62f)
         val tilt = (shotRng.nextFloat() - 0.5f) * 0.22f
         val scaleJitter = 0.85f + shotRng.nextFloat() * 0.30f
 
         val mainColor = silkColors[shotRng.nextInt(silkColors.size)]
         val subColor = silkColors[shotRng.nextInt(silkColors.size)]
 
-        val safeSteps = stepsPerShot.coerceAtLeast(4)
+        val safeSteps = stepsPerShot.coerceAtLeast(3)
         val p = stepInShot.coerceIn(0, safeSteps - 1).toFloat() / (safeSteps - 1).toFloat()
 
-        // Pha 1: Tia phóng lên mượt từ dưới lên điểm nổ
-        val launchEnd = 0.24f
-        if (p < launchEnd) {
-            val lp = p / launchEnd
-            val tailY = launchBottomY - (launchBottomY - cy) * (lp * 0.5f)
-            val headY = launchBottomY - (launchBottomY - cy) * lp
-
+        // Bước đầu: Tia sáng bắn từ dưới lên điểm nổ
+        if (stepInShot == 0) {
+            val tailY = launchBottomY - (launchBottomY - cy) * 0.35f
             silkPaint.color = mainColor
             silkPaint.alpha = 240
             silkPaint.strokeWidth = (2.2f * sc).coerceAtLeast(1.4f)
-            canvas.drawLine(cx, tailY, cx, headY, silkPaint)
+            canvas.drawLine(cx, tailY, cx, cy, silkPaint)
 
             glitterPaint.color = subColor
-            glitterPaint.alpha = 110
-            canvas.drawCircle(cx, headY, 6.2f * sc * scaleJitter, glitterPaint)
+            glitterPaint.alpha = 115
+            canvas.drawCircle(cx, cy, 6.2f * sc * scaleJitter, glitterPaint)
 
             glitterPaint.color = Color.WHITE
             glitterPaint.alpha = 255
-            canvas.drawCircle(cx, headY, 2.7f * sc * scaleJitter, glitterPaint)
+            canvas.drawCircle(cx, cy, 2.8f * sc * scaleJitter, glitterPaint)
             return out
         }
 
-        // Pha 2: Bung lụa xòe đều và rủ xuống khớp nhau theo một nhịp tiến triển chung
-        val bp = ((p - launchEnd) / (1f - launchEnd)).coerceIn(0f, 1f)
-        val bloom = 1f - (1f - min(bp * 1.4f, 1f)) * (1f - min(bp * 1.4f, 1f))
+        // Các bước sau: Bung lụa xòe đều và rủ xuống mềm mại + kim tuyến nhấp nháy
+        val bp = ((p - 0.25f) / 0.75f).coerceIn(0.25f, 1f)
+        val bloom = 1f - (1f - min(bp * 1.35f, 1f)) * (1f - min(bp * 1.35f, 1f))
         val droop = bp * bp
 
-        val spreadX = (12f + 26f * bloom) * sc * scaleJitter
+        val spreadX = (14f + 26f * bloom) * sc * scaleJitter
         val riseY = (10f + 12f * bloom) * sc * scaleJitter
-        val droopY = (8f + 28f * droop) * sc * scaleJitter
-        val fadeAlpha = if (bp > 0.75f) {
-            ((1f - (bp - 0.75f) / 0.25f) * 0.75f + 0.25f).coerceIn(0.25f, 1f)
-        } else {
-            1f
-        }
+        val droopY = (10f + 28f * droop) * sc * scaleJitter
+        val fadeAlpha = if (stepInShot == safeSteps - 1) 0.55f else 1.0f
 
         drawUnifiedSilkBouquet(
             canvas = canvas,
@@ -152,19 +144,17 @@ object TetSparkleOverlayRenderer {
         subColor: Int,
         alphaScale: Float
     ) {
-        val strands = 14
+        val strands = 12
         for (i in 0 until strands) {
-            val t = (i.toFloat() / (strands - 1)) * 2f - 1f // -1.0 .. +1.0
+            val t = (i.toFloat() / (strands - 1)) * 2f - 1f
             val angle = t * (PI * 0.5).toFloat() + tilt
             val horizDir = sin(angle)
             val vertLift = cos(angle)
 
-            // Đỉnh cung vút lên theo cos(angle), sau đó rủ đều xuống theo (1 - 0.35*|t|)
             val endX = cx + horizDir * spreadX
             val peakY = cy - vertLift * riseY
             val endY = peakY + droopY * (0.65f + 0.35f * (1f - abs(t)))
 
-            // Điểm uốn nằm ngay trên đường nối tâm -> đỉnh -> đuôi rủ để đường lụa không bị gãy góc
             val ctrlX = cx + horizDir * (spreadX * 0.68f)
             val ctrlY = peakY + droopY * 0.18f
 
@@ -200,7 +190,7 @@ object TetSparkleOverlayRenderer {
         stepInShot: Int,
         alphaScale: Float
     ) {
-        val count = 14
+        val count = 12
         for (i in 0 until count) {
             val a = rng.nextDouble() * 2.0 * PI
             val rFactor = 0.25f + rng.nextFloat() * 0.85f
@@ -232,6 +222,6 @@ object TetSparkleOverlayRenderer {
         path.lineTo(cx + w, cy)
         path.lineTo(cx, cy + r)
         path.lineTo(cx - w, cy)
-        path.close()
+        close()
     }
 }
