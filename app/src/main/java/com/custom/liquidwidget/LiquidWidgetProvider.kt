@@ -32,6 +32,7 @@ import androidx.work.WorkManager
 import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import kotlin.random.Random
 
 class LiquidWidgetProvider : AppWidgetProvider() {
 
@@ -44,33 +45,40 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val pendingResult = goAsync()
             Thread {
                 try {
-                    val totalShots = 20
-                    val stepsPerShot = 15 // 15 * 200ms = ~3000ms (3s cho mỗi phát pháo hoa)
-                    val stepDelayMs = 200L
-                    val totalTicks = totalShots * stepsPerShot
+                    val loopRng = Random(System.nanoTime())
+                    val totalShots = loopRng.nextInt(12, 21)
                     val baseSeed = System.currentTimeMillis()
                     val handler = Handler(Looper.getMainLooper())
 
-                    for (tick in 0 until totalTicks) {
-                        val shotIdx = tick / stepsPerShot
-                        val stepInShot = tick % stepsPerShot
-                        handler.post {
-                            for (id in ids) {
-                                updateAppWidget(
-                                    context = context,
-                                    appWidgetManager = manager,
-                                    appWidgetId = id,
-                                    fireworkShotIndex = shotIdx,
-                                    fireworkStepInShot = stepInShot,
-                                    fireworkStepsPerShot = stepsPerShot,
-                                    fireworkSeed = baseSeed
-                                )
+                    for (shotIdx in 0 until totalShots) {
+                        val stepsInThisShot = loopRng.nextInt(8, 13)
+                        val stepDelay = loopRng.nextLong(220L, 340L)
+
+                        for (stepInShot in 0 until stepsInThisShot) {
+                            handler.post {
+                                for (id in ids) {
+                                    updateAppWidget(
+                                        context = context,
+                                        appWidgetManager = manager,
+                                        appWidgetId = id,
+                                        fireworkShotIndex = shotIdx,
+                                        fireworkStepInShot = stepInShot,
+                                        fireworkStepsPerShot = stepsInThisShot,
+                                        fireworkSeed = baseSeed
+                                    )
+                                }
+                            }
+                            try {
+                                Thread.sleep(stepDelay)
+                            } catch (_: InterruptedException) {
+                                return@Thread
                             }
                         }
+
                         try {
-                            Thread.sleep(stepDelayMs)
+                            Thread.sleep(loopRng.nextLong(120L, 320L))
                         } catch (_: InterruptedException) {
-                            break
+                            return@Thread
                         }
                     }
 
@@ -227,8 +235,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             appWidgetManager: AppWidgetManager,
             appWidgetId: Int,
             fireworkShotIndex: Int = -1,
-            fireworkStepInShot: Int = 4,
-            fireworkStepsPerShot: Int = 15,
+            fireworkStepInShot: Int = 3,
+            fireworkStepsPerShot: Int = 10,
             fireworkSeed: Long = 2026L
         ) {
             val views = RemoteViews(context.packageName, R.layout.widget_liquid)
@@ -287,7 +295,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
 
-            val shotDurationMs = fireworkStepsPerShot * 200L
+            val shotDurationMs = fireworkStepsPerShot * 280L
             val effectiveShot = if (fireworkShotIndex >= 0) {
                 fireworkShotIndex
             } else {
@@ -296,7 +304,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val effectiveStep = if (fireworkShotIndex >= 0) {
                 fireworkStepInShot
             } else {
-                (((System.currentTimeMillis() % shotDurationMs) / 200L).toInt()).coerceIn(0, fireworkStepsPerShot - 1)
+                (((System.currentTimeMillis() % shotDurationMs) / 280L).toInt()).coerceIn(0, fireworkStepsPerShot - 1)
             }
 
             val finalArtBmp = if (showTet) {
