@@ -14,6 +14,8 @@ import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.AlarmClock
 import android.provider.CalendarContract
 import android.text.SpannableString
@@ -38,13 +40,56 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         val manager = AppWidgetManager.getInstance(context)
         val ids = manager.getAppWidgetIds(ComponentName(context, LiquidWidgetProvider::class.java))
 
+        if (intent.action == "com.custom.liquidwidget.PLAY_EFFECT") {
+            val pendingResult = goAsync()
+            Thread {
+                try {
+                    val totalShots = 20
+                    val stepsPerShot = 3
+                    val totalTicks = totalShots * stepsPerShot
+                    val baseSeed = System.currentTimeMillis()
+                    val handler = Handler(Looper.getMainLooper())
+
+                    for (tick in 0 until totalTicks) {
+                        val shotIdx = tick / stepsPerShot
+                        val subStep = tick % stepsPerShot
+                        handler.post {
+                            for (id in ids) {
+                                updateAppWidget(
+                                    context = context,
+                                    appWidgetManager = manager,
+                                    appWidgetId = id,
+                                    fireworkShotIndex = shotIdx,
+                                    fireworkSubStep = subStep,
+                                    fireworkSeed = baseSeed
+                                )
+                            }
+                        }
+                        try {
+                            Thread.sleep(130L)
+                        } catch (_: InterruptedException) {
+                            break
+                        }
+                    }
+
+                    handler.post {
+                        for (id in ids) {
+                            updateAppWidget(context, manager, id)
+                        }
+                    }
+                } finally {
+                    pendingResult.finish()
+                }
+            }.start()
+            return
+        }
+
         when (intent.action) {
             Intent.ACTION_USER_PRESENT,
             Intent.ACTION_SCREEN_ON,
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
-            "com.custom.liquidwidget.PLAY_EFFECT",
             "com.custom.liquidwidget.TICK_CLOCK" -> {
                 for (id in ids) updateAppWidget(context, manager, id)
                 scheduleWeatherUpdate(context)
@@ -175,7 +220,14 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             return ""
         }
 
-        fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
+        fun updateAppWidget(
+            context: Context,
+            appWidgetManager: AppWidgetManager,
+            appWidgetId: Int,
+            fireworkShotIndex: Int = -1,
+            fireworkSubStep: Int = 0,
+            fireworkSeed: Long = 2026L
+        ) {
             val views = RemoteViews(context.packageName, R.layout.widget_liquid)
             val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
 
@@ -224,9 +276,30 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setImageViewBitmap(R.id.iv_glass_bg, WidgetArtRenderer.drawLiquidGlassBaseBitmap(bgColorHex, bgAlpha, aspectRatio))
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
-            val artBmp = if (!enableEffects) null else WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff)
-            if (artBmp != null) {
-                views.setImageViewBitmap(R.id.iv_weather_art, artBmp)
+            val rawArtBmp = if (!enableEffects) null else WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff)
+            val showRain = enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
+            val showThunder = enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
+            val showTet = enableEffects && (activeEffect == "TET" || activeEffect == "NATIONAL")
+            val showMidAutumn = enableEffects && (activeEffect == "MID_AUTUMN")
+            val showXmas = enableEffects && (activeEffect == "XMAS")
+            val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
+
+            val effectiveShot = if (fireworkShotIndex >= 0) fireworkShotIndex else ((System.currentTimeMillis() / 130L) % 20L).toInt()
+            val effectiveStep = if (fireworkShotIndex >= 0) fireworkSubStep else (((System.currentTimeMillis() / 130L) % 3L).toInt())
+
+            val finalArtBmp = if (showTet && rawArtBmp != null) {
+                TetSparkleOverlayRenderer.drawRandomFireworkOnBitmap(
+                    baseBitmap = rawArtBmp,
+                    shotIndex = effectiveShot,
+                    subStep = effectiveStep,
+                    seed = fireworkSeed
+                )
+            } else {
+                rawArtBmp
+            }
+
+            if (finalArtBmp != null) {
+                views.setImageViewBitmap(R.id.iv_weather_art, finalArtBmp)
                 views.setViewVisibility(R.id.iv_weather_art, View.VISIBLE)
             } else {
                 views.setViewVisibility(R.id.iv_weather_art, View.GONE)
@@ -258,22 +331,11 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.pb_clouds_tet_ltr, if (isTetCloudy && isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_tet_rtl, if (isTetCloudy && !isWestWind) View.VISIBLE else View.GONE)
 
-            val showRain = enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
-            val showThunder = enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
-            val showTet = enableEffects && (activeEffect == "TET" || activeEffect == "NATIONAL")
-            val showMidAutumn = enableEffects && (activeEffect == "MID_AUTUMN")
-            val showXmas = enableEffects && (activeEffect == "XMAS")
-            val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
-
+            views.setViewVisibility(R.id.pb_weather_firework, View.GONE)
             views.setViewVisibility(R.id.pb_weather_rain, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_week_rain_splash, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_thunder, if (showThunder) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_tet, if (showTet) View.VISIBLE else View.GONE)
-            TetFireworkRemoteViewsHelper.bindFireworkProgressBar(
-                views = views,
-                active = showTet,
-                progressBarId = R.id.pb_weather_firework
-            )
             views.setViewVisibility(R.id.pb_weather_mid_autumn, if (showMidAutumn) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_xmas, if (showXmas) View.VISIBLE else View.GONE)
 
