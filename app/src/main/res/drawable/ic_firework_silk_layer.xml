@@ -1,55 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="220dp"
-    android:height="120dp"
-    android:viewportWidth="220"
-    android:viewportHeight="120">
+    android:width="260dp"
+    android:height="140dp"
+    android:viewportWidth="260"
+    android:viewportHeight="140">
 
-    <!-- Tia lụa bung xòe và rủ nhẹ xuống -->
+    <!-- Nhóm tia lụa bung xòe rộng và rủ dài xuống mềm mại -->
+    <!-- Vàng chanh sáng -->
     <path
-        android:pathData="M110,48 Q84,22 56,56"
+        android:pathData="M130,52 Q92,16 42,68 M130,52 Q112,12 88,82 M130,52 Q168,16 218,68"
         android:strokeColor="#FFFDE047"
-        android:strokeWidth="2.2"
+        android:strokeWidth="2.4"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
+
+    <!-- Vàng kim -->
     <path
-        android:pathData="M110,48 Q95,18 76,62"
+        android:pathData="M130,52 Q102,14 66,76 M130,52 Q148,12 172,82"
         android:strokeColor="#FFD54F"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:fillColor="@android:color/transparent" />
-    <path
-        android:pathData="M110,48 Q110,16 110,66"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:fillColor="@android:color/transparent" />
-    <path
-        android:pathData="M110,48 Q125,18 144,62"
-        android:strokeColor="#FF8A80"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:fillColor="@android:color/transparent" />
-    <path
-        android:pathData="M110,48 Q136,22 164,56"
-        android:strokeColor="#80D8FF"
         android:strokeWidth="2.2"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
 
-    <!-- Hạt kim tuyến vàng / trắng -->
+    <!-- Trắng ngọc & hồng đào -->
     <path
-        android:pathData="M64,32 A2.2,2.2 0 1,1 63.9,32 Z M72,66 A2.0,2.0 0 1,1 71.9,66 Z"
+        android:pathData="M130,52 Q130,10 130,86"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,52 Q158,15 194,76"
+        android:strokeColor="#FF8A80"
+        android:strokeWidth="2.1"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Xanh băng & hồng phấn -->
+    <path
+        android:pathData="M130,52 Q84,26 50,86"
+        android:strokeColor="#80D8FF"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,52 Q176,26 210,86"
+        android:strokeColor="#FF80AB"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Kim tuyến lấp lánh (hạt tròn + ngôi sao 4 cánh nhỏ) -->
+    <path
+        android:pathData="M48,38 A2.3,2.3 0 1,1 47.9,38 Z
+                        M78,24 A2.0,2.0 0 1,1 77.9,24 Z
+                        M104,16 A2.4,2.4 0 1,1 103.9,16 Z
+                        M62,88 A2.1,2.1 0 1,1 61.9,88 Z
+                        M116,96 A2.0,2.0 0 1,1 115.9,96 Z"
         android:fillColor="#FFFDE047" />
+
     <path
-        android:pathData="M88,22.2 A1.8,1.8 0 1,1 87.9,22.2 Z M110,45.2 A2.8,2.8 0 1,1 109.9,45.2 Z M148,66 A2.0,2.0 0 1,1 147.9,66 Z"
+        android:pathData="M130,48.5 A3.5,3.5 0 1,1 129.9,48.5 Z
+                        M130,12 A2.3,2.3 0 1,1 129.9,12 Z
+                        M156,16 A2.4,2.4 0 1,1 155.9,16 Z
+                        M182,24 A2.0,2.0 0 1,1 181.9,24 Z
+                        M212,38 A2.3,2.3 0 1,1 211.9,38 Z
+                        M96,64 A1.9,1.9 0 1,1 95.9,64 Z
+                        M164,64 A1.9,1.9 0 1,1 163.9,64 Z
+                        M198,88 A2.1,2.1 0 1,1 197.9,88 Z"
         android:fillColor="#FFFFFF" />
 
-    <!-- Hạt kim tuyến hồng / xanh -->
     <path
-        android:pathData="M132,22.2 A1.8,1.8 0 1,1 131.9,22.2 Z"
-        android:fillColor="#FF80AB" />
-    <path
-        android:pathData="M156,31.8 A2.2,2.2 0 1,1 155.9,31.8 Z"
+        android:pathData="M34,62 A2.0,2.0 0 1,1 33.9,62 Z
+                        M82,98 A2.2,2.2 0 1,1 81.9,98 Z
+                        M144,96 A2.0,2.0 0 1,1 143.9,96 Z
+                        M226,62 A2.0,2.0 0 1,1 225.9,62 Z"
         android:fillColor="#80D8FF" />
+
+    <!-- Tia lấp lánh 4 cánh kim tuyến -->
+    <path
+        android:pathData="M68,44 L69.4,47.6 L73,49 L69.4,50.4 L68,54 L66.6,50.4 L63,49 L66.6,47.6 Z
+                        M192,44 L193.4,47.6 L197,49 L193.4,50.4 L192,54 L190.6,50.4 L187,49 L190.6,47.6 Z
+                        M130,72 L131.3,75.2 L134.5,76.5 L131.3,77.8 L130,81 L128.7,77.8 L125.5,76.5 L128.7,75.2 Z"
+        android:fillColor="#FFFDE047" />
 </vector>
