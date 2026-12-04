@@ -36,34 +36,39 @@ object TetSparkleOverlayRenderer {
     )
 
     fun drawSilkFireworkBitmap(
-        width: Int = 540,
-        height: Int = 220,
+        width: Int = 420,
+        height: Int = 160,
         shotIndex: Int = 0,
         stepInShot: Int = 2,
-        stepsPerShot: Int = 4,
+        stepsPerShot: Int = 5,
         seed: Long = 2026L,
         baseBitmap: Bitmap? = null
     ): Bitmap {
-        val w = width.coerceAtLeast(120)
-        val h = height.coerceAtLeast(80)
+        val targetW = width.coerceIn(140, 420)
+        val targetH = height.coerceIn(90, 170)
 
         val out: Bitmap = if (baseBitmap != null && !baseBitmap.isRecycled) {
-            baseBitmap.copy(Bitmap.Config.ARGB_8888, true)
+            if (baseBitmap.width > targetW || baseBitmap.height > targetH) {
+                Bitmap.createScaledBitmap(baseBitmap, targetW, targetH, true)
+                    .copy(Bitmap.Config.ARGB_8888, true)
+            } else {
+                baseBitmap.copy(Bitmap.Config.ARGB_8888, true)
+            }
         } else {
-            Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
         }
 
         val canvas = Canvas(out)
         val wf = out.width.toFloat()
         val hf = out.height.toFloat()
-        val sc = (min(wf, hf) / 200f).coerceIn(0.75f, 1.65f)
+        val sc = (min(wf, hf) / 170f).coerceIn(0.75f, 1.45f)
 
         val shotRng = Random(seed xor (shotIndex * -7046029254386353131L))
         val cx = wf * (0.14f + shotRng.nextFloat() * 0.72f)
-        val cy = hf * (0.13f + shotRng.nextFloat() * 0.22f)
-        val launchBottomY = (cy + (34f + shotRng.nextFloat() * 18f) * sc).coerceAtMost(hf * 0.62f)
+        val cy = hf * (0.14f + shotRng.nextFloat() * 0.22f)
+        val launchBottomY = (cy + (30f + shotRng.nextFloat() * 16f) * sc).coerceAtMost(hf * 0.64f)
         val tilt = (shotRng.nextFloat() - 0.5f) * 0.22f
-        val scaleJitter = 0.85f + shotRng.nextFloat() * 0.30f
+        val scaleJitter = 0.85f + shotRng.nextFloat() * 0.28f
 
         val mainColor = silkColors[shotRng.nextInt(silkColors.size)]
         val subColor = silkColors[shotRng.nextInt(silkColors.size)]
@@ -72,30 +77,30 @@ object TetSparkleOverlayRenderer {
         val p = stepInShot.coerceIn(0, safeSteps - 1).toFloat() / (safeSteps - 1).toFloat()
 
         if (stepInShot == 0) {
-            val tailY = launchBottomY - (launchBottomY - cy) * 0.35f
+            val tailY = launchBottomY - (launchBottomY - cy) * 0.4f
             silkPaint.color = mainColor
-            silkPaint.alpha = 240
-            silkPaint.strokeWidth = (2.2f * sc).coerceAtLeast(1.4f)
+            silkPaint.alpha = 235
+            silkPaint.strokeWidth = (2.1f * sc).coerceAtLeast(1.3f)
             canvas.drawLine(cx, tailY, cx, cy, silkPaint)
 
             glitterPaint.color = subColor
-            glitterPaint.alpha = 115
-            canvas.drawCircle(cx, cy, 6.2f * sc * scaleJitter, glitterPaint)
+            glitterPaint.alpha = 110
+            canvas.drawCircle(cx, cy, 5.5f * sc * scaleJitter, glitterPaint)
 
             glitterPaint.color = Color.WHITE
-            glitterPaint.alpha = 255
-            canvas.drawCircle(cx, cy, 2.8f * sc * scaleJitter, glitterPaint)
+            glitterPaint.alpha = 250
+            canvas.drawCircle(cx, cy, 2.5f * sc * scaleJitter, glitterPaint)
             return out
         }
 
-        val bp = ((p - 0.25f) / 0.75f).coerceIn(0.25f, 1f)
+        val bp = ((p - 0.2f) / 0.8f).coerceIn(0.2f, 1f)
         val bloom = 1f - (1f - min(bp * 1.35f, 1f)) * (1f - min(bp * 1.35f, 1f))
         val droop = bp * bp
 
-        val spreadX = (14f + 26f * bloom) * sc * scaleJitter
-        val riseY = (10f + 12f * bloom) * sc * scaleJitter
-        val droopY = (10f + 28f * droop) * sc * scaleJitter
-        val fadeAlpha = if (stepInShot == safeSteps - 1) 0.55f else 1.0f
+        val spreadX = (12f + 24f * bloom) * sc * scaleJitter
+        val riseY = (9f + 11f * bloom) * sc * scaleJitter
+        val droopY = (9f + 25f * droop) * sc * scaleJitter
+        val fadeAlpha = if (stepInShot == safeSteps - 1) 0.5f else 1.0f
 
         drawUnifiedSilkBouquet(
             canvas = canvas,
@@ -142,7 +147,7 @@ object TetSparkleOverlayRenderer {
         subColor: Int,
         alphaScale: Float
     ) {
-        val strands = 12
+        val strands = 10
         for (i in 0 until strands) {
             val t = (i.toFloat() / (strands - 1)) * 2f - 1f
             val angle = t * (PI * 0.5).toFloat() + tilt
@@ -165,14 +170,14 @@ object TetSparkleOverlayRenderer {
                 1 -> subColor
                 else -> Color.WHITE
             }
-            silkPaint.alpha = ((if (i % 2 == 0) 230 else 180) * alphaScale).toInt().coerceIn(35, 255)
-            silkPaint.strokeWidth = ((if (i % 2 == 0) 1.9f else 1.35f) * sc).coerceAtLeast(1.1f)
+            silkPaint.alpha = ((if (i % 2 == 0) 225 else 175) * alphaScale).toInt().coerceIn(35, 255)
+            silkPaint.strokeWidth = ((if (i % 2 == 0) 1.8f else 1.3f) * sc).coerceAtLeast(1.1f)
             canvas.drawPath(silkPath, silkPaint)
         }
 
         glitterPaint.color = Color.WHITE
-        glitterPaint.alpha = (240 * alphaScale).toInt().coerceIn(40, 255)
-        canvas.drawCircle(cx, cy, 2.5f * sc, glitterPaint)
+        glitterPaint.alpha = (235 * alphaScale).toInt().coerceIn(40, 255)
+        canvas.drawCircle(cx, cy, 2.3f * sc, glitterPaint)
     }
 
     private fun drawGlitterField(
@@ -188,7 +193,7 @@ object TetSparkleOverlayRenderer {
         stepInShot: Int,
         alphaScale: Float
     ) {
-        val count = 12
+        val count = 10
         for (i in 0 until count) {
             val a = rng.nextDouble() * 2.0 * PI
             val rFactor = 0.25f + rng.nextFloat() * 0.85f
@@ -202,7 +207,7 @@ object TetSparkleOverlayRenderer {
                 else -> colorB
             }
             glitterPaint.alpha = ((if (twinkleOn) 255 else 115) * alphaScale).toInt().coerceIn(30, 255)
-            val dotR = (if (twinkleOn) 1.9f else 1.25f) * sc
+            val dotR = (if (twinkleOn) 1.85f else 1.2f) * sc
 
             if (i % 4 == 0) {
                 buildDiamondSparkle(sparklePath, px, py, dotR * 1.45f)
