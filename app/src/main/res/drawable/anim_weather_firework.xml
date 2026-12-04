@@ -2,316 +2,315 @@
 <animation-list xmlns:android="http://schemas.android.com/apk/res/android"
     android:oneshot="false">
 
-    <!-- 1. Tia pháo phóng vút lên bên trái -->
-    <item android:duration="105">
+    <!-- 1. Vệt phóng chính & vệt phụ chớm vút lên bên trái -->
+    <item android:duration="85">
         <vector
             android:width="360dp"
             android:height="160dp"
             android:viewportWidth="360"
             android:viewportHeight="160">
             <path
-                android:pathData="M98,92 Q96,74 94,56"
-                android:strokeColor="#AAFFE082"
+                android:pathData="M96,118 L96,76"
+                android:strokeColor="#99FFD54F"
                 android:strokeLineCap="round"
-                android:strokeWidth="2.2" />
+                android:strokeWidth="2.0" />
             <path
-                android:pathData="M96,74 Q95,64 94,54"
-                android:strokeColor="#FFFDE7"
+                android:pathData="M96,92 L96,64"
+                android:strokeColor="#EEFFFDE7"
                 android:strokeLineCap="round"
                 android:strokeWidth="3.2" />
             <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M94,52m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" />
-            <path
-                android:fillColor="#66FFD54F"
-                android:pathData="M94,52m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
-        </vector>
-    </item>
-
-    <!-- 2. Bùng nổ sáng rực chùm trái (Flash + Core) -->
-    <item android:duration="105">
-        <vector
-            android:width="360dp"
-            android:height="160dp"
-            android:viewportWidth="360"
-            android:viewportHeight="160">
-            <path
-                android:fillColor="#44FF8F00"
-                android:pathData="M94,42m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0" />
-            <path
-                android:fillColor="#88FFD54F"
-                android:pathData="M94,42m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0" />
-            <path
-                android:pathData="M94,42 L94,25 M94,42 L106,30 M94,42 L111,42 M94,42 L106,54 M94,42 L94,59 M94,42 L82,54 M94,42 L77,42 M94,42 L82,30"
-                android:strokeColor="#FFFDE7"
-                android:strokeLineCap="round"
-                android:strokeWidth="2.8" />
-            <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M94,42m-8.5,0a8.5,8.5 0,1 1,17 0a8.5,8.5 0,1 1,-17 0" />
-        </vector>
-    </item>
-
-    <!-- 3. Chùm trái nở bung 2 tầng cánh + kim tuyến -->
-    <item android:duration="105">
-        <vector
-            android:width="360dp"
-            android:height="160dp"
-            android:viewportWidth="360"
-            android:viewportHeight="160">
-            <path
-                android:fillColor="#33FFCA28"
-                android:pathData="M94,42m-46,0a46,46 0,1 1,92 0a46,46 0,1 1,-92 0" />
-            <path
-                android:fillColor="#55FFE082"
-                android:pathData="M94,42m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" />
-            <path
-                android:pathData="M94,42 Q94,26 94,12 M94,42 Q106,28 118,19 M94,42 Q109,42 125,42 M94,42 Q106,56 118,65 M94,42 Q94,58 94,72 M94,42 Q82,56 70,65 M94,42 Q79,42 63,42 M94,42 Q82,28 70,19"
-                android:strokeColor="#FFD54F"
-                android:strokeLineCap="round"
-                android:strokeWidth="2.4" />
-            <path
-                android:pathData="M94,42 L104,16 M94,42 L121,30 M94,42 L121,54 M94,42 L104,68 M94,42 L84,68 M94,42 L67,54 M94,42 L67,30 M94,42 L84,16"
-                android:strokeColor="#CCFF8A80"
-                android:strokeLineCap="round"
-                android:strokeWidth="1.6" />
-            <path
-                android:fillColor="#FFFDE7"
-                android:pathData="M94,42m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
-            <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M94,5 L96.5,9.5 L101,12 L96.5,14.5 L94,19 L91.5,14.5 L87,12 L91.5,9.5 Z" />
-            <path
-                android:fillColor="#FFE082"
-                android:pathData="M128,24 L130,28 L134,30 L130,32 L128,36 L126,32 L122,30 L126,28 Z" />
-            <path
-                android:fillColor="#FFCC80"
-                android:pathData="M60,24 L62,28 L66,30 L62,32 L60,36 L58,32 L54,30 L58,28 Z" />
-        </vector>
-    </item>
-
-    <!-- 4. Chùm trái rủ cánh mềm + hạt sáng lấp lánh -->
-    <item android:duration="105">
-        <vector
-            android:width="360dp"
-            android:height="160dp"
-            android:viewportWidth="360"
-            android:viewportHeight="160">
-            <path
-                android:pathData="M94,14 Q95,24 94,34 M118,21 Q110,30 102,38 M125,42 Q112,42 101,42 M118,63 Q110,54 102,46 M94,70 Q95,60 94,50 M70,63 Q78,54 86,46 M63,42 Q76,42 87,42 M70,21 Q78,30 86,38"
-                android:strokeColor="#AAFFE082"
+                android:pathData="M74,126 L80,104"
+                android:strokeColor="#88FF8A80"
                 android:strokeLineCap="round"
                 android:strokeWidth="1.8" />
             <path
-                android:fillColor="#EEFFFDE7"
-                android:pathData="M122,16m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0 M131,42m-2.0,0a2.0,2.0 0,1 1,4.0 0a2.0,2.0 0,1 1,-4.0 0 M122,68m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0 M66,68m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0 M57,42m-2.0,0a2.0,2.0 0,1 1,4.0 0a2.0,2.0 0,1 1,-4.0 0 M66,16m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0" />
-        </vector>
-    </item>
-
-    <!-- 5. Tia pháo phóng vút lên bên phải -->
-    <item android:duration="105">
-        <vector
-            android:width="360dp"
-            android:height="160dp"
-            android:viewportWidth="360"
-            android:viewportHeight="160">
-            <path
-                android:pathData="M262,90 Q264,72 266,54"
-                android:strokeColor="#AAFFE082"
-                android:strokeLineCap="round"
-                android:strokeWidth="2.2" />
-            <path
-                android:pathData="M264,72 Q265,62 266,52"
-                android:strokeColor="#FFFDE7"
-                android:strokeLineCap="round"
-                android:strokeWidth="3.2" />
-            <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M266,50m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" />
-            <path
-                android:fillColor="#66FFD54F"
-                android:pathData="M266,50m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
-        </vector>
-    </item>
-
-    <!-- 6. Bùng nổ sáng rực chùm phải -->
-    <item android:duration="105">
-        <vector
-            android:width="360dp"
-            android:height="160dp"
-            android:viewportWidth="360"
-            android:viewportHeight="160">
-            <path
-                android:fillColor="#44FF6F00"
-                android:pathData="M266,40m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
-            <path
-                android:fillColor="#88FFD54F"
-                android:pathData="M266,40m-23,0a23,23 0,1 1,46 0a23,23 0,1 1,-46 0" />
-            <path
-                android:pathData="M266,40 L266,22 M266,40 L279,27 M266,40 L284,40 M266,40 L279,53 M266,40 L266,58 M266,40 L253,53 M266,40 L248,40 M266,40 L253,27"
-                android:strokeColor="#FFFDE7"
-                android:strokeLineCap="round"
-                android:strokeWidth="2.9" />
-            <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M266,40m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
-        </vector>
-    </item>
-
-    <!-- 7. Chùm phải nở bung 2 tầng cánh + kim tuyến -->
-    <item android:duration="105">
-        <vector
-            android:width="360dp"
-            android:height="160dp"
-            android:viewportWidth="360"
-            android:viewportHeight="160">
-            <path
-                android:fillColor="#33FFCA28"
-                android:pathData="M266,40m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
-            <path
-                android:fillColor="#55FFE082"
-                android:pathData="M266,40m-21,0a21,21 0,1 1,42 0a21,21 0,1 1,-42 0" />
-            <path
-                android:pathData="M266,40 Q266,24 266,10 M266,40 Q278,26 290,17 M266,40 Q281,40 297,40 M266,40 Q278,54 290,63 M266,40 Q266,56 266,70 M266,40 Q254,54 242,63 M266,40 Q251,40 235,40 M266,40 Q254,26 242,17"
-                android:strokeColor="#FFD54F"
-                android:strokeLineCap="round"
-                android:strokeWidth="2.4" />
-            <path
-                android:pathData="M266,40 L276,14 M266,40 L293,28 M266,40 L293,52 M266,40 L276,66 M266,40 L256,66 M266,40 L239,52 M266,40 L239,28 M266,40 L256,14"
-                android:strokeColor="#CCFF8A80"
-                android:strokeLineCap="round"
-                android:strokeWidth="1.6" />
-            <path
-                android:fillColor="#FFFDE7"
-                android:pathData="M266,40m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
-            <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M266,3 L268.5,7.5 L273,10 L268.5,12.5 L266,17 L263.5,12.5 L259,10 L263.5,7.5 Z" />
-            <path
-                android:fillColor="#FFE082"
-                android:pathData="M300,22 L302,26 L306,28 L302,30 L300,34 L298,30 L294,28 L298,26 Z" />
-            <path
-                android:fillColor="#FFCC80"
-                android:pathData="M232,22 L234,26 L238,28 L234,30 L232,34 L230,30 L226,28 L230,26 Z" />
-        </vector>
-    </item>
-
-    <!-- 8. Chùm phải rủ cánh mềm + hạt sáng lấp lánh -->
-    <item android:duration="105">
-        <vector
-            android:width="360dp"
-            android:height="160dp"
-            android:viewportWidth="360"
-            android:viewportHeight="160">
-            <path
-                android:pathData="M266,12 Q267,22 266,32 M290,19 Q282,28 274,36 M297,40 Q284,40 273,40 M290,61 Q282,52 274,44 M266,68 Q267,58 266,48 M242,61 Q250,52 258,44 M235,40 Q248,40 259,40 M242,19 Q250,28 258,36"
-                android:strokeColor="#AAFFE082"
+                android:pathData="M114,128 L109,106"
+                android:strokeColor="#8880D8FF"
                 android:strokeLineCap="round"
                 android:strokeWidth="1.8" />
             <path
-                android:fillColor="#EEFFFDE7"
-                android:pathData="M294,14m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0 M303,40m-2.0,0a2.0,2.0 0,1 1,4.0 0a2.0,2.0 0,1 1,-4.0 0 M294,66m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0 M238,66m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0 M229,40m-2.0,0a2.0,2.0 0,1 1,4.0 0a2.0,2.0 0,1 1,-4.0 0 M238,14m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0" />
+                android:fillColor="#FFFFFF"
+                android:pathData="M96,63m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0" />
+            <path
+                android:fillColor="#55FFD54F"
+                android:pathData="M96,63m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
         </vector>
     </item>
 
-    <!-- 9. Tia pháo phóng vút lên ở giữa -->
-    <item android:duration="105">
+    <!-- 2. Bùng tâm sáng & mở chùm tia tầng trong bên trái -->
+    <item android:duration="85">
         <vector
             android:width="360dp"
             android:height="160dp"
             android:viewportWidth="360"
             android:viewportHeight="160">
             <path
-                android:pathData="M180,92 Q180,72 180,52"
-                android:strokeColor="#AAFFE082"
+                android:pathData="M96,116 L96,52"
+                android:strokeColor="#BBFFE082"
                 android:strokeLineCap="round"
-                android:strokeWidth="2.3" />
+                android:strokeWidth="2.4" />
             <path
-                android:pathData="M180,72 Q180,61 180,50"
-                android:strokeColor="#FFFDE7"
+                android:fillColor="#33FF8F00"
+                android:pathData="M96,52m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
+            <path
+                android:fillColor="#66FFFDE7"
+                android:pathData="M96,52m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+
+            <!-- 16 tia tầng trong -->
+            <path
+                android:pathData="M96,52 L96,35 M102.5,53.7 L111,38.9 M107.3,58.5 L122.1,50 M109,65 L126,65 M107.3,71.5 L122.1,80 M102.5,76.3 L111,91.1 M96,78 L96,95 M89.5,76.3 L81,91.1 M84.7,71.5 L69.9,80 M83,65 L66,65 M84.7,58.5 L69.9,50 M89.5,53.7 L81,38.9"
+                android:strokeColor="#FFE082"
                 android:strokeLineCap="round"
-                android:strokeWidth="3.4" />
+                android:strokeWidth="1.8" />
             <path
                 android:fillColor="#FFFFFF"
-                android:pathData="M180,48m-4.5,0a4.5,4.5 0,1 1,9 0a4.5,4.5 0,1 1,-9 0" />
-            <path
-                android:fillColor="#66FFD54F"
-                android:pathData="M180,48m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+                android:pathData="M96,52m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
         </vector>
     </item>
 
-    <!-- 10. Bùng nổ sáng rực ở giữa -->
-    <item android:duration="105">
+    <!-- 3. Chùm trái nở dày 24 tia + đầu tia sáng & 2 vệt pháo phụ vút lên -->
+    <item android:duration="85">
         <vector
             android:width="360dp"
             android:height="160dp"
             android:viewportWidth="360"
             android:viewportHeight="160">
             <path
-                android:fillColor="#44FF8F00"
-                android:pathData="M180,38m-44,0a44,44 0,1 1,88 0a44,44 0,1 1,-88 0" />
-            <path
-                android:fillColor="#88FFD54F"
-                android:pathData="M180,38m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0" />
-            <path
-                android:pathData="M180,38 L180,19 M180,38 L193,25 M180,38 L199,38 M180,38 L193,51 M180,38 L180,57 M180,38 L167,51 M180,38 L161,38 M180,38 L167,25"
-                android:strokeColor="#FFFDE7"
-                android:strokeLineCap="round"
-                android:strokeWidth="3.0" />
-            <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M180,38m-9.5,0a9.5,9.5 0,1 1,19 0a9.5,9.5 0,1 1,-19 0" />
-        </vector>
-    </item>
-
-    <!-- 11. Chùm giữa nở rộ 2 tầng + kim tuyến -->
-    <item android:duration="105">
-        <vector
-            android:width="360dp"
-            android:height="160dp"
-            android:viewportWidth="360"
-            android:viewportHeight="160">
-            <path
-                android:fillColor="#33FFCA28"
-                android:pathData="M180,38m-50,0a50,50 0,1 1,100 0a50,50 0,1 1,-100 0" />
-            <path
-                android:fillColor="#55FFE082"
-                android:pathData="M180,38m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0" />
-            <path
-                android:pathData="M180,38 Q180,21 180,7 M180,38 Q192,24 205,15 M180,38 Q196,38 212,38 M180,38 Q192,52 205,61 M180,38 Q180,55 180,69 M180,38 Q168,52 155,61 M180,38 Q164,38 148,38 M180,38 Q168,24 155,15"
-                android:strokeColor="#FFD54F"
+                android:pathData="M96,114 L96,48"
+                android:strokeColor="#CCFFFDE7"
                 android:strokeLineCap="round"
                 android:strokeWidth="2.5" />
             <path
-                android:pathData="M180,38 L190,11 M180,38 L208,25 M180,38 L208,51 M180,38 L190,65 M180,38 L170,65 M180,38 L152,51 M180,38 L152,25 M180,38 L170,11"
-                android:strokeColor="#CCFF8A80"
+                android:fillColor="#26FFCA28"
+                android:pathData="M96,48m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
+            <path
+                android:fillColor="#55FFFDE7"
+                android:pathData="M96,48m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0" />
+
+            <!-- Vòng tia dày -->
+            <path
+                android:pathData="M96,48 L96,22 M103.6,49.8 L113.5,25.9 M110.2,54 L128.6,35.6 M114.4,60.6 L138.3,50.7 M116,68 L142,68 M114.4,75.4 L138.3,85.3 M110.2,82 L128.6,100.4 M103.6,86.2 L113.5,110.1 M96,88 L96,114 M88.4,86.2 L78.5,110.1 M81.8,82 L63.4,100.4 M77.6,75.4 L53.7,85.3 M76,68 L50,68 M77.6,60.6 L53.7,50.7 M81.8,54 L63.4,35.6 M88.4,49.8 L78.5,25.9"
+                android:strokeColor="#FFCA28"
                 android:strokeLineCap="round"
-                android:strokeWidth="1.65" />
+                android:strokeWidth="1.7" />
+            <path
+                android:pathData="M96,48 L100,28 M106,51 L120,33 M112,58 L133,44 M115,68 L138,68 M112,78 L133,92 M106,85 L120,103 M86,85 L72,103 M80,78 L59,92 M77,68 L54,68 M80,58 L59,44 M86,51 L72,33"
+                android:strokeColor="#BBFF8A80"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.35" />
+
+            <!-- Đầu tia sáng lấp lánh -->
             <path
                 android:fillColor="#FFFDE7"
-                android:pathData="M180,38m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+                android:pathData="M96,22m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M128,36m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M141,68m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M128,100m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M64,100m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M51,68m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M64,36m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
+
+            <!-- 2 vệt pháo phụ đang bay lên -->
+            <path
+                android:pathData="M66,130 L76,94"
+                android:strokeColor="#CCFF8A80"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.2" />
+            <path
+                android:pathData="M118,132 L110,96"
+                android:strokeColor="#CC80D8FF"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.2" />
             <path
                 android:fillColor="#FFFFFF"
-                android:pathData="M180,1 L182.5,5.5 L187,8 L182.5,10.5 L180,15 L177.5,10.5 L173,8 L177.5,5.5 Z" />
-            <path
-                android:fillColor="#FFE082"
-                android:pathData="M214,20 L216,24 L220,26 L216,28 L214,32 L212,28 L208,26 L212,24 Z" />
-            <path
-                android:fillColor="#FFCC80"
-                android:pathData="M146,20 L148,24 L152,26 L148,28 L146,32 L144,28 L140,26 L144,24 Z" />
+                android:pathData="M76,93m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0 M110,95m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
         </vector>
     </item>
 
-    <!-- 12. Tàn nhẹ & hạt sáng giữ nhịp chuyển vòng -->
-    <item android:duration="105">
+    <!-- 4. Chùm trái rủ tầng ngoài & bật chùm phụ nhỏ bên trái -->
+    <item android:duration="85">
         <vector
             android:width="360dp"
             android:height="160dp"
             android:viewportWidth="360"
             android:viewportHeight="160">
             <path
-                android:fillColor="#BBFFFDE7"
-                android:pathData="M108,22m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M252,22m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M180,14m-2.0,0a2.0,2.0 0,1 1,4.0 0a2.0,2.0 0,1 1,-4.0 0 M142,32m-1.6,0a1.6,1.6 0,1 1,3.2 0a1.6,1.6 0,1 1,-3.2 0 M218,32m-1.6,0a1.6,1.6 0,1 1,3.2 0a1.6,1.6 0,1 1,-3.2 0" />
+                android:pathData="M96,24 Q98,38 96,52 M126,38 Q116,50 107,60 M139,68 Q123,68 109,68 M126,98 Q116,86 107,76 M96,112 Q98,98 96,84 M66,98 Q76,86 85,76 M53,68 Q69,68 83,68 M66,38 Q76,50 85,60"
+                android:strokeColor="#99FFE082"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.5" />
+            <path
+                android:fillColor="#DDFFFDE7"
+                android:pathData="M96,20m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M130,34m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M144,68m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M130,102m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M62,102m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M48,68m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M62,34m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
+
+            <!-- Chùm phụ nhỏ ở góc trên bên trái -->
+            <path
+                android:pathData="M76,90 L76,78 M76,90 L84,82 M76,90 L87,90 M76,90 L84,98 M76,90 L76,102 M76,90 L68,98 M76,90 L65,90 M76,90 L68,82"
+                android:strokeColor="#CCFF8A80"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.4" />
+        </vector>
+    </item>
+
+    <!-- 5. Vệt phóng chính bên phải vút lên -->
+    <item android:duration="85">
+        <vector
+            android:width="360dp"
+            android:height="160dp"
+            android:viewportWidth="360"
+            android:viewportHeight="160">
+            <path
+                android:pathData="M266,118 L266,74"
+                android:strokeColor="#99FFD54F"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.0" />
+            <path
+                android:pathData="M266,90 L266,60"
+                android:strokeColor="#EEFFFDE7"
+                android:strokeLineCap="round"
+                android:strokeWidth="3.2" />
+            <path
+                android:pathData="M244,126 L250,104"
+                android:strokeColor="#88FF8A80"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.8" />
+            <path
+                android:pathData="M286,128 L280,106"
+                android:strokeColor="#88FFE082"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.8" />
+            <path
+                android:fillColor="#FFFFFF"
+                android:pathData="M266,59m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0" />
+            <path
+                android:fillColor="#55FFD54F"
+                android:pathData="M266,59m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+        </vector>
+    </item>
+
+    <!-- 6. Bùng tâm sáng & mở chùm tia tầng trong bên phải -->
+    <item android:duration="85">
+        <vector
+            android:width="360dp"
+            android:height="160dp"
+            android:viewportWidth="360"
+            android:viewportHeight="160">
+            <path
+                android:pathData="M266,116 L266,48"
+                android:strokeColor="#BBFFE082"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.4" />
+            <path
+                android:fillColor="#33FF6F00"
+                android:pathData="M266,48m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
+            <path
+                android:fillColor="#66FFFDE7"
+                android:pathData="M266,48m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+
+            <path
+                android:pathData="M266,48 L266,31 M272.5,49.7 L281,34.9 M277.3,54.5 L292.1,46 M279,61 L296,61 M277.3,67.5 L292.1,76 M272.5,72.3 L281,87.1 M266,74 L266,91 M259.5,72.3 L251,87.1 M254.7,67.5 L239.9,76 M253,61 L236,61 M254.7,54.5 L239.9,46 M259.5,49.7 L251,34.9"
+                android:strokeColor="#FFE082"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.8" />
+            <path
+                android:fillColor="#FFFFFF"
+                android:pathData="M266,48m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
+        </vector>
+    </item>
+
+    <!-- 7. Chùm phải nở dày + đầu tia sáng & vệt phụ bắn lên -->
+    <item android:duration="85">
+        <vector
+            android:width="360dp"
+            android:height="160dp"
+            android:viewportWidth="360"
+            android:viewportHeight="160">
+            <path
+                android:pathData="M266,114 L266,44"
+                android:strokeColor="#CCFFFDE7"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.5" />
+            <path
+                android:fillColor="#26FFCA28"
+                android:pathData="M266,44m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
+            <path
+                android:fillColor="#55FFFDE7"
+                android:pathData="M266,44m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0" />
+
+            <path
+                android:pathData="M266,44 L266,18 M273.6,45.8 L283.5,21.9 M280.2,50 L298.6,31.6 M284.4,56.6 L308.3,46.7 M286,64 L312,64 M284.4,71.4 L308.3,81.3 M280.2,78 L298.6,96.4 M273.6,82.2 L283.5,106.1 M266,84 L266,110 M258.4,82.2 L248.5,106.1 M251.8,78 L233.4,96.4 M247.6,71.4 L223.7,81.3 M246,64 L220,64 M247.6,56.6 L223.7,46.7 M251.8,50 L233.4,31.6 M258.4,45.8 L248.5,21.9"
+                android:strokeColor="#FFCA28"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.7" />
+            <path
+                android:pathData="M266,44 L270,24 M276,47 L290,29 M282,54 L303,40 M285,64 L308,64 M282,74 L303,88 M276,81 L290,99 M256,81 L242,99 M250,74 L229,88 M247,64 L224,64 M250,54 L229,40 M256,47 L242,29"
+                android:strokeColor="#BBFF8A80"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.35" />
+
+            <path
+                android:fillColor="#FFFDE7"
+                android:pathData="M266,18m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M298,32m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M311,64m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M298,96m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M234,96m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M221,64m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M234,32m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
+
+            <path
+                android:pathData="M242,128 L250,94"
+                android:strokeColor="#CCFF8A80"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.2" />
+            <path
+                android:pathData="M288,130 L280,94"
+                android:strokeColor="#CCFFE082"
+                android:strokeLineCap="round"
+                android:strokeWidth="2.2" />
+            <path
+                android:fillColor="#FFFFFF"
+                android:pathData="M250,93m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0 M280,93m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+        </vector>
+    </item>
+
+    <!-- 8. Chùm phải rủ nhẹ & chùm giữa bùng mở -->
+    <item android:duration="85">
+        <vector
+            android:width="360dp"
+            android:height="160dp"
+            android:viewportWidth="360"
+            android:viewportHeight="160">
+            <path
+                android:pathData="M266,20 Q268,34 266,48 M296,34 Q286,46 277,56 M309,64 Q293,64 279,64 M296,94 Q286,82 277,72 M266,108 Q268,94 266,80 M236,94 Q246,82 255,72 M223,64 Q239,64 253,64 M236,34 Q246,46 255,56"
+                android:strokeColor="#88FFE082"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.4" />
+
+            <path
+                android:fillColor="#33FFD54F"
+                android:pathData="M180,46m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0" />
+            <path
+                android:fillColor="#66FFFDE7"
+                android:pathData="M180,46m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+            <path
+                android:pathData="M180,46 L180,22 M187.6,47.8 L197.5,23.9 M194.2,52 L212.6,33.6 M198.4,58.6 L222.3,48.7 M200,66 L226,66 M198.4,73.4 L222.3,83.3 M194.2,80 L212.6,98.4 M187.6,84.2 L197.5,108.1 M180,86 L180,112 M172.4,84.2 L162.5,108.1 M165.8,80 L147.4,98.4 M161.6,73.4 L137.7,83.3 M160,66 L134,66 M161.6,58.6 L137.7,48.7 M165.8,52 L147.4,33.6 M172.4,47.8 L162.5,23.9"
+                android:strokeColor="#FFE082"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.7" />
+            <path
+                android:fillColor="#FFFFFF"
+                android:pathData="M180,46m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
+        </vector>
+    </item>
+
+    <!-- 9. Chùm giữa bung dày đầu tia & tàn sáng chuyển vòng -->
+    <item android:duration="85">
+        <vector
+            android:width="360dp"
+            android:height="160dp"
+            android:viewportWidth="360"
+            android:viewportHeight="160">
+            <path
+                android:pathData="M180,46 L184,26 M190,49 L204,31 M196,56 L217,42 M199,66 L222,66 M196,76 L217,90 M190,83 L204,101 M170,83 L156,101 M164,76 L143,90 M161,66 L138,66 M164,56 L143,42 M170,49 L156,31"
+                android:strokeColor="#CCFF8A80"
+                android:strokeLineCap="round"
+                android:strokeWidth="1.45" />
+            <path
+                android:fillColor="#EEFFFDE7"
+                android:pathData="M180,20m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M214,34m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M227,66m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M214,98m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M146,98m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M133,66m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0 M146,34m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
+            <path
+                android:fillColor="#88FFE082"
+                android:pathData="M96,24m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0 M266,22m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" />
         </vector>
     </item>
 
