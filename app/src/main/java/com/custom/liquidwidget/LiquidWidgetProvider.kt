@@ -44,61 +44,49 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
         if (intent.action == "com.custom.liquidwidget.PLAY_EFFECT") {
             val gen = effectGeneration.incrementAndGet()
-            val pendingResult = goAsync()
-            Thread {
-                try {
-                    val loopRng = Random(System.nanoTime())
-                    val totalShots = loopRng.nextInt(8, 12)
-                    val stepsPerShot = 4
-                    val baseSeed = System.currentTimeMillis()
-                    val handler = Handler(Looper.getMainLooper())
+            val handler = mainHandler
+            handler.removeCallbacksAndMessages(null)
 
-                    for (shotIdx in 0 until totalShots) {
-                        if (effectGeneration.get() != gen) return@Thread
-                        val stepDelay = loopRng.nextLong(280L, 360L)
+            val rng = Random(System.nanoTime())
+            val totalShots = rng.nextInt(6, 9)
+            val stepsPerShot = 5
+            val stepIntervalMs = 420L
+            val baseSeed = System.currentTimeMillis()
 
-                        for (stepInShot in 0 until stepsPerShot) {
-                            if (effectGeneration.get() != gen) return@Thread
-                            handler.post {
-                                if (effectGeneration.get() != gen) return@post
-                                for (id in ids) {
-                                    updateFireworkArtOnly(
-                                        context = context,
-                                        appWidgetManager = manager,
-                                        appWidgetId = id,
-                                        shotIndex = shotIdx,
-                                        stepInShot = stepInShot,
-                                        stepsPerShot = stepsPerShot,
-                                        seed = baseSeed
-                                    )
-                                }
-                            }
-                            try {
-                                Thread.sleep(stepDelay)
-                            } catch (_: InterruptedException) {
-                                return@Thread
-                            }
+            var globalStep = 0
+            val runnable = object : Runnable {
+                override fun run() {
+                    if (effectGeneration.get() != gen) return
+                    val shotIdx = globalStep / stepsPerShot
+                    val stepInShot = globalStep % stepsPerShot
+
+                    if (shotIdx < totalShots) {
+                        for (id in ids) {
+                            updateFireworkArtOnly(
+                                context = context,
+                                appWidgetManager = manager,
+                                appWidgetId = id,
+                                shotIndex = shotIdx,
+                                stepInShot = stepInShot,
+                                stepsPerShot = stepsPerShot,
+                                seed = baseSeed
+                            )
                         }
-
-                        try {
-                            Thread.sleep(loopRng.nextLong(180L, 280L))
-                        } catch (_: InterruptedException) {
-                            return@Thread
+                        globalStep++
+                        val nextDelay = if (stepInShot == stepsPerShot - 1) {
+                            stepIntervalMs + rng.nextLong(150L, 300L)
+                        } else {
+                            stepIntervalMs
+                        }
+                        handler.postDelayed(this, nextDelay)
+                    } else {
+                        for (id in ids) {
+                            updateAppWidget(context, manager, id)
                         }
                     }
-
-                    if (effectGeneration.get() == gen) {
-                        handler.post {
-                            if (effectGeneration.get() != gen) return@post
-                            for (id in ids) {
-                                updateAppWidget(context, manager, id)
-                            }
-                        }
-                    }
-                } finally {
-                    pendingResult.finish()
                 }
-            }.start()
+            }
+            handler.post(runnable)
             return
         }
 
@@ -136,6 +124,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
     companion object {
         private val effectGeneration = AtomicInteger(0)
+        private val mainHandler = Handler(Looper.getMainLooper())
 
         private fun buildClockPendingIntent(context: Context): PendingIntent {
             val clockPackages = listOf(
@@ -280,8 +269,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             val rawArtBmp = WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff)
             val silkBmp = TetSparkleOverlayRenderer.drawSilkFireworkBitmap(
-                width = rawArtBmp?.width ?: 540,
-                height = rawArtBmp?.height ?: 220,
+                width = rawArtBmp?.width ?: 420,
+                height = rawArtBmp?.height ?: 160,
                 shotIndex = shotIndex,
                 stepInShot = stepInShot,
                 stepsPerShot = stepsPerShot,
@@ -354,13 +343,13 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
 
             val finalArtBmp = if (showTet) {
-                val shotIdx = ((System.currentTimeMillis() / 1200L) % 12L).toInt()
+                val shotIdx = ((System.currentTimeMillis() / 2100L) % 8L).toInt()
                 TetSparkleOverlayRenderer.drawSilkFireworkBitmap(
-                    width = rawArtBmp?.width ?: 540,
-                    height = rawArtBmp?.height ?: 220,
+                    width = rawArtBmp?.width ?: 420,
+                    height = rawArtBmp?.height ?: 160,
                     shotIndex = shotIdx,
                     stepInShot = 2,
-                    stepsPerShot = 4,
+                    stepsPerShot = 5,
                     seed = 2026L,
                     baseBitmap = rawArtBmp
                 )
