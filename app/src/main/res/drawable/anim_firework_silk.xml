@@ -2,22 +2,33 @@
 <animation-list xmlns:android="http://schemas.android.com/apk/res/android"
     android:oneshot="false">
 
+    <!-- 1. Tia phóng sao chổi bay lên -->
     <item
         android:drawable="@drawable/ic_fw_frame_1"
-        android:duration="160" />
+        android:duration="450" />
+
+    <!-- 2. Bắt đầu bung lụa -->
     <item
         android:drawable="@drawable/ic_fw_frame_2"
-        android:duration="180" />
+        android:duration="500" />
+
+    <!-- 3. Xòe rộng dải lụa -->
     <item
         android:drawable="@drawable/ic_fw_frame_3"
-        android:duration="240" />
+        android:duration="700" />
+
+    <!-- 4. Lụa rủ mềm + kim tuyến nhấp nháy pha 1 -->
     <item
         android:drawable="@drawable/ic_fw_frame_4"
-        android:duration="260" />
+        android:duration="850" />
+
+    <!-- 5. Lụa rủ + kim tuyến nhấp nháy đảo pha 2 -->
     <item
         android:drawable="@drawable/ic_fw_frame_5"
-        android:duration="260" />
+        android:duration="850" />
+
+    <!-- 6. Dải lụa dịu xuống + hạt kim tuyến lấp lánh cuối nhịp -->
     <item
         android:drawable="@drawable/ic_fw_frame_6"
-        android:duration="240" />
+        android:duration="550" />
 </animation-list>
