@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_fw_silk_base" />
+    <item>
+        <vector
+            android:width="260dp"
+            android:height="140dp"
+            android:viewportWidth="260"
+            android:viewportHeight="140">
+
+            <!-- Vòng sáng nổ nhẹ quanh tâm -->
+            <path
+                android:pathData="M130,66 m-26,0 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0"
+                android:fillColor="#FFFDE047"
+                android:fillAlpha="0.14" />
+
+            <!-- Sao 4 cánh sáng rõ cụm 1 -->
+            <path
+                android:pathData="M88,36 L89.8,40.2 L94,42 L89.8,43.8 L88,48 L86.2,43.8 L82,42 L86.2,40.2 Z
+                                M172,36 L173.8,40.2 L178,42 L173.8,43.8 L172,48 L170.2,43.8 L166,42 L170.2,40.2 Z
+                                M130,104 L131.6,107.8 L135.4,109.4 L131.6,111 L130,114.8 L128.4,111 L124.6,109.4 L128.4,107.8 Z"
+                android:fillColor="#FFFDE047"
+                android:fillAlpha="0.96" />
+
+            <!-- Hạt kim tuyến lấp lánh cụm 1 -->
+            <path
+                android:pathData="M52,76 m-2.1,0 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0
+                                M78,96 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0
+                                M112,28 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0
+                                M148,28 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0
+                                M182,96 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0
+                                M208,76 m-2.1,0 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0"
+                android:fillColor="#FFFFFF"
+                android:fillAlpha="0.95" />
+        </vector>
+    </item>
+</layer-list>
