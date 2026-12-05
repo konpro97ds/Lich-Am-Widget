@@ -77,7 +77,7 @@ object WidgetPreviewHelper {
             }
         }
 
-        val decorBmp = if (!cfg.enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(context, activeEffect, aspectRatio)
+        val decorBmp = if (!cfg.enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(context, activeEffect, aspectRatio, LunarCalendar.getTetFamilyStage(lunarToday.first, lunarToday.second))
         root.findViewById<ImageView>(R.id.iv_weather_decor)?.apply {
             if (decorBmp != null) {
                 setImageBitmap(decorBmp)
@@ -121,6 +121,8 @@ object WidgetPreviewHelper {
         root.findViewById<View>(R.id.pb_week_rain_splash)?.visibility = if (showRain) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_thunder)?.visibility = if (showThunder) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_tet)?.visibility = if (showTet) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.pb_weather_firework)?.visibility = if (showTet) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.pb_tet_lights)?.visibility = if (showTet) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_mid_autumn)?.visibility = if (showMidAutumn) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_xmas)?.visibility = if (showXmas) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_moon)?.visibility = if (showMoonStars) View.VISIBLE else View.GONE
