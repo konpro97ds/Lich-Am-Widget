@@ -124,15 +124,6 @@
             android:visibility="gone" />
 
         <ProgressBar
-            android:id="@+id/pb_weather_firework"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:indeterminate="true"
-            android:indeterminateDrawable="@drawable/anim_weather_firework"
-            android:visibility="gone" />
-
-        <ProgressBar
             android:id="@+id/pb_weather_xmas"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
@@ -523,6 +514,17 @@
                     android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
+
+        <!-- 3 CHÙM PHÁO HOA LỤA MINI NẰM GỌN PHÍA TRÊN DẢI CỘT LỊCH TUẦN -->
+        <ProgressBar
+            android:id="@+id/pb_weather_firework"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:layout_marginBottom="-14dp"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_firework"
+            android:visibility="gone" />
 
         <!-- DẢI TIA NƯỚC BẮN LÊN + GIỌT NƯỚC CHẢY XUYÊN HẾT KHUNG LỊCH ÂM LỊCH -->
         <ProgressBar
