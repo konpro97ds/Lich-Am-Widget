@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Pháo hoa Tết: 9 khung nền trong suốt, tạo bởi scripts/generate_tet_fireworks.py -->
 <animation-list xmlns:android="http://schemas.android.com/apk/res/android"
     android:oneshot="false">
-    <item android:drawable="@drawable/fw_sparkle_1" android:duration="180" />
-    <item android:drawable="@drawable/fw_sparkle_2" android:duration="180" />
-    <item android:drawable="@drawable/fw_sparkle_3" android:duration="180" />
+    <item android:drawable="@drawable/fw_tet_1" android:duration="130" />
+    <item android:drawable="@drawable/fw_tet_2" android:duration="150" />
+    <item android:drawable="@drawable/fw_tet_3" android:duration="150" />
+    <item android:drawable="@drawable/fw_tet_4" android:duration="150" />
+    <item android:drawable="@drawable/fw_tet_5" android:duration="150" />
+    <item android:drawable="@drawable/fw_tet_6" android:duration="150" />
+    <item android:drawable="@drawable/fw_tet_7" android:duration="150" />
+    <item android:drawable="@drawable/fw_tet_8" android:duration="150" />
+    <item android:drawable="@drawable/fw_tet_9" android:duration="150" />
 </animation-list>
