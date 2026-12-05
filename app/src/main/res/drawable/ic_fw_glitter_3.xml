@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_fw_silk_base" />
+    <item>
+        <vector
+            android:width="260dp"
+            android:height="140dp"
+            android:viewportWidth="260"
+            android:viewportHeight="140">
+
+            <!-- Hạt kim tuyến nhỏ lấp lánh rải đều -->
+            <path
+                android:pathData="M82,28 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                                M178,28 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                                M46,88 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0
+                                M214,88 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0
+                                M92,112 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0
+                                M168,112 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"
+                android:fillColor="#BAE6FD"
+                android:fillAlpha="0.90" />
+
+            <!-- Hai ngôi sao nhỏ nhấp nháy nhẹ -->
+            <path
+                android:pathData="M114,46 L115.2,48.8 L118,50 L115.2,51.2 L114,54 L112.8,51.2 L110,50 L112.8,48.8 Z
+                                M146,46 L147.2,48.8 L150,50 L147.2,51.2 L146,54 L144.8,51.2 L142,50 L144.8,48.8 Z"
+                android:fillColor="#FFFDE047"
+                android:fillAlpha="0.88" />
+        </vector>
+    </item>
+</layer-list>
