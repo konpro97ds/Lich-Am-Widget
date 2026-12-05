@@ -1,17 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <animation-list xmlns:android="http://schemas.android.com/apk/res/android"
     android:oneshot="false">
-
-    <item
-        android:drawable="@drawable/ic_fw_glitter_1"
-        android:duration="450" />
-    <item
-        android:drawable="@drawable/ic_fw_glitter_2"
-        android:duration="450" />
-    <item
-        android:drawable="@drawable/ic_fw_glitter_3"
-        android:duration="450" />
-    <item
-        android:drawable="@drawable/ic_fw_glitter_1"
-        android:duration="450" />
+    <item android:drawable="@drawable/fw_sparkle_1" android:duration="180" />
+    <item android:drawable="@drawable/fw_sparkle_2" android:duration="180" />
+    <item android:drawable="@drawable/fw_sparkle_3" android:duration="180" />
 </animation-list>
