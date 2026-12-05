@@ -239,7 +239,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.iv_weather_art, View.GONE)
             }
 
-            val decorBmp = if (!enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(context, activeEffect, aspectRatio)
+            val tetFamilyStage = LunarCalendar.getTetFamilyStage(lunarToday.first, lunarToday.second)
+            val decorBmp = if (!enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(context, activeEffect, aspectRatio, tetFamilyStage)
             if (decorBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_decor, decorBmp)
                 views.setViewVisibility(R.id.iv_weather_decor, View.VISIBLE)
@@ -270,6 +271,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.pb_week_rain_splash, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_thunder, if (showThunder) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_tet, if (showTet) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.pb_tet_lights, if (showTet) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_mid_autumn, if (showMidAutumn) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_xmas, if (showXmas) View.VISIBLE else View.GONE)
 
@@ -464,8 +466,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         fun resolveArtBitmap(context: Context, effectType: String, lunarDay: Int, aspectRatio: Float = 2.15f, weatherEffect: String = "NONE"): Bitmap? =
             WidgetArtRenderer.resolveArtBitmap(context, effectType, lunarDay, aspectRatio, weatherEffect)
 
-        fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f): Bitmap? =
-            WidgetArtRenderer.resolveForegroundDecorBitmap(context, effectType, aspectRatio)
+        fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f, familyStage: Int = 2): Bitmap? =
+            WidgetArtRenderer.resolveForegroundDecorBitmap(context, effectType, aspectRatio, familyStage)
 
         fun drawLiquidGlassBaseBitmap(hexColor: String, alphaPercent: Int, aspectRatio: Float = 2.15f): Bitmap =
             WidgetArtRenderer.drawLiquidGlassBaseBitmap(hexColor, alphaPercent, aspectRatio)
