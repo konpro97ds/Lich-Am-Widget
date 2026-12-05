@@ -1,14 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pháo hoa Tết: 9 khung nền trong suốt, tạo bởi scripts/generate_tet_fireworks.py -->
+<!-- Pháo hoa Tết (nền trong suốt). Tạo bởi scripts/generate_tet_fireworks.py -->
 <animation-list xmlns:android="http://schemas.android.com/apk/res/android"
     android:oneshot="false">
-    <item android:drawable="@drawable/fw_tet_1" android:duration="130" />
-    <item android:drawable="@drawable/fw_tet_2" android:duration="150" />
-    <item android:drawable="@drawable/fw_tet_3" android:duration="150" />
-    <item android:drawable="@drawable/fw_tet_4" android:duration="150" />
-    <item android:drawable="@drawable/fw_tet_5" android:duration="150" />
-    <item android:drawable="@drawable/fw_tet_6" android:duration="150" />
-    <item android:drawable="@drawable/fw_tet_7" android:duration="150" />
-    <item android:drawable="@drawable/fw_tet_8" android:duration="150" />
-    <item android:drawable="@drawable/fw_tet_9" android:duration="150" />
+    <item android:drawable="@drawable/fw_tet_1" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_2" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_3" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_4" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_5" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_6" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_7" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_8" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_9" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_10" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_11" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_12" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_13" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_14" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_15" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_16" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_17" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_18" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_19" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_20" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_21" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_22" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_23" android:duration="170" />
+    <item android:drawable="@drawable/fw_tet_24" android:duration="170" />
 </animation-list>
