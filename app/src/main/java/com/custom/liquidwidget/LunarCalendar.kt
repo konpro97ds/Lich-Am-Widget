@@ -37,6 +37,21 @@ object LunarCalendar {
     }
 
     /**
+     * Giai đoạn cảnh gia đình sum vầy theo ngày Âm lịch:
+     * 0 = chỉ cây mai + đèn lồng (23-24 tháng Chạp)
+     * 1 = chỉ có ông bà (25-27 tháng Chạp)
+     * 2 = đầy đủ thành viên (từ 28 tháng Chạp trở đi, và các ngày khác)
+     */
+    fun getTetFamilyStage(lunarDay: Int, lunarMonth: Int): Int {
+        if (lunarMonth != 12) return 2
+        return when {
+            lunarDay < 25 -> 0
+            lunarDay < 28 -> 1
+            else -> 2
+        }
+    }
+
+    /**
      * Kiểm tra ngày lễ Việt Nam & Quốc tế trong ngày hiện tại
      */
     fun getVietnameseHoliday(dd: Int, mm: Int, yy: Int): HolidayInfo {
@@ -71,6 +86,7 @@ object LunarCalendar {
                 lMonth == 7 && lDay == 15 -> return HolidayInfo("🌹 Lễ Vu Lan", "NONE")
                 lMonth == 8 && lDay == 15 -> return HolidayInfo("🌕 Tết Trung Thu", "MID_AUTUMN")
                 lMonth == 12 && lDay == 23 -> return HolidayInfo("🐟 Ông Công Ông Táo", "TET")
+                lMonth == 12 && lDay in 25..29 -> return HolidayInfo("🧧 Cận Tết ($lDay tháng Chạp)", "TET")
             }
         }
 
