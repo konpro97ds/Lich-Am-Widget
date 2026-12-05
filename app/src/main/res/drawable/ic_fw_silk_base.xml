@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="140dp"
+    android:viewportWidth="260"
+    android:viewportHeight="140">
+
+    <!-- Hào quang dịu quanh tâm chùm lụa -->
+    <path
+        android:pathData="M130,66 m-34,0 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0"
+        android:fillColor="#FFFDE047"
+        android:fillAlpha="0.10" />
+    <path
+        android:pathData="M130,66 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.16" />
+
+    <!-- Nhóm dải lụa vàng kim uốn cong & rủ mềm -->
+    <path
+        android:pathData="M130,66 Q94,20 56,52 Q50,57 54,61"
+        android:strokeColor="#FACC15"
+        android:strokeAlpha="0.92"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q166,20 204,52 Q210,57 206,61"
+        android:strokeColor="#FACC15"
+        android:strokeAlpha="0.92"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q114,88 102,118"
+        android:strokeColor="#EAB308"
+        android:strokeAlpha="0.90"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q146,88 158,118"
+        android:strokeColor="#EAB308"
+        android:strokeAlpha="0.90"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Nhóm dải lụa hồng phấn -->
+    <path
+        android:pathData="M130,66 Q102,34 68,68"
+        android:strokeColor="#F472B6"
+        android:strokeAlpha="0.88"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q158,34 192,68"
+        android:strokeColor="#F472B6"
+        android:strokeAlpha="0.88"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q106,82 86,110"
+        android:strokeColor="#F472B6"
+        android:strokeAlpha="0.84"
+        android:strokeWidth="3.0"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q154,82 174,110"
+        android:strokeColor="#F472B6"
+        android:strokeAlpha="0.84"
+        android:strokeWidth="3.0"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Nhóm dải lụa xanh ngọc & trắng ánh lụa -->
+    <path
+        android:pathData="M130,66 Q116,24 106,18"
+        android:strokeColor="#BAE6FD"
+        android:strokeAlpha="0.88"
+        android:strokeWidth="3.0"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q144,24 154,18"
+        android:strokeColor="#BAE6FD"
+        android:strokeAlpha="0.88"
+        android:strokeWidth="3.0"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q96,52 64,86 Q60,90 64,93"
+        android:strokeColor="#22D3EE"
+        android:strokeAlpha="0.88"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q164,52 196,86 Q200,90 196,93"
+        android:strokeColor="#22D3EE"
+        android:strokeAlpha="0.88"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q122,86 118,112"
+        android:strokeColor="#E0F2FE"
+        android:strokeAlpha="0.86"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M130,66 Q138,86 142,112"
+        android:strokeColor="#E0F2FE"
+        android:strokeAlpha="0.86"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Tâm sáng êm dịu -->
+    <path
+        android:pathData="M130,66 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.92" />
+</vector>
