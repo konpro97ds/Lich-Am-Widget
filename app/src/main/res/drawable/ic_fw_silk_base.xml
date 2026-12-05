@@ -1,100 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="360dp"
-    android:height="80dp"
-    android:viewportWidth="360"
-    android:viewportHeight="80">
+    android:width="240dp"
+    android:height="48dp"
+    android:viewportWidth="240"
+    android:viewportHeight="48">
 
-    <!-- ================= CỤM 1 (Trái - x=62, y=28) ================= -->
+    <!-- Cụm 1 (x=40, y=22) -->
     <path
-        android:pathData="M62,28 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0"
+        android:pathData="M40,22 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"
         android:fillColor="#FFFDE047"
         android:fillAlpha="0.10" />
     <path
-        android:pathData="M62,28 Q46,10 32,24 M62,28 Q78,10 92,24 M62,28 Q54,38 48,48 M62,28 Q70,38 76,48"
+        android:pathData="M40,22 Q31,11 23,19 M40,22 Q49,11 57,19 M40,22 Q35,29 31,36 M40,22 Q45,29 49,36"
         android:strokeColor="#FACC15"
-        android:strokeAlpha="0.90"
-        android:strokeWidth="1.8"
+        android:strokeAlpha="0.92"
+        android:strokeWidth="1.35"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
     <path
-        android:pathData="M62,28 Q49,16 38,32 M62,28 Q75,16 86,32"
+        android:pathData="M40,22 Q33,15 27,25 M40,22 Q47,15 53,25"
         android:strokeColor="#F472B6"
-        android:strokeAlpha="0.85"
-        android:strokeWidth="1.6"
+        android:strokeAlpha="0.86"
+        android:strokeWidth="1.2"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
     <path
-        android:pathData="M62,28 Q56,12 52,10 M62,28 Q68,12 72,10 M62,28 Q50,26 40,40 M62,28 Q74,26 84,40"
+        android:pathData="M40,22 Q37,12 35,10 M40,22 Q43,12 45,10 M40,22 Q33,22 27,31 M40,22 Q47,22 53,31"
         android:strokeColor="#22D3EE"
-        android:strokeAlpha="0.85"
-        android:strokeWidth="1.5"
+        android:strokeAlpha="0.86"
+        android:strokeWidth="1.15"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
     <path
-        android:pathData="M62,28 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0"
+        android:pathData="M40,22 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0"
         android:fillColor="#FFFFFF"
-        android:fillAlpha="0.92" />
+        android:fillAlpha="0.95" />
 
-    <!-- ================= CỤM 2 (Giữa - x=180, y=26) ================= -->
+    <!-- Cụm 2 (x=120, y=22) -->
     <path
-        android:pathData="M180,26 m-15,0 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0"
+        android:pathData="M120,22 m-8.5,0 a8.5,8.5 0 1,0 17,0 a8.5,8.5 0 1,0 -17,0"
         android:fillColor="#FFFDE047"
         android:fillAlpha="0.11" />
     <path
-        android:pathData="M180,26 Q163,8 148,22 M180,26 Q197,8 212,22 M180,26 Q171,36 165,47 M180,26 Q189,36 195,47"
+        android:pathData="M120,22 Q110,11 102,19 M120,22 Q130,11 138,19 M120,22 Q115,29 111,36 M120,22 Q125,29 129,36"
         android:strokeColor="#FACC15"
-        android:strokeAlpha="0.92"
-        android:strokeWidth="1.9"
+        android:strokeAlpha="0.94"
+        android:strokeWidth="1.4"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
     <path
-        android:pathData="M180,26 Q166,14 155,30 M180,26 Q194,14 205,30"
+        android:pathData="M120,22 Q113,15 107,25 M120,22 Q127,15 133,25"
         android:strokeColor="#F472B6"
-        android:strokeAlpha="0.86"
-        android:strokeWidth="1.7"
+        android:strokeAlpha="0.88"
+        android:strokeWidth="1.25"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
     <path
-        android:pathData="M180,26 Q173,10 169,8 M180,26 Q187,10 191,8 M180,26 Q167,24 157,38 M180,26 Q193,24 203,38"
+        android:pathData="M120,22 Q117,12 115,10 M120,22 Q123,12 125,10 M120,22 Q113,22 107,31 M120,22 Q127,22 133,31"
         android:strokeColor="#BAE6FD"
         android:strokeAlpha="0.88"
-        android:strokeWidth="1.6"
+        android:strokeWidth="1.2"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
     <path
-        android:pathData="M180,26 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0"
+        android:pathData="M120,22 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0"
         android:fillColor="#FFFFFF"
-        android:fillAlpha="0.94" />
+        android:fillAlpha="0.95" />
 
-    <!-- ================= CỤM 3 (Phải - x=298, y=28) ================= -->
+    <!-- Cụm 3 (x=200, y=22) -->
     <path
-        android:pathData="M298,28 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0"
+        android:pathData="M200,22 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"
         android:fillColor="#FFFDE047"
         android:fillAlpha="0.10" />
     <path
-        android:pathData="M298,28 Q282,10 268,24 M298,28 Q314,10 328,24 M298,28 Q290,38 284,48 M298,28 Q306,38 312,48"
+        android:pathData="M200,22 Q191,11 183,19 M200,22 Q209,11 217,19 M200,22 Q195,29 191,36 M200,22 Q205,29 209,36"
         android:strokeColor="#FACC15"
-        android:strokeAlpha="0.90"
-        android:strokeWidth="1.8"
+        android:strokeAlpha="0.92"
+        android:strokeWidth="1.35"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
     <path
-        android:pathData="M298,28 Q285,16 274,32 M298,28 Q311,16 322,32"
+        android:pathData="M200,22 Q193,15 187,25 M200,22 Q207,15 213,25"
         android:strokeColor="#F472B6"
-        android:strokeAlpha="0.85"
-        android:strokeWidth="1.6"
+        android:strokeAlpha="0.86"
+        android:strokeWidth="1.2"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
     <path
-        android:pathData="M298,28 Q292,12 288,10 M298,28 Q304,12 308,10 M298,28 Q286,26 276,40 M298,28 Q310,26 320,40"
+        android:pathData="M200,22 Q197,12 195,10 M200,22 Q203,12 205,10 M200,22 Q193,22 187,31 M200,22 Q207,22 213,31"
         android:strokeColor="#22D3EE"
-        android:strokeAlpha="0.85"
-        android:strokeWidth="1.5"
+        android:strokeAlpha="0.86"
+        android:strokeWidth="1.15"
         android:strokeLineCap="round"
         android:fillColor="@android:color/transparent" />
     <path
-        android:pathData="M298,28 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0"
+        android:pathData="M200,22 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0"
         android:fillColor="#FFFFFF"
-        android:fillAlpha="0.92" />
+        android:fillAlpha="0.95" />
 </vector>
