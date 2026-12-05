@@ -132,15 +132,7 @@
             android:indeterminateDrawable="@drawable/anim_weather_xmas"
             android:visibility="gone" />
 
-        <!-- Tầng 4 (Tiền cảnh): Cảnh gia đình Tết sum vầy / Đồ trang trí Trung thu -> LUÔN NỔI TRƯỚC mây -->
-        <ImageView
-            android:id="@+id/iv_weather_decor"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="fitCenter"
-            android:visibility="gone" />
-
-        <!-- Tầng 4b: 3 chùm pháo hoa nổi TRƯỚC đám mây, nằm gọn ở vùng trên quanh đám mây -->
+        <!-- Tầng 4a: Pháo hoa Tết nằm SAU cảnh gia đình sum vầy (iv_weather_decor ở tầng 4b bên dưới) -->
         <ProgressBar
             android:id="@+id/pb_weather_firework"
             style="?android:attr/progressBarStyleHorizontal"
@@ -149,6 +141,15 @@
             android:indeterminate="true"
             android:indeterminateDrawable="@drawable/anim_weather_firework"
             android:visibility="gone" />
+
+        <!-- Tầng 4 (Tiền cảnh): Cảnh gia đình Tết sum vầy / Đồ trang trí Trung thu -> LUÔN NỔI TRƯỚC mây -->
+        <ImageView
+            android:id="@+id/iv_weather_decor"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
 
         <!-- Tầng 5 (Cận cảnh): Ánh kính lướt & mưa rơi phủ ngoài cùng -->
         <ProgressBar
@@ -536,25 +537,42 @@
             android:indeterminateDrawable="@drawable/anim_week_rain_splash"
             android:visibility="gone" />
 
-        <!-- DẢI LỊCH TUẦN T2 -> CN -->
-        <LinearLayout
-            android:id="@+id/zone_week_calendar"
+        <!-- DẢI LỊCH TUẦN T2 -> CN + dây đèn Tết chớp tắt phủ quanh khung kính lỏng -->
+        <FrameLayout
+            android:id="@+id/frame_week_calendar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_glass_pill"
-            android:gravity="center_vertical"
-            android:minHeight="46dp"
-            android:orientation="horizontal"
-            android:paddingVertical="5dp">
+            android:layout_height="wrap_content">
 
-            <TextView android:id="@+id/day_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
-            <TextView android:id="@+id/day_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
-            <TextView android:id="@+id/day_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
-            <TextView android:id="@+id/day_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
-            <TextView android:id="@+id/day_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
-            <TextView android:id="@+id/day_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
-            <TextView android:id="@+id/day_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
-        </LinearLayout>
+            <LinearLayout
+                android:id="@+id/zone_week_calendar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_glass_pill"
+                android:gravity="center_vertical"
+                android:minHeight="46dp"
+                android:orientation="horizontal"
+                android:paddingVertical="5dp">
+
+                <TextView android:id="@+id/day_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/pb_tet_lights"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:minHeight="1dp"
+                android:maxHeight="1dp"
+                android:indeterminate="true"
+                android:indeterminateDrawable="@drawable/anim_tet_lights"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <!-- DẢI DỰ BÁO THỜI TIẾT 7 NGÀY -->
         <LinearLayout
