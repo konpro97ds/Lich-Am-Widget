@@ -342,9 +342,9 @@ object WidgetArtRenderer {
         return out
     }
 
-    fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f): Bitmap? {
+    fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f, familyStage: Int = 2): Bitmap? {
         if (effectType == "TET") {
-            return TetReunionRenderer.renderForeground(context, aspectRatio = aspectRatio)
+            return TetReunionRenderer.renderForeground(context, aspectRatio = aspectRatio, familyStage = familyStage)
         }
         if (effectType != "MID_AUTUMN") return null
 
