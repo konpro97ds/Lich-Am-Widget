@@ -140,6 +140,19 @@
             android:scaleType="fitCenter"
             android:visibility="gone" />
 
+        <!-- Tầng 4b: 3 chùm pháo hoa nổi TRƯỚC đám mây & decor, nằm trên mái/cột đình -->
+        <ProgressBar
+            android:id="@+id/pb_weather_firework"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:layout_gravity="bottom"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginBottom="134dp"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_firework"
+            android:visibility="gone" />
+
         <!-- Tầng 5 (Cận cảnh): Ánh kính lướt & mưa rơi phủ ngoài cùng -->
         <ProgressBar
             android:id="@+id/pb_glass_shimmer"
@@ -514,17 +527,6 @@
                     android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
-
-        <!-- 3 CHÙM PHÁO HOA LỤA MINI NẰM GỌN PHÍA TRÊN DẢI CỘT LỊCH TUẦN -->
-        <ProgressBar
-            android:id="@+id/pb_weather_firework"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="32dp"
-            android:layout_marginBottom="-14dp"
-            android:indeterminate="true"
-            android:indeterminateDrawable="@drawable/anim_weather_firework"
-            android:visibility="gone" />
 
         <!-- DẢI TIA NƯỚC BẮN LÊN + GIỌT NƯỚC CHẢY XUYÊN HẾT KHUNG LỊCH ÂM LỊCH -->
         <ProgressBar
