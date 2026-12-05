@@ -145,10 +145,7 @@
             android:id="@+id/pb_weather_firework"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="32dp"
-            android:layout_gravity="top"
-            android:layout_marginHorizontal="12dp"
-            android:layout_marginTop="28dp"
+            android:layout_height="match_parent"
             android:indeterminate="true"
             android:indeterminateDrawable="@drawable/anim_weather_firework"
             android:visibility="gone" />
