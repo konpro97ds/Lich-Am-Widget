@@ -196,8 +196,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val enableEffects = prefs.getBoolean("enable_effects", true)
             val testEffectMode = prefs.getString("test_effect", "AUTO") ?: "AUTO"
 
-            val mainColor = Color.parseColor(textColorHex)
-            val accentColor = Color.parseColor(accentColorHex)
             val typeface = WidgetArtRenderer.loadCustomTypeface(context, fontType)
 
             val cal = Calendar.getInstance()
@@ -221,7 +219,14 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             else if (holiday.themeType != "NONE") holiday.themeType
             else weatherEff
 
-            views.setImageViewBitmap(R.id.iv_glass_bg, WidgetArtRenderer.drawLiquidGlassBaseBitmap(bgColorHex, bgAlpha, aspectRatio))
+            // Giao diện sáng / tối + độ mờ kính
+            val themeMode = prefs.getString("widget_theme", "AUTO") ?: "AUTO"
+            val frostPct = prefs.getInt("frost", 55)
+            val style = WidgetTheme.resolve(context, themeMode, activeEffect, bgColorHex, bgAlpha, textColorHex, accentColorHex)
+            val mainColor = style.mainColor
+            val accentColor = style.accentColor
+
+            views.setImageViewBitmap(R.id.iv_glass_bg, WidgetArtRenderer.drawLiquidGlassBaseBitmap(style.bgHex, style.bgAlpha, aspectRatio, style.isLight, frostPct))
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
             val rawArtBmp = if (!enableEffects) null else WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff)
@@ -302,22 +307,32 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             val hourIds = intArrayOf(R.id.tc_hour, R.id.tc_hour_c, R.id.tc_hour_r)
             val minIds = intArrayOf(R.id.tc_minute, R.id.tc_minute_c, R.id.tc_minute_r)
+            // Tuỳ chỉnh đồng hồ: định dạng giờ, màu, nền kính, dấu hai chấm
+            val hourPattern = when (prefs.getString("clock_format", "24")) { "12" -> "hh"; "12N" -> "h"; else -> "HH" }
+            val clockColor = WidgetTheme.clockColor(prefs.getString("clock_color", "AUTO") ?: "AUTO", style)
             for (hId in hourIds) {
-                views.setTextColor(hId, mainColor)
+                views.setTextColor(hId, clockColor)
                 views.setTextViewTextSize(hId, TypedValue.COMPLEX_UNIT_SP, clockSize)
-                views.setCharSequence(hId, "setFormat24Hour", "HH")
-                views.setCharSequence(hId, "setFormat12Hour", "HH")
+                views.setCharSequence(hId, "setFormat24Hour", hourPattern)
+                views.setCharSequence(hId, "setFormat12Hour", hourPattern)
             }
             for (mId in minIds) {
-                views.setTextColor(mId, mainColor)
+                views.setTextColor(mId, clockColor)
                 views.setTextViewTextSize(mId, TypedValue.COMPLEX_UNIT_SP, clockSize)
                 views.setCharSequence(mId, "setFormat24Hour", "mm")
                 views.setCharSequence(mId, "setFormat12Hour", "mm")
             }
-
-            views.setViewVisibility(R.id.pb_colon, View.VISIBLE)
-            views.setViewVisibility(R.id.pb_colon_c, View.VISIBLE)
-            views.setViewVisibility(R.id.pb_colon_r, View.VISIBLE)
+            val clockGlass = prefs.getString("clock_bg", "NONE") == "GLASS"
+            for (zId in intArrayOf(R.id.zone_clock_left, R.id.zone_clock_center, R.id.zone_clock_right)) {
+                views.setInt(zId, "setBackgroundResource", if (clockGlass) R.drawable.bg_glass_pill else 0)
+            }
+            val colonVis = if (prefs.getString("clock_colon", "BLINK") == "HIDDEN") View.GONE else View.VISIBLE
+            for (cId in intArrayOf(R.id.pb_colon, R.id.pb_colon_c, R.id.pb_colon_r)) {
+                views.setViewVisibility(cId, colonVis)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    views.setColorStateList(cId, "setIndeterminateTintList", android.content.res.ColorStateList.valueOf(clockColor))
+                }
+            }
 
             views.setViewVisibility(R.id.layout_header_left, if (layoutMode == 0) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.layout_header_center, if (layoutMode == 1) View.VISIBLE else View.GONE)
@@ -325,7 +340,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             val curTempVal = prefs.getInt("last_temp_val", 28)
             val maxTempVal = prefs.getInt("last_max_val", 32)
-            val greeting = buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal)
+            val quote = LunarCalendar.pickQuote(prefs.getString("quote_mode", "EVENT") ?: "EVENT", holiday, dd, mm, yy)
+            val greeting = if (quote.isNotEmpty()) "“$quote”" else buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal)
 
             val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
             val solarStr = "$dayOfWeek,$dd tháng $mm,$yy"
@@ -344,7 +360,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val rangeStr = prefs.getString("last_range", "↑--° ↓--°") ?: "↑--° ↓--°"
 
             views.setTextViewText(R.id.tv_greeting, greeting)
-            views.setTextViewTextSize(R.id.tv_greeting, TypedValue.COMPLEX_UNIT_SP, 12.5f * textScale)
+            views.setTextViewTextSize(R.id.tv_greeting, TypedValue.COMPLEX_UNIT_SP, (if (quote.isNotEmpty()) 11.5f else 12.5f) * textScale)
             views.setTextColor(R.id.tv_greeting, mainColor)
 
             views.setImageViewBitmap(R.id.iv_solar_custom, WidgetArtRenderer.drawTextBitmap(context, solarStr, 12.5f * textScale, mainColor, typeface))
@@ -405,7 +421,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                     val fullText = "$baseText●"
                     val spannable = SpannableString(fullText)
                     val dotStart = fullText.length - 1
-                    spannable.setSpan(ForegroundColorSpan(Color.parseColor("#FDE047")), dotStart, fullText.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    spannable.setSpan(ForegroundColorSpan(if (style.isLight) Color.parseColor("#B45309") else Color.parseColor("#FDE047")), dotStart, fullText.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                     spannable.setSpan(RelativeSizeSpan(1.35f), dotStart, fullText.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                     views.setTextViewText(dayIds[i], spannable)
                 } else {
@@ -420,7 +436,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 } else {
                     views.setInt(dayIds[i], "setBackgroundResource", 0)
                     val isRedDay = (i == 6) || isMajorHoliday
-                    views.setTextColor(dayIds[i], if (isRedDay) Color.parseColor("#FF8A80") else mainColor)
+                    views.setTextColor(dayIds[i], if (isRedDay) style.redDayColor else mainColor)
                 }
                 weekCal.add(Calendar.DAY_OF_MONTH, 1)
             }
@@ -482,8 +498,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f): Bitmap? =
             WidgetArtRenderer.resolveForegroundDecorBitmap(context, effectType, aspectRatio)
 
-        fun drawLiquidGlassBaseBitmap(hexColor: String, alphaPercent: Int, aspectRatio: Float = 2.15f): Bitmap =
-            WidgetArtRenderer.drawLiquidGlassBaseBitmap(hexColor, alphaPercent, aspectRatio)
+        fun drawLiquidGlassBaseBitmap(hexColor: String, alphaPercent: Int, aspectRatio: Float = 2.15f, light: Boolean = false, frostPercent: Int = 55): Bitmap =
+            WidgetArtRenderer.drawLiquidGlassBaseBitmap(hexColor, alphaPercent, aspectRatio, light, frostPercent)
 
         fun scheduleWeatherUpdate(context: Context) {
             val wm = WorkManager.getInstance(context)
