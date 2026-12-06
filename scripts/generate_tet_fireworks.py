@@ -1,213 +1,174 @@
 """
-Vẽ các khung hình pháo hoa Tết (nền TRONG SUỐT thật, RGBA) cho widget.
+Pháo hoa Tết NGẪU NHIÊN (vector, nhẹ RAM) cho widget.
 
 Chạy:  python scripts/generate_tet_fireworks.py
-Kết quả:
-  app/src/main/res/drawable-nodpi/fw_tet_1.png ... fw_tet_N.png
-  app/src/main/res/drawable/anim_weather_firework.xml  (ghép các khung thành animation lặp)
+Kết quả: app/src/main/res/drawable/anim_weather_firework.xml
+
+Cách tạo cảm giác ngẫu nhiên: có nhiều chùm pháo ở nhiều vị trí khác nhau, mỗi chùm có CHU KỲ
+riêng (9-21 giây, gần như không chia hết cho nhau) và độ trễ riêng, nên các chùm nổ lệch nhau và
+vị trí/thời điểm nhìn như ngẫu nhiên, rất lâu mới lặp lại cùng một tổ hợp.
 
 Chỉnh nhanh:
-  FRAME_MS      thời gian mỗi khung (ms) -> càng lớn pháo hoa càng chậm
-  LIFE          số khung sống của 1 chùm  -> càng lớn chùm nổ càng lâu tàn
-  GLITTER       số hạt kim tuyến mỗi chùm
-  PALETTE/BURSTS màu sắc, vị trí, kiểu nổ
+  WINDOW_MS  mỗi chùm sáng bao lâu (ms) -> càng lớn pháo hoa càng chậm / lâu tàn
+  BURSTS     vị trí (x,y trong khung 360x250), bán kính, kiểu (peony|willow), màu, chu kỳ, độ trễ
 """
 import math
-import os
 import random
+import xml.dom.minidom as minidom
 
-from PIL import Image, ImageDraw, ImageFilter
-
-OUT_DIR = "app/src/main/res/drawable-nodpi"
 XML_PATH = "app/src/main/res/drawable/anim_weather_firework.xml"
-os.makedirs(OUT_DIR, exist_ok=True)
+VW, VH = 360, 250
+WINDOW_MS = 3400            # thời gian sáng của một chùm
 
-W, H = 480, 225          # tỉ lệ ~2.13 giống nền widget; nhẹ RAM (~0,43MB/khung)
-S = W / 640.0            # hệ số co giãn kích thước nét vẽ
-FRAMES = 24              # số khung / vòng lặp
-FRAME_MS = 170           # ms / khung  => 1 vòng ~4,1 giây (trước đây ~1,3 giây)
-RISE = 3                 # số khung viên pháo bay lên
-LIFE = 16                # tổng số khung sống của 1 chùm (bay lên + nổ + tàn)
-GLITTER = 70             # hạt kim tuyến mỗi chùm
-
-PALETTE = {
-    "gold":  ((255, 250, 220), (255, 213, 79),  (255, 143, 0)),
-    "red":   ((255, 235, 225), (255, 82, 70),   (198, 40, 40)),
-    "pink":  ((255, 245, 250), (255, 138, 190), (233, 30, 99)),
-    "white": ((255, 255, 255), (255, 244, 200), (255, 202, 40)),
-}
-
-# kind: peony = chùm tròn | willow = bung lụa rủ xuống | ring = vòng tròn
+# (x, y, bán kính, kiểu, màu chính, màu phụ, chu kỳ ms, trễ ms)
 BURSTS = [
-    dict(cx=0.20, cy=0.40, r=0.17, kind="peony",  pal=("red", "gold"),   start=0,  seed=11),
-    dict(cx=0.52, cy=0.36, r=0.23, kind="willow", pal=("gold", "white"), start=8,  seed=23),
-    dict(cx=0.82, cy=0.42, r=0.18, kind="ring",   pal=("pink", "gold"),  start=16, seed=37),
+    (62, 58, 40, "peony", "#FFD54F", "#FF8F00", 9300, 600),
+    (300, 74, 44, "willow", "#FF5246", "#FFD54F", 10700, 3900),
+    (182, 38, 46, "peony", "#FF8AB8", "#FFFFFF", 12100, 7300),
+    (112, 152, 38, "willow", "#FFD54F", "#FFFFFF", 13900, 2100),
+    (270, 156, 40, "peony", "#FF6B5E", "#FF8AB8", 11300, 5200),
+    (190, 112, 42, "willow", "#FFFFFF", "#FFC940", 15100, 9800),
+    (32, 168, 34, "peony", "#FFB347", "#FFE9A0", 17300, 12400),
+    (330, 20, 34, "peony", "#FF8AB8", "#FFD54F", 19700, 4600),
+    (226, 206, 36, "willow", "#FFD54F", "#FF5246", 21100, 15800),
+]
+
+NS = ('xmlns:android="http://schemas.android.com/apk/res/android" '
+      'xmlns:aapt="http://schemas.android.com/aapt"')
+
+
+def f2(v):
+    return ("%g" % round(v, 2))
+
+
+def circle(cx, cy, r):
+    return f"M{f2(cx)},{f2(cy)} m-{f2(r)},0 a{f2(r)},{f2(r)} 0 1,0 {f2(2*r)},0 a{f2(r)},{f2(r)} 0 1,0 -{f2(2*r)},0"
+
+
+def star4(cx, cy, s):
+    return (f"M{f2(cx)},{f2(cy-s)} L{f2(cx+s*0.28)},{f2(cy-s*0.28)} L{f2(cx+s)},{f2(cy)} "
+            f"L{f2(cx+s*0.28)},{f2(cy+s*0.28)} L{f2(cx)},{f2(cy+s)} L{f2(cx-s*0.28)},{f2(cy+s*0.28)} "
+            f"L{f2(cx-s)},{f2(cy)} L{f2(cx-s*0.28)},{f2(cy-s*0.28)} Z")
+
+
+def alpha_path(points, w):
+    """points: [(t,a)] với a(0)=1, a(1)=0 (t trong cửa sổ sáng, 0..1).
+    Trả về pathData PathInterpolator cho animator valueFrom=A0 -> valueTo=0 (alpha = A0*a(t))."""
+    pts = [(t * w, a) for t, a in points]
+    if pts[-1][0] < 1.0:
+        pts.append((1.0, 0.0))
+    out = "M0,0"
+    for t, a in pts[1:]:
+        out += f" L{t:.4f},{1 - a:.4f}"
+    return out
+
+
+def anim(prop, a, b, dur, offset, path_interp, repeat="restart"):
+    return (f'<objectAnimator android:duration="{dur}" android:propertyName="{prop}" android:valueFrom="{f2(a)}" '
+            f'android:valueTo="{f2(b)}" android:repeatCount="infinite" android:repeatMode="{repeat}" '
+            f'android:startOffset="{offset}"><aapt:attr name="android:interpolator">'
+            f'<pathInterpolator android:pathData="{path_interp}" /></aapt:attr></objectAnimator>')
+
+
+def target(name, animators):
+    return (f'<target android:name="{name}"><aapt:attr name="android:animation"><set android:ordering="together">\n'
+            + "\n".join(animators) + "\n</set></aapt:attr></target>")
+
+
+def path_el(name, d, fill=None, stroke=None, sw=1.0, fa=0, sa=0):
+    a = f'android:name="{name}" android:pathData="{d}" '
+    if fill:
+        a += f'android:fillColor="{fill}" android:fillAlpha="{fa}" '
+    else:
+        a += 'android:fillColor="#00000000" '
+    if stroke:
+        a += f'android:strokeColor="{stroke}" android:strokeWidth="{sw}" android:strokeAlpha="{sa}" android:strokeLineCap="round" '
+    return f"<path {a}/>"
+
+
+A_RAYS = [(0, 1), (0.50, 1), (0.82, 0), (1, 0)]
+A_GLOW = [(0, 1), (0.12, 0.55), (0.32, 0), (1, 0)]
+A_DOTS = [(0, 1), (0.56, 1), (0.88, 0), (1, 0)]
+A_G = [
+    [(0, 1), (0.14, 0.15), (0.22, 1), (0.31, 0.1), (0.40, 1), (0.52, 0.2), (0.62, 0.9), (0.74, 0), (1, 0)],
+    [(0, 1), (0.18, 0.9), (0.26, 0.1), (0.35, 1), (0.45, 0.15), (0.56, 1), (0.68, 0.2), (0.82, 0.8), (0.95, 0), (1, 0)],
+    [(0, 1), (0.10, 1), (0.20, 0.2), (0.30, 0.9), (0.42, 0), (0.52, 1), (0.64, 0.3), (0.76, 0.9), (0.88, 0.1), (1, 0)],
 ]
 
 
-def ease_out(t):
-    return 1 - (1 - t) ** 3
+def build():
+    body, targets = [], []
+    for i, (cx, cy, R, kind, c1, c2, period, offset) in enumerate(BURSTS):
+        rng = random.Random(100 + i)
+        w = min(0.9, WINDOW_MS / float(period))
+        willow = kind == "willow"
+        droop = 0.34 if willow else 0.10
+        length = R * (1.12 if willow else 1.0)
+        n = 22
 
+        def rays(color_len, phase):
+            d, ends = [], []
+            for k in range(n):
+                a = 2 * math.pi * k / n + phase + rng.uniform(-0.05, 0.05)
+                L = length * color_len * rng.uniform(0.82, 1.0)
+                ex, ey = cx + math.cos(a) * L, cy + math.sin(a) * L + droop * L * (0.4 + 0.6 * max(0, math.sin(a)))
+                qx, qy = cx + math.cos(a) * L * 0.62, cy + math.sin(a) * L * 0.62
+                d.append(f"M{f2(cx)},{f2(cy)} Q{f2(qx)},{f2(qy)} {f2(ex)},{f2(ey)}")
+                ends.append((ex, ey))
+            return " ".join(d), ends
 
-def lerp(a, b, t):
-    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+        d1, ends1 = rays(1.0, 0.0)
+        d2, _ = rays(0.74, math.pi / n)
+        dots = " ".join(circle(x, y, 1.05) for x, y in ends1)
 
+        inner = [
+            path_el(f"f{i}glow", circle(cx, cy, R * 0.5), fill=c1, fa=0),
+            path_el(f"f{i}r1", d1, stroke=c1, sw=1.25, sa=0),
+            path_el(f"f{i}r2", d2, stroke=c2, sw=0.95, sa=0),
+            path_el(f"f{i}dt", dots, fill="#FFFFFF", fa=0),
+        ]
+        gnames = []
+        for gi in range(3):
+            stars = []
+            for _ in range(9):
+                a = rng.uniform(0, 2 * math.pi)
+                r = R * rng.uniform(0.25, 1.15)
+                stars.append(star4(cx + math.cos(a) * r, cy + math.sin(a) * r * 0.95 + (6 if willow else 2),
+                                   rng.uniform(1.4, 2.7)))
+            col = [c2, "#FFFFFF", c1][gi]
+            inner.append(f'<group android:name="f{i}gg{gi}">' +
+                         path_el(f"f{i}g{gi}", " ".join(stars), fill=col, fa=0) + "</group>")
+            gnames.append(gi)
 
-def particle_color(pal_names, idx, heat):
-    pal = PALETTE[pal_names[idx % len(pal_names)]]
-    if heat > 0.5:
-        return lerp(pal[1], pal[0], (heat - 0.5) * 2)
-    return lerp(pal[2], pal[1], heat * 2)
+        body.append(f'<group android:name="f{i}o"><group android:name="f{i}" android:pivotX="{cx}" android:pivotY="{cy}" '
+                    f'android:scaleX="0.08" android:scaleY="0.08">\n' + "\n".join(inner) + "\n</group></group>")
 
+        # nở ra rất nhanh rồi chậm dần
+        s1 = 0.2 * w
+        p_scale = f"M0,0 C{0.25*s1:.4f},0.6 {0.6*s1:.4f},0.92 {s1:.4f},0.97 L{w:.4f},1 L1,1"
+        p_lin = f"M0,0 L{w:.4f},1 L1,1"
+        targets.append(target(f"f{i}", [anim("scaleX", 0.08, 1.0, period, offset, p_scale),
+                                        anim("scaleY", 0.08, 1.0, period, offset, p_scale)]))
+        grav = (26 if willow else 11)
+        targets.append(target(f"f{i}o", [anim("translateY", 0, grav, period, offset, p_lin)]))
+        targets.append(target(f"f{i}glow", [anim("fillAlpha", 0.42, 0, period, offset, alpha_path(A_GLOW, w))]))
+        targets.append(target(f"f{i}r1", [anim("strokeAlpha", 0.95, 0, period, offset, alpha_path(A_RAYS, w))]))
+        targets.append(target(f"f{i}r2", [anim("strokeAlpha", 0.85, 0, period, offset, alpha_path(A_RAYS, w))]))
+        targets.append(target(f"f{i}dt", [anim("fillAlpha", 1, 0, period, offset, alpha_path(A_DOTS, w))]))
+        for gi in gnames:
+            targets.append(target(f"f{i}g{gi}", [anim("fillAlpha", 1, 0, period, offset, alpha_path(A_G[gi], w))]))
+            targets.append(target(f"f{i}gg{gi}", [anim("translateY", 0, 9 + 5 * gi + (6 if willow else 0), period, offset, p_lin)]))
 
-def sparkle(d, x, y, s, color, alpha):
-    """Ngôi sao 4 cánh (kim tuyến)."""
-    d.polygon([(x, y - s * 1.6), (x + s * 0.45, y), (x, y + s * 1.6), (x - s * 0.45, y)], fill=color + (alpha,))
-    d.polygon([(x - s * 1.6, y), (x, y + s * 0.45), (x + s * 1.6, y), (x, y - s * 0.45)], fill=color + (alpha,))
-
-
-def draw_rocket(d, spec, age):
-    cx, cy = spec["cx"] * W, spec["cy"] * H
-    p = ease_out((age + 1) / RISE)
-    y = (cy + 0.55 * H) + (cy - (cy + 0.55 * H)) * p
-    for i in range(12):
-        f = i / 11
-        yy = y + f * 0.26 * H
-        a = int(230 * (1 - f))
-        w = max(1, int((3.2 * (1 - f) + 1) * S * 1.3))
-        d.ellipse((cx - w, yy - w, cx + w, yy + w), fill=(255, 224, 130, a))
-    r = 3.6 * S * 1.3
-    d.ellipse((cx - r, y - r, cx + r, y + r), fill=(255, 255, 255, 255))
-
-
-def draw_burst(layer, spec, age):
-    d = ImageDraw.Draw(layer, "RGBA")
-    cx, cy = spec["cx"] * W, spec["cy"] * H
-    R = spec["r"] * W
-    rng = random.Random(spec["seed"])
-    pal = spec["pal"]
-    kind = spec["kind"]
-
-    if age < RISE:
-        draw_rocket(d, spec, age)
-        return
-
-    b = age - RISE                       # tuổi kể từ lúc nổ
-    t = b / float(LIFE - RISE - 1)       # 0 -> 1
-    spread = ease_out(min(1.0, t * 1.5))
-    fade = max(0.0, 1.0 - max(0.0, t - 0.40) / 0.60)
-    heat = 1.0 - t
-    g_k = 0.07 if kind != "willow" else 0.22
-    gravity = g_k * H * t * t
-
-    # Lóe sáng lúc nổ
-    if b <= 1:
-        k = 1.0 if b == 0 else 0.5
-        for j in range(14):
-            rad = R * 0.5 * (1 - j / 14)
-            d.ellipse((cx - rad, cy - rad * 0.7, cx + rad, cy + rad * 0.7),
-                      fill=(255, 236, 190, int((16 + j * 6) * k)))
-        d.ellipse((cx - 5 * S, cy - 5 * S, cx + 5 * S, cy + 5 * S), fill=(255, 255, 255, int(255 * k)))
-
-    n = {"peony": 110, "willow": 90, "ring": 56}[kind]
-    for i in range(n):
-        if kind == "ring":
-            ang = 2 * math.pi * i / n
-            speed = 0.92 + rng.random() * 0.12
-        else:
-            ang = rng.random() * 2 * math.pi
-            speed = 0.35 + 0.65 * math.sqrt(rng.random())
-        rr = R * speed * spread
-        x = cx + math.cos(ang) * rr
-        y = cy + math.sin(ang) * rr * 0.62 + gravity * (0.6 + 0.8 * speed)
-        t2 = max(0.0, t - 0.10)
-        sp2 = ease_out(min(1.0, t2 * 1.5))
-        rr2 = R * speed * sp2
-        g2 = g_k * H * t2 * t2
-        x2 = cx + math.cos(ang) * rr2
-        y2 = cy + math.sin(ang) * rr2 * 0.62 + g2 * (0.6 + 0.8 * speed)
-
-        col = particle_color(pal, i, heat)
-        alpha = int(235 * fade * (0.55 + 0.45 * speed))
-        if alpha < 8:
-            continue
-        width = max(1, int((2 if kind == "willow" or speed > 0.7 else 1) * S * 1.4))
-        d.line((x2, y2, x, y), fill=col + (alpha,), width=width)
-        hr = 1.7 * S * 1.3
-        d.ellipse((x - hr, y - hr, x + hr, y + hr),
-                  fill=lerp(col, (255, 255, 255), 0.55) + (min(255, alpha + 20),))
-
-    # Dải lụa rủ (chỉ chùm willow): sợi dài rủ xuống như lụa
-    if kind == "willow" and t > 0.25:
-        silk_fade = max(0.0, 1.0 - (t - 0.25) / 0.75)
-        for i in range(26):
-            ang = math.pi * (0.08 + 0.84 * i / 25) + math.pi   # vòng cung phía trên
-            rr = R * (0.55 + 0.45 * ((i * 7) % 5) / 4) * spread
-            x0 = cx + math.cos(ang) * rr
-            y0 = cy + math.sin(ang) * rr * 0.62 + gravity * 0.8
-            drop = (0.10 + 0.22 * ((i * 3) % 4) / 3) * H * (t - 0.25) / 0.75
-            col = lerp(PALETTE["gold"][1], (255, 255, 255), 0.25 + 0.3 * ((i % 3) / 2))
-            d.line((x0, y0, x0 + math.cos(ang) * 4 * S, y0 + drop), fill=col + (int(170 * silk_fade),),
-                   width=max(1, int(1.6 * S * 1.3)))
-
-    # --- Kim tuyến: nhiều hạt lấp lánh trong vùng bung lụa, rơi chậm dần ---
-    g_fade = max(0.0, 1.0 - max(0.0, t - 0.55) / 0.45)
-    for j in range(GLITTER):
-        ang = rng.random() * 2 * math.pi
-        rad = R * (0.15 + 1.0 * rng.random())
-        fall = (0.05 + 0.20 * rng.random()) * H * (t ** 1.4)
-        sway = math.sin(t * 6 + j) * 3 * S
-        gx = cx + math.cos(ang) * rad * spread + sway
-        gy = cy + math.sin(ang) * rad * 0.62 * spread + fall + gravity * 0.8
-        if (j * 7 + age) % 3 == 0 or g_fade <= 0.02:     # nhấp nháy: lúc hiện lúc ẩn
-            continue
-        c = lerp(PALETTE[pal[j % len(pal)]][1], (255, 255, 255), 0.55)
-        a = int(255 * g_fade * (0.55 + 0.45 * ((j * 13 + age * 5) % 7) / 6))
-        if j % 5 == 0:
-            sparkle(d, gx, gy, (2.0 + (j % 3)) * S * 1.4, c, a)
-        else:
-            r = (1.0 + (j % 3) * 0.55) * S * 1.4
-            d.ellipse((gx - r, gy - r, gx + r, gy + r), fill=c + (a,))
-
-
-def render_frame(f):
-    base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    for spec in BURSTS:
-        age = (f - spec["start"]) % FRAMES
-        if age >= LIFE:
-            continue
-        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        draw_burst(layer, spec, age)
-        glow = layer.filter(ImageFilter.GaussianBlur(7 * S * 1.2))
-        a = glow.split()[3].point(lambda v: min(255, int(v * 2.0)))
-        glow = Image.merge("RGBA", (*glow.split()[:3], a))
-        base = Image.alpha_composite(base, glow)
-        base = Image.alpha_composite(base, layer)
-    return base
-
-
-def write_xml():
-    items = "\n".join(
-        f'    <item android:drawable="@drawable/fw_tet_{i}" android:duration="{FRAME_MS}" />'
-        for i in range(1, FRAMES + 1)
-    )
+    xml = (f'<?xml version="1.0" encoding="utf-8"?>\n'
+           f'<!-- Pháo hoa Tết ngẫu nhiên (vector). Tạo bởi scripts/generate_tet_fireworks.py -->\n'
+           f'<animated-vector {NS}>\n<aapt:attr name="android:drawable">\n'
+           f'<vector android:width="{VW}dp" android:height="{VH}dp" android:viewportWidth="{VW}" android:viewportHeight="{VH}">\n'
+           + "\n".join(body) + "\n</vector>\n</aapt:attr>\n" + "\n".join(targets) + "\n</animated-vector>\n")
     with open(XML_PATH, "w", encoding="utf-8") as fh:
-        fh.write(
-            '<?xml version="1.0" encoding="utf-8"?>\n'
-            "<!-- Pháo hoa Tết (nền trong suốt). Tạo bởi scripts/generate_tet_fireworks.py -->\n"
-            '<animation-list xmlns:android="http://schemas.android.com/apk/res/android"\n'
-            '    android:oneshot="false">\n'
-            f"{items}\n"
-            "</animation-list>\n"
-        )
-
-
-def build_all():
-    for i in range(FRAMES):
-        render_frame(i).save(f"{OUT_DIR}/fw_tet_{i + 1}.png", optimize=True)
-    write_xml()
-    print(f"{FRAMES} khung, {FRAME_MS}ms/khung, vòng lặp {FRAMES * FRAME_MS / 1000:.1f}s")
+        fh.write(xml)
+    minidom.parse(XML_PATH)
+    print("ok", len(BURSTS), "chùm,", len(targets), "target")
 
 
 if __name__ == "__main__":
-    build_all()
+    build()
