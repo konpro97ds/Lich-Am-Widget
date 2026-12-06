@@ -11,7 +11,7 @@ object LunarCalendar {
 
     data class HolidayInfo(
         val name: String,
-        val themeType: String // "NONE", "TET", "NATIONAL", "MID_AUTUMN", "XMAS"
+        val themeType: String // "NONE", "TET", "NATIONAL", "NEW_YEAR", "MID_AUTUMN", "XMAS"
     )
 
     private val CAN = arrayOf("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
@@ -36,18 +36,35 @@ object LunarCalendar {
         return Triple(lunarDay, lunarMonth, fullText)
     }
 
+    const val SCENE_EMPTY = 0   // 23-24 tháng Chạp: chỉ cây mai
+    const val SCENE_CLEAN = 1   // 25 Chạp -> trước Giao Thừa: ông bà dọn dẹp nhà cửa
+    const val SCENE_FULL = 2    // Giao Thừa -> mùng 4: đủ cả nhà, mai nở rộ, nồi bánh chưng
+    const val SCENE_SAD = 3     // mùng 5: ông bà buồn hiu (con cháu đã đi hết)
+
     /**
-     * Giai đoạn cảnh gia đình sum vầy theo ngày Âm lịch:
-     * 0 = chỉ cây mai + đèn lồng (23-24 tháng Chạp)
-     * 1 = chỉ có ông bà (25-27 tháng Chạp)
-     * 2 = đầy đủ thành viên (từ 28 tháng Chạp trở đi, và các ngày khác)
+     * Cảnh Tết theo ngày Dương lịch dd/mm/yy (tự đổi sang Âm lịch).
+     * Ngày không thuộc dải Tết (ví dụ thử hiệu ứng thủ công) -> cảnh đầy đủ.
      */
-    fun getTetFamilyStage(lunarDay: Int, lunarMonth: Int): Int {
-        if (lunarMonth != 12) return 2
+    fun getTetScene(dd: Int, mm: Int, yy: Int): Int {
+        val lunar = convertSolar2Lunar(dd, mm, yy, 7.0)
+        val lDay = lunar[0]
+        val lMonth = lunar[1]
+        val isLeap = lunar[3] == 1
+        if (isLeap) return SCENE_FULL
+        if (lMonth == 1) return if (lDay == 5) SCENE_SAD else SCENE_FULL
+        if (lMonth != 12) return SCENE_FULL
+        val tomorrow = Calendar.getInstance().apply {
+            set(yy, mm - 1, dd)
+            add(Calendar.DAY_OF_MONTH, 1)
+        }
+        val tmr = convertSolar2Lunar(
+            tomorrow.get(Calendar.DAY_OF_MONTH), tomorrow.get(Calendar.MONTH) + 1, tomorrow.get(Calendar.YEAR), 7.0
+        )
+        val isEve = tmr[0] == 1 && tmr[1] == 1          // ngày Giao Thừa (30 hoặc 29 Chạp)
         return when {
-            lunarDay < 25 -> 0
-            lunarDay < 28 -> 1
-            else -> 2
+            isEve -> SCENE_FULL
+            lDay < 25 -> SCENE_EMPTY
+            else -> SCENE_CLEAN
         }
     }
 
@@ -78,7 +95,7 @@ object LunarCalendar {
         // Lễ theo Âm lịch
         if (!isLeap) {
             when {
-                lMonth == 1 && lDay in 1..3 -> return HolidayInfo("🧧 Tết Nguyên Đán (Mùng $lDay)", "TET")
+                lMonth == 1 && lDay in 1..5 -> return HolidayInfo("🧧 Tết Nguyên Đán (Mùng $lDay)", "TET")
                 lMonth == 1 && lDay == 15 -> return HolidayInfo("🏮 Rằm Tháng Giêng", "NONE")
                 lMonth == 3 && lDay == 10 -> return HolidayInfo("🏛️ Giỗ Tổ Hùng Vương", "NATIONAL")
                 lMonth == 4 && lDay == 15 -> return HolidayInfo("🪷 Lễ Phật Đản", "NONE")
@@ -92,7 +109,7 @@ object LunarCalendar {
 
         // Lễ theo Dương lịch
         return when {
-            dd == 1 && mm == 1 -> HolidayInfo("🎉 Tết Dương Lịch", "TET")
+            dd == 1 && mm == 1 -> HolidayInfo("🎉 Tết Dương Lịch", "NEW_YEAR")
             dd == 14 && mm == 2 -> HolidayInfo("💝 Lễ Tình Nhân", "NONE")
             dd == 8 && mm == 3 -> HolidayInfo("💐 Quốc Tế Phụ Nữ", "NONE")
             dd == 30 && mm == 4 -> HolidayInfo("🇻🇳 Giải Phóng Miền Nam", "NATIONAL")
@@ -101,6 +118,7 @@ object LunarCalendar {
             dd == 2 && mm == 9 -> HolidayInfo("🇻🇳 Quốc Khánh 2/9", "NATIONAL")
             dd == 20 && mm == 10 -> HolidayInfo("🌸 Phụ Nữ Việt Nam", "NONE")
             dd == 20 && mm == 11 -> HolidayInfo("📚 Nhà Giáo Việt Nam", "NONE")
+            dd == 24 && mm == 11 -> HolidayInfo("🇻🇳 Ngày Văn Hóa Việt Nam", "NATIONAL")
             dd == 24 && mm == 12 -> HolidayInfo("🎄 Đêm Giáng Sinh", "XMAS")
             dd == 25 && mm == 12 -> HolidayInfo("🎅 Lễ Giáng Sinh", "XMAS")
             else -> HolidayInfo("", "NONE")
