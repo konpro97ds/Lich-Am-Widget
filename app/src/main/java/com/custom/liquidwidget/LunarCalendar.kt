@@ -11,7 +11,8 @@ object LunarCalendar {
 
     data class HolidayInfo(
         val name: String,
-        val themeType: String // "NONE", "TET", "NATIONAL", "NEW_YEAR", "MID_AUTUMN", "XMAS"
+        val themeType: String, // "NONE", "TET", "NATIONAL", "NEW_YEAR", "MID_AUTUMN", "XMAS"
+        val quote: String = "" // câu ca dao / tục ngữ đi kèm
     )
 
     private val CAN = arrayOf("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
@@ -68,10 +69,142 @@ object LunarCalendar {
         }
     }
 
+    // ====================================================================================
+    //  KHO NGÀY LỄ / NGÀY KỶ NIỆM VIỆT NAM & THẾ GIỚI + CA DAO, TỤC NGỮ
+    // ====================================================================================
+    private data class Obs(val dd: Int, val mm: Int, val name: String, val quote: String)
+
+    private val SOLAR_OBS = listOf(
+        Obs(3, 2, "🚩 Thành lập Đảng Cộng sản Việt Nam", "Đoàn kết là sức mạnh."),
+        Obs(27, 2, "🩺 Ngày Thầy thuốc Việt Nam", "Lương y như từ mẫu."),
+        Obs(26, 3, "🏅 Thành lập Đoàn TNCS Hồ Chí Minh", "Tre già măng mọc."),
+        Obs(7, 4, "⚕️ Ngày Sức khỏe Thế giới", "Một nụ cười bằng mười thang thuốc bổ."),
+        Obs(21, 4, "📖 Ngày Sách & Văn hóa đọc Việt Nam", "Có học mới hay, có cày mới có thóc."),
+        Obs(22, 4, "🌍 Ngày Trái Đất", "Đất lành chim đậu."),
+        Obs(7, 5, "🕊️ Chiến thắng Điện Biên Phủ", "Không có gì quý hơn độc lập, tự do."),
+        Obs(8, 5, "➕ Ngày Chữ thập đỏ Thế giới", "Lá lành đùm lá rách."),
+        Obs(19, 5, "🌺 Sinh nhật Chủ tịch Hồ Chí Minh", "Không có gì quý hơn độc lập, tự do."),
+        Obs(5, 6, "🌳 Ngày Môi trường Thế giới", "Rừng vàng, biển bạc."),
+        Obs(21, 6, "📰 Ngày Báo chí Cách mạng Việt Nam", "Lời nói chẳng mất tiền mua, lựa lời mà nói cho vừa lòng nhau."),
+        Obs(28, 6, "👨‍👩‍👧 Ngày Gia đình Việt Nam", "Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra."),
+        Obs(27, 7, "🎗️ Ngày Thương binh Liệt sĩ", "Ăn quả nhớ kẻ trồng cây."),
+        Obs(19, 8, "⭐ Kỷ niệm Cách mạng Tháng Tám", "Không có gì quý hơn độc lập, tự do."),
+        Obs(5, 9, "🎒 Ngày Khai giảng", "Có công mài sắt, có ngày nên kim."),
+        Obs(1, 10, "👴 Ngày Quốc tế Người cao tuổi", "Kính lão đắc thọ."),
+        Obs(5, 10, "🍎 Ngày Nhà giáo Thế giới", "Không thầy đố mày làm nên."),
+        Obs(13, 10, "💼 Ngày Doanh nhân Việt Nam", "Buôn có bạn, bán có phường."),
+        Obs(31, 10, "🎃 Halloween", "Cẩn tắc vô áy náy."),
+        Obs(9, 11, "⚖️ Ngày Pháp luật Việt Nam", "Gieo gió gặt bão."),
+        Obs(1, 12, "🎗️ Ngày Thế giới phòng chống AIDS", "Phòng bệnh hơn chữa bệnh."),
+        Obs(22, 12, "🎖️ Thành lập Quân đội Nhân dân Việt Nam", "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao."),
+        Obs(31, 12, "🎆 Đêm Giao thừa Dương lịch", "Có chí thì nên.")
+    )
+
+    private val LUNAR_OBS = listOf(
+        Obs(3, 3, "🍡 Tết Hàn Thực", "Thân em vừa trắng lại vừa tròn, bảy nổi ba chìm với nước non.")
+    )
+
+    /** Lời ca dao / tục ngữ theo từ khóa trong tên ngày lễ (từ khóa cụ thể đặt trước). */
+    private val QUOTE_BY_KEYWORD = listOf(
+        "Mùng 5" to "Cha mẹ nuôi con biển hồ lai láng, con nuôi cha mẹ tính tháng tính ngày.",
+        "Giao Thừa" to "Tháng Giêng ăn Tết ở nhà, tháng Hai cờ bạc, tháng Ba hội hè.",
+        "Tết Nguyên Đán" to "Mùng một Tết cha, mùng hai Tết mẹ, mùng ba Tết thầy.",
+        "Cận Tết" to "Nhà sạch thì mát, bát sạch ngon cơm.",
+        "Ông Công Ông Táo" to "Tháng Chạp là tháng trồng khoai, tháng Giêng trồng đậu, tháng Hai trồng cà.",
+        "Rằm Tháng Giêng" to "Tháng Giêng ăn Tết ở nhà, tháng Hai cờ bạc, tháng Ba hội hè.",
+        "Giỗ Tổ" to "Dù ai đi ngược về xuôi, nhớ ngày giỗ Tổ mùng mười tháng Ba.",
+        "Đoan Ngọ" to "Phòng bệnh hơn chữa bệnh.",
+        "Vu Lan" to "Lên non mới biết non cao, nuôi con mới biết công lao mẫu từ.",
+        "Trung Thu" to "Mười Rằm trăng náu, mười sáu trăng treo.",
+        "Phật Đản" to "Thương người như thể thương thân.",
+        "Giải Phóng" to "Không có gì quý hơn độc lập, tự do.",
+        "Quốc Khánh" to "Không có gì quý hơn độc lập, tự do.",
+        "Văn Hóa Việt Nam" to "Bầu ơi thương lấy bí cùng, tuy rằng khác giống nhưng chung một giàn.",
+        "Quốc Tế Lao Động" to "Có làm thì mới có ăn, không dưng ai dễ mang phần đến cho.",
+        "Lao Động" to "Có làm thì mới có ăn, không dưng ai dễ mang phần đến cho.",
+        "Thiếu Nhi" to "Trẻ em như búp trên cành, biết ăn ngủ, biết học hành là ngoan.",
+        "Phụ Nữ Việt Nam" to "Giỏi việc nước, đảm việc nhà.",
+        "Phụ Nữ" to "Nhất vợ nhì trời.",
+        "Nhà Giáo" to "Không thầy đố mày làm nên.",
+        "Tình Nhân" to "Thuận vợ thuận chồng, tát bể Đông cũng cạn.",
+        "Valentine" to "Thuận vợ thuận chồng, tát bể Đông cũng cạn.",
+        "Giáng Sinh" to "Của cho không bằng cách cho.",
+        "Tết Dương Lịch" to "Có chí thì nên.",
+        "Ngày của Mẹ" to "Lên non mới biết non cao, nuôi con mới biết công lao mẫu từ.",
+        "Ngày của Cha" to "Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra.",
+        "Tạ Ơn" to "Ăn quả nhớ kẻ trồng cây."
+    )
+
+    private val DAILY_PROVERBS = listOf(
+        "Có công mài sắt, có ngày nên kim.", "Uống nước nhớ nguồn.", "Ăn quả nhớ kẻ trồng cây.",
+        "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.", "Lá lành đùm lá rách.",
+        "Thương người như thể thương thân.", "Học ăn, học nói, học gói, học mở.",
+        "Đi một ngày đàng, học một sàng khôn.", "Có chí thì nên.", "Nước chảy đá mòn.",
+        "Gần mực thì đen, gần đèn thì sáng.", "Lời chào cao hơn mâm cỗ.", "Một điều nhịn, chín điều lành.",
+        "Tốt gỗ hơn tốt nước sơn.", "Cái nết đánh chết cái đẹp.", "Ở hiền gặp lành.", "Thất bại là mẹ thành công.",
+        "Nhà sạch thì mát, bát sạch ngon cơm.", "Chị ngã em nâng.",
+        "Anh em như thể tay chân, rách lành đùm bọc, dở hay đỡ đần.", "Một nụ cười bằng mười thang thuốc bổ.",
+        "Cái khó ló cái khôn.", "Kiến tha lâu cũng đầy tổ.", "Tre già măng mọc.", "Có cứng mới đứng đầu gió.",
+        "Dục tốc bất đạt.", "Trong họa có phúc.", "Đất lành chim đậu.",
+        "Bầu ơi thương lấy bí cùng, tuy rằng khác giống nhưng chung một giàn.",
+        "Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra.",
+        "Lên non mới biết non cao, nuôi con mới biết công lao mẫu từ.", "Ăn cây nào, rào cây nấy.",
+        "Đói cho sạch, rách cho thơm.", "Nói phải củ cải cũng nghe.", "Mưa dầm thấm lâu.",
+        "Trời nắng tốt dưa, trời mưa tốt lúa.", "Lửa thử vàng, gian nan thử sức.",
+        "Muốn sang thì bắc cầu kiều, muốn con hay chữ thì yêu lấy thầy.", "Học thầy không tày học bạn.",
+        "Thuốc đắng dã tật, sự thật mất lòng.", "Tích tiểu thành đại.", "Không thầy đố mày làm nên."
+    )
+
+    private fun nthWeekday(dd: Int, mm: Int, yy: Int, weekday: Int, nth: Int): Boolean {
+        val c = Calendar.getInstance().apply { set(yy, mm - 1, dd) }
+        return c.get(Calendar.DAY_OF_WEEK) == weekday && (dd - 1) / 7 == nth - 1
+    }
+
+    private fun extraObservance(dd: Int, mm: Int, yy: Int): HolidayInfo? {
+        SOLAR_OBS.firstOrNull { it.dd == dd && it.mm == mm }?.let { return HolidayInfo(it.name, "NONE", it.quote) }
+        if (mm == 5 && nthWeekday(dd, mm, yy, Calendar.SUNDAY, 2)) return HolidayInfo("💐 Ngày của Mẹ", "NONE")
+        if (mm == 6 && nthWeekday(dd, mm, yy, Calendar.SUNDAY, 3)) return HolidayInfo("👔 Ngày của Cha", "NONE")
+        if (mm == 11 && nthWeekday(dd, mm, yy, Calendar.THURSDAY, 4)) return HolidayInfo("🦃 Lễ Tạ Ơn", "NONE")
+        val lunar = convertSolar2Lunar(dd, mm, yy, 7.0)
+        if (lunar[3] == 0) {
+            LUNAR_OBS.firstOrNull { it.dd == lunar[0] && it.mm == lunar[1] }?.let { return HolidayInfo(it.name, "NONE", it.quote) }
+        }
+        return null
+    }
+
+    private fun quoteFor(name: String): String {
+        if (name.isEmpty()) return ""
+        return QUOTE_BY_KEYWORD.firstOrNull { name.contains(it.first) }?.second ?: ""
+    }
+
+    /** Ngày lễ / kỷ niệm trong ngày (Việt Nam + thế giới), kèm câu ca dao tục ngữ. */
+    fun getVietnameseHoliday(dd: Int, mm: Int, yy: Int): HolidayInfo {
+        val core = coreHoliday(dd, mm, yy)
+        val base = if (core.name.isNotEmpty()) core else (extraObservance(dd, mm, yy) ?: core)
+        if (base.quote.isNotEmpty()) return base
+        return base.copy(quote = quoteFor(base.name))
+    }
+
+    /** Câu ca dao / tục ngữ của ngày: mỗi ngày một câu, đổi theo ngày trong năm. */
+    fun getDailyProverb(dd: Int, mm: Int, yy: Int): String {
+        val c = Calendar.getInstance().apply { set(yy, mm - 1, dd) }
+        return DAILY_PROVERBS[(c.get(Calendar.DAY_OF_YEAR) + yy) % DAILY_PROVERBS.size]
+    }
+
+    /**
+     * @param mode "OFF" không hiện | "EVENT" chỉ ngày lễ | "DAILY" ngày lễ, ngày thường hiện câu của ngày
+     */
+    fun pickQuote(mode: String, holiday: HolidayInfo, dd: Int, mm: Int, yy: Int): String = when (mode) {
+        "OFF" -> ""
+        "DAILY" -> holiday.quote.ifEmpty { getDailyProverb(dd, mm, yy) }
+        else -> holiday.quote
+    }
+
+
     /**
      * Kiểm tra ngày lễ Việt Nam & Quốc tế trong ngày hiện tại
      */
-    fun getVietnameseHoliday(dd: Int, mm: Int, yy: Int): HolidayInfo {
+    private fun coreHoliday(dd: Int, mm: Int, yy: Int): HolidayInfo {
         val lunar = convertSolar2Lunar(dd, mm, yy, 7.0)
         val lDay = lunar[0]
         val lMonth = lunar[1]
