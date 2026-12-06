@@ -456,13 +456,10 @@ object WidgetArtRenderer {
         val cy = h * (0.19f + tallFactor * 0.03f)
         val r = (if (withClouds) 46f else 50f) * scale
 
-        val day = lunarDay.coerceIn(1, 30)
-        val isWaxing = (day <= 15)
-        val illumination = if (day <= 15) {
-            (day - 1) / 14.0
-        } else {
-            (30 - day) / 15.0
-        }.coerceIn(0.0, 1.0)
+        // Pha trăng thật theo thiên văn (không dùng "ngày âm" vì lệch ±1 ngày và độ sáng không tuyến tính)
+        val phase = MoonPhase.compute()
+        val isWaxing = phase.waxing
+        val illumination = phase.illumination
 
         val fullMoonDisc = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val mdCanvas = Canvas(fullMoonDisc)
@@ -566,7 +563,7 @@ object WidgetArtRenderer {
                 }
                 for (i in steps downTo 0) {
                     val ang = PI / 2.0 + PI * i / steps
-                    val px = cx + (rx * cos(ang)).toFloat()
+                    val px = cx - (rx * cos(ang)).toFloat()
                     val py = cy + (r * sin(ang)).toFloat()
                     path.lineTo(px, py)
                 }
@@ -596,11 +593,36 @@ object WidgetArtRenderer {
         return out
     }
 
+    private var frostTile: Bitmap? = null
+
+    /** Ô nhiễu hạt mịn lặp lại, tạo cảm giác kính mờ (frosted). */
+    private fun frostNoiseTile(): Bitmap {
+        frostTile?.let { return it }
+        val size = 96
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val rng = Random(1234L)
+        val px = IntArray(size * size)
+        for (i in px.indices) {
+            val v = rng.nextInt(256)
+            px[i] = if (v > 128) Color.argb((v - 128) / 3, 255, 255, 255) else Color.argb((128 - v) / 5, 0, 0, 0)
+        }
+        bmp.setPixels(px, 0, size, 0, 0, size, size)
+        frostTile = bmp
+        return bmp
+    }
+
+    /**
+     * Kính lỏng mờ: nền màu trong suốt + các đốm sáng bị khúc xạ mờ phía sau + hạt sương mịn
+     * + vệt phản chiếu cong như giọt nước + viền sáng. [frostPercent] 0..100 = độ mờ/sương của kính.
+     */
     fun drawLiquidGlassBaseBitmap(
         hexColor: String,
         alphaPercent: Int,
-        aspectRatio: Float = 2.15f
+        aspectRatio: Float = 2.15f,
+        light: Boolean = false,
+        frostPercent: Int = 55
     ): Bitmap {
+        val frost = (frostPercent / 100f).coerceIn(0f, 1f)
         val h = 360
         val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
         val radius = (h * 0.142f)
@@ -618,13 +640,14 @@ object WidgetArtRenderer {
         val g = Color.green(baseColor)
         val b = Color.blue(baseColor)
 
+        // 1) nền kính chuyển màu nhẹ
         val glassBasePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, 0f, w.toFloat(), h.toFloat(),
                 intArrayOf(
                     Color.argb((alpha * 1.12f).toInt().coerceAtMost(255), (r + 18).coerceAtMost(255), (g + 22).coerceAtMost(255), (b + 30).coerceAtMost(255)),
                     Color.argb(alpha, r, g, b),
-                    Color.argb((alpha * 1.15f).toInt().coerceAtMost(255), (r * 0.85f).toInt(), (g * 0.85f).toInt(), (b * 0.9f).toInt())
+                    Color.argb((alpha * 1.15f).toInt().coerceAtMost(255), (r * 0.88f).toInt(), (g * 0.88f).toInt(), (b * 0.92f).toInt())
                 ),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP
@@ -632,14 +655,30 @@ object WidgetArtRenderer {
         }
         canvas.drawRect(rect, glassBasePaint)
 
+        // 2) đốm sáng khúc xạ mờ phía sau lớp kính (cảm giác kính lỏng / backdrop blur)
+        val blobAlpha = (30 + 70 * frost).toInt()
+        val blobs = arrayOf(
+            floatArrayOf(0.18f, 0.28f, 0.34f, if (light) 255f else 120f, if (light) 214f else 190f, 255f),
+            floatArrayOf(0.82f, 0.72f, 0.38f, 255f, if (light) 200f else 170f, if (light) 220f else 120f),
+            floatArrayOf(0.55f, 0.10f, 0.22f, 190f, 255f, 230f)
+        )
+        for (bl in blobs) {
+            val blobPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb((blobAlpha * if (light) 0.8f else 0.55f).toInt(), bl[3].toInt(), bl[4].toInt(), bl[5].toInt())
+                maskFilter = BlurMaskFilter(h * 0.30f, BlurMaskFilter.Blur.NORMAL)
+            }
+            canvas.drawCircle(w * bl[0], h * bl[1], h * bl[2], blobPaint)
+        }
+
+        // 3) vệt sáng chéo
         val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, 0f, w * 0.85f, h * 0.85f,
                 intArrayOf(
-                    Color.argb(58, 255, 255, 255),
+                    Color.argb(if (light) 120 else 58, 255, 255, 255),
                     Color.argb(12, 255, 255, 255),
                     Color.argb(0, 255, 255, 255),
-                    Color.argb(32, 255, 255, 255)
+                    Color.argb(if (light) 70 else 32, 255, 255, 255)
                 ),
                 floatArrayOf(0f, 0.35f, 0.7f, 1f),
                 Shader.TileMode.CLAMP
@@ -647,12 +686,39 @@ object WidgetArtRenderer {
         }
         canvas.drawRect(rect, sheenPaint)
 
+        // 4) hạt sương mịn của kính mờ
+        val noisePaint = Paint().apply {
+            shader = BitmapShader(frostNoiseTile(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
+            this.alpha = (255 * (0.25f + 0.75f * frost)).toInt()
+        }
+        canvas.drawRect(rect, noisePaint)
+
+        // 5) vệt phản chiếu cong như giọt nước ở góc trên
+        val dropPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, 0f, 0f, h * 0.5f,
+                intArrayOf(Color.argb((60 + 70 * frost).toInt(), 255, 255, 255), Color.argb(0, 255, 255, 255)),
+                null, Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawOval(RectF(w * 0.04f, -h * 0.28f, w * 0.78f, h * 0.30f), dropPaint)
+
+        // 6) quầng tối nhẹ ở đáy để kính có chiều sâu
+        val depthPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, h * 0.55f, 0f, h.toFloat(),
+                intArrayOf(Color.argb(0, 0, 0, 0), Color.argb(if (light) 26 else 52, 0, 0, 0)),
+                null, Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRect(rect, depthPaint)
+
         val innerRimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 4f
             shader = LinearGradient(
                 0f, 0f, 0f, h.toFloat(),
-                intArrayOf(Color.argb(95, 255, 255, 255), Color.TRANSPARENT, Color.argb(45, 255, 255, 255)),
+                intArrayOf(Color.argb(if (light) 190 else 105, 255, 255, 255), Color.TRANSPARENT, Color.argb(if (light) 90 else 50, 255, 255, 255)),
                 null, Shader.TileMode.CLAMP
             )
         }
