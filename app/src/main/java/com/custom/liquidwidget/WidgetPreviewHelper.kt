@@ -77,7 +77,7 @@ object WidgetPreviewHelper {
             }
         }
 
-        val decorBmp = if (!cfg.enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(context, activeEffect, aspectRatio, LunarCalendar.getTetFamilyStage(lunarToday.first, lunarToday.second))
+        val decorBmp = if (!cfg.enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(context, activeEffect, aspectRatio)
         root.findViewById<ImageView>(R.id.iv_weather_decor)?.apply {
             if (decorBmp != null) {
                 setImageBitmap(decorBmp)
@@ -110,9 +110,14 @@ object WidgetPreviewHelper {
         root.findViewById<View>(R.id.pb_clouds_tet_ltr)?.visibility = if (isTetCloudy && isWestWind) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_clouds_tet_rtl)?.visibility = if (isTetCloudy && !isWestWind) View.VISIBLE else View.GONE
 
-        val showRain = cfg.enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
+        val showRain = cfg.enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "NEW_YEAR" || activeEffect == "MID_AUTUMN") && isRealRain))
         val showThunder = cfg.enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
-        val showTet = cfg.enableEffects && (activeEffect == "TET" || activeEffect == "NATIONAL")
+        val todayCal = Calendar.getInstance()
+        val scene = SceneEffects.resolve(
+            context, cfg.enableEffects, activeEffect,
+            todayCal.get(Calendar.DAY_OF_MONTH), todayCal.get(Calendar.MONTH) + 1, todayCal.get(Calendar.YEAR)
+        )
+        fun vis(on: Boolean) = if (on) View.VISIBLE else View.GONE
         val showMidAutumn = cfg.enableEffects && (activeEffect == "MID_AUTUMN")
         val showXmas = cfg.enableEffects && (activeEffect == "XMAS")
         val showMoonStars = cfg.enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
@@ -120,9 +125,19 @@ object WidgetPreviewHelper {
         root.findViewById<View>(R.id.pb_weather_rain)?.visibility = if (showRain) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_week_rain_splash)?.visibility = if (showRain) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_thunder)?.visibility = if (showThunder) View.VISIBLE else View.GONE
-        root.findViewById<View>(R.id.pb_weather_tet)?.visibility = if (showTet) View.VISIBLE else View.GONE
-        root.findViewById<View>(R.id.pb_weather_firework)?.visibility = if (showTet) View.VISIBLE else View.GONE
-        root.findViewById<View>(R.id.pb_tet_lights)?.visibility = if (showTet) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.pb_weather_tet)?.visibility = vis(scene.tetDecor)
+        root.findViewById<View>(R.id.pb_weather_firework)?.visibility = vis(scene.fireworks)
+        root.findViewById<View>(R.id.pb_tet_lights)?.visibility = vis(scene.lights)
+        root.findViewById<View>(R.id.pb_tet_hangings)?.visibility = vis(scene.hangings)
+        root.findViewById<ImageView>(R.id.iv_scene_stage)?.apply {
+            if (scene.sceneBitmap != null) { setImageBitmap(scene.sceneBitmap); visibility = View.VISIBLE } else visibility = View.GONE
+        }
+        root.findViewById<View>(R.id.pb_scene_petals)?.visibility = vis(scene.petals)
+        root.findViewById<View>(R.id.pb_scene_fire)?.visibility = vis(scene.fire)
+        root.findViewById<View>(R.id.pb_scene_clean)?.visibility = vis(scene.clean)
+        root.findViewById<View>(R.id.pb_scene_sad)?.visibility = vis(scene.sad)
+        root.findViewById<View>(R.id.pb_scene_flag)?.visibility = vis(scene.flag)
+        root.findViewById<View>(R.id.pb_scene_sparkle)?.visibility = vis(scene.sparkle)
         root.findViewById<View>(R.id.pb_weather_mid_autumn)?.visibility = if (showMidAutumn) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_xmas)?.visibility = if (showXmas) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_moon)?.visibility = if (showMoonStars) View.VISIBLE else View.GONE
@@ -220,7 +235,7 @@ object WidgetPreviewHelper {
             val isGoldDotDay = (lunar.first == 14 || lunar.first == 15 || lunar.first == 1 || nextLunar.first == 1)
             val dayHoliday = LunarCalendar.getVietnameseHoliday(d, m, y)
             val gcalDayKey = String.format(Locale.US, "gcal_vn_%04d%02d%02d", y, m, d)
-            val isMajorHoliday = dayHoliday.themeType == "TET" || dayHoliday.themeType == "NATIONAL" || !prefs.getString(gcalDayKey, null).isNullOrBlank()
+            val isMajorHoliday = dayHoliday.themeType == "TET" || dayHoliday.themeType == "NATIONAL" || dayHoliday.themeType == "NEW_YEAR" || !prefs.getString(gcalDayKey, null).isNullOrBlank()
 
             val baseText = "${labels[i]}\n$d\n${lunar.first}/${lunar.second}"
             root.findViewById<TextView>(dayIds[i])?.apply {
