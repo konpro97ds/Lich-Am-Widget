@@ -9,15 +9,22 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.widget.*
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import java.io.File
 import java.io.FileOutputStream
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -78,13 +85,44 @@ class MainActivity : AppCompatActivity() {
     )
     private val effectValues = listOf("AUTO", "RAIN", "THUNDER", "SUN", "SUN_CLOUD", "MOON", "MOON_CLOUD", "CLOUD", "TET", "NATIONAL", "NEW_YEAR", "MID_AUTUMN", "XMAS")
 
+    // ---- các lựa chọn mới ----
+    private val themeLabels = listOf("Tự động theo hệ thống", "Sáng", "Tối")
+    private val themeValues = listOf("AUTO", "LIGHT", "DARK")
+
+    private val clockFormatLabels = listOf("24 giờ (13:05)", "12 giờ có số 0 (01:05)", "12 giờ gọn (1:05)")
+    private val clockFormatValues = listOf("24", "12", "12N")
+
+    private val clockColorLabels = listOf("Theo giao diện (mặc định)", "Theo màu nhấn", "Vàng nắng ấm", "Xanh băng giá", "Hồng hoa đào", "Xanh bạc hà")
+    private val clockColorValues = listOf("AUTO", "ACCENT", "GOLD", "ICE", "ROSE", "MINT")
+
+    private val clockBgLabels = listOf("Không nền", "Nền kính mờ quanh đồng hồ")
+    private val clockBgValues = listOf("NONE", "GLASS")
+
+    private val clockColonLabels = listOf("Nhấp nháy", "Ẩn dấu hai chấm")
+    private val clockColonValues = listOf("BLINK", "HIDDEN")
+
+    private val quoteLabels = listOf("Tắt", "Chỉ ngày lễ & kỷ niệm", "Mỗi ngày một câu ca dao, tục ngữ")
+    private val quoteValues = listOf("OFF", "EVENT", "DAILY")
+
+    private val presetLabels = listOf(
+        "— Chọn mẫu nhanh —",
+        "Cổ điển · giờ to, chữ trắng",
+        "Hiện đại · nền kính, màu nhấn",
+        "Nắng ấm · vàng, căn giữa",
+        "Tối giản · nhỏ gọn, xanh băng"
+    )
+
     private lateinit var previewRoot: View
+    private lateinit var prefs: android.content.SharedPreferences
+
     private lateinit var sbClockSize: SeekBar
     private lateinit var tvClockSizeVal: TextView
     private lateinit var sbTextScale: SeekBar
     private lateinit var tvTextScaleVal: TextView
     private lateinit var sbBgAlpha: SeekBar
     private lateinit var tvBgAlphaVal: TextView
+    private lateinit var sbFrost: SeekBar
+    private lateinit var tvFrostVal: TextView
 
     private lateinit var spCitySelect: Spinner
     private lateinit var spLayoutMode: Spinner
@@ -93,6 +131,27 @@ class MainActivity : AppCompatActivity() {
     private lateinit var spAccentColor: Spinner
     private lateinit var swEnableEffects: Switch
     private lateinit var spTestEffect: Spinner
+    private lateinit var spTheme: Spinner
+    private lateinit var spClockPreset: Spinner
+    private lateinit var spClockFormat: Spinner
+    private lateinit var spClockColor: Spinner
+    private lateinit var spClockBg: Spinner
+    private lateinit var spClockColon: Spinner
+    private lateinit var spQuoteMode: Spinner
+    private lateinit var spWeatherSource: Spinner
+    private lateinit var etWeatherKey: EditText
+    private lateinit var tvWeatherKeyHint: TextView
+    private lateinit var tvWeatherStatus: TextView
+    private lateinit var tvQuotePreview: TextView
+    private lateinit var tvTodayInfo: TextView
+
+    private val tabIds = intArrayOf(R.id.tab_0, R.id.tab_1, R.id.tab_2, R.id.tab_3, R.id.tab_4)
+    private val secIds = intArrayOf(R.id.sec_0, R.id.sec_1, R.id.sec_2, R.id.sec_3, R.id.sec_4)
+
+    // API key đang nhập cho từng nguồn (OWM / WeatherAPI)
+    private val keyDraft = mutableMapOf<String, String>()
+    private var shownKeySource = WeatherSources.OPEN_METEO
+    private val handler = Handler(Looper.getMainLooper())
 
     private val locationPermLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -116,10 +175,7 @@ class MainActivity : AppCompatActivity() {
                         input.copyTo(output)
                     }
                 }
-                getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
-                    .edit()
-                    .putString("font_type", "CUSTOM")
-                    .apply()
+                prefs.edit().putString("font_type", "CUSTOM").apply()
                 spFontType.setSelection(fontValues.indexOf("CUSTOM"))
                 updateLivePreview()
                 refreshWidgets()
@@ -130,11 +186,20 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun nightModeOf(theme: String?) = when (theme) {
+        "LIGHT" -> AppCompatDelegate.MODE_NIGHT_NO
+        "DARK" -> AppCompatDelegate.MODE_NIGHT_YES
+        else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+    }
+
+    private fun adapterOf(labels: List<String>) =
+        ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, labels)
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        prefs = getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
+        AppCompatDelegate.setDefaultNightMode(nightModeOf(prefs.getString("widget_theme", "AUTO")))
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
-        val prefs = getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
 
         previewRoot = findViewById(R.id.included_widget_preview)
         sbClockSize = findViewById(R.id.sb_clock_size)
@@ -143,6 +208,8 @@ class MainActivity : AppCompatActivity() {
         tvTextScaleVal = findViewById(R.id.tv_text_scale_val)
         sbBgAlpha = findViewById(R.id.sb_bg_alpha)
         tvBgAlphaVal = findViewById(R.id.tv_bg_alpha_val)
+        sbFrost = findViewById(R.id.sb_frost)
+        tvFrostVal = findViewById(R.id.tv_frost_val)
 
         spCitySelect = findViewById(R.id.sp_city_select)
         spLayoutMode = findViewById(R.id.sp_layout_mode)
@@ -151,13 +218,27 @@ class MainActivity : AppCompatActivity() {
         spAccentColor = findViewById(R.id.sp_accent_color)
         swEnableEffects = findViewById(R.id.sw_enable_effects)
         spTestEffect = findViewById(R.id.sp_test_effect)
+        spTheme = findViewById(R.id.sp_theme)
+        spClockPreset = findViewById(R.id.sp_clock_preset)
+        spClockFormat = findViewById(R.id.sp_clock_format)
+        spClockColor = findViewById(R.id.sp_clock_color)
+        spClockBg = findViewById(R.id.sp_clock_bg)
+        spClockColon = findViewById(R.id.sp_clock_colon)
+        spQuoteMode = findViewById(R.id.sp_quote_mode)
+        spWeatherSource = findViewById(R.id.sp_weather_source)
+        etWeatherKey = findViewById(R.id.et_weather_key)
+        tvWeatherKeyHint = findViewById(R.id.tv_weather_key_hint)
+        tvWeatherStatus = findViewById(R.id.tv_weather_status)
+        tvQuotePreview = findViewById(R.id.tv_quote_preview)
+        tvTodayInfo = findViewById(R.id.tv_today_info)
 
         val btnPickFont = findViewById<Button>(R.id.btn_pick_font)
         val btnSyncWeather = findViewById<Button>(R.id.btn_sync_weather)
         val btnPinWidget = findViewById<Button>(R.id.btn_pin_widget)
         val btnApply = findViewById<Button>(R.id.btn_apply)
 
-        spCitySelect.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, cityList.map { it.name })
+        // ---------------- khu vực ----------------
+        spCitySelect.adapter = adapterOf(cityList.map { it.name })
         val savedLocMode = prefs.getString("location_mode", "AUTO")
         val savedManualCity = prefs.getString("manual_city_name", "")
         val initCityIdx = if (savedLocMode == "MANUAL") {
@@ -165,23 +246,18 @@ class MainActivity : AppCompatActivity() {
         } else 0
         spCitySelect.setSelection(initCityIdx)
 
+        // ---------------- thanh trượt ----------------
         val initClock = prefs.getInt("clock_size", 36)
         sbClockSize.progress = (initClock - 24).coerceIn(0, 36)
-        tvClockSizeVal.text = "${initClock}sp"
-
         val initScale = prefs.getInt("text_scale", 95)
         sbTextScale.progress = (initScale - 70).coerceIn(0, 60)
-        tvTextScaleVal.text = "$initScale%"
-
-        val initAlpha = prefs.getInt("bg_alpha", 48)
-        sbBgAlpha.progress = initAlpha.coerceIn(0, 100)
-        tvBgAlphaVal.text = "$initAlpha%"
+        sbBgAlpha.progress = prefs.getInt("bg_alpha", 48).coerceIn(0, 100)
+        sbFrost.progress = prefs.getInt("frost", 55).coerceIn(0, 100)
+        syncSeekLabels()
 
         val seekListener = object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(sb: SeekBar?, p: Int, fromUser: Boolean) {
-                tvClockSizeVal.text = "${sbClockSize.progress + 24}sp"
-                tvTextScaleVal.text = "${sbTextScale.progress + 70}%"
-                tvBgAlphaVal.text = "${sbBgAlpha.progress}%"
+                syncSeekLabels()
                 updateLivePreview()
             }
             override fun onStartTrackingTouch(sb: SeekBar?) {}
@@ -190,44 +266,90 @@ class MainActivity : AppCompatActivity() {
         sbClockSize.setOnSeekBarChangeListener(seekListener)
         sbTextScale.setOnSeekBarChangeListener(seekListener)
         sbBgAlpha.setOnSeekBarChangeListener(seekListener)
+        sbFrost.setOnSeekBarChangeListener(seekListener)
 
-        val layoutLabels = listOf("Giờ bên Trái (Mặc định)", "Giờ Căn Giữa", "Giờ bên Phải")
-        spLayoutMode.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, layoutLabels)
+        // ---------------- danh sách lựa chọn ----------------
+        spTheme.adapter = adapterOf(themeLabels)
+        spTheme.setSelection(themeValues.indexOf(prefs.getString("widget_theme", "AUTO")).coerceAtLeast(0))
+
+        spLayoutMode.adapter = adapterOf(listOf("Giờ bên Trái (Mặc định)", "Giờ Căn Giữa", "Giờ bên Phải"))
         spLayoutMode.setSelection(prefs.getInt("layout_mode", 0).coerceIn(0, 2))
 
-        spFontType.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, fontLabels)
+        spFontType.adapter = adapterOf(fontLabels)
         spFontType.setSelection(fontValues.indexOf(prefs.getString("font_type", "DEFAULT")).coerceAtLeast(0))
 
-        spBgColor.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, bgLabels)
+        spBgColor.adapter = adapterOf(bgLabels)
         spBgColor.setSelection(bgValues.indexOf(prefs.getString("bg_color", "#0F172A")).coerceAtLeast(0))
 
-        spAccentColor.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, accentLabels)
+        spAccentColor.adapter = adapterOf(accentLabels)
         spAccentColor.setSelection(accentValues.indexOf(prefs.getString("accent_color", "#FFD54F")).coerceAtLeast(0))
 
-        swEnableEffects.isChecked = prefs.getBoolean("enable_effects", true)
+        spClockFormat.adapter = adapterOf(clockFormatLabels)
+        spClockFormat.setSelection(clockFormatValues.indexOf(prefs.getString("clock_format", "24")).coerceAtLeast(0))
+        spClockColor.adapter = adapterOf(clockColorLabels)
+        spClockColor.setSelection(clockColorValues.indexOf(prefs.getString("clock_color", "AUTO")).coerceAtLeast(0))
+        spClockBg.adapter = adapterOf(clockBgLabels)
+        spClockBg.setSelection(clockBgValues.indexOf(prefs.getString("clock_bg", "NONE")).coerceAtLeast(0))
+        spClockColon.adapter = adapterOf(clockColonLabels)
+        spClockColon.setSelection(clockColonValues.indexOf(prefs.getString("clock_colon", "BLINK")).coerceAtLeast(0))
+        spClockPreset.adapter = adapterOf(presetLabels)
 
-        spTestEffect.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, effectLabels)
+        spQuoteMode.adapter = adapterOf(quoteLabels)
+        spQuoteMode.setSelection(quoteValues.indexOf(prefs.getString("quote_mode", "EVENT")).coerceAtLeast(0))
+
+        swEnableEffects.isChecked = prefs.getBoolean("enable_effects", true)
+        spTestEffect.adapter = adapterOf(effectLabels)
         spTestEffect.setSelection(effectValues.indexOf(prefs.getString("test_effect", "AUTO")).coerceAtLeast(0))
+
+        // ---------------- nguồn thời tiết ----------------
+        keyDraft[WeatherSources.OWM] = prefs.getString("owm_key", "") ?: ""
+        keyDraft[WeatherSources.WEATHER_API] = prefs.getString("weatherapi_key", "") ?: ""
+        spWeatherSource.adapter = adapterOf(WeatherSources.labels)
+        val initSource = prefs.getString("weather_source", WeatherSources.OPEN_METEO) ?: WeatherSources.OPEN_METEO
+        shownKeySource = initSource
+        spWeatherSource.setSelection(WeatherSources.ids.indexOf(initSource).coerceAtLeast(0))
+        showKeyFieldFor(initSource)
 
         val itemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                if (parent === spClockPreset) {
+                    if (position > 0) {
+                        applyClockPreset(position)
+                        spClockPreset.setSelection(0)
+                    }
+                    return
+                }
+                if (parent === spWeatherSource) {
+                    flushKeyDraft()
+                    val newId = WeatherSources.ids[position]
+                    shownKeySource = newId
+                    showKeyFieldFor(newId)
+                    return
+                }
+                if (parent === spQuoteMode) refreshInfoTexts()
                 updateLivePreview()
             }
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
-        spCitySelect.onItemSelectedListener = itemSelectedListener
-        spLayoutMode.onItemSelectedListener = itemSelectedListener
-        spFontType.onItemSelectedListener = itemSelectedListener
-        spBgColor.onItemSelectedListener = itemSelectedListener
-        spAccentColor.onItemSelectedListener = itemSelectedListener
-        spTestEffect.onItemSelectedListener = itemSelectedListener
+        listOf(spCitySelect, spLayoutMode, spFontType, spBgColor, spAccentColor, spTestEffect, spTheme,
+            spClockPreset, spClockFormat, spClockColor, spClockBg, spClockColon, spQuoteMode, spWeatherSource
+        ).forEach { it.onItemSelectedListener = itemSelectedListener }
         swEnableEffects.setOnCheckedChangeListener { _, _ -> updateLivePreview() }
 
-        btnPickFont.setOnClickListener {
-            pickFontLauncher.launch("*/*")
-        }
+        // ---------------- tab ----------------
+        tabIds.forEachIndexed { i, id -> findViewById<TextView>(id).setOnClickListener { selectTab(i) } }
+        selectTab(prefs.getInt("last_tab", 0).coerceIn(0, tabIds.size - 1))
+
+        // ---------------- nút ----------------
+        btnPickFont.setOnClickListener { pickFontLauncher.launch("*/*") }
 
         btnSyncWeather.setOnClickListener {
+            flushKeyDraft()
+            prefs.edit()
+                .putString("weather_source", WeatherSources.ids[spWeatherSource.selectedItemPosition])
+                .putString("owm_key", keyDraft[WeatherSources.OWM] ?: "")
+                .putString("weatherapi_key", keyDraft[WeatherSources.WEATHER_API] ?: "")
+                .apply()
             val selectedCity = cityList[spCitySelect.selectedItemPosition]
             if (spCitySelect.selectedItemPosition == 0) {
                 prefs.edit().putString("location_mode", "AUTO").apply()
@@ -250,6 +372,9 @@ class MainActivity : AppCompatActivity() {
                 triggerWeatherSync()
                 Toast.makeText(this, "Đang tải thời tiết ${selectedCity.name}...", Toast.LENGTH_SHORT).show()
             }
+            tvWeatherStatus.text = "Đang tải dữ liệu..."
+            handler.postDelayed({ refreshWeatherStatus() }, 4000)
+            handler.postDelayed({ refreshWeatherStatus() }, 9000)
             updateLivePreview()
         }
 
@@ -265,37 +390,149 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        btnApply.setOnClickListener {
-            val selectedCityIdx = spCitySelect.selectedItemPosition
-            val selectedCity = cityList[selectedCityIdx]
-            val editor = prefs.edit()
-                .putInt("clock_size", sbClockSize.progress + 24)
-                .putInt("text_scale", sbTextScale.progress + 70)
-                .putInt("bg_alpha", sbBgAlpha.progress)
-                .putInt("layout_mode", spLayoutMode.selectedItemPosition)
-                .putString("font_type", fontValues[spFontType.selectedItemPosition])
-                .putString("bg_color", bgValues[spBgColor.selectedItemPosition])
-                .putString("accent_color", accentValues[spAccentColor.selectedItemPosition])
-                .putBoolean("enable_effects", swEnableEffects.isChecked)
-                .putString("test_effect", effectValues[spTestEffect.selectedItemPosition])
+        btnApply.setOnClickListener { saveAll() }
 
-            if (selectedCityIdx == 0) {
-                editor.putString("location_mode", "AUTO")
-            } else {
-                editor.putString("location_mode", "MANUAL")
-                    .putString("manual_city_name", selectedCity.name)
-                    .putFloat("manual_lat", selectedCity.lat)
-                    .putFloat("manual_lon", selectedCity.lon)
-                    .putString("last_city", "🏙️ ${selectedCity.name}")
-            }
-            editor.apply()
-
-            triggerWeatherSync()
-            refreshWidgets()
-            Toast.makeText(this, "Đã lưu & cập nhật Lịch Âm Widget!", Toast.LENGTH_SHORT).show()
-        }
-
+        refreshInfoTexts()
+        refreshWeatherStatus()
         updateLivePreview()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::tvWeatherStatus.isInitialized) refreshWeatherStatus()
+    }
+
+    // ------------------------------------------------------------------ tab
+    private fun selectTab(index: Int) {
+        for (i in tabIds.indices) {
+            val selected = i == index
+            findViewById<View>(secIds[i]).visibility = if (selected) View.VISIBLE else View.GONE
+            val tab = findViewById<TextView>(tabIds[i])
+            tab.setBackgroundResource(if (selected) R.drawable.bg_tab_selected else R.drawable.bg_tab_normal)
+            tab.setTextColor(ContextCompat.getColor(this, if (selected) R.color.tab_text_selected else R.color.tab_text))
+        }
+        prefs.edit().putInt("last_tab", index).apply()
+    }
+
+    private fun syncSeekLabels() {
+        tvClockSizeVal.text = "${sbClockSize.progress + 24}sp"
+        tvTextScaleVal.text = "${sbTextScale.progress + 70}%"
+        tvBgAlphaVal.text = "${sbBgAlpha.progress}%"
+        tvFrostVal.text = "${sbFrost.progress}%"
+    }
+
+    // ------------------------------------------------------------------ mẫu đồng hồ
+    private fun applyClockPreset(position: Int) {
+        // (cỡ chữ, định dạng, màu, nền, dấu hai chấm, bố cục)
+        data class Preset(val size: Int, val format: String, val color: String, val bg: String, val colon: String, val layout: Int)
+        val p = when (position) {
+            1 -> Preset(46, "24", "AUTO", "NONE", "BLINK", 0)
+            2 -> Preset(48, "24", "ACCENT", "GLASS", "BLINK", 0)
+            3 -> Preset(54, "24", "GOLD", "NONE", "BLINK", 1)
+            else -> Preset(38, "24", "ICE", "NONE", "BLINK", 2)
+        }
+        sbClockSize.progress = (p.size - 24).coerceIn(0, 36)
+        spClockFormat.setSelection(clockFormatValues.indexOf(p.format).coerceAtLeast(0))
+        spClockColor.setSelection(clockColorValues.indexOf(p.color).coerceAtLeast(0))
+        spClockBg.setSelection(clockBgValues.indexOf(p.bg).coerceAtLeast(0))
+        spClockColon.setSelection(clockColonValues.indexOf(p.colon).coerceAtLeast(0))
+        spLayoutMode.setSelection(p.layout)
+        syncSeekLabels()
+        updateLivePreview()
+    }
+
+    // ------------------------------------------------------------------ nguồn thời tiết
+    private fun flushKeyDraft() {
+        if (WeatherSources.needsKey(shownKeySource)) {
+            keyDraft[shownKeySource] = etWeatherKey.text.toString().trim()
+        }
+    }
+
+    private fun showKeyFieldFor(sourceId: String) {
+        val needs = WeatherSources.needsKey(sourceId)
+        etWeatherKey.visibility = if (needs) View.VISIBLE else View.GONE
+        if (needs) etWeatherKey.setText(keyDraft[sourceId] ?: "")
+        tvWeatherKeyHint.text = when (sourceId) {
+            WeatherSources.OWM -> "Lấy key miễn phí tại openweathermap.org (mục API keys). Key mới có thể cần khoảng 2 giờ để kích hoạt. Gói miễn phí dự báo 5 ngày."
+            WeatherSources.WEATHER_API -> "Lấy key miễn phí tại weatherapi.com. Gói miễn phí dự báo 3 ngày, gói trả phí 7 ngày."
+            WeatherSources.MET_NO -> "Dữ liệu của Viện Khí tượng Na Uy (yr.no), miễn phí, không cần key."
+            else -> "Miễn phí, không cần key. Nếu nguồn bạn chọn bị lỗi, widget tự dùng Open-Meteo."
+        }
+    }
+
+    private fun refreshWeatherStatus() {
+        val used = prefs.getString("weather_source_used", null)
+        val at = prefs.getLong("weather_updated_at", 0L)
+        val err = prefs.getString("weather_error", "") ?: ""
+        tvWeatherStatus.text = if (used == null || at == 0L) {
+            "Chưa có dữ liệu. Bấm nút phía trên để cập nhật."
+        } else {
+            val time = SimpleDateFormat("HH:mm dd/MM", Locale.US).format(Date(at))
+            "Nguồn đang dùng: ${WeatherSources.label(used)}\nCập nhật lúc $time" +
+                if (err.isNotBlank()) "\n⚠ Nguồn đã chọn bị lỗi ($err) nên tạm dùng Open-Meteo." else ""
+        }
+    }
+
+    // ------------------------------------------------------------------ thông tin hôm nay + ca dao
+    private fun refreshInfoTexts() {
+        val cal = Calendar.getInstance()
+        val dd = cal.get(Calendar.DAY_OF_MONTH)
+        val mm = cal.get(Calendar.MONTH) + 1
+        val yy = cal.get(Calendar.YEAR)
+        val holiday = LunarCalendar.getVietnameseHoliday(dd, mm, yy)
+        val moon = MoonPhase.compute()
+        val lunar = LunarCalendar.getLunarInfo(dd, mm, yy).third
+        tvTodayInfo.text = "📅 $lunar\n🌙 ${moon.name} · ${(moon.illumination * 100).toInt()}% sáng · tuổi trăng ${String.format(Locale.US, "%.1f", moon.ageDays)} ngày" +
+            if (holiday.name.isNotEmpty()) "\n🎉 ${holiday.name}" else ""
+        val mode = quoteValues[spQuoteMode.selectedItemPosition.coerceAtLeast(0)]
+        val q = LunarCalendar.pickQuote(mode, holiday, dd, mm, yy)
+        tvQuotePreview.text = if (q.isNotEmpty()) "“$q”" else "Hôm nay không có ngày lễ nên chưa có lời hay. Chọn \"Mỗi ngày một câu\" để luôn có."
+    }
+
+    // ------------------------------------------------------------------ lưu & xem trước
+    private fun saveAll() {
+        flushKeyDraft()
+        val selectedCityIdx = spCitySelect.selectedItemPosition
+        val selectedCity = cityList[selectedCityIdx]
+        val themeValue = themeValues[spTheme.selectedItemPosition]
+        val editor = prefs.edit()
+            .putInt("clock_size", sbClockSize.progress + 24)
+            .putInt("text_scale", sbTextScale.progress + 70)
+            .putInt("bg_alpha", sbBgAlpha.progress)
+            .putInt("frost", sbFrost.progress)
+            .putInt("layout_mode", spLayoutMode.selectedItemPosition)
+            .putString("font_type", fontValues[spFontType.selectedItemPosition])
+            .putString("bg_color", bgValues[spBgColor.selectedItemPosition])
+            .putString("accent_color", accentValues[spAccentColor.selectedItemPosition])
+            .putBoolean("enable_effects", swEnableEffects.isChecked)
+            .putString("test_effect", effectValues[spTestEffect.selectedItemPosition])
+            .putString("widget_theme", themeValue)
+            .putString("clock_format", clockFormatValues[spClockFormat.selectedItemPosition])
+            .putString("clock_color", clockColorValues[spClockColor.selectedItemPosition])
+            .putString("clock_bg", clockBgValues[spClockBg.selectedItemPosition])
+            .putString("clock_colon", clockColonValues[spClockColon.selectedItemPosition])
+            .putString("quote_mode", quoteValues[spQuoteMode.selectedItemPosition])
+            .putString("weather_source", WeatherSources.ids[spWeatherSource.selectedItemPosition])
+            .putString("owm_key", keyDraft[WeatherSources.OWM] ?: "")
+            .putString("weatherapi_key", keyDraft[WeatherSources.WEATHER_API] ?: "")
+
+        if (selectedCityIdx == 0) {
+            editor.putString("location_mode", "AUTO")
+        } else {
+            editor.putString("location_mode", "MANUAL")
+                .putString("manual_city_name", selectedCity.name)
+                .putFloat("manual_lat", selectedCity.lat)
+                .putFloat("manual_lon", selectedCity.lon)
+                .putString("last_city", "🏙️ ${selectedCity.name}")
+        }
+        editor.apply()
+
+        triggerWeatherSync()
+        refreshWidgets()
+        handler.postDelayed({ refreshWeatherStatus() }, 5000)
+        Toast.makeText(this, "Đã lưu & cập nhật Lịch Âm Widget!", Toast.LENGTH_SHORT).show()
+        // đổi sáng/tối cho cả ứng dụng (có thể tự khởi động lại màn hình này)
+        AppCompatDelegate.setDefaultNightMode(nightModeOf(themeValue))
     }
 
     private fun updateLivePreview() {
@@ -312,7 +549,14 @@ class MainActivity : AppCompatActivity() {
             fontType = fontValues[spFontType.selectedItemPosition],
             enableEffects = swEnableEffects.isChecked,
             testEffectMode = effectValues[spTestEffect.selectedItemPosition],
-            overrideCity = overrideCity
+            overrideCity = overrideCity,
+            widgetTheme = themeValues[spTheme.selectedItemPosition],
+            frost = sbFrost.progress,
+            clockFormat = clockFormatValues[spClockFormat.selectedItemPosition],
+            clockColor = clockColorValues[spClockColor.selectedItemPosition],
+            clockBg = clockBgValues[spClockBg.selectedItemPosition],
+            clockColon = clockColonValues[spClockColon.selectedItemPosition],
+            quoteMode = quoteValues[spQuoteMode.selectedItemPosition]
         )
         WidgetPreviewHelper.renderPreview(this, previewRoot, cfg)
     }
