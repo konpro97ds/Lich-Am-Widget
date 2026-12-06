@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+<aapt:attr name="android:drawable">
+<vector android:width="360dp" android:height="24dp" android:viewportWidth="360" android:viewportHeight="24">
+<group android:name="hg0" android:pivotX="51" android:pivotY="0">
+<path android:pathData="M51,0.0 L51,3.5" android:fillColor="#00000000" android:strokeColor="#F5C542" android:strokeWidth="0.7" android:strokeLineCap="round" />
+<path android:pathData="M47.8,4.0 L54.2,4.0 L54.2,5.2 L47.8,5.2 Z" android:fillColor="#F5C542" />
+<path android:pathData="M51,9.2 m-4,0 a4,4.4 0 1,0 8,0 a4,4.4 0 1,0 -8,0" android:fillColor="#E0202F" />
+<path android:pathData="M49.6,5.5 Q48,9.2 49.6,13.0 M52.4,5.5 Q54,9.2 52.4,13.0" android:fillColor="#00000000" android:strokeColor="#F5C542" android:strokeWidth="0.5" android:strokeLineCap="round" />
+<path android:pathData="M48.5,13.6 L53.5,13.6 L53.5,14.6 L48.5,14.6 Z" android:fillColor="#F5C542" />
+<path android:pathData="M51,14.6 L51,19.0 M49.8,14.6 L49.6,18.0 M52.2,14.6 L52.4,18.0" android:fillColor="#00000000" android:strokeColor="#F5C542" android:strokeWidth="0.5" android:strokeLineCap="round" />
+</group>
+<group android:name="hg1" android:pivotX="154" android:pivotY="0">
+<path android:pathData="M154,0.0 L154,3.5" android:fillColor="#00000000" android:strokeColor="#F5C542" android:strokeWidth="0.7" android:strokeLineCap="round" />
+<path android:pathData="M154,4.0 C148,5.0 148,11.0 154,10.5 C160,11.0 160,5.0 154,4.0 Z" android:fillColor="#D91E2E" />
+<path android:pathData="M151,6.2 L157,9.6 M157,6.2 L151,9.6" android:fillColor="#00000000" android:strokeColor="#F5C542" android:strokeWidth="0.6" android:strokeLineCap="round" />
+<path android:pathData="M154,10.5 L154,19.0 M152.8,10.5 L152.2,18.0 M155.2,10.5 L155.8,18.0" android:fillColor="#00000000" android:strokeColor="#F5C542" android:strokeWidth="0.6" android:strokeLineCap="round" />
+</group>
+<group android:name="hg2" android:pivotX="206" android:pivotY="0">
+<path android:pathData="M206,0.0 L206,3.5" android:fillColor="#00000000" android:strokeColor="#F5C542" android:strokeWidth="0.7" android:strokeLineCap="round" />
+<path android:pathData="M202.4,4.5 L209.6,4.5 L209.6,17.0 L202.4,17.0 Z" android:fillColor="#E0202F" />
+<path android:pathData="M202.4,4.5 L209.6,4.5 L209.6,8.0 Q206,11.5 202.4,8.0 Z" android:fillColor="#B3131F" />
+<path android:pathData="M206,11 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" android:fillColor="#FFD34E" />
+<path android:pathData="M202.4,4.5 L209.6,4.5 L209.6,17.0 L202.4,17.0 Z" android:fillColor="#00000000" android:strokeColor="#F5C542" android:strokeWidth="0.4" android:strokeLineCap="round" />
+</group>
+<group android:name="hg3" android:pivotX="309" android:pivotY="0">
+<path android:pathData="M309,0.0 L309,3.5" android:fillColor="#00000000" android:strokeColor="#F5C542" android:strokeWidth="0.7" android:strokeLineCap="round" />
+<path android:pathData="M309,8.6 m-4.2,0 a4.2,4.2 0 1,0 8.4,0 a4.2,4.2 0 1,0 -8.4,0" android:fillColor="#F5C542" />
+<path android:pathData="M309,8.6 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" android:fillColor="#E0202F" />
+<path android:pathData="M307.8,7.4 h2.4 v2.4 h-2.4 z" android:fillColor="#F5C542" />
+<path android:pathData="M309,12.8 L309,19.5 M307.8,12.8 L307.5,18.5 M310.2,12.8 L310.5,18.5" android:fillColor="#00000000" android:strokeColor="#E0202F" android:strokeWidth="0.7" android:strokeLineCap="round" />
+</group>
+</vector>
+</aapt:attr>
+<target android:name="hg0"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="2700" android:propertyName="rotation" android:valueFrom="-10" android:valueTo="10" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="hg1"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="3100" android:propertyName="rotation" android:valueFrom="-10" android:valueTo="10" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="400" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="hg2"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="2900" android:propertyName="rotation" android:valueFrom="-10" android:valueTo="10" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="900" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="hg3"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="3300" android:propertyName="rotation" android:valueFrom="-10" android:valueTo="10" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="200" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+</animated-vector>
