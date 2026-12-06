@@ -225,9 +225,9 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.pb_glass_shimmer, if (enableEffects) View.VISIBLE else View.GONE)
 
             val rawArtBmp = if (!enableEffects) null else WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff)
-            val showRain = enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "MID_AUTUMN") && isRealRain))
+            val showRain = enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "NEW_YEAR" || activeEffect == "MID_AUTUMN") && isRealRain))
             val showThunder = enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
-            val showTet = enableEffects && (activeEffect == "TET" || activeEffect == "NATIONAL")
+            val scene = SceneEffects.resolve(context, enableEffects, activeEffect, dd, mm, yy)
             val showMidAutumn = enableEffects && (activeEffect == "MID_AUTUMN")
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
@@ -239,8 +239,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.iv_weather_art, View.GONE)
             }
 
-            val tetFamilyStage = LunarCalendar.getTetFamilyStage(lunarToday.first, lunarToday.second)
-            val decorBmp = if (!enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(context, activeEffect, aspectRatio, tetFamilyStage)
+            val decorBmp = if (!enableEffects) null else WidgetArtRenderer.resolveForegroundDecorBitmap(context, activeEffect, aspectRatio)
             if (decorBmp != null) {
                 views.setImageViewBitmap(R.id.iv_weather_decor, decorBmp)
                 views.setViewVisibility(R.id.iv_weather_decor, View.VISIBLE)
@@ -266,12 +265,26 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.pb_clouds_tet_ltr, if (isTetCloudy && isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_tet_rtl, if (isTetCloudy && !isWestWind) View.VISIBLE else View.GONE)
 
-            views.setViewVisibility(R.id.pb_weather_firework, if (showTet) View.VISIBLE else View.GONE)
+            fun vis(on: Boolean) = if (on) View.VISIBLE else View.GONE
+            views.setViewVisibility(R.id.pb_weather_firework, vis(scene.fireworks))
             views.setViewVisibility(R.id.pb_weather_rain, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_week_rain_splash, if (showRain) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_thunder, if (showThunder) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_weather_tet, if (showTet) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_tet_lights, if (showTet) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.pb_weather_tet, vis(scene.tetDecor))
+            views.setViewVisibility(R.id.pb_tet_lights, vis(scene.lights))
+            views.setViewVisibility(R.id.pb_tet_hangings, vis(scene.hangings))
+            if (scene.sceneBitmap != null) {
+                views.setImageViewBitmap(R.id.iv_scene_stage, scene.sceneBitmap)
+                views.setViewVisibility(R.id.iv_scene_stage, View.VISIBLE)
+            } else {
+                views.setViewVisibility(R.id.iv_scene_stage, View.GONE)
+            }
+            views.setViewVisibility(R.id.pb_scene_petals, vis(scene.petals))
+            views.setViewVisibility(R.id.pb_scene_fire, vis(scene.fire))
+            views.setViewVisibility(R.id.pb_scene_clean, vis(scene.clean))
+            views.setViewVisibility(R.id.pb_scene_sad, vis(scene.sad))
+            views.setViewVisibility(R.id.pb_scene_flag, vis(scene.flag))
+            views.setViewVisibility(R.id.pb_scene_sparkle, vis(scene.sparkle))
             views.setViewVisibility(R.id.pb_weather_mid_autumn, if (showMidAutumn) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_xmas, if (showXmas) View.VISIBLE else View.GONE)
 
@@ -385,7 +398,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
                 val dayHoliday = LunarCalendar.getVietnameseHoliday(d, m, y)
                 val gcalDayKey = String.format(Locale.US, "gcal_vn_%04d%02d%02d", y, m, d)
-                val isMajorHoliday = dayHoliday.themeType == "TET" || dayHoliday.themeType == "NATIONAL" || !prefs.getString(gcalDayKey, null).isNullOrBlank()
+                val isMajorHoliday = dayHoliday.themeType == "TET" || dayHoliday.themeType == "NATIONAL" || dayHoliday.themeType == "NEW_YEAR" || !prefs.getString(gcalDayKey, null).isNullOrBlank()
 
                 val baseText = "${labels[i]}\n$d\n${lunar.first}/${lunar.second}"
                 if (isGoldDotDay) {
@@ -466,8 +479,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         fun resolveArtBitmap(context: Context, effectType: String, lunarDay: Int, aspectRatio: Float = 2.15f, weatherEffect: String = "NONE"): Bitmap? =
             WidgetArtRenderer.resolveArtBitmap(context, effectType, lunarDay, aspectRatio, weatherEffect)
 
-        fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f, familyStage: Int = 2): Bitmap? =
-            WidgetArtRenderer.resolveForegroundDecorBitmap(context, effectType, aspectRatio, familyStage)
+        fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f): Bitmap? =
+            WidgetArtRenderer.resolveForegroundDecorBitmap(context, effectType, aspectRatio)
 
         fun drawLiquidGlassBaseBitmap(hexColor: String, alphaPercent: Int, aspectRatio: Float = 2.15f): Bitmap =
             WidgetArtRenderer.drawLiquidGlassBaseBitmap(hexColor, alphaPercent, aspectRatio)
