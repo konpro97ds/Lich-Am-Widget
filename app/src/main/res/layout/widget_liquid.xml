@@ -132,13 +132,14 @@
             android:indeterminateDrawable="@drawable/anim_weather_xmas"
             android:visibility="gone" />
 
-        <!-- Tầng 4a: Pháo hoa Tết nằm SAU cảnh gia đình sum vầy (iv_weather_decor ở tầng 4b bên dưới) -->
+        <!-- Tầng 3b: Pháo hoa Tết ngẫu nhiên (nằm SAU cảnh sum vầy). Dùng chung cho Tết / Quốc khánh / 1-1 -->
         <ProgressBar
             android:id="@+id/pb_weather_firework"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:indeterminate="true"
+            android:indeterminateOnly="true"
             android:indeterminateDrawable="@drawable/anim_weather_firework"
             android:visibility="gone" />
 
@@ -150,6 +151,81 @@
             android:scaleType="fitCenter"
             android:visibility="gone" />
 
+        <!-- Tầng 4c: CẢNH ĐỨNG TRÊN DẢI LỊCH KÍNH LỎNG. Ảnh cảnh + các hiệu ứng động cùng khung tỉ lệ 360:168
+             (fitCenter / indeterminateOnly) nên chồng khít nhau ở mọi kích thước widget. -->
+        <FrameLayout
+            android:id="@+id/frame_scene_stage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="111dp">
+
+            <ImageView
+                android:id="@+id/iv_scene_stage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_petals"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_petals"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_fire"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_fire"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_clean"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_clean"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_sad"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_sad"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_flag"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_flag"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_sparkle"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_sparkle"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <!-- Tầng 5 (Cận cảnh): Ánh kính lướt & mưa rơi phủ ngoài cùng -->
         <ProgressBar
@@ -541,7 +617,8 @@
         <FrameLayout
             android:id="@+id/frame_week_calendar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:clipChildren="false">
 
             <LinearLayout
                 android:id="@+id/zone_week_calendar"
@@ -571,6 +648,16 @@
                 android:maxHeight="1dp"
                 android:indeterminate="true"
                 android:indeterminateDrawable="@drawable/anim_tet_lights"
+                android:visibility="gone" />
+            <ProgressBar
+                android:id="@+id/pb_tet_hangings"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:layout_gravity="bottom"
+                android:layout_marginBottom="-18dp"
+                android:indeterminate="true"
+                android:indeterminateDrawable="@drawable/anim_tet_hangings"
                 android:visibility="gone" />
         </FrameLayout>
 
