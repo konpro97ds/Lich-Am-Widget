@@ -74,7 +74,7 @@ object WidgetArtRenderer {
         if (effectType == "MID_AUTUMN") {
             return renderMidAutumnMoonBitmap(aspectRatio = aspectRatio)
         }
-        if (effectType == "TET") {
+        if (effectType == "TET" || effectType == "NATIONAL" || effectType == "NEW_YEAR") {
             return TetReunionRenderer.renderBackground(context, aspectRatio = aspectRatio, weatherEffect = weatherEffect)
         }
         if (effectType == "RAIN" || effectType == "THUNDER") {
@@ -342,10 +342,8 @@ object WidgetArtRenderer {
         return out
     }
 
-    fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f, familyStage: Int = 2): Bitmap? {
-        if (effectType == "TET") {
-            return TetReunionRenderer.renderForeground(context, aspectRatio = aspectRatio, familyStage = familyStage)
-        }
+    fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f): Bitmap? {
+        // Cảnh Tết / Quốc khánh / 1-1 đã chuyển sang khung cảnh đứng trên dải lịch (xem SceneEffects)
         if (effectType != "MID_AUTUMN") return null
 
         val h = 400
