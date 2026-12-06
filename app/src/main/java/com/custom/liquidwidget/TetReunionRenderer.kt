@@ -46,66 +46,23 @@ object TetReunionRenderer {
         drawStaticClouds(canvas, cx, roofY, sc, weatherEffect)
 
         canvas.drawCircle(
-            cx, groundY - 18f * sc, 148f * sc,
+            cx, h * 0.60f, 190f * sc,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = RadialGradient(
-                    cx, groundY - 18f * sc, 148f * sc,
-                    intArrayOf(Color.argb(150, 253, 186, 116), Color.argb(70, 234, 88, 12), Color.TRANSPARENT),
+                    cx, h * 0.60f, 190f * sc,
+                    intArrayOf(Color.argb(120, 253, 186, 116), Color.argb(50, 234, 88, 12), Color.TRANSPARENT),
                     floatArrayOf(0f, 0.55f, 1f),
                     Shader.TileMode.CLAMP
                 )
             }
         )
-        canvas.drawOval(
-            RectF(cx - 196f * sc, groundY - 4f * sc, cx + 196f * sc, groundY + 9f * sc),
-            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(190, 146, 64, 14) }
-        )
 
         return out
     }
 
-    /**
-     * @param familyStage 0 = chỉ cây mai + đèn lồng, 1 = có ông bà, 2 = đủ cả nhà
-     */
-    fun renderForeground(context: Context, aspectRatio: Float = 2.15f, familyStage: Int = 2): Bitmap {
-        val h = 400
-        val w = (h * aspectRatio).toInt().coerceIn(440, 1020)
-        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(out)
-
-        val tallFactor = ((2.10f - aspectRatio) / 0.90f).coerceIn(0f, 1f)
-        val sc = (0.90f + tallFactor * 0.12f).coerceIn(0.90f, 1.02f)
-        val cx = w * 0.51f
-        val groundY = h * 0.535f
-        val roofY = groundY - 118f * sc
-
-        drawFourCornersBranches(canvas, w.toFloat(), h.toFloat(), sc)
-
-        val scene = loadFamilyScene(context, familyStage)
-        if (scene != null) {
-            // Cảnh gia đình (ảnh trong suốt): vừa chiều cao, đặt giữa widget
-            val targetH = h * 0.97f
-            val targetW = targetH * scene.width / scene.height
-            val left = cx - targetW / 2f
-            val top = (h - targetH) / 2f
-            canvas.drawBitmap(
-                scene, null, RectF(left, top, left + targetW, top + targetH),
-                Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-            )
-            scene.recycle()
-        } else {
-            // Dự phòng: cảnh vẽ bằng code nếu thiếu ảnh
-            drawHousePillarsAndCouplets(canvas, cx, roofY, groundY, sc)
-            drawMaiAndTable(canvas, cx, groundY, sc)
-            drawFamilyAndPot(canvas, cx, groundY, sc)
-        }
-
-        return out
-    }
-
-    private fun loadFamilyScene(context: Context, stage: Int): Bitmap? {
-        val name = "tet_family_stage${stage.coerceIn(0, 2)}"
-        val id = context.resources.getIdentifier(name, "drawable", context.packageName)
+    /** Nạp ảnh cảnh khung 960x448 (tỉ lệ 360:168) trong drawable-nodpi. */
+    fun loadScene(context: Context, resName: String): Bitmap? {
+        val id = context.resources.getIdentifier(resName, "drawable", context.packageName)
         if (id == 0) return null
         val opts = BitmapFactory.Options().apply { inScaled = false }
         return BitmapFactory.decodeResource(context.resources, id, opts)
