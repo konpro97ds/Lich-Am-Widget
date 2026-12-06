@@ -72,10 +72,11 @@ class MainActivity : AppCompatActivity() {
         "Mây nhiều âm u (CLOUD)",
         "Tết Nguyên Đán & Pháo hoa (TET)",
         "Quốc Khánh Cờ Đỏ Sao Vàng (NATIONAL)",
+        "Năm Mới 1/1 Happy New Year (NEW_YEAR)",
         "Tết Trung Thu Trăng Rằm (MID_AUTUMN)",
         "Giáng Sinh Tuyết Rơi (XMAS)"
     )
-    private val effectValues = listOf("AUTO", "RAIN", "THUNDER", "SUN", "SUN_CLOUD", "MOON", "MOON_CLOUD", "CLOUD", "TET", "NATIONAL", "MID_AUTUMN", "XMAS")
+    private val effectValues = listOf("AUTO", "RAIN", "THUNDER", "SUN", "SUN_CLOUD", "MOON", "MOON_CLOUD", "CLOUD", "TET", "NATIONAL", "NEW_YEAR", "MID_AUTUMN", "XMAS")
 
     private lateinit var previewRoot: View
     private lateinit var sbClockSize: SeekBar
