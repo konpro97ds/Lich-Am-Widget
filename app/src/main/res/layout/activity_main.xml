@@ -108,6 +108,18 @@
                 android:textColor="@color/tab_text"
                 android:textSize="12.5sp"
                 android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tab_5"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_tab_normal"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="ℹ️ Giới thiệu"
+                android:textColor="@color/tab_text"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </HorizontalScrollView>
 
@@ -306,6 +318,54 @@
                 <Spinner android:id="@+id/sp_test_effect" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
                 <TextView android:id="@+id/tv_effect_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Mưa, sao, trăng, pháo hoa Tết, cờ Quốc khánh và chữ Happy New Year đều xem được ở đây trước khi đến ngày thật." android:textColor="@color/text_tertiary" android:textSize="11sp" />
             </LinearLayout>
+                        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🔋 Pin &amp; Tiết kiệm năng lượng"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/tv_battery_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chế độ hiệu ứng chuyển động" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_power_mode" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:id="@+id/tv_power_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Tự động: dừng hiệu ứng khi tắt màn hình, khoá máy, bật Tiết kiệm pin hệ thống hoặc pin dưới 15% (không sạc). Hình tĩnh vẫn giữ nguyên. Ở các tab khác, bản xem trước chỉ chạy hiệu ứng khi bạn mở tab Hiệu ứng." android:textColor="@color/text_tertiary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🧭 Vị trí &amp; cỡ của cảnh"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <Switch android:id="@+id/sw_scene_avoid" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:checked="true" android:text="Tự dời cảnh tránh chữ đồng hồ" android:textColor="@color/text_primary" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Cỡ cảnh" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    <TextView android:id="@+id/tv_scene_size_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100%" android:textColor="@color/section_title" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sb_scene_size" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:max="50" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Dịch cảnh trái / phải" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    <TextView android:id="@+id/tv_scene_shift_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0dp" android:textColor="@color/section_title" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sb_scene_shift" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:max="120" />
+                <TextView android:id="@+id/tv_scene_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Kéo sang phải để đẩy cảnh ra xa phần chữ bên trái, sang trái để đẩy ra xa phần chữ bên phải." android:textColor="@color/text_tertiary" android:textSize="11sp" />
+            </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -350,6 +410,51 @@
                     android:textSize="13sp"
                     android:textStyle="bold" />
                 <TextView android:id="@+id/tv_today_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+            </LinearLayout>
+                    <LinearLayout
+                android:id="@+id/sec_5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="👤 Tác giả"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/tv_author" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Ken Phúc" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tv_author_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Thiết kế &amp; phát triển Lịch Âm Widget" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Button android:id="@+id/btn_open_fb" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_btn_primary" android:text="Mở Facebook · fb.com/sharita22" android:textAllCaps="false" android:textColor="#FFFFFF" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🌐 Nguồn dữ liệu &amp; hình ảnh"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/tv_gcal_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <TextView android:id="@+id/tv_sources" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="• Ngày lễ &amp; sự kiện: Google Calendar &quot;Ngày lễ Việt Nam&quot; (tự đồng bộ mỗi giờ), cùng kho ngày kỷ niệm Việt Nam và thế giới do tác giả biên soạn.&#10;• Thời tiết: Open-Meteo, MET Norway (yr.no), OpenWeatherMap, WeatherAPI.com.&#10;• Âm lịch: thuật toán âm lịch Việt Nam (múi giờ UTC+7). Mặt trăng: tính theo thiên văn (chuỗi Meeus).&#10;• Câu ca dao, tục ngữ: kho tàng văn học dân gian Việt Nam.&#10;• Tranh minh họa gia đình đón Tết: Vecteezy (hãy ghi nguồn theo giấy phép của tác phẩm)." android:textColor="@color/text_secondary" android:textSize="12sp" />
             </LinearLayout>
             </LinearLayout>
         </LinearLayout>
