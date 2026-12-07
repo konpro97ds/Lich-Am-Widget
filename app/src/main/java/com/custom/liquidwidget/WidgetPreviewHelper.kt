@@ -33,7 +33,13 @@ data class WidgetPreviewConfig(
     val clockColor: String = "AUTO",
     val clockBg: String = "NONE",
     val clockColon: String = "BLINK",
-    val quoteMode: String = "EVENT"
+    val quoteMode: String = "EVENT",
+    val animate: Boolean = true,
+    val sceneAvoid: Boolean = true,
+    val sceneSize: Int = 100,
+    val sceneShift: Int = 0,
+    val previewWidthDp: Int = 340,
+    val previewHeightDp: Int = 168
 )
 
 object WidgetPreviewHelper {
@@ -123,7 +129,7 @@ object WidgetPreviewHelper {
         val showThunder = cfg.enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
         val todayCal = Calendar.getInstance()
         val scene = SceneEffects.resolve(
-            context, cfg.enableEffects, activeEffect,
+            context, cfg.enableEffects, cfg.animate, activeEffect,
             todayCal.get(Calendar.DAY_OF_MONTH), todayCal.get(Calendar.MONTH) + 1, todayCal.get(Calendar.YEAR)
         )
         fun vis(on: Boolean) = if (on) View.VISIBLE else View.GONE
@@ -147,6 +153,14 @@ object WidgetPreviewHelper {
         root.findViewById<View>(R.id.pb_scene_sad)?.visibility = vis(scene.sad)
         root.findViewById<View>(R.id.pb_scene_flag)?.visibility = vis(scene.flag)
         root.findViewById<View>(R.id.pb_scene_sparkle)?.visibility = vis(scene.sparkle)
+        intArrayOf(R.id.pb_tet_corner_tl, R.id.pb_tet_corner_tr, R.id.pb_tet_corner_bl, R.id.pb_tet_corner_br).forEach {
+            root.findViewById<View>(it)?.visibility = vis(scene.corners)
+        }
+        val stagePad = SceneEffects.stagePaddingPx(
+            context, cfg.previewWidthDp, cfg.previewHeightDp,
+            if (cfg.clockSize == 36f) 46f else cfg.clockSize, cfg.layoutMode, cfg.sceneAvoid, cfg.sceneSize, cfg.sceneShift
+        )
+        root.findViewById<View>(R.id.frame_scene_stage)?.setPadding(stagePad[0], stagePad[1], stagePad[2], stagePad[3])
         root.findViewById<View>(R.id.pb_weather_mid_autumn)?.visibility = if (showMidAutumn) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_xmas)?.visibility = if (showXmas) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_weather_moon)?.visibility = if (showMoonStars) View.VISIBLE else View.GONE
@@ -188,7 +202,18 @@ object WidgetPreviewHelper {
         val curTempVal = prefs.getInt("last_temp_val", 28)
         val maxTempVal = prefs.getInt("last_max_val", 32)
         val quote = LunarCalendar.pickQuote(cfg.quoteMode, holiday, dd, mm, yy)
-        val greeting = if (quote.isNotEmpty()) "“$quote”" else LiquidWidgetProvider.buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal)
+        val festival = if (holiday.name.isNotEmpty()) holiday.name else LiquidWidgetProvider.resolveGoogleCalendarEvent(prefs, cal)
+        val greeting = LiquidWidgetProvider.composeGreeting(
+            LiquidWidgetProvider.buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal), cal, festival, accentColor
+        )
+        root.findViewById<TextView>(R.id.tv_quote)?.apply {
+            if (quote.isNotEmpty()) {
+                text = "“$quote”"
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f * cfg.textScale)
+                setTextColor((mainColor and 0x00FFFFFF) or (0xE0 shl 24))
+                visibility = View.VISIBLE
+            } else visibility = View.GONE
+        }
 
         val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
         val solarStr = "$dayOfWeek, $dd tháng $mm, $yy"
@@ -208,7 +233,7 @@ object WidgetPreviewHelper {
 
         root.findViewById<TextView>(R.id.tv_greeting)?.apply {
             text = greeting
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, (if (quote.isNotEmpty()) 11.5f else 12.5f) * cfg.textScale)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f * cfg.textScale)
             setTextColor(mainColor)
             this.typeface = typeface
         }
@@ -300,5 +325,7 @@ object WidgetPreviewHelper {
                 this.typeface = typeface
             }
         }
+        // Tiết kiệm pin: dừng mọi lớp hiệu ứng chuyển động trong bản xem trước
+        if (!cfg.animate) SceneEffects.ANIMATED_IDS.forEach { root.findViewById<View>(it)?.visibility = View.GONE }
     }
 }
