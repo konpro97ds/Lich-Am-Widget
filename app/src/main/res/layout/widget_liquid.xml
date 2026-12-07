@@ -227,6 +227,56 @@
                 android:visibility="gone" />
         </FrameLayout>
 
+        <!-- Tầng 4d: Cành mai / đào trang trí ở 4 góc, đung đưa nhẹ -->
+        <ProgressBar
+            android:id="@+id/pb_tet_corner_tl"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="top|start"
+            android:indeterminate="true"
+            android:indeterminateOnly="true"
+            android:indeterminateDrawable="@drawable/anim_tet_corner"
+            android:scaleX="1"
+            android:scaleY="1"
+            android:visibility="gone" />
+        <ProgressBar
+            android:id="@+id/pb_tet_corner_tr"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="top|end"
+            android:indeterminate="true"
+            android:indeterminateOnly="true"
+            android:indeterminateDrawable="@drawable/anim_tet_corner"
+            android:scaleX="-1"
+            android:scaleY="1"
+            android:visibility="gone" />
+        <ProgressBar
+            android:id="@+id/pb_tet_corner_bl"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="bottom|start"
+            android:indeterminate="true"
+            android:indeterminateOnly="true"
+            android:indeterminateDrawable="@drawable/anim_tet_corner"
+            android:scaleX="1"
+            android:scaleY="-1"
+            android:visibility="gone" />
+        <ProgressBar
+            android:id="@+id/pb_tet_corner_br"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="bottom|end"
+            android:indeterminate="true"
+            android:indeterminateOnly="true"
+            android:indeterminateDrawable="@drawable/anim_tet_corner"
+            android:scaleX="-1"
+            android:scaleY="-1"
+            android:visibility="gone" />
+
         <!-- Tầng 5 (Cận cảnh): Ánh kính lướt & mưa rơi phủ ngoài cùng -->
         <ProgressBar
             android:id="@+id/pb_glass_shimmer"
@@ -263,6 +313,18 @@
             android:textColor="#FFFFFF"
             android:textSize="12.5sp"
             android:textStyle="bold" />
+
+        <!-- Câu ca dao / tục ngữ nằm ngay dưới lời chào -->
+        <TextView
+            android:id="@+id/tv_quote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="#E2E8F0"
+            android:textSize="10.5sp"
+            android:textStyle="italic"
+            android:visibility="gone" />
 
         <!-- CHẾ ĐỘ 0: Giờ bên Trái -->
         <LinearLayout
