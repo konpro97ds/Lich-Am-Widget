@@ -113,6 +113,7 @@ class WeatherWorker(
             var curDate = ""
             var curSummary = ""
             val editor = prefs.edit()
+            var eventCount = 0
 
             for (line in lines) {
                 when {
@@ -135,13 +136,18 @@ class WeatherWorker(
                     line.startsWith("END:VEVENT") -> {
                         if (curDate.length == 8 && curSummary.isNotEmpty()) {
                             editor.putString("gcal_vn_$curDate", curSummary)
+                            eventCount++
                         }
                     }
                 }
             }
+            if (eventCount > 0) {
+                editor.putLong("gcal_synced_at", System.currentTimeMillis()).putInt("gcal_count", eventCount).putString("gcal_error", "")
+            }
             editor.apply()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             // Giữ dữ liệu đã cache nếu offline
+            prefs.edit().putString("gcal_error", e.message ?: e.javaClass.simpleName).apply()
         }
     }
 
