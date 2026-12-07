@@ -48,6 +48,7 @@
     </queries>
 
     <application
+        android:name=".LichAmApp"
         android:allowBackup="true"
         android:label="Lịch Âm Widget"
         android:supportsRtl="true"
