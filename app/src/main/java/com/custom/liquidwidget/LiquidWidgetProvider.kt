@@ -130,6 +130,22 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             return PendingIntent.getActivity(context, 13, webIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         }
 
+        /**
+         * Dòng 1: lời chào + thứ/ngày. Dòng 2 (nếu có): tên ngày lễ / lễ hội, chữ to hơn và màu nhấn.
+         */
+        fun composeGreeting(base: String, cal: Calendar, festival: String, accentColor: Int): CharSequence {
+            val dow = arrayOf("CN", "T2", "T3", "T4", "T5", "T6", "T7")[cal.get(Calendar.DAY_OF_WEEK) - 1]
+            val date = String.format(Locale.US, "%s %02d/%02d", dow, cal.get(Calendar.DAY_OF_MONTH), cal.get(Calendar.MONTH) + 1)
+            val line1 = "$base · $date"
+            if (festival.isBlank()) return line1
+            val sb = android.text.SpannableStringBuilder(line1).append("\n")
+            val start = sb.length
+            sb.append(festival)
+            sb.setSpan(android.text.style.ForegroundColorSpan(accentColor), start, sb.length, android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.setSpan(android.text.style.RelativeSizeSpan(1.12f), start, sb.length, android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+            return sb
+        }
+
         fun buildSmartGreeting(hour: Int, activeEffect: String, weatherEff: String, curTemp: Int, maxTemp: Int): String {
             val isSleepTime = (hour >= 22 || hour < 5)
             if (isSleepTime) {
@@ -232,7 +248,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val rawArtBmp = if (!enableEffects) null else WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff)
             val showRain = enableEffects && (activeEffect == "RAIN" || activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL" || activeEffect == "NEW_YEAR" || activeEffect == "MID_AUTUMN") && isRealRain))
             val showThunder = enableEffects && (activeEffect == "THUNDER" || ((activeEffect == "TET" || activeEffect == "NATIONAL") && weatherEff == "THUNDER"))
-            val scene = SceneEffects.resolve(context, enableEffects, activeEffect, dd, mm, yy)
+            val animate = PowerPolicy.animationsAllowed(context, prefs)
+            val scene = SceneEffects.resolve(context, enableEffects, animate, activeEffect, dd, mm, yy)
             val showMidAutumn = enableEffects && (activeEffect == "MID_AUTUMN")
             val showXmas = enableEffects && (activeEffect == "XMAS")
             val showMoonStars = enableEffects && (activeEffect == "MOON" || activeEffect == "MOON_CLOUD")
@@ -290,6 +307,15 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.pb_scene_sad, vis(scene.sad))
             views.setViewVisibility(R.id.pb_scene_flag, vis(scene.flag))
             views.setViewVisibility(R.id.pb_scene_sparkle, vis(scene.sparkle))
+            for (cid in intArrayOf(R.id.pb_tet_corner_tl, R.id.pb_tet_corner_tr, R.id.pb_tet_corner_bl, R.id.pb_tet_corner_br)) {
+                views.setViewVisibility(cid, vis(scene.corners))
+            }
+            // Vùng đặt cảnh: tự tránh đồng hồ (to nhỏ tuỳ chỉnh), cho phép thu nhỏ / dịch trái phải
+            val stagePad = SceneEffects.stagePaddingPx(
+                context, minW, minH, clockSize, layoutMode,
+                prefs.getBoolean("scene_avoid", true), prefs.getInt("scene_size", 100), prefs.getInt("scene_shift", 0)
+            )
+            views.setViewPadding(R.id.frame_scene_stage, stagePad[0], stagePad[1], stagePad[2], stagePad[3])
             views.setViewVisibility(R.id.pb_weather_mid_autumn, if (showMidAutumn) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_xmas, if (showXmas) View.VISIBLE else View.GONE)
 
@@ -341,7 +367,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val curTempVal = prefs.getInt("last_temp_val", 28)
             val maxTempVal = prefs.getInt("last_max_val", 32)
             val quote = LunarCalendar.pickQuote(prefs.getString("quote_mode", "EVENT") ?: "EVENT", holiday, dd, mm, yy)
-            val greeting = if (quote.isNotEmpty()) "“$quote”" else buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal)
+            val festival = if (holiday.name.isNotEmpty()) holiday.name else resolveGoogleCalendarEvent(prefs, cal)
+            val greeting = composeGreeting(buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal), cal, festival, accentColor)
 
             val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
             val solarStr = "$dayOfWeek,$dd tháng $mm,$yy"
@@ -360,8 +387,16 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val rangeStr = prefs.getString("last_range", "↑--° ↓--°") ?: "↑--° ↓--°"
 
             views.setTextViewText(R.id.tv_greeting, greeting)
-            views.setTextViewTextSize(R.id.tv_greeting, TypedValue.COMPLEX_UNIT_SP, (if (quote.isNotEmpty()) 11.5f else 12.5f) * textScale)
+            views.setTextViewTextSize(R.id.tv_greeting, TypedValue.COMPLEX_UNIT_SP, 12.5f * textScale)
             views.setTextColor(R.id.tv_greeting, mainColor)
+            if (quote.isNotEmpty()) {
+                views.setTextViewText(R.id.tv_quote, "“$quote”")
+                views.setTextViewTextSize(R.id.tv_quote, TypedValue.COMPLEX_UNIT_SP, 10.5f * textScale)
+                views.setTextColor(R.id.tv_quote, (mainColor and 0x00FFFFFF) or (0xE0 shl 24))
+                views.setViewVisibility(R.id.tv_quote, View.VISIBLE)
+            } else {
+                views.setViewVisibility(R.id.tv_quote, View.GONE)
+            }
 
             views.setImageViewBitmap(R.id.iv_solar_custom, WidgetArtRenderer.drawTextBitmap(context, solarStr, 12.5f * textScale, mainColor, typeface))
             views.setImageViewBitmap(R.id.iv_lunar_custom, WidgetArtRenderer.drawTextBitmap(context, displayLunarOrHoliday, 12f * textScale, accentColor, typeface))
@@ -474,6 +509,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.zone_weather_right, weatherPi)
             views.setOnClickPendingIntent(R.id.zone_forecast_weather, weatherPi)
 
+            // Tiết kiệm pin: tắt mọi lớp hiệu ứng chuyển động, giữ lại hình tĩnh
+            if (!animate) for (aid in SceneEffects.ANIMATED_IDS) views.setViewVisibility(aid, View.GONE)
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
 
