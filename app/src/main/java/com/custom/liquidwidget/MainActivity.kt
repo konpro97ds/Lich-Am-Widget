@@ -144,9 +144,25 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvWeatherStatus: TextView
     private lateinit var tvQuotePreview: TextView
     private lateinit var tvTodayInfo: TextView
+    private lateinit var spPowerMode: Spinner
+    private lateinit var tvBatteryInfo: TextView
+    private lateinit var swSceneAvoid: Switch
+    private lateinit var sbSceneSize: SeekBar
+    private lateinit var tvSceneSizeVal: TextView
+    private lateinit var sbSceneShift: SeekBar
+    private lateinit var tvSceneShiftVal: TextView
+    private lateinit var tvGcalStatus: TextView
+    private var currentTab = 0
 
-    private val tabIds = intArrayOf(R.id.tab_0, R.id.tab_1, R.id.tab_2, R.id.tab_3, R.id.tab_4)
-    private val secIds = intArrayOf(R.id.sec_0, R.id.sec_1, R.id.sec_2, R.id.sec_3, R.id.sec_4)
+    private val powerLabels = listOf("Tự động (khuyên dùng)", "Luôn chạy hiệu ứng", "Luôn tiết kiệm (chỉ hình tĩnh)")
+    private val powerValues = listOf("AUTO", "ALWAYS_ON", "SAVER")
+
+    private val batteryReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) { refreshBattery() }
+    }
+
+    private val tabIds = intArrayOf(R.id.tab_0, R.id.tab_1, R.id.tab_2, R.id.tab_3, R.id.tab_4, R.id.tab_5)
+    private val secIds = intArrayOf(R.id.sec_0, R.id.sec_1, R.id.sec_2, R.id.sec_3, R.id.sec_4, R.id.sec_5)
 
     // API key đang nhập cho từng nguồn (OWM / WeatherAPI)
     private val keyDraft = mutableMapOf<String, String>()
@@ -231,6 +247,14 @@ class MainActivity : AppCompatActivity() {
         tvWeatherStatus = findViewById(R.id.tv_weather_status)
         tvQuotePreview = findViewById(R.id.tv_quote_preview)
         tvTodayInfo = findViewById(R.id.tv_today_info)
+        spPowerMode = findViewById(R.id.sp_power_mode)
+        tvBatteryInfo = findViewById(R.id.tv_battery_info)
+        swSceneAvoid = findViewById(R.id.sw_scene_avoid)
+        sbSceneSize = findViewById(R.id.sb_scene_size)
+        tvSceneSizeVal = findViewById(R.id.tv_scene_size_val)
+        sbSceneShift = findViewById(R.id.sb_scene_shift)
+        tvSceneShiftVal = findViewById(R.id.tv_scene_shift_val)
+        tvGcalStatus = findViewById(R.id.tv_gcal_status)
 
         val btnPickFont = findViewById<Button>(R.id.btn_pick_font)
         val btnSyncWeather = findViewById<Button>(R.id.btn_sync_weather)
@@ -253,6 +277,9 @@ class MainActivity : AppCompatActivity() {
         sbTextScale.progress = (initScale - 70).coerceIn(0, 60)
         sbBgAlpha.progress = prefs.getInt("bg_alpha", 48).coerceIn(0, 100)
         sbFrost.progress = prefs.getInt("frost", 55).coerceIn(0, 100)
+        sbSceneSize.progress = (prefs.getInt("scene_size", 100) - 50).coerceIn(0, 50)
+        sbSceneShift.progress = (prefs.getInt("scene_shift", 0) + 60).coerceIn(0, 120)
+        swSceneAvoid.isChecked = prefs.getBoolean("scene_avoid", true)
         syncSeekLabels()
 
         val seekListener = object : SeekBar.OnSeekBarChangeListener {
@@ -267,6 +294,8 @@ class MainActivity : AppCompatActivity() {
         sbTextScale.setOnSeekBarChangeListener(seekListener)
         sbBgAlpha.setOnSeekBarChangeListener(seekListener)
         sbFrost.setOnSeekBarChangeListener(seekListener)
+        sbSceneSize.setOnSeekBarChangeListener(seekListener)
+        sbSceneShift.setOnSeekBarChangeListener(seekListener)
 
         // ---------------- danh sách lựa chọn ----------------
         spTheme.adapter = adapterOf(themeLabels)
@@ -293,6 +322,9 @@ class MainActivity : AppCompatActivity() {
         spClockColon.adapter = adapterOf(clockColonLabels)
         spClockColon.setSelection(clockColonValues.indexOf(prefs.getString("clock_colon", "BLINK")).coerceAtLeast(0))
         spClockPreset.adapter = adapterOf(presetLabels)
+
+        spPowerMode.adapter = adapterOf(powerLabels)
+        spPowerMode.setSelection(powerValues.indexOf(prefs.getString("power_mode", "AUTO")).coerceAtLeast(0))
 
         spQuoteMode.adapter = adapterOf(quoteLabels)
         spQuoteMode.setSelection(quoteValues.indexOf(prefs.getString("quote_mode", "EVENT")).coerceAtLeast(0))
@@ -332,9 +364,10 @@ class MainActivity : AppCompatActivity() {
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
         listOf(spCitySelect, spLayoutMode, spFontType, spBgColor, spAccentColor, spTestEffect, spTheme,
-            spClockPreset, spClockFormat, spClockColor, spClockBg, spClockColon, spQuoteMode, spWeatherSource
+            spClockPreset, spClockFormat, spClockColor, spClockBg, spClockColon, spQuoteMode, spWeatherSource, spPowerMode
         ).forEach { it.onItemSelectedListener = itemSelectedListener }
         swEnableEffects.setOnCheckedChangeListener { _, _ -> updateLivePreview() }
+        swSceneAvoid.setOnCheckedChangeListener { _, _ -> updateLivePreview() }
 
         // ---------------- tab ----------------
         tabIds.forEachIndexed { i, id -> findViewById<TextView>(id).setOnClickListener { selectTab(i) } }
@@ -391,6 +424,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnApply.setOnClickListener { saveAll() }
+        findViewById<Button>(R.id.btn_open_fb).setOnClickListener { openFacebook() }
+
+        // Ngày lễ từ Google tự cập nhật nền mỗi giờ; mở app mà dữ liệu cũ hơn 6 giờ thì làm mới luôn
+        if (System.currentTimeMillis() - prefs.getLong("gcal_synced_at", 0L) > 6 * 3600_000L) triggerWeatherSync()
 
         refreshInfoTexts()
         refreshWeatherStatus()
@@ -402,8 +439,23 @@ class MainActivity : AppCompatActivity() {
         if (::tvWeatherStatus.isInitialized) refreshWeatherStatus()
     }
 
+    override fun onStart() {
+        super.onStart()
+        androidx.core.content.ContextCompat.registerReceiver(
+            this, batteryReceiver, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED),
+            androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        refreshBattery()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        try { unregisterReceiver(batteryReceiver) } catch (_: Exception) {}
+    }
+
     // ------------------------------------------------------------------ tab
     private fun selectTab(index: Int) {
+        currentTab = index
         for (i in tabIds.indices) {
             val selected = i == index
             findViewById<View>(secIds[i]).visibility = if (selected) View.VISIBLE else View.GONE
@@ -412,6 +464,7 @@ class MainActivity : AppCompatActivity() {
             tab.setTextColor(ContextCompat.getColor(this, if (selected) R.color.tab_text_selected else R.color.tab_text))
         }
         prefs.edit().putInt("last_tab", index).apply()
+        if (::previewRoot.isInitialized && ::spTheme.isInitialized) updateLivePreview()
     }
 
     private fun syncSeekLabels() {
@@ -419,6 +472,8 @@ class MainActivity : AppCompatActivity() {
         tvTextScaleVal.text = "${sbTextScale.progress + 70}%"
         tvBgAlphaVal.text = "${sbBgAlpha.progress}%"
         tvFrostVal.text = "${sbFrost.progress}%"
+        tvSceneSizeVal.text = "${sbSceneSize.progress + 50}%"
+        tvSceneShiftVal.text = "${sbSceneShift.progress - 60}dp"
     }
 
     // ------------------------------------------------------------------ mẫu đồng hồ
@@ -460,7 +515,40 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun refreshGcalStatus() {
+        val at = prefs.getLong("gcal_synced_at", 0L)
+        val n = prefs.getInt("gcal_count", 0)
+        val err = prefs.getString("gcal_error", "") ?: ""
+        tvGcalStatus.text = if (at == 0L) {
+            "Ngày lễ từ Google: chưa đồng bộ (cần có mạng, ứng dụng tự cập nhật mỗi giờ)."
+        } else {
+            "Ngày lễ từ Google: $n sự kiện · cập nhật lúc " + SimpleDateFormat("HH:mm dd/MM", Locale.US).format(Date(at)) +
+                if (err.isNotBlank()) "\n⚠ Lần gần nhất lỗi ($err), đang dùng dữ liệu đã lưu." else ""
+        }
+    }
+
+    private fun refreshBattery() {
+        val b = PowerPolicy.batteryInfo(this)
+        val state = if (b.charging) "đang sạc ⚡" else "đang dùng pin"
+        val temp = if (b.tempC > 0f) String.format(Locale("vi"), "%.1f°C", b.tempC) else "--"
+        tvBatteryInfo.text = "🔋 ${if (b.percent >= 0) b.percent else "--"}% · $state\n🌡️ Nhiệt độ pin: $temp" +
+            (if (b.voltage > 0f) String.format(Locale("vi"), " · %.2fV", b.voltage) else "")
+    }
+
+    private fun openFacebook() {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("fb://facewebmodal/f?href=https://www.facebook.com/sharita22")))
+        } catch (e: Exception) {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://fb.com/sharita22")))
+            } catch (e2: Exception) {
+                Toast.makeText(this, "Không mở được Facebook: fb.com/sharita22", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     private fun refreshWeatherStatus() {
+        refreshGcalStatus()
         val used = prefs.getString("weather_source_used", null)
         val at = prefs.getLong("weather_updated_at", 0L)
         val err = prefs.getString("weather_error", "") ?: ""
@@ -512,6 +600,10 @@ class MainActivity : AppCompatActivity() {
             .putString("clock_bg", clockBgValues[spClockBg.selectedItemPosition])
             .putString("clock_colon", clockColonValues[spClockColon.selectedItemPosition])
             .putString("quote_mode", quoteValues[spQuoteMode.selectedItemPosition])
+            .putString("power_mode", powerValues[spPowerMode.selectedItemPosition])
+            .putBoolean("scene_avoid", swSceneAvoid.isChecked)
+            .putInt("scene_size", sbSceneSize.progress + 50)
+            .putInt("scene_shift", sbSceneShift.progress - 60)
             .putString("weather_source", WeatherSources.ids[spWeatherSource.selectedItemPosition])
             .putString("owm_key", keyDraft[WeatherSources.OWM] ?: "")
             .putString("weatherapi_key", keyDraft[WeatherSources.WEATHER_API] ?: "")
@@ -556,9 +648,22 @@ class MainActivity : AppCompatActivity() {
             clockColor = clockColorValues[spClockColor.selectedItemPosition],
             clockBg = clockBgValues[spClockBg.selectedItemPosition],
             clockColon = clockColonValues[spClockColon.selectedItemPosition],
-            quoteMode = quoteValues[spQuoteMode.selectedItemPosition]
+            quoteMode = quoteValues[spQuoteMode.selectedItemPosition],
+            // Xem trước chỉ chạy hiệu ứng ở tab Hiệu ứng (đỡ tốn pin); tuân theo chế độ tiết kiệm đã chọn
+            animate = currentTab == 3 && PowerPolicy.allowedFor(this, powerValues[spPowerMode.selectedItemPosition]),
+            sceneAvoid = swSceneAvoid.isChecked,
+            sceneSize = sbSceneSize.progress + 50,
+            sceneShift = sbSceneShift.progress - 60,
+            previewWidthDp = previewWidthDp(),
+            previewHeightDp = 168
         )
         WidgetPreviewHelper.renderPreview(this, previewRoot, cfg)
+    }
+
+    private fun previewWidthDp(): Int {
+        val d = resources.displayMetrics.density
+        val w = if (previewRoot.width > 0) previewRoot.width / d else resources.displayMetrics.widthPixels / d - 28f
+        return w.toInt().coerceAtLeast(220)
     }
 
     private fun triggerWeatherSync() {
