@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
+            <group android:name="shimmer_beam">
+                <path
+                    android:fillColor="#08FFFFFF"
+                    android:pathData="M0,2.5 L72,2.5 L30,165.5 L-42,165.5 Z" />
+                <path
+                    android:fillColor="#14FFFFFF"
+                    android:pathData="M22,2.5 L48,2.5 L6,165.5 L-20,165.5 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="shimmer_beam">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:duration="4800"
+                android:valueFrom="-80"
+                android:valueTo="440"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>
