@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app_aurora"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Lịch Âm Widget · Ken Phúc"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_author_menu"
+            android:layout_width="40dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_tab_normal"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="⋯"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="10dp"
+        android:text="Xem trước 1:1 trực tiếp &amp; tùy chỉnh Kính Lỏng"
+        android:textColor="@color/text_tertiary"
+        android:textSize="12sp" />
+
+    <!-- KHUNG XEM TRƯỚC 1:1 DÙNG CHUNG LAYOUT THẬT CỦA WIDGET -->
+    <FrameLayout
+        android:id="@+id/preview_wrapper"
+        android:layout_width="match_parent"
+        android:layout_height="168dp"
+        android:layout_marginBottom="10dp">
+
+        <include
+            android:id="@+id/included_widget_preview"
+            layout="@layout/widget_liquid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <FrameLayout
+            android:id="@+id/preview_alt"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- THANH TAB -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/tab_0"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_tab_normal"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="🎨 Giao diện"
+                android:textColor="@color/tab_text"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tab_1"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_tab_normal"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="🕒 Đồng hồ"
+                android:textColor="@color/tab_text"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tab_2"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_tab_normal"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="⛅ Thời tiết"
+                android:textColor="@color/tab_text"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tab_3"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_tab_normal"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="🎆 Hiệu ứng"
+                android:textColor="@color/tab_text"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tab_4"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_tab_normal"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="📅 Lịch &amp; Lời hay"
+                android:textColor="@color/tab_text"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tab_5"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_tab_normal"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="ℹ️ Giới thiệu"
+                android:textColor="@color/tab_text"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tab_6"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_tab_normal"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="🧩 Kiểu widget"
+                android:textColor="@color/tab_text"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- NỘI DUNG TỪNG TAB -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/sec_0"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🎨 Sáng · Tối &amp; Kính mờ lỏng"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Giao diện sáng / tối (áp dụng cho ứng dụng và widget)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_theme" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Độ đục nền kính" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    <TextView android:id="@+id/tv_bg_alpha_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="48%" android:textColor="@color/section_title" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sb_bg_alpha" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:max="100" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Độ mờ sương của kính (frost)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    <TextView android:id="@+id/tv_frost_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="55%" android:textColor="@color/section_title" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sb_frost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:max="100" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Tông màu nền kính" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_bg_color" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Màu nhấn Âm lịch &amp; Hôm nay" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_accent_color" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:id="@+id/tv_theme_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Cảnh đêm và lễ hội (trăng, giông, Tết, Quốc khánh, Năm mới, Giáng sinh, Trung thu) luôn dùng kính tối để hình và chữ đọc rõ." android:textColor="@color/text_tertiary" android:textSize="11sp" />
+            </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sec_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🕒 Kiểu đồng hồ"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Mẫu nhanh (chọn để áp dụng một bộ kiểu có sẵn)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_clock_preset" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Bố cục đồng hồ" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_layout_mode" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Định dạng giờ" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_clock_format" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Màu chữ đồng hồ" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_clock_color" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Nền đồng hồ" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_clock_bg" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Dấu hai chấm" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_clock_colon" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Kích thước số đồng hồ" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    <TextView android:id="@+id/tv_clock_size_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="46sp" android:textColor="@color/section_title" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sb_clock_size" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:max="36" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🔤 Phông chữ &amp; Kích thước chữ"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Kiểu phông chữ" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_font_type" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <Button android:id="@+id/btn_pick_font" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_btn_glass" android:text="Nạp file phông chữ riêng (.ttf / .otf)" android:textAllCaps="false" android:textColor="@color/btn_glass_text" android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Tỷ lệ cỡ chữ nội dung" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    <TextView android:id="@+id/tv_text_scale_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="95%" android:textColor="@color/section_title" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sb_text_scale" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:max="60" />
+            </LinearLayout>
+                        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="📅 Ngày tháng &amp; Ngày âm dưới đồng hồ"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <Switch android:id="@+id/sw_clock_date" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:checked="true" android:text="Hiện ngày tháng ngay trên đồng hồ" android:textColor="@color/text_primary" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Cỡ chữ ngày âm lịch dưới đồng hồ" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    <TextView android:id="@+id/tv_lunar_scale_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100%" android:textColor="@color/section_title" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sb_lunar_scale" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:max="90" />
+            </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sec_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="📍 Khu vực"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <Spinner android:id="@+id/sp_city_select" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="⛅ Nguồn dữ liệu thời tiết"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Chọn nguồn" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_weather_source" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <EditText android:id="@+id/et_weather_key" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_field" android:hint="Dán API key vào đây" android:inputType="textNoSuggestions" android:paddingHorizontal="12dp" android:singleLine="true" android:textColor="@color/text_primary" android:textColorHint="@color/text_tertiary" android:textSize="13sp" android:visibility="gone" />
+                <TextView android:id="@+id/tv_weather_key_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="" android:textColor="@color/text_tertiary" android:textSize="11sp" />
+                <Button android:id="@+id/btn_sync_weather" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_btn_primary" android:text="Lấy định vị GPS / Cập nhật thời tiết ngay" android:textAllCaps="false" android:textColor="#FFFFFF" android:textStyle="bold" />
+                <TextView android:id="@+id/tv_weather_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="" android:textColor="@color/text_tertiary" android:textSize="11sp" />
+            </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sec_3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="✨ Hiệu ứng chuyển động"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <Switch android:id="@+id/sw_enable_effects" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:checked="true" android:text="Bật hiệu ứng thời tiết &amp; lễ hội" android:textColor="@color/text_primary" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Chế độ xem hiệu ứng (để thử)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_test_effect" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:id="@+id/tv_effect_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Mưa, sao, trăng, pháo hoa Tết, cờ Quốc khánh và chữ Happy New Year đều xem được ở đây trước khi đến ngày thật." android:textColor="@color/text_tertiary" android:textSize="11sp" />
+            </LinearLayout>
+                        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🔋 Pin &amp; Tiết kiệm năng lượng"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/tv_battery_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chế độ hiệu ứng chuyển động" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_power_mode" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:id="@+id/tv_power_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Tự động: dừng hiệu ứng khi tắt màn hình, khoá máy, bật Tiết kiệm pin hệ thống hoặc pin dưới 15% (không sạc). Hình tĩnh vẫn giữ nguyên. Ở các tab khác, bản xem trước chỉ chạy hiệu ứng khi bạn mở tab Hiệu ứng." android:textColor="@color/text_tertiary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🧭 Vị trí &amp; cỡ của cảnh"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <Switch android:id="@+id/sw_scene_avoid" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:checked="true" android:text="Tự dời cảnh tránh chữ đồng hồ" android:textColor="@color/text_primary" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Cỡ cảnh" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    <TextView android:id="@+id/tv_scene_size_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100%" android:textColor="@color/section_title" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sb_scene_size" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:max="50" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Dịch cảnh trái / phải" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    <TextView android:id="@+id/tv_scene_shift_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0dp" android:textColor="@color/section_title" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sb_scene_shift" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:max="120" />
+                <TextView android:id="@+id/tv_scene_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Kéo sang phải để đẩy cảnh ra xa phần chữ bên trái, sang trái để đẩy ra xa phần chữ bên phải." android:textColor="@color/text_tertiary" android:textSize="11sp" />
+            </LinearLayout>
+                        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🎵 Nhạc đang phát trên widget"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <Switch android:id="@+id/sw_show_music" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:checked="true" android:text="Hiện bài hát đang phát và nút điều khiển" android:textColor="@color/text_primary" />
+                <Button android:id="@+id/btn_notif_access" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_btn_glass" android:text="Cấp quyền truy cập thông báo (để đọc bài đang phát)" android:textAllCaps="false" android:textColor="@color/btn_glass_text" android:textStyle="bold" />
+                <TextView android:id="@+id/tv_music_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <TextView android:id="@+id/tv_music_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Hiện ngay dưới nhiệt độ thời tiết: tên bài, nghệ sĩ, nút ⏮ ▶/⏸ ⏭ và chạm tên bài để mở ứng dụng đang phát. Widget vuốt có thêm trang Nhạc khi đang phát." android:textColor="@color/text_tertiary" android:textSize="11sp" />
+            </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sec_4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="📖 Ca dao · Tục ngữ"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Hiện lời hay trên widget" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_quote_mode" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:id="@+id/tv_quote_preview" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🌙 Hôm nay"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/tv_today_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+                        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="⏳ Đếm ngược tới sự kiện tiếp theo"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hiển thị đếm ngược" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_countdown" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:id="@+id/tv_countdown_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Ví dụ: Thứ Hai, 7 tháng 12, 2026 · còn 18 ngày: Giáng Sinh. Lấy từ kho ngày lễ Việt Nam, thế giới và Google Calendar." android:textColor="@color/text_tertiary" android:textSize="11sp" />
+            </LinearLayout>
+            </LinearLayout>
+                    <LinearLayout
+                android:id="@+id/sec_5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="👤 Tác giả"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/tv_author" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Ken Phúc" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tv_author_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Thiết kế &amp; phát triển Lịch Âm Widget" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Button android:id="@+id/btn_open_fb" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_btn_primary" android:text="Mở Facebook · fb.com/sharita22" android:textAllCaps="false" android:textColor="#FFFFFF" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🌐 Nguồn dữ liệu &amp; hình ảnh"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/tv_gcal_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <TextView android:id="@+id/tv_sources" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="• Ngày lễ &amp; sự kiện: Google Calendar &quot;Ngày lễ Việt Nam&quot; (tự đồng bộ mỗi giờ), cùng kho ngày kỷ niệm Việt Nam và thế giới do tác giả biên soạn.&#10;• Thời tiết: Open-Meteo, MET Norway (yr.no), OpenWeatherMap, WeatherAPI.com.&#10;• Âm lịch: thuật toán âm lịch Việt Nam (múi giờ UTC+7). Mặt trăng: tính theo thiên văn (chuỗi Meeus).&#10;• Câu ca dao, tục ngữ: kho tàng văn học dân gian Việt Nam.&#10;• Tranh minh họa gia đình đón Tết: Vecteezy (hãy ghi nguồn theo giấy phép của tác phẩm)." android:textColor="@color/text_secondary" android:textSize="12sp" />
+            </LinearLayout>
+            </LinearLayout>
+                    <LinearLayout
+                android:id="@+id/sec_6"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🎨 Phong cách kính của widget"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Áp dụng cho mọi kiểu widget" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <Spinner android:id="@+id/sp_widget_style" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
+                <TextView android:id="@+id/tv_style_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Kính lỏng: mờ sương nhiều lớp. Sáng / Tối: nền kính đổi màu. Trong suốt: gần như chỉ còn chữ." android:textColor="@color/text_tertiary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="🧩 Chọn kiểu widget (chạm để xem mẫu)"
+                    android:textColor="@color/section_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <LinearLayout android:id="@+id/ll_widget_gallery" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- THANH NÚT CỐ ĐỊNH -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_pin_widget"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_btn_glass"
+            android:text="Ghim widget"
+            android:textAllCaps="false"
+            android:textColor="@color/btn_glass_text"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_apply"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1.4"
+            android:background="@drawable/bg_btn_primary"
+            android:text="Lưu &amp; Áp dụng"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

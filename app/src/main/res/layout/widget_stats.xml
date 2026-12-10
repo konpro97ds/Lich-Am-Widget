@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp">
+
+    <ImageView android:id="@+id/iv_glass_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" />
+
+    <FrameLayout
+        android:id="@+id/frame_clip"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="1dp"
+        android:background="@drawable/bg_glass_clip_mask"
+        android:backgroundTint="#00000000"
+        android:clipToOutline="true">
+        <ImageView android:id="@+id/iv_art" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone" />
+    </FrameLayout>
+
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:orientation="horizontal" android:layout_weight="1.15">
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1.1">
+<TextView android:id="@+id/tv_clock_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="T2 07/12" android:textColor="#FFFFFF" android:textSize="10sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" />
+<TextClock android:id="@+id/tc_clock" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:gravity="center" android:textColor="#FFFFFF" android:textStyle="bold" android:includeFontPadding="false" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="46sp" android:autoSizeStepGranularity="2sp" />
+<TextView android:id="@+id/tv_solar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Thứ Hai, 07/12/2026" android:textColor="#FFFFFF" android:textSize="10.5sp" android:ellipsize="end" android:maxLines="2" android:includeFontPadding="false" android:textStyle="bold" />
+<TextView android:id="@+id/tv_lunar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Âm lịch" android:textColor="#FFFFFF" android:textSize="10sp" android:ellipsize="end" android:maxLines="2" android:includeFontPadding="false" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="0.9" android:gravity="end">
+<TextView android:id="@+id/tv_refresh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="↻" android:textColor="#FFFFFF" android:textSize="15sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:padding="6dp"  />
+<TextView android:id="@+id/tv_temp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="30°" android:textColor="#FFFFFF" android:textSize="28sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" android:gravity="end" />
+<TextView android:id="@+id/tv_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mây rải rác" android:textColor="#FFFFFF" android:textSize="10.5sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:gravity="end" />
+<TextView android:id="@+id/tv_range" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="↑32° ↓25°" android:textColor="#FFFFFF" android:textSize="10sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:gravity="end" />
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:orientation="horizontal" android:layout_weight="0.8">
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:padding="3dp" android:gravity="center" android:background="@drawable/bg_glass_panel" android:layout_margin="2dp">
+<TextView android:id="@+id/tv_stat_0_v" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="13sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" />
+<TextView android:id="@+id/tv_stat_0_l" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="#FFFFFF" android:textSize="9sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:gravity="center" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:padding="3dp" android:gravity="center" android:background="@drawable/bg_glass_panel" android:layout_margin="2dp">
+<TextView android:id="@+id/tv_stat_1_v" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="13sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" />
+<TextView android:id="@+id/tv_stat_1_l" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="#FFFFFF" android:textSize="9sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:gravity="center" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:padding="3dp" android:gravity="center" android:background="@drawable/bg_glass_panel" android:layout_margin="2dp">
+<TextView android:id="@+id/tv_stat_2_v" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="13sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" />
+<TextView android:id="@+id/tv_stat_2_l" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="#FFFFFF" android:textSize="9sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:gravity="center" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:padding="3dp" android:gravity="center" android:background="@drawable/bg_glass_panel" android:layout_margin="2dp">
+<TextView android:id="@+id/tv_stat_3_v" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="13sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" />
+<TextView android:id="@+id/tv_stat_3_l" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="#FFFFFF" android:textSize="9sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:gravity="center" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</FrameLayout>

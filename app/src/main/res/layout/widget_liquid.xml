@@ -1,0 +1,835 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp">
+
+    <!-- 1. Lớp nền Kính Lỏng thuần túy -->
+    <ImageView
+        android:id="@+id/iv_glass_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_liquid_glass" />
+
+    <!-- 2. Khung cắt bo góc 4 cạnh theo đúng chiều sâu thị sai -->
+    <FrameLayout
+        android:id="@+id/frame_effects_clip"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="1dp"
+        android:background="@drawable/bg_glass_clip_mask"
+        android:backgroundTint="#00000000"
+        android:clipToOutline="true">
+
+        <!-- Tầng 1a (Xa nhất): Bầu trời sao & sao băng (luôn nằm SAU mặt trăng) -->
+        <ProgressBar
+            android:id="@+id/pb_weather_moon"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_moon"
+            android:visibility="gone" />
+
+        <!-- Tầng 1b: Mặt Trời / Mặt Trăng / Cụm mây đứng im / Nền Tết phía sau -->
+        <ImageView
+            android:id="@+id/iv_weather_art"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter" />
+
+        <!-- Mặt trời hào quang: tia nắng xoay + vầng sáng nhịp thở (thay cho mặt trời cũ) -->
+        <ProgressBar
+            android:id="@+id/pb_weather_sun"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_sun"
+            android:visibility="gone" />
+
+        <!-- Tầng 2 (Kẹp giữa): Sấm sét đánh từ cụm mây đứng im -> Nằm SAU lớp mây di chuyển -->
+        <ProgressBar
+            android:id="@+id/pb_weather_thunder"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_thunder"
+            android:visibility="gone" />
+
+        <!-- Tầng 3 (Gần hơn): Mây di chuyển trôi giữ đúng tỉ lệ khung clip -->
+        <ProgressBar
+            android:id="@+id/pb_clouds_light_ltr"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_light_ltr"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_light_rtl"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_light_rtl"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_storm_ltr"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_storm_ltr"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_storm_rtl"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_storm_rtl"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_tet_ltr"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_tet_ltr"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_clouds_tet_rtl"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_clouds_tet_rtl"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_weather_mid_autumn"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_mid_autumn"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_weather_tet"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_tet"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/pb_weather_xmas"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_xmas"
+            android:visibility="gone" />
+
+        <!-- Tầng 3b: Pháo hoa Tết ngẫu nhiên (nằm SAU cảnh sum vầy). Dùng chung cho Tết / Quốc khánh / 1-1 -->
+        <ProgressBar
+            android:id="@+id/pb_weather_firework"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateOnly="true"
+            android:indeterminateDrawable="@drawable/anim_weather_firework"
+            android:visibility="gone" />
+
+        <!-- Tầng 4 (Tiền cảnh): Cảnh gia đình Tết sum vầy / Đồ trang trí Trung thu -> LUÔN NỔI TRƯỚC mây -->
+        <ImageView
+            android:id="@+id/iv_weather_decor"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
+        <!-- Tầng 4c: CẢNH ĐỨNG TRÊN DẢI LỊCH KÍNH LỎNG. Ảnh cảnh + các hiệu ứng động cùng khung tỉ lệ 360:168
+             (fitCenter / indeterminateOnly) nên chồng khít nhau ở mọi kích thước widget. -->
+        <FrameLayout
+            android:id="@+id/frame_scene_stage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="111dp">
+
+            <ImageView
+                android:id="@+id/iv_scene_stage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_petals"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_petals"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_fire"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_fire"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_clean"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_clean"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_sad"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_sad"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_flag"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_flag"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pb_scene_sparkle"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_scene_sparkle"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Tầng 4d: Cành mai / đào trang trí ở 4 góc, đung đưa nhẹ -->
+        <ProgressBar
+            android:id="@+id/pb_tet_corner_tl"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="top|start"
+            android:indeterminate="true"
+            android:indeterminateOnly="true"
+            android:indeterminateDrawable="@drawable/anim_tet_corner"
+            android:scaleX="1"
+            android:scaleY="1"
+            android:visibility="gone" />
+        <ProgressBar
+            android:id="@+id/pb_tet_corner_tr"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="top|end"
+            android:indeterminate="true"
+            android:indeterminateOnly="true"
+            android:indeterminateDrawable="@drawable/anim_tet_corner"
+            android:scaleX="-1"
+            android:scaleY="1"
+            android:visibility="gone" />
+        <ProgressBar
+            android:id="@+id/pb_tet_corner_bl"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="bottom|start"
+            android:indeterminate="true"
+            android:indeterminateOnly="true"
+            android:indeterminateDrawable="@drawable/anim_tet_corner"
+            android:scaleX="1"
+            android:scaleY="-1"
+            android:visibility="gone" />
+        <ProgressBar
+            android:id="@+id/pb_tet_corner_br"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="bottom|end"
+            android:indeterminate="true"
+            android:indeterminateOnly="true"
+            android:indeterminateDrawable="@drawable/anim_tet_corner"
+            android:scaleX="-1"
+            android:scaleY="-1"
+            android:visibility="gone" />
+
+        <!-- Tầng 5 (Cận cảnh): Ánh kính lướt & mưa rơi phủ ngoài cùng -->
+        <ProgressBar
+            android:id="@+id/pb_glass_shimmer"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_glass_shimmer" />
+
+        <ProgressBar
+            android:id="@+id/pb_weather_rain"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_rain"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- 3. Nội dung chính -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tv_greeting"
+            android:layout_width="match_parent"
+            android:layout_marginEnd="34dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Chào buổi sáng ⚙"
+            android:textColor="#FFFFFF"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <!-- Câu ca dao / tục ngữ nằm ngay dưới lời chào -->
+        <TextView
+            android:id="@+id/tv_quote"
+            android:layout_width="match_parent"
+            android:layout_marginEnd="34dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="#E2E8F0"
+            android:textSize="10.5sp"
+            android:textStyle="italic"
+            android:visibility="gone" />
+
+        <!-- CHẾ ĐỘ 0: Giờ bên Trái -->
+        <LinearLayout
+            android:id="@+id/layout_header_left"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.45"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:id="@+id/zone_clock_left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextClock
+                            android:id="@+id/tc_hour"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:format12Hour="HH"
+                            android:format24Hour="HH"
+                            android:includeFontPadding="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="46sp"
+                            android:textStyle="bold" />
+
+                        <ProgressBar
+                            android:id="@+id/pb_colon"
+                            android:layout_width="11dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="2dp"
+                            android:indeterminate="true"
+                            android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+
+                        <TextClock
+                            android:id="@+id/tc_minute"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:format12Hour="mm"
+                            android:format24Hour="mm"
+                            android:includeFontPadding="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="46sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pb_clock_rain_umbrella"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:indeterminate="true"
+                        android:indeterminateDrawable="@drawable/anim_clock_rain_umbrella"
+                        android:visibility="gone" />
+
+                    <ProgressBar
+                        android:id="@+id/pb_clock_sleep_zzz"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="38dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="top|end"
+                        android:indeterminate="true"
+                        android:indeterminateDrawable="@drawable/anim_clock_sleep_zzz"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:id="@+id/zone_calendar_left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/iv_solar_custom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:scaleType="fitStart" />
+
+                    <ImageView
+                        android:id="@+id/iv_lunar_custom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:scaleType="fitStart" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/zone_weather_right"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.95"
+                android:gravity="end"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/iv_temp_custom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:scaleType="fitEnd" />
+
+                <TextView
+                    android:id="@+id/tv_weather_desc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Đang tải..."
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_city"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏙️ TP. Hồ Chí Minh"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tv_temp_range"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="↑--° ↓--°"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+
+                    <!-- Bài hát đang phát + nút điều khiển (hiện khi đang có nhạc) -->
+                    <LinearLayout
+                        android:id="@+id/row_music"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="end"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tv_music"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:maxWidth="150dp"
+                            android:textColor="#E2E8F0"
+                            android:textSize="10sp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/btn_music_prev"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="3dp"
+                                android:text="⏮"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/btn_music_play"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="3dp"
+                                android:text="▶"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/btn_music_next"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="3dp"
+                                android:text="⏭"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- CHẾ ĐỘ 1: Giờ Căn Giữa -->
+        <LinearLayout
+            android:id="@+id/layout_header_center"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <FrameLayout
+                android:id="@+id/zone_clock_center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextClock
+                        android:id="@+id/tc_hour_c"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:format12Hour="HH"
+                        android:format24Hour="HH"
+                        android:includeFontPadding="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="46sp"
+                        android:textStyle="bold" />
+
+                    <ProgressBar
+                        android:id="@+id/pb_colon_c"
+                        android:layout_width="11dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginHorizontal="2dp"
+                        android:indeterminate="true"
+                        android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+
+                    <TextClock
+                        android:id="@+id/tc_minute_c"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:format12Hour="mm"
+                        android:format24Hour="mm"
+                        android:includeFontPadding="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="46sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/pb_clock_rain_umbrella_c"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:indeterminate="true"
+                    android:indeterminateDrawable="@drawable/anim_clock_rain_umbrella"
+                    android:visibility="gone" />
+
+                <ProgressBar
+                    android:id="@+id/pb_clock_sleep_zzz_c"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="38dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="top|end"
+                    android:indeterminate="true"
+                    android:indeterminateDrawable="@drawable/anim_clock_sleep_zzz"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_sub_center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <!-- CHẾ ĐỘ 2: Giờ bên Phải -->
+        <LinearLayout
+            android:id="@+id/layout_header_right"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/zone_info_left_in_right_mode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.35"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_weather_left_r"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_solar_left_r"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:id="@+id/tv_lunar_left_r"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFD54F"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/zone_clock_right"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.05"
+                android:gravity="end"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextClock
+                            android:id="@+id/tc_hour_r"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:format12Hour="HH"
+                            android:format24Hour="HH"
+                            android:includeFontPadding="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="46sp"
+                            android:textStyle="bold" />
+
+                        <ProgressBar
+                            android:id="@+id/pb_colon_r"
+                            android:layout_width="11dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="2dp"
+                            android:indeterminate="true"
+                            android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+
+                        <TextClock
+                            android:id="@+id/tc_minute_r"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:format12Hour="mm"
+                            android:format24Hour="mm"
+                            android:includeFontPadding="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="46sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pb_clock_rain_umbrella_r"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:indeterminate="true"
+                        android:indeterminateDrawable="@drawable/anim_clock_rain_umbrella"
+                        android:visibility="gone" />
+
+                    <ProgressBar
+                        android:id="@+id/pb_clock_sleep_zzz_r"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="38dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="top|end"
+                        android:indeterminate="true"
+                        android:indeterminateDrawable="@drawable/anim_clock_sleep_zzz"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tv_range_right_r"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- DẢI TIA NƯỚC BẮN LÊN + GIỌT NƯỚC CHẢY XUYÊN HẾT KHUNG LỊCH ÂM LỊCH -->
+        <ProgressBar
+            android:id="@+id/pb_week_rain_splash"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="-34dp"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_week_rain_splash"
+            android:visibility="gone" />
+
+        <!-- DẢI LỊCH TUẦN T2 -> CN + dây đèn Tết chớp tắt phủ quanh khung kính lỏng -->
+        <FrameLayout
+            android:id="@+id/frame_week_calendar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false">
+
+            <LinearLayout
+                android:id="@+id/zone_week_calendar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_glass_pill"
+                android:gravity="center_vertical"
+                android:minHeight="46dp"
+                android:orientation="horizontal"
+                android:paddingVertical="5dp">
+
+                <TextView android:id="@+id/day_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/pb_tet_lights"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:minHeight="1dp"
+                android:maxHeight="1dp"
+                android:indeterminate="true"
+                android:indeterminateDrawable="@drawable/anim_tet_lights"
+                android:visibility="gone" />
+            <ProgressBar
+                android:id="@+id/pb_tet_hangings"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:layout_gravity="bottom"
+                android:layout_marginBottom="-18dp"
+                android:indeterminate="true"
+                android:indeterminateDrawable="@drawable/anim_tet_hangings"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- DẢI DỰ BÁO THỜI TIẾT 7 NGÀY -->
+        <LinearLayout
+            android:id="@+id/zone_forecast_weather"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:orientation="horizontal"
+            android:paddingVertical="2dp">
+
+            <TextView android:id="@+id/fc_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+            <TextView android:id="@+id/fc_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+            <TextView android:id="@+id/fc_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+            <TextView android:id="@+id/fc_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+            <TextView android:id="@+id/fc_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+            <TextView android:id="@+id/fc_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+            <TextView android:id="@+id/fc_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Nút cập nhật thời tiết -->
+    <TextView
+        android:id="@+id/tv_refresh"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="9dp"
+        android:background="@drawable/bg_glass_pill"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="↻"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+</FrameLayout>
