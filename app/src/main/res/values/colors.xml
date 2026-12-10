@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Giao diện SÁNG của ứng dụng cài đặt -->
+<resources>
+    <color name="app_bg_top">#F4F8FF</color>
+    <color name="app_bg_bottom">#DCE6F7</color>
+    <color name="blob_a">#66FFC27A</color>
+    <color name="blob_b">#667FB6FF</color>
+    <color name="blob_c">#55FF9EC2</color>
+    <color name="card_fill_top">#B8FFFFFF</color>
+    <color name="card_fill_bottom">#80FFFFFF</color>
+    <color name="card_stroke">#CCFFFFFF</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#334155</color>
+    <color name="text_tertiary">#64748B</color>
+    <color name="section_title">#B45309</color>
+    <color name="field_bg">#99FFFFFF</color>
+    <color name="field_stroke">#1A0F172A</color>
+    <color name="tab_bg">#66FFFFFF</color>
+    <color name="tab_selected_bg">#FF1D4ED8</color>
+    <color name="tab_text">#334155</color>
+    <color name="tab_text_selected">#FFFFFFFF</color>
+    <color name="btn_primary_start">#FF2563EB</color>
+    <color name="btn_primary_end">#FF4F46E5</color>
+    <color name="btn_glass_text">#0F172A</color>
+</resources>
