@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="11dp"
+            android:height="36dp"
+            android:viewportWidth="11"
+            android:viewportHeight="36">
+
+            <!-- Hai chấm đối xứng tuyệt đối qua tâm dọc Y = 18.0 (Y=12.5 và Y=23.5) -->
+            <path
+                android:name="colon_dots"
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M5.5,12.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M5.5,23.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+        </vector>
+    </aapt:attr>
+
+    <!-- Chu kỳ 2000ms: Hiện sáng rõ 1 giây, tắt 1 giây -->
+    <target android:name="colon_dots">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillAlpha"
+                android:duration="2000"
+                android:repeatCount="infinite"
+                android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <keyframe android:fraction="0.00" android:value="1.0" />
+                    <keyframe android:fraction="0.46" android:value="1.0" />
+                    <keyframe android:fraction="0.50" android:value="0.0" />
+                    <keyframe android:fraction="0.96" android:value="0.0" />
+                    <keyframe android:fraction="1.00" android:value="1.0" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>

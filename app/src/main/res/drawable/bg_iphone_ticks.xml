@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Viền vạch khắc quanh ô vuông kiểu iPhone: vạch dài + vạch ngắn xen kẽ -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <stroke android:width="5dp" android:color="#CCFFFFFF" android:dashWidth="1.6dp" android:dashGap="7dp" />
+        </shape>
+    </item>
+    <item android:left="7dp" android:top="7dp" android:right="7dp" android:bottom="7dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp" />
+            <stroke android:width="2.5dp" android:color="#88FFFFFF" android:dashWidth="1.4dp" android:dashGap="7dp" />
+        </shape>
+    </item>
+</layer-list>

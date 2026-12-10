@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mặt trời hào quang: tia nắng xoay chậm, vầng sáng nhịp thở, lấp lánh. Khớp vị trí mặt trời trong ảnh nền (0,727w ; 0,315h). -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+<aapt:attr name="android:drawable">
+<vector android:width="360dp" android:height="168dp" android:viewportWidth="360" android:viewportHeight="168">
+<path android:name="sun_glow" android:fillColor="#FFE9A6" android:fillAlpha="0.12" android:pathData="M261.70,52.90 m-52.00,0 a52.00,52.00 0 1,0 104.00,0 a52.00,52.00 0 1,0 -104.00,0" />
+<group android:name="sun_rays_a" android:pivotX="261.7" android:pivotY="52.9"><path android:fillColor="#FFE57A" android:fillAlpha="0.45" android:pathData="M286.58,50.50 L286.58,55.30 L316.70,52.90 Z M280.99,68.80 L277.60,72.19 L300.59,91.79 Z M264.10,77.78 L259.30,77.78 L261.70,107.90 Z M245.80,72.19 L242.41,68.80 L222.81,91.79 Z M236.82,55.30 L236.82,50.50 L206.70,52.90 Z M242.41,37.00 L245.80,33.61 L222.81,14.01 Z M259.30,28.02 L264.10,28.02 L261.70,-2.10 Z M277.60,33.61 L280.99,37.00 L300.59,14.01 Z" /></group>
+<group android:name="sun_rays_b" android:pivotX="261.7" android:pivotY="52.9"><path android:fillColor="#FFF3B8" android:fillAlpha="0.32" android:pathData="M285.48,60.63 L283.98,64.25 L300.50,68.97 Z M273.05,75.18 L269.43,76.68 L277.77,91.70 Z M253.97,76.68 L250.35,75.18 L245.63,91.70 Z M239.42,64.25 L237.92,60.63 L222.90,68.97 Z M237.92,45.17 L239.42,41.55 L222.90,36.83 Z M250.35,30.62 L253.97,29.12 L245.63,14.10 Z M269.43,29.12 L273.05,30.62 L277.77,14.10 Z M283.98,41.55 L285.48,45.17 L300.50,36.83 Z" /></group>
+<path android:name="sun_ring1" android:strokeColor="#FFF0B0" android:strokeWidth="0.9" android:strokeAlpha="0.4" android:fillColor="#00000000" android:pathData="M261.70,52.90 m-32.00,0 a32.00,32.00 0 1,0 64.00,0 a32.00,32.00 0 1,0 -64.00,0" />
+<path android:name="sun_ring2" android:strokeColor="#FFF0B0" android:strokeWidth="0.8" android:strokeAlpha="0.3" android:fillColor="#00000000" android:pathData="M261.70,52.90 m-41.00,0 a41.00,41.00 0 1,0 82.00,0 a41.00,41.00 0 1,0 -82.00,0" />
+<path android:name="sun_ring3" android:strokeColor="#FFF0B0" android:strokeWidth="0.7" android:strokeAlpha="0.2" android:fillColor="#00000000" android:pathData="M261.70,52.90 m-50.00,0 a50.00,50.00 0 1,0 100.00,0 a50.00,50.00 0 1,0 -100.00,0" />
+<group android:name="sun_core" android:pivotX="261.7" android:pivotY="52.9"><path android:fillColor="#FFFBE0" android:fillAlpha="0.28" android:pathData="M261.70,52.90 m-21.60,0 a21.60,21.60 0 1,0 43.20,0 a21.60,21.60 0 1,0 -43.20,0" /></group>
+<path android:name="sun_tw0" android:fillColor="#FFFFFF" android:fillAlpha="0" android:pathData="M264.91,87.65 L265.41,88.94 L266.71,89.44 L265.41,89.94 L264.91,91.24 L264.41,89.94 L263.12,89.44 L264.41,88.94 Z" />
+<path android:name="sun_tw1" android:fillColor="#FFFFFF" android:fillAlpha="0" android:pathData="M302.32,68.62 L302.97,70.29 L304.63,70.94 L302.97,71.59 L302.32,73.26 L301.67,71.59 L300.00,70.94 L301.67,70.29 Z" />
+<path android:name="sun_tw2" android:fillColor="#FFFFFF" android:fillAlpha="0" android:pathData="M218.69,45.19 L219.30,46.76 L220.87,47.37 L219.30,47.98 L218.69,49.55 L218.08,47.98 L216.51,47.37 L218.08,46.76 Z" />
+<path android:name="sun_tw3" android:fillColor="#FFFFFF" android:fillAlpha="0" android:pathData="M274.59,107.34 L275.21,108.94 L276.82,109.57 L275.21,110.19 L274.59,111.80 L273.97,110.19 L272.36,109.57 L273.97,108.94 Z" />
+<path android:name="sun_tw4" android:fillColor="#FFFFFF" android:fillAlpha="0" android:pathData="M256.48,89.14 L256.96,90.36 L258.17,90.83 L256.96,91.30 L256.48,92.52 L256.01,91.30 L254.80,90.83 L256.01,90.36 Z" />
+<path android:name="sun_tw5" android:fillColor="#FFFFFF" android:fillAlpha="0" android:pathData="M285.69,15.70 L286.20,16.99 L287.48,17.49 L286.20,17.99 L285.69,19.28 L285.19,17.99 L283.91,17.49 L285.19,16.99 Z" />
+<path android:name="sun_tw6" android:fillColor="#FFFFFF" android:fillAlpha="0" android:pathData="M262.39,91.83 L263.05,93.52 L264.74,94.17 L263.05,94.83 L262.39,96.52 L261.74,94.83 L260.05,94.17 L261.74,93.52 Z" />
+</vector>
+</aapt:attr>
+<target android:name="sun_rays_a"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="90000" android:propertyName="rotation" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_rays_b"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="60000" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_glow"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="4200" android:propertyName="fillAlpha" android:valueFrom="0.08" android:valueTo="0.24" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_ring1"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="3200" android:propertyName="strokeAlpha" android:valueFrom="0.2" android:valueTo="0.6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_ring2"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="3200" android:propertyName="strokeAlpha" android:valueFrom="0.12" android:valueTo="0.48" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="1100" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_ring3"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="3200" android:propertyName="strokeAlpha" android:valueFrom="0.08" android:valueTo="0.36" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="2200" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_core"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="3600" android:propertyName="scaleX" android:valueFrom="0.94" android:valueTo="1.1" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="3600" android:propertyName="scaleY" android:valueFrom="0.94" android:valueTo="1.1" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_tw0"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="1417" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="184" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_tw1"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="1220" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="454" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_tw2"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="1317" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="536" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_tw3"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="1633" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="1639" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_tw4"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="1862" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="177" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_tw5"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="1609" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="364" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="sun_tw6"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="1714" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="14" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+</set></aapt:attr></target>
+</animated-vector>

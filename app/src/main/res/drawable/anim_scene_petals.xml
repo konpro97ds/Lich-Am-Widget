@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+<aapt:attr name="android:drawable">
+<vector android:width="360dp" android:height="168dp" android:viewportWidth="360" android:viewportHeight="168">
+<group android:name="pt0" android:pivotX="120.41" android:pivotY="29.45">
+<path android:name="pt0p" android:pathData="M120.41,28 m-1.22,0 a1.22,1.22 0 1,0 2.43,0 a1.22,1.22 0 1,0 -2.43,0 M121.79,29 m-1.22,0 a1.22,1.22 0 1,0 2.43,0 a1.22,1.22 0 1,0 -2.43,0 M121.27,30.63 m-1.22,0 a1.22,1.22 0 1,0 2.43,0 a1.22,1.22 0 1,0 -2.43,0 M119.56,30.63 m-1.22,0 a1.22,1.22 0 1,0 2.43,0 a1.22,1.22 0 1,0 -2.43,0 M119.03,29 m-1.22,0 a1.22,1.22 0 1,0 2.43,0 a1.22,1.22 0 1,0 -2.43,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt1" android:pivotX="166.64" android:pivotY="32.81">
+<path android:name="pt1p" android:pathData="M166.64,31.49 m-1.1,0 a1.1,1.1 0 1,0 2.19,0 a1.1,1.1 0 1,0 -2.19,0 M167.89,32.4 m-1.1,0 a1.1,1.1 0 1,0 2.19,0 a1.1,1.1 0 1,0 -2.19,0 M167.41,33.87 m-1.1,0 a1.1,1.1 0 1,0 2.19,0 a1.1,1.1 0 1,0 -2.19,0 M165.87,33.87 m-1.1,0 a1.1,1.1 0 1,0 2.19,0 a1.1,1.1 0 1,0 -2.19,0 M165.39,32.4 m-1.1,0 a1.1,1.1 0 1,0 2.19,0 a1.1,1.1 0 1,0 -2.19,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt2" android:pivotX="187.85" android:pivotY="20.85">
+<path android:name="pt2p" android:pathData="M187.85,19.38 m-1.23,0 a1.23,1.23 0 1,0 2.46,0 a1.23,1.23 0 1,0 -2.46,0 M189.25,20.4 m-1.23,0 a1.23,1.23 0 1,0 2.46,0 a1.23,1.23 0 1,0 -2.46,0 M188.72,22.04 m-1.23,0 a1.23,1.23 0 1,0 2.46,0 a1.23,1.23 0 1,0 -2.46,0 M186.99,22.04 m-1.23,0 a1.23,1.23 0 1,0 2.46,0 a1.23,1.23 0 1,0 -2.46,0 M186.46,20.4 m-1.23,0 a1.23,1.23 0 1,0 2.46,0 a1.23,1.23 0 1,0 -2.46,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt3" android:pivotX="162.82" android:pivotY="9.94">
+<path android:name="pt3p" android:pathData="M162.82,8.93 m-0.84,0 a0.84,0.84 0 1,0 1.68,0 a0.84,0.84 0 1,0 -1.68,0 M163.77,9.63 m-0.84,0 a0.84,0.84 0 1,0 1.68,0 a0.84,0.84 0 1,0 -1.68,0 M163.41,10.75 m-0.84,0 a0.84,0.84 0 1,0 1.68,0 a0.84,0.84 0 1,0 -1.68,0 M162.23,10.75 m-0.84,0 a0.84,0.84 0 1,0 1.68,0 a0.84,0.84 0 1,0 -1.68,0 M161.86,9.63 m-0.84,0 a0.84,0.84 0 1,0 1.68,0 a0.84,0.84 0 1,0 -1.68,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt4" android:pivotX="157.15" android:pivotY="24.77">
+<path android:name="pt4p" android:pathData="M157.15,23.69 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M158.17,24.44 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M157.78,25.64 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M156.52,25.64 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M156.13,24.44 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt5" android:pivotX="108.89" android:pivotY="12.71">
+<path android:name="pt5p" android:pathData="M108.89,11.23 m-1.24,0 a1.24,1.24 0 1,0 2.48,0 a1.24,1.24 0 1,0 -2.48,0 M110.3,12.25 m-1.24,0 a1.24,1.24 0 1,0 2.48,0 a1.24,1.24 0 1,0 -2.48,0 M109.77,13.91 m-1.24,0 a1.24,1.24 0 1,0 2.48,0 a1.24,1.24 0 1,0 -2.48,0 M108.02,13.91 m-1.24,0 a1.24,1.24 0 1,0 2.48,0 a1.24,1.24 0 1,0 -2.48,0 M107.49,12.25 m-1.24,0 a1.24,1.24 0 1,0 2.48,0 a1.24,1.24 0 1,0 -2.48,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt6" android:pivotX="204.82" android:pivotY="12.84">
+<path android:name="pt6p" android:pathData="M204.82,11.55 m-1.07,0 a1.07,1.07 0 1,0 2.15,0 a1.07,1.07 0 1,0 -2.15,0 M206.05,12.44 m-1.07,0 a1.07,1.07 0 1,0 2.15,0 a1.07,1.07 0 1,0 -2.15,0 M205.58,13.88 m-1.07,0 a1.07,1.07 0 1,0 2.15,0 a1.07,1.07 0 1,0 -2.15,0 M204.07,13.88 m-1.07,0 a1.07,1.07 0 1,0 2.15,0 a1.07,1.07 0 1,0 -2.15,0 M203.6,12.44 m-1.07,0 a1.07,1.07 0 1,0 2.15,0 a1.07,1.07 0 1,0 -2.15,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt7" android:pivotX="148.57" android:pivotY="39.82">
+<path android:name="pt7p" android:pathData="M148.57,38.38 m-1.21,0 a1.21,1.21 0 1,0 2.42,0 a1.21,1.21 0 1,0 -2.42,0 M149.94,39.38 m-1.21,0 a1.21,1.21 0 1,0 2.42,0 a1.21,1.21 0 1,0 -2.42,0 M149.42,41 m-1.21,0 a1.21,1.21 0 1,0 2.42,0 a1.21,1.21 0 1,0 -2.42,0 M147.72,41 m-1.21,0 a1.21,1.21 0 1,0 2.42,0 a1.21,1.21 0 1,0 -2.42,0 M147.19,39.38 m-1.21,0 a1.21,1.21 0 1,0 2.42,0 a1.21,1.21 0 1,0 -2.42,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt8" android:pivotX="108.32" android:pivotY="26.38">
+<path android:name="pt8p" android:pathData="M108.32,25.05 m-1.11,0 a1.11,1.11 0 1,0 2.22,0 a1.11,1.11 0 1,0 -2.22,0 M109.58,25.97 m-1.11,0 a1.11,1.11 0 1,0 2.22,0 a1.11,1.11 0 1,0 -2.22,0 M109.1,27.45 m-1.11,0 a1.11,1.11 0 1,0 2.22,0 a1.11,1.11 0 1,0 -2.22,0 M107.54,27.45 m-1.11,0 a1.11,1.11 0 1,0 2.22,0 a1.11,1.11 0 1,0 -2.22,0 M107.06,25.97 m-1.11,0 a1.11,1.11 0 1,0 2.22,0 a1.11,1.11 0 1,0 -2.22,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt9" android:pivotX="205.67" android:pivotY="17.3">
+<path android:name="pt9p" android:pathData="M205.67,16.14 m-0.97,0 a0.97,0.97 0 1,0 1.94,0 a0.97,0.97 0 1,0 -1.94,0 M206.77,16.94 m-0.97,0 a0.97,0.97 0 1,0 1.94,0 a0.97,0.97 0 1,0 -1.94,0 M206.35,18.24 m-0.97,0 a0.97,0.97 0 1,0 1.94,0 a0.97,0.97 0 1,0 -1.94,0 M204.99,18.24 m-0.97,0 a0.97,0.97 0 1,0 1.94,0 a0.97,0.97 0 1,0 -1.94,0 M204.57,16.94 m-0.97,0 a0.97,0.97 0 1,0 1.94,0 a0.97,0.97 0 1,0 -1.94,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt10" android:pivotX="198.45" android:pivotY="18.75">
+<path android:name="pt10p" android:pathData="M198.45,17.47 m-1.07,0 a1.07,1.07 0 1,0 2.13,0 a1.07,1.07 0 1,0 -2.13,0 M199.66,18.35 m-1.07,0 a1.07,1.07 0 1,0 2.13,0 a1.07,1.07 0 1,0 -2.13,0 M199.2,19.78 m-1.07,0 a1.07,1.07 0 1,0 2.13,0 a1.07,1.07 0 1,0 -2.13,0 M197.7,19.78 m-1.07,0 a1.07,1.07 0 1,0 2.13,0 a1.07,1.07 0 1,0 -2.13,0 M197.24,18.35 m-1.07,0 a1.07,1.07 0 1,0 2.13,0 a1.07,1.07 0 1,0 -2.13,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt11" android:pivotX="211.98" android:pivotY="22.69">
+<path android:name="pt11p" android:pathData="M211.98,21.19 m-1.26,0 a1.26,1.26 0 1,0 2.52,0 a1.26,1.26 0 1,0 -2.52,0 M213.42,22.23 m-1.26,0 a1.26,1.26 0 1,0 2.52,0 a1.26,1.26 0 1,0 -2.52,0 M212.87,23.91 m-1.26,0 a1.26,1.26 0 1,0 2.52,0 a1.26,1.26 0 1,0 -2.52,0 M211.1,23.91 m-1.26,0 a1.26,1.26 0 1,0 2.52,0 a1.26,1.26 0 1,0 -2.52,0 M210.55,22.23 m-1.26,0 a1.26,1.26 0 1,0 2.52,0 a1.26,1.26 0 1,0 -2.52,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt12" android:pivotX="202.05" android:pivotY="32.31">
+<path android:name="pt12p" android:pathData="M202.05,31.16 m-0.96,0 a0.96,0.96 0 1,0 1.92,0 a0.96,0.96 0 1,0 -1.92,0 M203.15,31.96 m-0.96,0 a0.96,0.96 0 1,0 1.92,0 a0.96,0.96 0 1,0 -1.92,0 M202.73,33.24 m-0.96,0 a0.96,0.96 0 1,0 1.92,0 a0.96,0.96 0 1,0 -1.92,0 M201.38,33.24 m-0.96,0 a0.96,0.96 0 1,0 1.92,0 a0.96,0.96 0 1,0 -1.92,0 M200.96,31.96 m-0.96,0 a0.96,0.96 0 1,0 1.92,0 a0.96,0.96 0 1,0 -1.92,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt13" android:pivotX="131.08" android:pivotY="19.41">
+<path android:name="pt13p" android:pathData="M131.08,17.93 m-1.24,0 a1.24,1.24 0 1,0 2.48,0 a1.24,1.24 0 1,0 -2.48,0 M132.49,18.96 m-1.24,0 a1.24,1.24 0 1,0 2.48,0 a1.24,1.24 0 1,0 -2.48,0 M131.95,20.61 m-1.24,0 a1.24,1.24 0 1,0 2.48,0 a1.24,1.24 0 1,0 -2.48,0 M130.2,20.61 m-1.24,0 a1.24,1.24 0 1,0 2.48,0 a1.24,1.24 0 1,0 -2.48,0 M129.66,18.96 m-1.24,0 a1.24,1.24 0 1,0 2.48,0 a1.24,1.24 0 1,0 -2.48,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt14" android:pivotX="117.18" android:pivotY="28.11">
+<path android:name="pt14p" android:pathData="M117.18,27.1 m-0.84,0 a0.84,0.84 0 1,0 1.68,0 a0.84,0.84 0 1,0 -1.68,0 M118.13,27.8 m-0.84,0 a0.84,0.84 0 1,0 1.68,0 a0.84,0.84 0 1,0 -1.68,0 M117.77,28.92 m-0.84,0 a0.84,0.84 0 1,0 1.68,0 a0.84,0.84 0 1,0 -1.68,0 M116.59,28.92 m-0.84,0 a0.84,0.84 0 1,0 1.68,0 a0.84,0.84 0 1,0 -1.68,0 M116.22,27.8 m-0.84,0 a0.84,0.84 0 1,0 1.68,0 a0.84,0.84 0 1,0 -1.68,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt15" android:pivotX="176.05" android:pivotY="20.49">
+<path android:name="pt15p" android:pathData="M176.05,19.23 m-1.05,0 a1.05,1.05 0 1,0 2.09,0 a1.05,1.05 0 1,0 -2.09,0 M177.24,20.1 m-1.05,0 a1.05,1.05 0 1,0 2.09,0 a1.05,1.05 0 1,0 -2.09,0 M176.79,21.5 m-1.05,0 a1.05,1.05 0 1,0 2.09,0 a1.05,1.05 0 1,0 -2.09,0 M175.32,21.5 m-1.05,0 a1.05,1.05 0 1,0 2.09,0 a1.05,1.05 0 1,0 -2.09,0 M174.86,20.1 m-1.05,0 a1.05,1.05 0 1,0 2.09,0 a1.05,1.05 0 1,0 -2.09,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt16" android:pivotX="197.33" android:pivotY="6.35">
+<path android:name="pt16p" android:pathData="M197.33,4.96 m-1.16,0 a1.16,1.16 0 1,0 2.31,0 a1.16,1.16 0 1,0 -2.31,0 M198.65,5.92 m-1.16,0 a1.16,1.16 0 1,0 2.31,0 a1.16,1.16 0 1,0 -2.31,0 M198.15,7.47 m-1.16,0 a1.16,1.16 0 1,0 2.31,0 a1.16,1.16 0 1,0 -2.31,0 M196.52,7.47 m-1.16,0 a1.16,1.16 0 1,0 2.31,0 a1.16,1.16 0 1,0 -2.31,0 M196.02,5.92 m-1.16,0 a1.16,1.16 0 1,0 2.31,0 a1.16,1.16 0 1,0 -2.31,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+<group android:name="pt17" android:pivotX="153.07" android:pivotY="29.23">
+<path android:name="pt17p" android:pathData="M153.07,27.74 m-1.24,0 a1.24,1.24 0 1,0 2.49,0 a1.24,1.24 0 1,0 -2.49,0 M154.49,28.77 m-1.24,0 a1.24,1.24 0 1,0 2.49,0 a1.24,1.24 0 1,0 -2.49,0 M153.94,30.43 m-1.24,0 a1.24,1.24 0 1,0 2.49,0 a1.24,1.24 0 1,0 -2.49,0 M152.2,30.43 m-1.24,0 a1.24,1.24 0 1,0 2.49,0 a1.24,1.24 0 1,0 -2.49,0 M151.65,28.77 m-1.24,0 a1.24,1.24 0 1,0 2.49,0 a1.24,1.24 0 1,0 -2.49,0" android:fillColor="#FFD83B" android:fillAlpha="1" />
+</group>
+</vector>
+</aapt:attr>
+<target android:name="pt0"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8162" android:propertyName="translateY" android:valueFrom="0" android:valueTo="125.4" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="8107" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="2472" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="8107" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="5868" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="8107" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt0p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8162" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="8107" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt1"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="10020" android:propertyName="translateY" android:valueFrom="0" android:valueTo="100.56" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1134" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="1796" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="1134" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="4753" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1134" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt1p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="10020" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1134" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt2"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9356" android:propertyName="translateY" android:valueFrom="0" android:valueTo="139.81" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="7239" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="1569" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="7239" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="6012" android:propertyName="rotation" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="7239" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt2p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9356" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="7239" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt3"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="7709" android:propertyName="translateY" android:valueFrom="0" android:valueTo="138.08" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="6070" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="1681" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="6070" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="3880" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="6070" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt3p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="7709" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="6070" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt4"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8185" android:propertyName="translateY" android:valueFrom="0" android:valueTo="113.72" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="5448" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="1576" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="5448" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="4762" android:propertyName="rotation" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="5448" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt4p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8185" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="5448" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt5"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9488" android:propertyName="translateY" android:valueFrom="0" android:valueTo="126.95" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1162" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="1750" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="1162" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="6089" android:propertyName="rotation" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1162" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt5p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9488" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1162" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt6"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9835" android:propertyName="translateY" android:valueFrom="0" android:valueTo="136.93" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="4783" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="2247" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="4783" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="5853" android:propertyName="rotation" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="4783" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt6p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9835" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="4783" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt7"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="6309" android:propertyName="translateY" android:valueFrom="0" android:valueTo="115.46" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1302" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="2515" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="1302" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="5813" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1302" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt7p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="6309" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1302" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt8"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8540" android:propertyName="translateY" android:valueFrom="0" android:valueTo="120.89" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1846" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="1870" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="1846" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="5226" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1846" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt8p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8540" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1846" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt9"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="10008" android:propertyName="translateY" android:valueFrom="0" android:valueTo="130.47" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1692" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="1845" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="1692" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="4512" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1692" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt9p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="10008" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1692" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt10"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8968" android:propertyName="translateY" android:valueFrom="0" android:valueTo="127.33" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="3957" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="2333" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="3957" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="3858" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="3957" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt10p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8968" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="3957" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt11"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="7212" android:propertyName="translateY" android:valueFrom="0" android:valueTo="115.02" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2014" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="1832" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="2014" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="5599" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2014" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt11p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="7212" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2014" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt12"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9628" android:propertyName="translateY" android:valueFrom="0" android:valueTo="119.33" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="4226" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="2093" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="4226" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="5518" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="4226" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt12p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9628" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="4226" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt13"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8843" android:propertyName="translateY" android:valueFrom="0" android:valueTo="134.82" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2477" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="2480" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="2477" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="4833" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2477" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt13p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8843" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2477" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt14"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8162" android:propertyName="translateY" android:valueFrom="0" android:valueTo="136.46" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1737" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="2249" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="1737" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="5310" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1737" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt14p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="8162" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1737" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt15"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9678" android:propertyName="translateY" android:valueFrom="0" android:valueTo="123.25" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2274" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="2594" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="2274" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="4370" android:propertyName="rotation" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2274" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt15p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9678" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2274" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt16"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="10107" android:propertyName="translateY" android:valueFrom="0" android:valueTo="127.41" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="4332" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="2167" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="4332" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="6193" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="4332" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt16p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="10107" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="4332" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt17"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9526" android:propertyName="translateY" android:valueFrom="0" android:valueTo="130.07" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2187" android:interpolator="@android:anim/linear_interpolator" />
+<objectAnimator android:duration="1790" android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="2187" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+<objectAnimator android:duration="5425" android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2187" android:interpolator="@android:anim/linear_interpolator" />
+</set></aapt:attr></target>
+<target android:name="pt17p"><aapt:attr name="android:animation"><set android:ordering="together">
+<objectAnimator android:duration="9526" android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="2187" android:interpolator="@android:anim/accelerate_interpolator" />
+</set></aapt:attr></target>
+</animated-vector>
