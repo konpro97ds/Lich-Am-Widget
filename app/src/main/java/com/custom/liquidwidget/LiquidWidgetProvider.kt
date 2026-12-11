@@ -377,18 +377,19 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val nextEv = if (cdMode != "OFF") LunarCalendar.getNextEvent(dd, mm, yy) { c -> gcalEventOn(prefs, c) } else null
             val countdownStr = nextEv?.let { LunarCalendar.countdownText(it.first, it.second) } ?: ""
             val lunarScale = prefs.getInt("lunar_scale", 100) / 100f
-            val solarBase = "$dayOfWeek, $dd/$mm/$yy"
-            val compactCountdown = if (cdMode == "SOLAR" && countdownStr.isNotEmpty()) {
-                if (countdownStr.length > 26) countdownStr.substringBefore(":").trim() else countdownStr
-            } else ""
-            val solarStr = if (compactCountdown.isNotEmpty()) "$solarBase · $compactCountdown" else solarBase
+            val solarBase = "$dayOfWeek, $dd tháng $mm, $yy"
+            val solarStr = if (cdMode == "SOLAR" && countdownStr.isNotEmpty()) {
+                "$solarBase\n$countdownStr"
+            } else {
+                solarBase
+            }
             val baseLunarStr = lunarToday.third
 
             val gcalEvent = gcalEventOn(prefs, cal)
             val displayLunarOrHoliday = when {
-                holiday.name.isNotEmpty() -> "${holiday.name} ·$baseLunarStr"
+                holiday.name.isNotEmpty() -> "${holiday.name} · $baseLunarStr"
                 gcalEvent.isNotEmpty() -> "$baseLunarStr · $gcalEvent"
-                cdMode == "LUNAR" && countdownStr.isNotEmpty() -> "$baseLunarStr · $countdownStr"
+                cdMode == "LUNAR" && countdownStr.isNotEmpty() -> "$baseLunarStr\n$countdownStr"
                 else -> baseLunarStr
             }
             val tempStr = prefs.getString("last_temp", "--°") ?: "--°"
@@ -413,7 +414,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.tv_quote, View.GONE)
             }
 
-            views.setImageViewBitmap(R.id.iv_solar_custom, WidgetArtRenderer.drawTextBitmap(context, solarStr, 13.5f * textScale, mainColor, typeface))
+            views.setImageViewBitmap(R.id.iv_solar_custom, WidgetArtRenderer.drawTextBitmap(context, solarStr, 13f * textScale, mainColor, typeface))
             views.setImageViewBitmap(R.id.iv_lunar_custom, WidgetArtRenderer.drawTextBitmap(context, displayLunarOrHoliday, 12.5f * textScale * lunarScale, accentColor, typeface))
             views.setImageViewBitmap(R.id.iv_temp_custom, WidgetArtRenderer.drawTextBitmap(context, tempStr, 31f * textScale, mainColor, typeface))
             views.setTextViewText(R.id.tv_weather_desc, descStr)
