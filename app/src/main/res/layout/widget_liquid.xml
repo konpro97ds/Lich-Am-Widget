@@ -40,15 +40,22 @@
             android:layout_height="match_parent"
             android:scaleType="fitCenter" />
 
-        <!-- Mặt trời hào quang: tia nắng xoay + vầng sáng nhịp thở (thay cho mặt trời cũ) -->
-        <ProgressBar
-            android:id="@+id/pb_weather_sun"
-            style="?android:attr/progressBarStyleHorizontal"
+        <!-- Mặt trời hào quang: ảnh nền vẽ trong app (SunRenderer); đây là lớp lấp lánh đặt đúng tâm mặt trời -->
+        <FrameLayout
+            android:id="@+id/frame_sun"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:indeterminate="true"
-            android:indeterminateDrawable="@drawable/anim_weather_sun"
-            android:visibility="gone" />
+            android:layout_height="match_parent">
+
+            <ProgressBar
+                android:id="@+id/pb_weather_sun"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="true"
+                android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/anim_weather_sun"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <!-- Tầng 2 (Kẹp giữa): Sấm sét đánh từ cụm mây đứng im -> Nằm SAU lớp mây di chuyển -->
         <ProgressBar
