@@ -38,12 +38,22 @@ object WidgetArtRenderer {
             typeface = tf
             setShadowLayer(4f * density, 0f, 1.5f * density, Color.argb(175, 0, 0, 0))
         }
-        val width = (paint.measureText(text) + 12 * density).toInt().coerceAtLeast(10)
+        val lines = text.split("\n")
+        val maxLineWidth = lines.maxOfOrNull { paint.measureText(it) } ?: 0f
+        val width = (maxLineWidth + 12 * density).toInt().coerceAtLeast(10)
         val fm = paint.fontMetrics
-        val height = (fm.descent - fm.ascent + 4 * density).toInt().coerceAtLeast(10)
-        val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val singleLineHeight = fm.descent - fm.ascent
+        val lineSpacing = 2.5f * density
+        val totalHeight = (singleLineHeight * lines.size + lineSpacing * (lines.size - 1) + 4 * density)
+            .toInt().coerceAtLeast(10)
+
+        val bmp = Bitmap.createBitmap(width, totalHeight, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
-        canvas.drawText(text, 2 * density, -fm.ascent + 1 * density, paint)
+        var baselineY = -fm.ascent + 1 * density
+        for (line in lines) {
+            canvas.drawText(line, 2 * density, baselineY, paint)
+            baselineY += singleLineHeight + lineSpacing
+        }
         return bmp
     }
 
@@ -347,7 +357,6 @@ object WidgetArtRenderer {
     }
 
     fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f): Bitmap? {
-        // Cảnh Tết / Quốc khánh / 1-1 đã chuyển sang khung cảnh đứng trên dải lịch (xem SceneEffects)
         if (effectType != "MID_AUTUMN") return null
 
         val h = 400
@@ -460,7 +469,6 @@ object WidgetArtRenderer {
         val cy = h * (0.19f + tallFactor * 0.03f)
         val r = (if (withClouds) 46f else 50f) * scale
 
-        // Pha trăng thật theo thiên văn (không dùng "ngày âm" vì lệch ±1 ngày và độ sáng không tuyến tính)
         val phase = MoonPhase.compute()
         val isWaxing = phase.waxing
         val illumination = phase.illumination
@@ -599,7 +607,6 @@ object WidgetArtRenderer {
 
     private var frostTile: Bitmap? = null
 
-    /** Ô nhiễu hạt mịn lặp lại, tạo cảm giác kính mờ (frosted). */
     private fun frostNoiseTile(): Bitmap {
         frostTile?.let { return it }
         val size = 96
@@ -615,10 +622,6 @@ object WidgetArtRenderer {
         return bmp
     }
 
-    /**
-     * Kính lỏng mờ: nền màu trong suốt + các đốm sáng bị khúc xạ mờ phía sau + hạt sương mịn
-     * + vệt phản chiếu cong như giọt nước + viền sáng. [frostPercent] 0..100 = độ mờ/sương của kính.
-     */
     fun drawLiquidGlassBaseBitmap(
         hexColor: String,
         alphaPercent: Int,
@@ -644,7 +647,6 @@ object WidgetArtRenderer {
         val g = Color.green(baseColor)
         val b = Color.blue(baseColor)
 
-        // 1) nền kính chuyển màu nhẹ
         val glassBasePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, 0f, w.toFloat(), h.toFloat(),
@@ -659,7 +661,6 @@ object WidgetArtRenderer {
         }
         canvas.drawRect(rect, glassBasePaint)
 
-        // 2) đốm sáng khúc xạ mờ phía sau lớp kính (cảm giác kính lỏng / backdrop blur)
         val blobAlpha = (30 + 70 * frost).toInt()
         val blobs = arrayOf(
             floatArrayOf(0.18f, 0.28f, 0.34f, if (light) 255f else 120f, if (light) 214f else 190f, 255f),
@@ -674,7 +675,6 @@ object WidgetArtRenderer {
             canvas.drawCircle(w * bl[0], h * bl[1], h * bl[2], blobPaint)
         }
 
-        // 3) vệt sáng chéo
         val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, 0f, w * 0.85f, h * 0.85f,
@@ -690,14 +690,12 @@ object WidgetArtRenderer {
         }
         canvas.drawRect(rect, sheenPaint)
 
-        // 4) hạt sương mịn của kính mờ
         val noisePaint = Paint().apply {
             shader = BitmapShader(frostNoiseTile(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
             this.alpha = (255 * (0.25f + 0.75f * frost)).toInt()
         }
         canvas.drawRect(rect, noisePaint)
 
-        // 5) vệt phản chiếu cong như giọt nước ở góc trên
         val dropPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, 0f, 0f, h * 0.5f,
@@ -707,7 +705,6 @@ object WidgetArtRenderer {
         }
         canvas.drawOval(RectF(w * 0.04f, -h * 0.28f, w * 0.78f, h * 0.30f), dropPaint)
 
-        // 6) quầng tối nhẹ ở đáy để kính có chiều sâu
         val depthPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, h * 0.55f, 0f, h.toFloat(),
