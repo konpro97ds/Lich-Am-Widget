@@ -227,15 +227,14 @@ object WidgetPreviewHelper {
         val nextEv = if (cfg.countdownMode != "OFF") LunarCalendar.getNextEvent(dd, mm, yy) { c -> LiquidWidgetProvider.gcalEventOn(prefs, c) } else null
         val countdownStr = nextEv?.let { LunarCalendar.countdownText(it.first, it.second) } ?: ""
         val solarBase = "$dayOfWeek, $dd tháng $mm, $yy"
-        val solarStr = if (cfg.countdownMode == "SOLAR" && countdownStr.isNotEmpty()) "$solarBase · $countdownStr" else solarBase
+        val solarStr = if (cfg.countdownMode == "SOLAR" && countdownStr.isNotEmpty()) "$solarBase\n$countdownStr" else solarBase
         val baseLunarStr = lunarToday.third
 
         val gcalEvent = LiquidWidgetProvider.gcalEventOn(prefs, cal)
-        val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
         val displayLunarOrHoliday = when {
             holiday.name.isNotEmpty() -> "${holiday.name} · $baseLunarStr"
             gcalEvent.isNotEmpty() -> "$baseLunarStr · $gcalEvent"
-            cfg.countdownMode == "LUNAR" && countdownStr.isNotEmpty() -> "$baseLunarStr · $countdownStr"
+            cfg.countdownMode == "LUNAR" && countdownStr.isNotEmpty() -> "$baseLunarStr\n$countdownStr"
             else -> baseLunarStr
         }
         val tempStr = prefs.getString("last_temp", "28°") ?: "28°"
@@ -249,8 +248,8 @@ object WidgetPreviewHelper {
             this.typeface = typeface
         }
 
-        root.findViewById<ImageView>(R.id.iv_solar_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, solarStr, 12.5f * cfg.textScale, mainColor, typeface))
-        root.findViewById<ImageView>(R.id.iv_lunar_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, displayLunarOrHoliday, 12f * cfg.textScale * (cfg.lunarScale / 100f), accentColor, typeface))
+        root.findViewById<ImageView>(R.id.iv_solar_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, solarStr, 13f * cfg.textScale, mainColor, typeface))
+        root.findViewById<ImageView>(R.id.iv_lunar_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, displayLunarOrHoliday, 12.5f * cfg.textScale * (cfg.lunarScale / 100f), accentColor, typeface))
         root.findViewById<ImageView>(R.id.iv_temp_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, tempStr, 31f * cfg.textScale, mainColor, typeface))
 
         fun bindTv(id: Int, txt: String, sp: Float, col: Int) {
