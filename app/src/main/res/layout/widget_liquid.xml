@@ -87,14 +87,20 @@
         android:indeterminateDrawable="@drawable/anim_clouds_tet_rtl"
         android:visibility="gone" />
 
-    <ProgressBar
-        android:id="@+id/pb_weather_sun"
-        style="?android:attr/progressBarStyleHorizontal"
+    <FrameLayout
+        android:id="@+id/frame_sun"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:indeterminate="true"
-        android:indeterminateDrawable="@drawable/anim_weather_sun"
-        android:visibility="gone" />
+        android:layout_height="match_parent">
+
+        <ProgressBar
+            android:id="@+id/pb_weather_sun"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_weather_sun"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <ProgressBar
         android:id="@+id/pb_weather_moon"
