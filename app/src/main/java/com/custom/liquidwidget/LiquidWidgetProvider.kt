@@ -12,7 +12,6 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Typeface
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.provider.AlarmClock
 import android.provider.CalendarContract
@@ -130,9 +129,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             return PendingIntent.getActivity(context, 13, webIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         }
 
-        /**
-         * Dòng 1: lời chào + thứ/ngày. Dòng 2 (nếu có): tên ngày lễ / lễ hội, chữ to hơn và màu nhấn.
-         */
         fun composeGreeting(base: String, cal: Calendar, festival: String, accentColor: Int, showDate: Boolean = true): CharSequence {
             val dow = arrayOf("CN", "T2", "T3", "T4", "T5", "T6", "T7")[cal.get(Calendar.DAY_OF_WEEK) - 1]
             val date = String.format(Locale.US, "%s %02d/%02d", dow, cal.get(Calendar.DAY_OF_MONTH), cal.get(Calendar.MONTH) + 1)
@@ -176,7 +172,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             return if (weatherAdvice.isNotEmpty()) "$baseGreeting · $weatherAdvice ⚙" else "$baseGreeting ⚙"
         }
 
-        /** Sự kiện Google Calendar đúng NGÀY được hỏi (không kèm "Còn N ngày"); rỗng nếu không có. */
         fun gcalEventOn(prefs: android.content.SharedPreferences, cal: Calendar): String {
             val key = String.format(Locale.US, "gcal_vn_%04d%02d%02d", cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH))
             return prefs.getString(key, null)?.trim().orEmpty()
@@ -241,7 +236,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             else if (holiday.themeType != "NONE") holiday.themeType
             else weatherEff
 
-            // Giao diện sáng / tối + độ mờ kính
             val styleKey = prefs.getString("widget_style", "LIQUID") ?: "LIQUID"
             val themeMode = when (styleKey) {
                 "LIGHT" -> "LIGHT"
@@ -298,12 +292,10 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.pb_clouds_storm_rtl, if (isStormCloudy && !isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_tet_ltr, if (isTetCloudy && isWestWind) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_clouds_tet_rtl, if (isTetCloudy && !isWestWind) View.VISIBLE else View.GONE)
-            val showSun = enableEffects && !isTetScene && (activeEffect == "SUN" || activeEffect == "SUN_CLOUD" || activeEffect == "CLEAR")
+
+            val showSun = enableEffects && !isTetScene && (rawArtBmp == null) &&
+                (activeEffect == "SUN" || activeEffect == "SUN_CLOUD" || activeEffect == "CLEAR")
             views.setViewVisibility(R.id.pb_weather_sun, if (showSun) View.VISIBLE else View.GONE)
-            if (showSun) {
-                val sp = SunRenderer.overlayPaddingPx(context, minW, minH, aspectRatio)
-                views.setViewPadding(R.id.frame_sun, sp[0], sp[1], sp[2], sp[3])
-            }
 
             fun vis(on: Boolean) = if (on) View.VISIBLE else View.GONE
             views.setViewVisibility(R.id.pb_weather_firework, vis(scene.fireworks))
@@ -328,7 +320,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             for (cid in intArrayOf(R.id.pb_tet_corner_tl, R.id.pb_tet_corner_tr, R.id.pb_tet_corner_bl, R.id.pb_tet_corner_br)) {
                 views.setViewVisibility(cid, vis(scene.corners))
             }
-            // Vùng đặt cảnh: tự tránh đồng hồ (to nhỏ tuỳ chỉnh), cho phép thu nhỏ / dịch trái phải
             val stagePad = SceneEffects.stagePaddingPx(
                 context, minW, minH, clockSize, layoutMode,
                 prefs.getBoolean("scene_avoid", true), prefs.getInt("scene_size", 100), prefs.getInt("scene_shift", 0)
@@ -336,13 +327,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setViewPadding(R.id.frame_scene_stage, stagePad[0], stagePad[1], stagePad[2], stagePad[3])
             views.setViewVisibility(R.id.pb_weather_mid_autumn, if (showMidAutumn) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_xmas, if (showXmas) View.VISIBLE else View.GONE)
-
-            if (showMoonStars) {
-                views.setViewVisibility(R.id.pb_weather_moon, View.GONE)
-                views.setViewVisibility(R.id.pb_weather_moon, View.VISIBLE)
-            } else {
-                views.setViewVisibility(R.id.pb_weather_moon, View.GONE)
-            }
+            views.setViewVisibility(R.id.pb_weather_moon, if (showMoonStars) View.VISIBLE else View.GONE)
 
             val umbrellaIds = intArrayOf(R.id.pb_clock_rain_umbrella, R.id.pb_clock_rain_umbrella_c, R.id.pb_clock_rain_umbrella_r)
             val zzzIds = intArrayOf(R.id.pb_clock_sleep_zzz, R.id.pb_clock_sleep_zzz_c, R.id.pb_clock_sleep_zzz_r)
@@ -351,7 +336,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             val hourIds = intArrayOf(R.id.tc_hour, R.id.tc_hour_c, R.id.tc_hour_r)
             val minIds = intArrayOf(R.id.tc_minute, R.id.tc_minute_c, R.id.tc_minute_r)
-            // Tuỳ chỉnh đồng hồ: định dạng giờ, màu, nền kính, dấu hai chấm
             val hourPattern = when (prefs.getString("clock_format", "24")) { "12" -> "hh"; "12N" -> "h"; else -> "HH" }
             val clockColor = WidgetTheme.clockColor(prefs.getString("clock_color", "AUTO") ?: "AUTO", style)
             for (hId in hourIds) {
@@ -373,7 +357,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val colonVis = if (prefs.getString("clock_colon", "BLINK") == "HIDDEN") View.GONE else View.VISIBLE
             for (cId in intArrayOf(R.id.pb_colon, R.id.pb_colon_c, R.id.pb_colon_r)) {
                 views.setViewVisibility(cId, colonVis)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
                     views.setColorStateList(cId, "setIndeterminateTintList", android.content.res.ColorStateList.valueOf(clockColor))
                 }
             }
@@ -393,12 +377,14 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val nextEv = if (cdMode != "OFF") LunarCalendar.getNextEvent(dd, mm, yy) { c -> gcalEventOn(prefs, c) } else null
             val countdownStr = nextEv?.let { LunarCalendar.countdownText(it.first, it.second) } ?: ""
             val lunarScale = prefs.getInt("lunar_scale", 100) / 100f
-            val solarBase = "$dayOfWeek,$dd tháng $mm,$yy"
-            val solarStr = if (cdMode == "SOLAR" && countdownStr.isNotEmpty()) "$solarBase · $countdownStr" else solarBase
+            val solarBase = "$dayOfWeek, $dd/$mm/$yy"
+            val compactCountdown = if (cdMode == "SOLAR" && countdownStr.isNotEmpty()) {
+                if (countdownStr.length > 26) countdownStr.substringBefore(":").trim() else countdownStr
+            } else ""
+            val solarStr = if (compactCountdown.isNotEmpty()) "$solarBase · $compactCountdown" else solarBase
             val baseLunarStr = lunarToday.third
 
             val gcalEvent = gcalEventOn(prefs, cal)
-            val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
             val displayLunarOrHoliday = when {
                 holiday.name.isNotEmpty() -> "${holiday.name} ·$baseLunarStr"
                 gcalEvent.isNotEmpty() -> "$baseLunarStr · $gcalEvent"
@@ -427,8 +413,8 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.tv_quote, View.GONE)
             }
 
-            views.setImageViewBitmap(R.id.iv_solar_custom, WidgetArtRenderer.drawTextBitmap(context, solarStr, 12.5f * textScale, mainColor, typeface))
-            views.setImageViewBitmap(R.id.iv_lunar_custom, WidgetArtRenderer.drawTextBitmap(context, displayLunarOrHoliday, 12f * textScale * lunarScale, accentColor, typeface))
+            views.setImageViewBitmap(R.id.iv_solar_custom, WidgetArtRenderer.drawTextBitmap(context, solarStr, 13.5f * textScale, mainColor, typeface))
+            views.setImageViewBitmap(R.id.iv_lunar_custom, WidgetArtRenderer.drawTextBitmap(context, displayLunarOrHoliday, 12.5f * textScale * lunarScale, accentColor, typeface))
             views.setImageViewBitmap(R.id.iv_temp_custom, WidgetArtRenderer.drawTextBitmap(context, tempStr, 31f * textScale, mainColor, typeface))
             views.setTextViewText(R.id.tv_weather_desc, descStr)
             views.setTextViewText(R.id.tv_city, cityStr)
@@ -538,7 +524,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.zone_weather_right, weatherPi)
             views.setOnClickPendingIntent(R.id.zone_forecast_weather, weatherPi)
 
-            // Tiết kiệm pin: tắt mọi lớp hiệu ứng chuyển động, giữ lại hình tĩnh
             if (!animate) for (aid in SceneEffects.ANIMATED_IDS) views.setViewVisibility(aid, View.GONE)
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
@@ -580,12 +565,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val intent = Intent(context, LiquidWidgetProvider::class.java).apply { action = "com.custom.liquidwidget.TICK_CLOCK" }
             val pi = PendingIntent.getBroadcast(context, 1001, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val nextRefresh = System.currentTimeMillis() + 15 * 60 * 1000L
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                if (am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextRefresh, pi)
-                else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextRefresh, pi)
-            } else {
-                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextRefresh, pi)
-            }
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextRefresh, pi)
         }
     }
 }
