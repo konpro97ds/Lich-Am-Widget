@@ -8,14 +8,6 @@
             android:viewportWidth="11"
             android:viewportHeight="36">
 
-            <!-- Quầng sáng toả ra mỗi giây -->
-            <path
-                android:name="colon_halo"
-                android:fillColor="#FFFFFFFF"
-                android:fillAlpha="0.0"
-                android:pathData="M5.5,12.5 m-4.4,0 a4.4,4.4 0 1,0 8.8,0 a4.4,4.4 0 1,0 -8.8,0 M5.5,23.5 m-4.4,0 a4.4,4.4 0 1,0 8.8,0 a4.4,4.4 0 1,0 -8.8,0" />
-
-            <!-- Hai chấm đối xứng qua tâm dọc Y = 18.0 -->
             <path
                 android:name="colon_dots"
                 android:fillColor="#FFFFFFFF"
@@ -23,38 +15,21 @@
         </vector>
     </aapt:attr>
 
-    <!-- Chu kỳ 1000ms = đúng 1 giây: bật sáng chói ngay đầu giây rồi dịu xuống -->
+    <!-- Chu kỳ 1000ms = 1 giây: sáng chói đầu giây, dịu xuống phần còn lại -->
     <target android:name="colon_dots">
         <aapt:attr name="android:animation">
             <objectAnimator
-                android:duration="1000"
                 android:propertyName="fillAlpha"
+                android:duration="1000"
                 android:repeatCount="infinite"
                 android:repeatMode="restart">
                 <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
                     <keyframe android:fraction="0.00" android:value="1.0" />
                     <keyframe android:fraction="0.14" android:value="1.0" />
-                    <keyframe android:fraction="0.62" android:value="0.28" />
-                    <keyframe android:fraction="1.00" android:value="0.28" />
+                    <keyframe android:fraction="0.62" android:value="0.30" />
+                    <keyframe android:fraction="1.00" android:value="0.30" />
                 </propertyValuesHolder>
             </objectAnimator>
         </aapt:attr>
     </target>
-
-    <target android:name="colon_halo">
-        <aapt:attr name="android:animation">
-            <objectAnimator
-                android:duration="1000"
-                android:propertyName="fillAlpha"
-                android:repeatCount="infinite"
-                android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
-                    <keyframe android:fraction="0.00" android:value="0.42" />
-                    <keyframe android:fraction="0.50" android:value="0.0" />
-                    <keyframe android:fraction="1.00" android:value="0.0" />
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-
 </animated-vector>
