@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_desc_flip">Lật số &amp; Phong cảnh · 4×3 — Đồng hồ lật số lớn, ngày âm dương, thời tiết và hình nền theo thời tiết / lễ hội</string>
+    <string name="widget_desc_dual">Mặt số đôi &amp; AQI · 4×2 — Hai ô kính: đồng hồ + ngày âm bên trái, thời tiết, AQI, UV, gió, mưa bên phải</string>
+    <string name="widget_desc_seconds">Đồng hồ giây viền khắc · 4×2 — Giờ : phút : giây chạy trong khung viền khắc vạch, kèm ngày âm</string>
+    <string name="widget_desc_stats">Bảng thông số · 4×2 — Đồng hồ, thời tiết và 4 thông số: pin, nhiệt độ pin, độ ẩm, gió</string>
+    <string name="widget_desc_lunar">Ngày âm gọn · 2×2 — Ô vuông hiển thị ngày âm lịch thật lớn, năm Can Chi và ngày lễ</string>
+    <string name="widget_desc_bar">Thanh ngang · 4×1 — Một dòng gọn: giờ, ngày âm dương và nhiệt độ</string>
+    <string name="widget_desc_month">Lịch tháng lớn · 4×4 — Lịch cả tháng, mỗi ô có ngày dương và ngày âm, tô sáng hôm nay</string>
+    <string name="widget_desc_flipfc">Lật số &amp; Dự báo 7 ngày · 4×4 — Đồng hồ lật số, thời tiết và dự báo 7 ngày</string>
+    <string name="widget_desc_iclock">Đồng hồ iPhone · 2×2 — Ô vuông viền khắc vạch, số lớn gọn kiểu iPhone, thứ màu đỏ và ngày tháng</string>
+    <string name="widget_desc_ical">Lịch tháng iPhone · 2×2 — Lịch tháng gọn kiểu iPhone, tô đỏ hôm nay, kèm ngày âm và nút chuyển tháng</string>
+    <string name="widget_desc_swipe">Widget vuốt: Đồng hồ · Nhạc · Lịch tháng · 4×3 — Vuốt lên/xuống để đổi trang: đồng hồ &amp; thời tiết, bộ điều khiển nhạc (khi đang phát), lịch tháng kèm ngày âm</string>
+    <string name="widget_desc_main">Lịch Âm &amp; Thời tiết · 4×3 — Giờ, ngày âm dương, thời tiết, lễ hội, cảnh Tết và hiệu ứng thời tiết</string>
+</resources>
