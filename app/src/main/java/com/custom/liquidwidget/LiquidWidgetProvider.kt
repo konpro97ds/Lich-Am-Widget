@@ -375,7 +375,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val colonVis = if (prefs.getString("clock_colon", "BLINK") == "HIDDEN") View.GONE else View.VISIBLE
             for (cId in intArrayOf(R.id.pb_colon, R.id.pb_colon_c, R.id.pb_colon_r)) {
                 views.setViewVisibility(cId, colonVis)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && clockColor != android.graphics.Color.WHITE) {
                     views.setColorStateList(cId, "setIndeterminateTintList", android.content.res.ColorStateList.valueOf(clockColor))
                 }
             }
