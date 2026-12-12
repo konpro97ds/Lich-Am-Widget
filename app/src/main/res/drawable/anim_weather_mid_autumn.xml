@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
+
+            <!-- Đèn 1: X = 42 (góc trái, tầm xa) -->
+            <group android:name="lantern_1">
+                <path android:fillColor="#99FB923C" android:pathData="M39.8,0 L44.2,0 L43.4,5.5 L40.6,5.5 Z" />
+                <path android:fillColor="#FEF08A" android:pathData="M42,4.2 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0" />
+            </group>
+
+            <!-- Đèn 2: X = 88 (bên trái, tầm gần) -->
+            <group android:name="lantern_2">
+                <path android:fillColor="#33F97316" android:pathData="M88,4 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+                <path android:fillColor="#CCF97316" android:pathData="M84.5,0 L91.5,0 L90.2,8 L85.8,8 Z" />
+                <path android:fillColor="#FEF08A" android:pathData="M88,6.2 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
+            </group>
+
+            <!-- Đèn 3: X = 136 (giữa trái, tầm trung) -->
+            <group android:name="lantern_3">
+                <path android:fillColor="#B3F59E0B" android:pathData="M133.2,0 L138.8,0 L137.8,6.5 L134.2,6.5 Z" />
+                <path android:fillColor="#FEF9C3" android:pathData="M136,5 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+            </group>
+
+            <!-- Đèn 4: X = 182 (trung tâm, tầm xa) -->
+            <group android:name="lantern_4">
+                <path android:fillColor="#88F97316" android:pathData="M180,0 L184,0 L183.3,5 L180.7,5 Z" />
+                <path android:fillColor="#FEF08A" android:pathData="M182,3.8 m-0.8,0 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0" />
+            </group>
+
+            <!-- Đèn 5: X = 232 (giữa phải, tầm trung) -->
+            <group android:name="lantern_5">
+                <path android:fillColor="#B3EF4444" android:pathData="M229.2,0 L234.8,0 L233.8,6.5 L230.2,6.5 Z" />
+                <path android:fillColor="#FDE047" android:pathData="M232,5 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+            </group>
+
+            <!-- Đèn 6: X = 284 (bên phải, tầm gần) -->
+            <group android:name="lantern_6">
+                <path android:fillColor="#33EF4444" android:pathData="M284,4 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+                <path android:fillColor="#CCEF4444" android:pathData="M280.5,0 L287.5,0 L286.2,8 L281.8,8 Z" />
+                <path android:fillColor="#FDE047" android:pathData="M284,6.2 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
+            </group>
+
+            <!-- Đèn 7: X = 322 (góc phải, tầm trung) -->
+            <group android:name="lantern_7">
+                <path android:fillColor="#B3F97316" android:pathData="M319.2,0 L324.8,0 L323.8,6.5 L320.2,6.5 Z" />
+                <path android:fillColor="#FEF08A" android:pathData="M322,5 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+            </group>
+
+            <!-- Đèn 8: X = 344 (sát mép phải, tầm xa) -->
+            <group android:name="lantern_8">
+                <path android:fillColor="#99F59E0B" android:pathData="M342,0 L346,0 L345.3,5.2 L342.7,5.2 Z" />
+                <path android:fillColor="#FEF9C3" android:pathData="M344,4 m-0.8,0 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0" />
+            </group>
+
+            <!-- Đom đóm & sao đêm Trung Thu lấp lánh -->
+            <path
+                android:name="star_twinkle_1"
+                android:fillColor="#FEF08A"
+                android:fillAlpha="0.2"
+                android:pathData="M128,24 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M156,14 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M308,16 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M338,42 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+            <path
+                android:name="star_twinkle_2"
+                android:fillColor="#FDE047"
+                android:fillAlpha="0.85"
+                android:pathData="M114,42 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M174,52 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M292,10 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M328,62 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+        </vector>
+    </aapt:attr>
+
+    <!-- 8 đèn bay thẳng lên từ đáy (174) qua đỉnh (-14) với chu kỳ & độ trễ lệch pha hoàn toàn -->
+    <target android:name="lantern_1">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:startOffset="300" android:duration="11300" android:valueFrom="174" android:valueTo="-14" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="3100" android:valueFrom="-4" android:valueTo="5" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="lantern_2">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:startOffset="0" android:duration="7900" android:valueFrom="174" android:valueTo="-14" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="2700" android:valueFrom="5" android:valueTo="-6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="lantern_3">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:startOffset="4200" android:duration="9400" android:valueFrom="174" android:valueTo="-14" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="3500" android:valueFrom="-5" android:valueTo="4" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="lantern_4">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:startOffset="1900" android:duration="12700" android:valueFrom="174" android:valueTo="-14" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="3900" android:valueFrom="4" android:valueTo="-4" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="lantern_5">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:startOffset="5600" android:duration="9700" android:valueFrom="174" android:valueTo="-14" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="3300" android:valueFrom="-4" android:valueTo="5" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="lantern_6">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:startOffset="2600" android:duration="8300" android:valueFrom="174" android:valueTo="-14" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="2900" android:valueFrom="6" android:valueTo="-5" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="lantern_7">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:startOffset="6800" android:duration="10300" android:valueFrom="174" android:valueTo="-14" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="3700" android:valueFrom="-5" android:valueTo="4" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="lantern_8">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:startOffset="1100" android:duration="13100" android:valueFrom="174" android:valueTo="-14" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="4100" android:valueFrom="4" android:valueTo="-5" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="star_twinkle_1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillAlpha"
+                android:duration="1700"
+                android:valueFrom="0.15"
+                android:valueTo="0.95"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="star_twinkle_2">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillAlpha"
+                android:duration="2350"
+                android:valueFrom="0.90"
+                android:valueTo="0.15"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse" />
+        </aapt:attr>
+    </target>
+</animated-vector>

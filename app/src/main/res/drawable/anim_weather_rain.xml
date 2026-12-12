@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mưa rơi tự nhiên. Tạo bởi scripts/generate_rain.py -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="360dp" android:height="168dp" android:viewportWidth="360" android:viewportHeight="168">
+            <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
+            <group android:name="rain_wind" android:pivotX="180.0" android:pivotY="0">
+                <group android:name="r_far0">
+                    <path android:pathData="M98.4,-8.4 L97.5,-3.2" android:strokeColor="#CFE3FF" android:strokeWidth="0.57" android:strokeAlpha="0.12" android:strokeLineCap="round" />
+                    <path android:pathData="M97.6,-3.8 L96.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.57" android:strokeAlpha="0.21" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far1">
+                    <path android:pathData="M63.7,-9.0 L62.8,-3.4" android:strokeColor="#CFE3FF" android:strokeWidth="0.55" android:strokeAlpha="0.11" android:strokeLineCap="round" />
+                    <path android:pathData="M62.9,-4.0 L62.2,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.55" android:strokeAlpha="0.20" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far2">
+                    <path android:pathData="M165.9,-8.5 L165.1,-3.2" android:strokeColor="#CFE3FF" android:strokeWidth="0.48" android:strokeAlpha="0.18" android:strokeLineCap="round" />
+                    <path android:pathData="M165.2,-3.8 L164.6,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.48" android:strokeAlpha="0.32" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far3">
+                    <path android:pathData="M16.2,-7.0 L15.5,-2.7" android:strokeColor="#CFE3FF" android:strokeWidth="0.49" android:strokeAlpha="0.14" android:strokeLineCap="round" />
+                    <path android:pathData="M15.6,-3.1 L15.0,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.49" android:strokeAlpha="0.26" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far4">
+                    <path android:pathData="M303.1,-6.2 L302.5,-2.4" android:strokeColor="#CFE3FF" android:strokeWidth="0.59" android:strokeAlpha="0.15" android:strokeLineCap="round" />
+                    <path android:pathData="M302.5,-2.8 L302.1,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.59" android:strokeAlpha="0.27" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far5">
+                    <path android:pathData="M285.8,-6.3 L285.1,-2.4" android:strokeColor="#CFE3FF" android:strokeWidth="0.48" android:strokeAlpha="0.13" android:strokeLineCap="round" />
+                    <path android:pathData="M285.2,-2.8 L284.7,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.48" android:strokeAlpha="0.24" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far6">
+                    <path android:pathData="M296.0,-7.7 L295.3,-2.9" android:strokeColor="#CFE3FF" android:strokeWidth="0.57" android:strokeAlpha="0.17" android:strokeLineCap="round" />
+                    <path android:pathData="M295.3,-3.5 L294.8,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.57" android:strokeAlpha="0.32" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far7">
+                    <path android:pathData="M332.4,-7.9 L331.7,-3.0" android:strokeColor="#CFE3FF" android:strokeWidth="0.50" android:strokeAlpha="0.14" android:strokeLineCap="round" />
+                    <path android:pathData="M331.7,-3.5 L331.2,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.50" android:strokeAlpha="0.26" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far8">
+                    <path android:pathData="M265.9,-8.9 L265.1,-3.4" android:strokeColor="#CFE3FF" android:strokeWidth="0.53" android:strokeAlpha="0.12" android:strokeLineCap="round" />
+                    <path android:pathData="M265.2,-4.0 L264.6,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.53" android:strokeAlpha="0.23" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far9">
+                    <path android:pathData="M272.8,-8.2 L271.9,-3.1" android:strokeColor="#CFE3FF" android:strokeWidth="0.59" android:strokeAlpha="0.11" android:strokeLineCap="round" />
+                    <path android:pathData="M272.0,-3.7 L271.3,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.59" android:strokeAlpha="0.20" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far10">
+                    <path android:pathData="M111.1,-6.1 L110.5,-2.3" android:strokeColor="#CFE3FF" android:strokeWidth="0.47" android:strokeAlpha="0.18" android:strokeLineCap="round" />
+                    <path android:pathData="M110.6,-2.8 L110.2,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.47" android:strokeAlpha="0.32" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far11">
+                    <path android:pathData="M226.4,-7.5 L225.6,-2.8" android:strokeColor="#CFE3FF" android:strokeWidth="0.55" android:strokeAlpha="0.12" android:strokeLineCap="round" />
+                    <path android:pathData="M225.7,-3.4 L225.2,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.55" android:strokeAlpha="0.22" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far12">
+                    <path android:pathData="M161.3,-6.1 L160.6,-2.3" android:strokeColor="#CFE3FF" android:strokeWidth="0.57" android:strokeAlpha="0.14" android:strokeLineCap="round" />
+                    <path android:pathData="M160.7,-2.7 L160.2,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.57" android:strokeAlpha="0.25" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far13">
+                    <path android:pathData="M27.7,-8.4 L26.9,-3.2" android:strokeColor="#CFE3FF" android:strokeWidth="0.59" android:strokeAlpha="0.16" android:strokeLineCap="round" />
+                    <path android:pathData="M27.0,-3.8 L26.4,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.59" android:strokeAlpha="0.28" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far14">
+                    <path android:pathData="M153.7,-8.0 L153.0,-3.0" android:strokeColor="#CFE3FF" android:strokeWidth="0.60" android:strokeAlpha="0.12" android:strokeLineCap="round" />
+                    <path android:pathData="M153.0,-3.6 L152.5,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.60" android:strokeAlpha="0.21" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far15">
+                    <path android:pathData="M52.7,-6.7 L52.1,-2.6" android:strokeColor="#CFE3FF" android:strokeWidth="0.47" android:strokeAlpha="0.12" android:strokeLineCap="round" />
+                    <path android:pathData="M52.1,-3.0 L51.7,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.47" android:strokeAlpha="0.22" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far16">
+                    <path android:pathData="M273.2,-8.0 L272.5,-3.0" android:strokeColor="#CFE3FF" android:strokeWidth="0.54" android:strokeAlpha="0.16" android:strokeLineCap="round" />
+                    <path android:pathData="M272.6,-3.6 L272.1,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.54" android:strokeAlpha="0.29" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far17">
+                    <path android:pathData="M205.7,-7.5 L205.0,-2.9" android:strokeColor="#CFE3FF" android:strokeWidth="0.52" android:strokeAlpha="0.14" android:strokeLineCap="round" />
+                    <path android:pathData="M205.1,-3.4 L204.6,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.52" android:strokeAlpha="0.25" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far18">
+                    <path android:pathData="M314.3,-6.9 L313.5,-2.6" android:strokeColor="#CFE3FF" android:strokeWidth="0.52" android:strokeAlpha="0.11" android:strokeLineCap="round" />
+                    <path android:pathData="M313.6,-3.1 L313.0,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.52" android:strokeAlpha="0.20" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far19">
+                    <path android:pathData="M229.5,-6.0 L228.8,-2.3" android:strokeColor="#CFE3FF" android:strokeWidth="0.48" android:strokeAlpha="0.12" android:strokeLineCap="round" />
+                    <path android:pathData="M228.9,-2.7 L228.4,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.48" android:strokeAlpha="0.21" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far20">
+                    <path android:pathData="M231.7,-6.3 L231.0,-2.4" android:strokeColor="#CFE3FF" android:strokeWidth="0.58" android:strokeAlpha="0.15" android:strokeLineCap="round" />
+                    <path android:pathData="M231.0,-2.8 L230.5,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.58" android:strokeAlpha="0.26" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far21">
+                    <path android:pathData="M315.6,-7.2 L314.9,-2.7" android:strokeColor="#CFE3FF" android:strokeWidth="0.58" android:strokeAlpha="0.13" android:strokeLineCap="round" />
+                    <path android:pathData="M315.0,-3.2 L314.5,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.58" android:strokeAlpha="0.23" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far22">
+                    <path android:pathData="M97.4,-8.6 L96.7,-3.3" android:strokeColor="#CFE3FF" android:strokeWidth="0.57" android:strokeAlpha="0.17" android:strokeLineCap="round" />
+                    <path android:pathData="M96.7,-3.9 L96.2,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.57" android:strokeAlpha="0.32" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far23">
+                    <path android:pathData="M158.4,-9.0 L157.5,-3.4" android:strokeColor="#CFE3FF" android:strokeWidth="0.57" android:strokeAlpha="0.14" android:strokeLineCap="round" />
+                    <path android:pathData="M157.6,-4.0 L156.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.57" android:strokeAlpha="0.26" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far24">
+                    <path android:pathData="M312.2,-7.2 L311.4,-2.7" android:strokeColor="#CFE3FF" android:strokeWidth="0.56" android:strokeAlpha="0.15" android:strokeLineCap="round" />
+                    <path android:pathData="M311.5,-3.2 L310.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.56" android:strokeAlpha="0.27" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far25">
+                    <path android:pathData="M1.1,-6.9 L0.4,-2.6" android:strokeColor="#CFE3FF" android:strokeWidth="0.47" android:strokeAlpha="0.13" android:strokeLineCap="round" />
+                    <path android:pathData="M0.5,-3.1 L-0.0,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.47" android:strokeAlpha="0.24" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far26">
+                    <path android:pathData="M328.9,-6.1 L328.3,-2.3" android:strokeColor="#CFE3FF" android:strokeWidth="0.53" android:strokeAlpha="0.15" android:strokeLineCap="round" />
+                    <path android:pathData="M328.4,-2.8 L327.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.53" android:strokeAlpha="0.28" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far27">
+                    <path android:pathData="M253.9,-6.1 L253.3,-2.3" android:strokeColor="#CFE3FF" android:strokeWidth="0.55" android:strokeAlpha="0.16" android:strokeLineCap="round" />
+                    <path android:pathData="M253.4,-2.7 L252.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.55" android:strokeAlpha="0.30" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far28">
+                    <path android:pathData="M105.2,-8.0 L104.4,-3.0" android:strokeColor="#CFE3FF" android:strokeWidth="0.56" android:strokeAlpha="0.15" android:strokeLineCap="round" />
+                    <path android:pathData="M104.5,-3.6 L103.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.56" android:strokeAlpha="0.27" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far29">
+                    <path android:pathData="M88.4,-8.6 L87.4,-3.3" android:strokeColor="#CFE3FF" android:strokeWidth="0.55" android:strokeAlpha="0.16" android:strokeLineCap="round" />
+                    <path android:pathData="M87.5,-3.9 L86.8,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.55" android:strokeAlpha="0.29" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far30">
+                    <path android:pathData="M302.3,-7.3 L301.5,-2.8" android:strokeColor="#CFE3FF" android:strokeWidth="0.57" android:strokeAlpha="0.15" android:strokeLineCap="round" />
+                    <path android:pathData="M301.6,-3.3 L301.1,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.57" android:strokeAlpha="0.26" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far31">
+                    <path android:pathData="M13.2,-7.3 L12.4,-2.8" android:strokeColor="#CFE3FF" android:strokeWidth="0.47" android:strokeAlpha="0.17" android:strokeLineCap="round" />
+                    <path android:pathData="M12.5,-3.3 L11.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.47" android:strokeAlpha="0.31" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far32">
+                    <path android:pathData="M339.0,-8.5 L338.2,-3.2" android:strokeColor="#CFE3FF" android:strokeWidth="0.57" android:strokeAlpha="0.15" android:strokeLineCap="round" />
+                    <path android:pathData="M338.3,-3.8 L337.7,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.57" android:strokeAlpha="0.27" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_far33">
+                    <path android:pathData="M187.0,-6.2 L186.4,-2.4" android:strokeColor="#CFE3FF" android:strokeWidth="0.51" android:strokeAlpha="0.16" android:strokeLineCap="round" />
+                    <path android:pathData="M186.5,-2.8 L186.1,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.51" android:strokeAlpha="0.29" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid0">
+                    <path android:pathData="M193.7,-11.8 L192.6,-4.5" android:strokeColor="#D9EAFF" android:strokeWidth="0.76" android:strokeAlpha="0.19" android:strokeLineCap="round" />
+                    <path android:pathData="M192.7,-5.3 L191.8,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.76" android:strokeAlpha="0.35" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid1">
+                    <path android:pathData="M192.8,-12.7 L191.6,-4.8" android:strokeColor="#D9EAFF" android:strokeWidth="0.87" android:strokeAlpha="0.24" android:strokeLineCap="round" />
+                    <path android:pathData="M191.7,-5.7 L190.8,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.87" android:strokeAlpha="0.43" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid2">
+                    <path android:pathData="M279.7,-11.4 L278.6,-4.3" android:strokeColor="#D9EAFF" android:strokeWidth="0.83" android:strokeAlpha="0.23" android:strokeLineCap="round" />
+                    <path android:pathData="M278.7,-5.1 L277.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.83" android:strokeAlpha="0.41" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid3">
+                    <path android:pathData="M139.2,-14.9 L137.6,-5.6" android:strokeColor="#D9EAFF" android:strokeWidth="0.77" android:strokeAlpha="0.23" android:strokeLineCap="round" />
+                    <path android:pathData="M137.8,-6.7 L136.6,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.77" android:strokeAlpha="0.41" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid4">
+                    <path android:pathData="M339.8,-14.2 L338.2,-5.4" android:strokeColor="#D9EAFF" android:strokeWidth="0.73" android:strokeAlpha="0.20" android:strokeLineCap="round" />
+                    <path android:pathData="M338.4,-6.4 L337.3,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.73" android:strokeAlpha="0.36" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid5">
+                    <path android:pathData="M64.3,-12.2 L63.2,-4.6" android:strokeColor="#D9EAFF" android:strokeWidth="0.80" android:strokeAlpha="0.23" android:strokeLineCap="round" />
+                    <path android:pathData="M63.3,-5.5 L62.5,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.80" android:strokeAlpha="0.42" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid6">
+                    <path android:pathData="M-26.4,-11.7 L-27.7,-4.4" android:strokeColor="#D9EAFF" android:strokeWidth="0.78" android:strokeAlpha="0.22" android:strokeLineCap="round" />
+                    <path android:pathData="M-27.5,-5.3 L-28.5,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.78" android:strokeAlpha="0.39" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid7">
+                    <path android:pathData="M315.4,-13.8 L314.0,-5.2" android:strokeColor="#D9EAFF" android:strokeWidth="0.84" android:strokeAlpha="0.24" android:strokeLineCap="round" />
+                    <path android:pathData="M314.2,-6.2 L313.2,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.84" android:strokeAlpha="0.43" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid8">
+                    <path android:pathData="M330.6,-12.9 L329.4,-4.9" android:strokeColor="#D9EAFF" android:strokeWidth="0.78" android:strokeAlpha="0.24" android:strokeLineCap="round" />
+                    <path android:pathData="M329.5,-5.8 L328.7,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.78" android:strokeAlpha="0.44" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid9">
+                    <path android:pathData="M-20.5,-14.0 L-21.9,-5.3" android:strokeColor="#D9EAFF" android:strokeWidth="0.89" android:strokeAlpha="0.21" android:strokeLineCap="round" />
+                    <path android:pathData="M-21.7,-6.3 L-22.8,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.89" android:strokeAlpha="0.38" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid10">
+                    <path android:pathData="M197.1,-13.3 L195.7,-5.0" android:strokeColor="#D9EAFF" android:strokeWidth="0.88" android:strokeAlpha="0.20" android:strokeLineCap="round" />
+                    <path android:pathData="M195.8,-6.0 L194.8,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.88" android:strokeAlpha="0.37" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid11">
+                    <path android:pathData="M13.4,-15.0 L11.7,-5.7" android:strokeColor="#D9EAFF" android:strokeWidth="0.72" android:strokeAlpha="0.23" android:strokeLineCap="round" />
+                    <path android:pathData="M11.9,-6.7 L10.7,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.72" android:strokeAlpha="0.42" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid12">
+                    <path android:pathData="M197.4,-11.2 L196.2,-4.3" android:strokeColor="#D9EAFF" android:strokeWidth="0.89" android:strokeAlpha="0.24" android:strokeLineCap="round" />
+                    <path android:pathData="M196.3,-5.0 L195.4,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.89" android:strokeAlpha="0.44" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid13">
+                    <path android:pathData="M23.9,-14.1 L22.4,-5.4" android:strokeColor="#D9EAFF" android:strokeWidth="0.84" android:strokeAlpha="0.21" android:strokeLineCap="round" />
+                    <path android:pathData="M22.5,-6.3 L21.4,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.84" android:strokeAlpha="0.39" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid14">
+                    <path android:pathData="M61.3,-13.5 L59.9,-5.1" android:strokeColor="#D9EAFF" android:strokeWidth="0.82" android:strokeAlpha="0.25" android:strokeLineCap="round" />
+                    <path android:pathData="M60.1,-6.1 L59.1,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.82" android:strokeAlpha="0.45" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid15">
+                    <path android:pathData="M137.2,-13.4 L135.6,-5.1" android:strokeColor="#D9EAFF" android:strokeWidth="0.71" android:strokeAlpha="0.23" android:strokeLineCap="round" />
+                    <path android:pathData="M135.8,-6.0 L134.6,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.71" android:strokeAlpha="0.42" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid16">
+                    <path android:pathData="M181.9,-12.1 L180.7,-4.6" android:strokeColor="#D9EAFF" android:strokeWidth="0.80" android:strokeAlpha="0.22" android:strokeLineCap="round" />
+                    <path android:pathData="M180.9,-5.5 L180.0,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.80" android:strokeAlpha="0.39" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid17">
+                    <path android:pathData="M-17.6,-14.5 L-19.0,-5.5" android:strokeColor="#D9EAFF" android:strokeWidth="0.82" android:strokeAlpha="0.23" android:strokeLineCap="round" />
+                    <path android:pathData="M-18.9,-6.5 L-19.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.82" android:strokeAlpha="0.42" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid18">
+                    <path android:pathData="M282.7,-14.3 L281.1,-5.4" android:strokeColor="#D9EAFF" android:strokeWidth="0.89" android:strokeAlpha="0.18" android:strokeLineCap="round" />
+                    <path android:pathData="M281.3,-6.4 L280.1,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.89" android:strokeAlpha="0.33" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid19">
+                    <path android:pathData="M44.3,-11.3 L43.1,-4.3" android:strokeColor="#D9EAFF" android:strokeWidth="0.84" android:strokeAlpha="0.21" android:strokeLineCap="round" />
+                    <path android:pathData="M43.3,-5.1 L42.4,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.84" android:strokeAlpha="0.39" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid20">
+                    <path android:pathData="M146.7,-13.2 L145.3,-5.0" android:strokeColor="#D9EAFF" android:strokeWidth="0.78" android:strokeAlpha="0.21" android:strokeLineCap="round" />
+                    <path android:pathData="M145.4,-5.9 L144.4,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.78" android:strokeAlpha="0.38" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid21">
+                    <path android:pathData="M165.8,-11.5 L164.5,-4.4" android:strokeColor="#D9EAFF" android:strokeWidth="0.86" android:strokeAlpha="0.25" android:strokeLineCap="round" />
+                    <path android:pathData="M164.6,-5.2 L163.7,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.86" android:strokeAlpha="0.45" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid22">
+                    <path android:pathData="M157.8,-12.3 L156.6,-4.7" android:strokeColor="#D9EAFF" android:strokeWidth="0.75" android:strokeAlpha="0.24" android:strokeLineCap="round" />
+                    <path android:pathData="M156.7,-5.5 L155.8,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.75" android:strokeAlpha="0.43" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid23">
+                    <path android:pathData="M189.4,-14.9 L188.0,-5.7" android:strokeColor="#D9EAFF" android:strokeWidth="0.82" android:strokeAlpha="0.24" android:strokeLineCap="round" />
+                    <path android:pathData="M188.2,-6.7 L187.1,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.82" android:strokeAlpha="0.44" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid24">
+                    <path android:pathData="M257.6,-14.8 L256.1,-5.6" android:strokeColor="#D9EAFF" android:strokeWidth="0.79" android:strokeAlpha="0.22" android:strokeLineCap="round" />
+                    <path android:pathData="M256.3,-6.7 L255.2,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.79" android:strokeAlpha="0.40" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid25">
+                    <path android:pathData="M100.4,-12.0 L99.3,-4.6" android:strokeColor="#D9EAFF" android:strokeWidth="0.90" android:strokeAlpha="0.23" android:strokeLineCap="round" />
+                    <path android:pathData="M99.4,-5.4 L98.6,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.90" android:strokeAlpha="0.41" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid26">
+                    <path android:pathData="M41.2,-13.3 L39.7,-5.1" android:strokeColor="#D9EAFF" android:strokeWidth="0.89" android:strokeAlpha="0.19" android:strokeLineCap="round" />
+                    <path android:pathData="M39.9,-6.0 L38.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.89" android:strokeAlpha="0.34" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid27">
+                    <path android:pathData="M-23.7,-11.2 L-24.9,-4.3" android:strokeColor="#D9EAFF" android:strokeWidth="0.86" android:strokeAlpha="0.20" android:strokeLineCap="round" />
+                    <path android:pathData="M-24.8,-5.0 L-25.7,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.86" android:strokeAlpha="0.36" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid28">
+                    <path android:pathData="M80.2,-11.4 L79.2,-4.3" android:strokeColor="#D9EAFF" android:strokeWidth="0.87" android:strokeAlpha="0.18" android:strokeLineCap="round" />
+                    <path android:pathData="M79.3,-5.1 L78.6,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.87" android:strokeAlpha="0.33" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_mid29">
+                    <path android:pathData="M114.7,-11.5 L113.7,-4.4" android:strokeColor="#D9EAFF" android:strokeWidth="0.74" android:strokeAlpha="0.23" android:strokeLineCap="round" />
+                    <path android:pathData="M113.8,-5.2 L113.0,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="0.74" android:strokeAlpha="0.43" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near0">
+                    <path android:pathData="M333.8,-24.0 L331.0,-9.1" android:strokeColor="#EAF4FF" android:strokeWidth="1.21" android:strokeAlpha="0.35" android:strokeLineCap="round" />
+                    <path android:pathData="M331.3,-10.8 L329.3,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.21" android:strokeAlpha="0.63" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near1">
+                    <path android:pathData="M84.3,-18.1 L82.3,-6.9" android:strokeColor="#EAF4FF" android:strokeWidth="1.12" android:strokeAlpha="0.32" android:strokeLineCap="round" />
+                    <path android:pathData="M82.6,-8.2 L81.1,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.12" android:strokeAlpha="0.59" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near2">
+                    <path android:pathData="M325.4,-22.4 L323.2,-8.5" android:strokeColor="#EAF4FF" android:strokeWidth="1.26" android:strokeAlpha="0.27" android:strokeLineCap="round" />
+                    <path android:pathData="M323.4,-10.1 L321.8,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.26" android:strokeAlpha="0.49" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near3">
+                    <path android:pathData="M281.7,-23.7 L279.4,-9.0" android:strokeColor="#EAF4FF" android:strokeWidth="1.19" android:strokeAlpha="0.27" android:strokeLineCap="round" />
+                    <path android:pathData="M279.7,-10.6 L278.0,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.19" android:strokeAlpha="0.50" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near4">
+                    <path android:pathData="M91.9,-19.0 L89.7,-7.2" android:strokeColor="#EAF4FF" android:strokeWidth="1.10" android:strokeAlpha="0.28" android:strokeLineCap="round" />
+                    <path android:pathData="M89.9,-8.5 L88.3,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.10" android:strokeAlpha="0.52" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near5">
+                    <path android:pathData="M238.5,-22.3 L235.9,-8.5" android:strokeColor="#EAF4FF" android:strokeWidth="1.20" android:strokeAlpha="0.26" android:strokeLineCap="round" />
+                    <path android:pathData="M236.2,-10.1 L234.3,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.20" android:strokeAlpha="0.46" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near6">
+                    <path android:pathData="M91.4,-18.2 L89.2,-6.9" android:strokeColor="#EAF4FF" android:strokeWidth="1.08" android:strokeAlpha="0.27" android:strokeLineCap="round" />
+                    <path android:pathData="M89.5,-8.2 L87.9,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.08" android:strokeAlpha="0.48" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near7">
+                    <path android:pathData="M289.5,-24.2 L287.1,-9.2" android:strokeColor="#EAF4FF" android:strokeWidth="1.18" android:strokeAlpha="0.30" android:strokeLineCap="round" />
+                    <path android:pathData="M287.4,-10.9 L285.6,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.18" android:strokeAlpha="0.55" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near8">
+                    <path android:pathData="M126.6,-21.0 L124.1,-8.0" android:strokeColor="#EAF4FF" android:strokeWidth="1.06" android:strokeAlpha="0.31" android:strokeLineCap="round" />
+                    <path android:pathData="M124.3,-9.5 L122.5,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.06" android:strokeAlpha="0.57" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near9">
+                    <path android:pathData="M186.5,-18.9 L184.6,-7.2" android:strokeColor="#EAF4FF" android:strokeWidth="1.18" android:strokeAlpha="0.35" android:strokeLineCap="round" />
+                    <path android:pathData="M184.8,-8.5 L183.3,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.18" android:strokeAlpha="0.63" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near10">
+                    <path android:pathData="M355.9,-22.1 L353.3,-8.4" android:strokeColor="#EAF4FF" android:strokeWidth="1.09" android:strokeAlpha="0.32" android:strokeLineCap="round" />
+                    <path android:pathData="M353.6,-10.0 L351.8,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.09" android:strokeAlpha="0.59" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near11">
+                    <path android:pathData="M-29.6,-18.5 L-31.4,-7.0" android:strokeColor="#EAF4FF" android:strokeWidth="1.24" android:strokeAlpha="0.28" android:strokeLineCap="round" />
+                    <path android:pathData="M-31.2,-8.3 L-32.5,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.24" android:strokeAlpha="0.51" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near12">
+                    <path android:pathData="M61.5,-25.3 L59.2,-9.6" android:strokeColor="#EAF4FF" android:strokeWidth="1.25" android:strokeAlpha="0.29" android:strokeLineCap="round" />
+                    <path android:pathData="M59.4,-11.4 L57.7,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.25" android:strokeAlpha="0.53" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near13">
+                    <path android:pathData="M111.9,-21.2 L109.8,-8.1" android:strokeColor="#EAF4FF" android:strokeWidth="1.20" android:strokeAlpha="0.35" android:strokeLineCap="round" />
+                    <path android:pathData="M110.0,-9.6 L108.5,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.20" android:strokeAlpha="0.64" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near14">
+                    <path android:pathData="M178.4,-20.5 L176.4,-7.8" android:strokeColor="#EAF4FF" android:strokeWidth="1.30" android:strokeAlpha="0.33" android:strokeLineCap="round" />
+                    <path android:pathData="M176.7,-9.2 L175.2,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.30" android:strokeAlpha="0.61" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near15">
+                    <path android:pathData="M55.8,-24.1 L53.2,-9.2" android:strokeColor="#EAF4FF" android:strokeWidth="1.02" android:strokeAlpha="0.26" android:strokeLineCap="round" />
+                    <path android:pathData="M53.5,-10.8 L51.6,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.02" android:strokeAlpha="0.46" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near16">
+                    <path android:pathData="M84.3,-25.0 L81.3,-9.5" android:strokeColor="#EAF4FF" android:strokeWidth="1.21" android:strokeAlpha="0.28" android:strokeLineCap="round" />
+                    <path android:pathData="M81.6,-11.3 L79.4,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.21" android:strokeAlpha="0.51" android:strokeLineCap="round" />
+                </group>
+                <group android:name="r_near17">
+                    <path android:pathData="M216.3,-25.5 L213.2,-9.7" android:strokeColor="#EAF4FF" android:strokeWidth="1.15" android:strokeAlpha="0.27" android:strokeLineCap="round" />
+                    <path android:pathData="M213.6,-11.5 L211.4,0.0" android:strokeColor="#FFFFFF" android:strokeWidth="1.15" android:strokeAlpha="0.48" android:strokeLineCap="round" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="r_far0"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1493" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="190.79" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1142" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1493" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-34.91" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1142" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far1"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1393" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="192.00" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="58" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1393" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-32.10" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="58" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far2"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1448" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="191.01" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="374" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1448" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-29.68" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="374" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far3"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1365" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="187.99" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="392" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1365" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-31.48" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="392" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far4"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1525" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="186.43" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="156" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1525" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-29.85" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="156" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far5"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1294" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="186.60" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="194" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1294" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-29.79" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="194" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far6"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1389" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="189.46" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="910" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1389" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-28.26" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="910" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far7"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1674" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="189.76" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1580" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1674" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-27.75" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1580" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far8"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1491" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="191.84" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="824" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1491" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-28.34" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="824" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far9"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1503" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="190.43" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1295" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1503" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-33.47" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1295" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far10"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1538" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="186.24" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1409" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1538" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-27.10" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1409" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far11"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1521" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="188.93" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="188" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1521" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-29.07" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="188" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far12"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1250" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="186.10" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="127" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1250" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-33.01" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="127" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far13"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1372" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="190.76" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="180" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1372" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-29.29" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="180" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far14"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1687" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="190.00" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="277" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1687" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-28.84" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="277" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far15"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1275" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="187.44" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="477" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1275" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-28.70" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="477" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far16"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1463" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="190.02" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1002" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1463" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-27.87" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1002" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far17"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1526" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="189.04" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="565" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1526" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-28.49" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="565" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far18"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1626" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="187.73" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="289" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1626" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-36.43" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="289" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far19"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1467" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="186.05" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="338" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1467" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-35.26" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="338" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far20"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1668" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="186.65" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1573" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1668" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-33.75" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1573" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far21"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1696" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="188.41" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="176" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1696" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-30.62" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="176" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far22"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1636" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="191.15" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1484" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1636" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-28.54" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1484" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far23"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1508" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="192.00" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1094" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1508" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-30.25" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1094" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far24"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1611" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="188.40" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1349" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1611" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-33.17" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1349" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far25"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1650" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="187.86" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1425" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1650" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-30.29" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1425" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far26"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1279" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="186.29" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1080" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1279" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-30.84" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="1080" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far27"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1388" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="186.13" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="329" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1388" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-30.84" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="329" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far28"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1442" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="189.92" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="177" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1442" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-30.60" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="177" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far29"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1252" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="191.28" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="96" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1252" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-33.86" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="96" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far30"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1669" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="188.70" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="157" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1669" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-32.12" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="157" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far31"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1576" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="188.58" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="535" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1576" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-33.23" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="535" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far32"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1592" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="190.91" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="179" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1592" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-31.18" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="179" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_far33"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="1341" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="186.42" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="986" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="1341" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-27.12" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="986" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid0"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="884" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="197.63" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="591" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="884" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-31.25" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="591" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid1"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="862" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="199.49" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="713" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="862" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-31.54" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="713" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid2"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="844" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="196.77" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="347" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="844" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-31.92" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="347" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid3"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="825" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="203.72" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="363" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="825" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-34.60" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="363" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid4"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="874" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="202.37" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="299" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="874" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-35.97" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="299" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid5"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="831" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="198.42" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="296" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="831" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-29.34" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="296" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid6"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="917" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="197.38" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="432" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="917" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-35.57" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="432" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid7"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="898" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="201.53" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="364" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="898" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-31.22" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="364" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid8"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="869" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="199.78" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="626" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="869" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-30.03" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="626" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid9"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="873" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="202.01" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="696" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="873" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-33.39" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="696" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid10"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="828" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="200.54" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="612" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="828" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-35.21" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="612" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid11"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="796" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="203.98" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="169" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="796" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-36.14" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="169" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid12"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="929" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="196.38" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="262" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="929" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-34.92" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="262" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid13"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="785" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="202.18" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="521" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="785" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-36.10" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="521" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid14"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="883" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="201.06" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="109" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="883" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-31.97" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="109" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid15"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="884" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="200.89" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="478" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="884" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-38.95" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="478" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid16"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="909" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="198.22" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="901" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="909" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-30.02" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="901" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid17"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="802" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="202.99" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="183" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="802" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-32.85" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="183" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid18"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="899" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="202.63" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="548" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="899" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-36.70" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="548" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid19"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="822" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="196.69" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="117" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="822" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-32.08" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="117" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid20"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="854" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="200.36" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="172" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="854" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-35.23" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="172" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid21"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="950" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="196.98" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="269" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="950" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-35.61" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="269" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid22"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="771" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="198.64" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="27" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="771" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-31.39" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="27" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid23"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="868" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="203.74" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="93" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="868" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-31.85" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="93" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid24"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="943" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="203.59" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="799" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="943" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-32.83" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="799" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid25"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="885" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="197.98" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="608" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="885" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-29.45" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="608" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid26"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="767" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="200.62" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="36" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="767" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-35.11" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="36" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid27"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="879" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="196.40" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="520" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="879" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-34.71" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="520" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid28"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="879" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="196.73" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="37" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="879" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-29.12" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="37" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_mid29"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="903" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="197.08" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="275" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="903" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-28.95" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="275" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near0"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="603" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="222.09" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="263" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="603" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-42.03" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="263" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near1"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="514" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="210.25" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="6" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="514" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-36.35" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="6" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near2"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="478" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="218.89" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="406" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="478" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-34.46" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="406" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near3"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="571" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="221.31" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="132" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="571" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-35.37" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="132" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near4"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="589" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="211.98" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="252" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="589" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-40.20" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="252" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near5"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="601" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="218.70" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="598" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="601" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-41.50" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="598" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near6"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="604" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="210.44" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="154" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="604" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-39.88" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="154" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near7"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="580" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="222.38" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="408" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="580" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-35.47" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="408" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near8"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="570" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="216.09" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="436" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="570" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-41.87" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="436" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near9"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="599" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="211.77" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="585" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="599" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-35.75" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="585" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near10"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="487" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="218.29" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="272" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="487" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-40.76" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="272" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near11"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="545" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="211.01" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="149" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="545" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-32.95" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="149" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near12"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="586" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="224.60" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="416" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="586" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-33.68" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="416" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near13"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="500" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="216.47" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="118" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="500" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-34.59" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="118" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near14"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="494" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="214.94" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="225" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="494" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-33.41" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="225" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near15"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="579" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="222.20" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="324" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="579" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-38.54" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="324" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near16"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="491" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="224.05" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="103" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="491" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-43.37" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="103" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="r_near17"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="557" android:propertyName="translateY" android:valueFrom="0.00" android:valueTo="224.96" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="394" android:interpolator="@android:anim/linear_interpolator" />
+        <objectAnimator android:duration="557" android:propertyName="translateX" android:valueFrom="0.00" android:valueTo="-43.65" android:repeatCount="infinite" android:repeatMode="restart" android:startOffset="394" android:interpolator="@android:anim/linear_interpolator" />
+    </set></aapt:attr></target>
+    <target android:name="rain_wind"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="5200" android:propertyName="rotation" android:valueFrom="-1.80" android:valueTo="1.80" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="0" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        <objectAnimator android:duration="7300" android:propertyName="translateX" android:valueFrom="-3.00" android:valueTo="3.00" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="900" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+    </set></aapt:attr></target>
+</animated-vector>
