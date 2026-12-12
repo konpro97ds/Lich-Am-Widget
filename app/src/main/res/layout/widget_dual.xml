@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp">
+
+    <ImageView android:id="@+id/iv_glass_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" />
+
+    <FrameLayout
+        android:id="@+id/frame_clip"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="1dp"
+        android:background="@drawable/bg_glass_clip_mask"
+        android:backgroundTint="#00000000"
+        android:clipToOutline="true">
+        <ImageView android:id="@+id/iv_art" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone" />
+    </FrameLayout>
+
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:padding="6dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:padding="8dp" android:background="@drawable/bg_glass_panel" android:layout_margin="3dp">
+<TextView android:id="@+id/tv_clock_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="T2 07/12" android:textColor="#FFFFFF" android:textSize="10.5sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" />
+<TextClock android:id="@+id/tc_clock" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:gravity="center" android:textColor="#FFFFFF" android:textStyle="bold" android:includeFontPadding="false" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="60sp" android:autoSizeStepGranularity="2sp" />
+<TextView android:id="@+id/tv_solar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Thứ Hai, 07/12/2026" android:textColor="#FFFFFF" android:textSize="11sp" android:ellipsize="end" android:maxLines="2" android:includeFontPadding="false" android:textStyle="bold" />
+<TextView android:id="@+id/tv_lunar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Âm lịch" android:textColor="#FFFFFF" android:textSize="10.5sp" android:ellipsize="end" android:maxLines="2" android:includeFontPadding="false" />
+<FrameLayout android:layout_width="6dp" android:layout_height="4dp" />
+<ProgressBar android:id="@+id/pb_batt" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="5dp" android:max="100" android:progress="80" />
+<TextView android:id="@+id/tv_batt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pin 80%" android:textColor="#FFFFFF" android:textSize="10sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:padding="8dp" android:gravity="center_vertical" android:background="@drawable/bg_glass_panel" android:layout_margin="3dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<TextView android:id="@+id/tv_city" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="TP. Hồ Chí Minh" android:textColor="#FFFFFF" android:textSize="10sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" />
+<TextView android:id="@+id/tv_refresh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="↻" android:textColor="#FFFFFF" android:textSize="15sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:padding="6dp"  />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<TextView android:id="@+id/tv_temp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="30°C" android:textColor="#FFFFFF" android:textSize="30sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" />
+<TextView android:id="@+id/tv_emoji" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⛅" android:textColor="#FFFFFF" android:textSize="26sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" />
+</LinearLayout>
+<TextView android:id="@+id/tv_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mây rải rác" android:textColor="#FFFFFF" android:textSize="11sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" />
+<LinearLayout android:visibility="gone" android:id="@+id/row_music" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+<TextView android:id="@+id/tv_music" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="♪" android:textColor="#FFFFFF" android:textSize="10sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:gravity="end" android:maxWidth="160dp" />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="end">
+<TextView android:id="@+id/btn_music_prev" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⏮" android:textColor="#FFFFFF" android:textSize="14sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:paddingHorizontal="8dp" android:paddingVertical="4dp" />
+<TextView android:id="@+id/btn_music_play" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▶" android:textColor="#FFFFFF" android:textSize="14sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:paddingHorizontal="8dp" android:paddingVertical="4dp" />
+<TextView android:id="@+id/btn_music_next" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⏭" android:textColor="#FFFFFF" android:textSize="14sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:paddingHorizontal="8dp" android:paddingVertical="4dp" />
+</LinearLayout>
+</LinearLayout>
+<FrameLayout android:layout_width="6dp" android:layout_height="3dp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView android:id="@+id/tv_aqi" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="AQI --" android:textColor="#FFFFFF" android:textSize="10sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" />
+<TextView android:id="@+id/tv_uv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="UV --" android:textColor="#FFFFFF" android:textSize="10sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView android:id="@+id/tv_wind" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Gió --" android:textColor="#FFFFFF" android:textSize="10sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" />
+<TextView android:id="@+id/tv_rain" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Mưa --" android:textColor="#FFFFFF" android:textSize="10sp" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</FrameLayout>
