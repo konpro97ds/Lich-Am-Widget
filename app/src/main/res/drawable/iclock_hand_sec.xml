@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- "Kim" giây = một vạch đỏ sáng ở mép đồng hồ; mỗi giây xoay sang vạch kế tiếp, 60 giây đủ một vòng -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="100dp" android:height="100dp" android:viewportWidth="100" android:viewportHeight="100">
-    <path android:pathData="M50,3 L50,10.5" android:strokeColor="#44FF3B30" android:strokeWidth="4.4" android:strokeLineCap="round" android:fillColor="#00000000" />
-    <path android:pathData="M50,3.2 L50,10" android:strokeColor="#FFFF3B30" android:strokeWidth="2.2" android:strokeLineCap="round" android:fillColor="#00000000" />
-</vector>
