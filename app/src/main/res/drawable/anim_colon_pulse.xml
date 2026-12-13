@@ -1,35 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt">
-    <aapt:attr name="android:drawable">
-        <vector
-            android:width="11dp"
-            android:height="36dp"
-            android:viewportWidth="11"
-            android:viewportHeight="36">
-
-            <path
-                android:name="colon_dots"
-                android:fillColor="#FFFFFFFF"
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:oneshot="false">
+    <item android:duration="450">
+        <vector android:width="11dp" android:height="36dp" android:viewportWidth="11" android:viewportHeight="36">
+            <path android:fillColor="#FFFFFFFF"
                 android:pathData="M5.5,12.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M5.5,23.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
         </vector>
-    </aapt:attr>
-
-    <!-- Chu kỳ 1000ms = 1 giây: sáng chói đầu giây, dịu xuống phần còn lại -->
-    <target android:name="colon_dots">
-        <aapt:attr name="android:animation">
-            <objectAnimator
-                android:propertyName="fillAlpha"
-                android:duration="1000"
-                android:repeatCount="infinite"
-                android:repeatMode="restart">
-                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
-                    <keyframe android:fraction="0.00" android:value="1.0" />
-                    <keyframe android:fraction="0.14" android:value="1.0" />
-                    <keyframe android:fraction="0.62" android:value="0.30" />
-                    <keyframe android:fraction="1.00" android:value="0.30" />
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-</animated-vector>
+    </item>
+    <item android:duration="550">
+        <vector android:width="11dp" android:height="36dp" android:viewportWidth="11" android:viewportHeight="36">
+            <path android:fillColor="#4DFFFFFF"
+                android:pathData="M5.5,12.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M5.5,23.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+        </vector>
+    </item>
+</animation-list>
