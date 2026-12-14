@@ -613,7 +613,7 @@ class MainActivity : AppCompatActivity() {
         previewAlt.visibility = View.VISIBLE
         previewAlt.removeAllViews()
         val d = resources.displayMetrics.density
-        previewWrapper.layoutParams = previewWrapper.layoutParams.apply { height = (176 * d).toInt() }
+        previewWrapper.layoutParams = previewWrapper.layoutParams.apply { height = (245 * d).toInt() }
         previewAlt.addView(ImageView(this).apply {
             setImageResource(res)
             scaleType = ImageView.ScaleType.FIT_CENTER
@@ -857,9 +857,12 @@ class MainActivity : AppCompatActivity() {
             renderAltPreview(t)
             return
         }
+        val previewHeightDp = 245
         previewAlt.visibility = View.GONE
         previewRoot.visibility = View.VISIBLE
-        previewWrapper.layoutParams = previewWrapper.layoutParams.apply { height = (168 * resources.displayMetrics.density).toInt() }
+        previewWrapper.layoutParams = previewWrapper.layoutParams.apply {
+            height = (previewHeightDp * resources.displayMetrics.density).toInt()
+        }
         val cityIdx = spCitySelect.selectedItemPosition
         val overrideCity = if (cityIdx == 0) null else "🏙️ ${cityList[cityIdx].name}"
 
@@ -890,7 +893,7 @@ class MainActivity : AppCompatActivity() {
             sceneSize = sbSceneSize.progress + 50,
             sceneShift = sbSceneShift.progress - 60,
             previewWidthDp = previewWidthDp(),
-            previewHeightDp = 168
+            previewHeightDp = previewHeightDp
         )
         try {
             WidgetPreviewHelper.renderPreview(this, previewRoot, cfg)
