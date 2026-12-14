@@ -385,10 +385,11 @@
                         <ProgressBar
                             android:id="@+id/pb_colon"
                             android:layout_width="11dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginHorizontal="2dp"
-                            android:indeterminate="true"
-                            android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+    android:layout_height="36dp"
+    android:layout_gravity="center_vertical"
+    android:layout_marginHorizontal="2dp"
+    android:indeterminate="true"
+    android:indeterminateDrawable="@drawable/anim_colon_pulse" />
 
                         <TextClock
                             android:id="@+id/tc_minute"
@@ -518,12 +519,13 @@
                         android:textStyle="bold" />
 
                     <ProgressBar
-                        android:id="@+id/pb_colon_c"
-                        android:layout_width="11dp"
-                        android:layout_height="match_parent"
-                        android:layout_marginHorizontal="2dp"
-                        android:indeterminate="true"
-                        android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+    android:id="@+id/pb_colon_c"
+    android:layout_width="11dp"
+    android:layout_height="36dp"
+    android:layout_gravity="center_vertical"
+    android:layout_marginHorizontal="2dp"
+    android:indeterminate="true"
+    android:indeterminateDrawable="@drawable/anim_colon_pulse" />
 
                     <TextClock
                         android:id="@+id/tc_minute_c"
@@ -636,12 +638,13 @@
                             android:textStyle="bold" />
 
                         <ProgressBar
-                            android:id="@+id/pb_colon_r"
-                            android:layout_width="11dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginHorizontal="2dp"
-                            android:indeterminate="true"
-                            android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+    android:id="@+id/pb_colon_r"
+    android:layout_width="11dp"
+    android:layout_height="36dp"
+    android:layout_gravity="center_vertical"
+    android:layout_marginHorizontal="2dp"
+    android:indeterminate="true"
+    android:indeterminateDrawable="@drawable/anim_colon_pulse" />
 
                         <TextClock
                             android:id="@+id/tc_minute_r"
