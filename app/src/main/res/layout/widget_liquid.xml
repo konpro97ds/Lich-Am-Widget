@@ -323,8 +323,8 @@
         <TextView
             android:id="@+id/tv_greeting"
             android:layout_width="match_parent"
-            android:layout_marginEnd="34dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="34dp"
             android:ellipsize="end"
             android:maxLines="2"
             android:text="Chào buổi sáng ⚙"
@@ -336,8 +336,8 @@
         <TextView
             android:id="@+id/tv_quote"
             android:layout_width="match_parent"
-            android:layout_marginEnd="34dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="34dp"
             android:ellipsize="end"
             android:maxLines="2"
             android:textColor="#E2E8F0"
@@ -385,11 +385,12 @@
                         <ProgressBar
                             android:id="@+id/pb_colon"
                             android:layout_width="11dp"
-    android:layout_height="36dp"
-    android:layout_gravity="center_vertical"
-    android:layout_marginHorizontal="2dp"
-    android:indeterminate="true"
-    android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+                            android:layout_height="36dp"
+                            android:layout_gravity="center_vertical"
+                            android:layout_marginHorizontal="2dp"
+                            android:indeterminate="true"
+                            android:indeterminateOnly="true"
+                            android:indeterminateDrawable="@drawable/anim_colon_pulse" />
 
                         <TextClock
                             android:id="@+id/tc_minute"
@@ -519,13 +520,14 @@
                         android:textStyle="bold" />
 
                     <ProgressBar
-    android:id="@+id/pb_colon_c"
-    android:layout_width="11dp"
-    android:layout_height="36dp"
-    android:layout_gravity="center_vertical"
-    android:layout_marginHorizontal="2dp"
-    android:indeterminate="true"
-    android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+                        android:id="@+id/pb_colon_c"
+                        android:layout_width="11dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginHorizontal="2dp"
+                        android:indeterminate="true"
+                        android:indeterminateOnly="true"
+                        android:indeterminateDrawable="@drawable/anim_colon_pulse" />
 
                     <TextClock
                         android:id="@+id/tc_minute_c"
@@ -638,13 +640,14 @@
                             android:textStyle="bold" />
 
                         <ProgressBar
-    android:id="@+id/pb_colon_r"
-    android:layout_width="11dp"
-    android:layout_height="36dp"
-    android:layout_gravity="center_vertical"
-    android:layout_marginHorizontal="2dp"
-    android:indeterminate="true"
-    android:indeterminateDrawable="@drawable/anim_colon_pulse" />
+                            android:id="@+id/pb_colon_r"
+                            android:layout_width="11dp"
+                            android:layout_height="36dp"
+                            android:layout_gravity="center_vertical"
+                            android:layout_marginHorizontal="2dp"
+                            android:indeterminate="true"
+                            android:indeterminateOnly="true"
+                            android:indeterminateDrawable="@drawable/anim_colon_pulse" />
 
                         <TextClock
                             android:id="@+id/tc_minute_r"
