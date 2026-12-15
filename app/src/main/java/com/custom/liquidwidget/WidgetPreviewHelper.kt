@@ -264,6 +264,29 @@ object WidgetPreviewHelper {
 
         root.findViewById<ImageView>(R.id.iv_solar_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, solarBitmapStr, 12.5f * cfg.textScale, mainColor, typeface))
         root.findViewById<ImageView>(R.id.iv_lunar_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, displayLunarOrHoliday, 12f * cfg.textScale * (cfg.lunarScale / 100f), accentColor, typeface))
+
+        // Dải hoa súng trôi trên nước khi tới Mùng 1 hoặc Rằm (15 Âm lịch)
+        val showLunarWaterLily = cfg.enableEffects && cfg.animate && (lunarToday.first == 1 || lunarToday.first == 15)
+        root.findViewById<ImageView>(R.id.iv_lunar_water_lily)?.apply {
+            if (showLunarWaterLily) {
+                val density = context.resources.displayMetrics.density
+                val lilyW = if (width > 0) width else (cfg.previewWidthDp * 0.5f * density).toInt().coerceAtLeast(220)
+                val lilyH = if (height > 0) height else (30f * density).toInt().coerceAtLeast(56)
+                setImageBitmap(
+                    WidgetArtRenderer.drawLunarWaterLilyBitmap(
+                        widthPx = lilyW,
+                        heightPx = lilyH,
+                        lunarDay = lunarToday.first,
+                        isNight = isNight,
+                        isLightTheme = style.isLight
+                    )
+                )
+                visibility = View.VISIBLE
+            } else {
+                visibility = View.GONE
+            }
+        }
+
         root.findViewById<ImageView>(R.id.iv_temp_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, tempStr, 31f * cfg.textScale, mainColor, typeface))
 
         fun bindTv(id: Int, txt: String, sp: Float, col: Int) {
@@ -349,7 +372,6 @@ object WidgetPreviewHelper {
                 this.typeface = typeface
             }
         }
-        // Tiết kiệm pin: dừng mọi lớp hiệu ứng chuyển động trong bản xem trước
         if (!cfg.animate) SceneEffects.ANIMATED_IDS.forEach { root.findViewById<View>(it)?.visibility = View.GONE }
     }
 }
