@@ -1,9 +1,7 @@
 package com.custom.liquidwidget
 
 import java.util.Calendar
-import java.util.TimeZone
 import kotlin.math.PI
-import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.sin
 
@@ -35,6 +33,108 @@ object LunarCalendar {
         val fullText = "$dayPrefix/$lunarMonth$leapStr · Năm $canChiYear"
 
         return Triple(lunarDay, lunarMonth, fullText)
+    }
+
+    /**
+     * Ngày cúng lễ dân gian & ngày vía Phật giáo theo Âm lịch Việt Nam.
+     * Trả về chuỗi mô tả (rỗng nếu ngày thường).
+     */
+    fun getFolkBuddhistObservance(dd: Int, mm: Int, yy: Int): String {
+        val lunar = convertSolar2Lunar(dd, mm, yy, 7.0)
+        val lDay = lunar[0]
+        val lMonth = lunar[1]
+        val isLeap = lunar[3] == 1
+        if (isLeap) return ""
+
+        // Các ngày vía / lễ Phật giáo & tín ngưỡng dân gian cố định theo tháng/ngày Âm lịch
+        val specific = when (lMonth to lDay) {
+            1 to 1 -> "🙏 Vía Đức Di Lặc · Cúng Mùng 1 Đầu Năm"
+            1 to 8 -> "🕯️ Cúng Sao Giải Hạn Đầu Năm"
+            1 to 9 -> "🙏 Vía Ngọc Hoàng Thượng Đế"
+            1 to 10 -> "🪙 Vía Thần Tài"
+            1 to 15 -> "🏮 Lễ Thượng Nguyên · Rằm Tháng Giêng"
+            2 to 8 -> "🪷 Phật Thích Ca Xuất Gia"
+            2 to 15 -> "🪷 Phật Thích Ca Nhập Niết Bàn"
+            2 to 19 -> "🪷 Vía Bồ Tát Quán Thế Âm (Đản Sanh)"
+            2 to 21 -> "🪷 Vía Bồ Tát Phổ Hiền"
+            3 to 3 -> "🍡 Cúng Tết Hàn Thực"
+            3 to 16 -> "🪷 Vía Bồ Tát Chuẩn Đề"
+            4 to 4 -> "🪷 Vía Bồ Tát Văn Thù"
+            4 to 8 -> "🪷 Tắm Phật · Mùng 8 Tháng Tư"
+            4 to 15 -> "🪷 Đại Lễ Phật Đản"
+            5 to 5 -> "🌿 Cúng Tết Đoan Ngọ (Diệt Sâu Bọ)"
+            6 to 19 -> "🪷 Vía Bồ Tát Quán Thế Âm (Thành Đạo)"
+            7 to 7 -> "🌌 Lễ Thất Tịch"
+            7 to 13 -> "🪷 Vía Bồ Tát Đại Thế Chí"
+            7 to 15 -> "🌹 Lễ Vu Lan · Xá Tội Vong Nhân"
+            7 to 30 -> "🪷 Vía Bồ Tát Địa Tạng"
+            8 to 15 -> "🌕 Cúng Rằm Trung Thu"
+            9 to 9 -> "🌼 Tết Trùng Cửu"
+            9 to 19 -> "🪷 Vía Bồ Tát Quán Thế Âm (Xuất Gia)"
+            9 to 30 -> "🪷 Vía Phật Dược Sư"
+            10 to 10 -> "🌾 Tết Cơm Mới (Thường Tân)"
+            10 to 15 -> "🏮 Lễ Hạ Nguyên · Rằm Tháng Mười"
+            11 to 17 -> "🪷 Vía Phật A Di Đà"
+            12 to 8 -> "🪷 Lễ Phật Thành Đạo (Mùng 8 Chạp)"
+            12 to 16 -> "🕯️ Cúng Tất Niên Cuối Năm"
+            12 to 23 -> "🐟 Cúng Ông Công Ông Táo"
+            else -> ""
+        }
+        if (specific.isNotEmpty()) return specific
+
+        // Ngày sóc / vọng định kỳ hằng tháng
+        return when (lDay) {
+            1 -> "🕯️ Cúng Mùng 1 Đầu Tháng"
+            15 -> "🌕 Cúng Rằm Giữa Tháng"
+            else -> ""
+        }
+    }
+
+    /**
+     * Ghép hiển thị vùng Lịch Âm & Sự kiện theo quy tắc:
+     * Trùng nhiều thông tin trong ngày thì mỗi mục xuống một dòng (\n).
+     */
+    fun formatLunarDisplay(
+        baseLunarStr: String,
+        holidayName: String,
+        gcalEvent: String,
+        folkBuddhistEvent: String,
+        countdownStr: String
+    ): String {
+        val lines = mutableListOf<String>()
+
+        // 1. Ngày lễ lớn (nếu có)
+        if (holidayName.isNotBlank()) {
+            lines += holidayName
+        }
+
+        // 2. Sự kiện Google Calendar trong ngày (nếu có và không trùng tên ngày lễ)
+        if (gcalEvent.isNotBlank() && !gcalEvent.equals(holidayName, ignoreCase = true)) {
+            lines += "📅 $gcalEvent"
+        }
+
+        // 3. Ngày cúng lễ / vía Phật giáo (nếu có và chưa nằm trong tên ngày lễ)
+        if (folkBuddhistEvent.isNotBlank()) {
+            val cleanHoliday = holidayName.replace(Regex("^[^\\p{L}\\p{N}]+"), "").trim()
+            val cleanFolk = folkBuddhistEvent.replace(Regex("^[^\\p{L}\\p{N}]+"), "").trim()
+            val isDuplicate = cleanHoliday.isNotEmpty() && (
+                cleanFolk.contains(cleanHoliday, ignoreCase = true) ||
+                cleanHoliday.contains(cleanFolk, ignoreCase = true)
+            )
+            if (!isDuplicate) {
+                lines += folkBuddhistEvent
+            }
+        }
+
+        // 4. Ngày Âm lịch gốc (luôn hiển thị)
+        lines += baseLunarStr
+
+        // 5. Đếm ngược (nếu bật chế độ LUNAR và đang không trùng ngày lễ)
+        if (countdownStr.isNotBlank()) {
+            lines += countdownStr
+        }
+
+        return lines.joinToString("\n")
     }
 
     const val SCENE_EMPTY = 0   // 23-24 tháng Chạp: chỉ cây mai
@@ -117,6 +217,8 @@ object LunarCalendar {
         "Vu Lan" to "Lên non mới biết non cao, nuôi con mới biết công lao mẫu từ.",
         "Trung Thu" to "Mười Rằm trăng náu, mười sáu trăng treo.",
         "Phật Đản" to "Thương người như thể thương thân.",
+        "Quán Thế Âm" to "Ở hiền gặp lành.",
+        "Thần Tài" to "Buôn có bạn, bán có phường.",
         "Giải Phóng" to "Không có gì quý hơn độc lập, tự do.",
         "Quốc Khánh" to "Không có gì quý hơn độc lập, tự do.",
         "Văn Hóa Việt Nam" to "Bầu ơi thương lấy bí cùng, tuy rằng khác giống nhưng chung một giàn.",
@@ -215,10 +317,12 @@ object LunarCalendar {
      */
     fun pickQuote(mode: String, holiday: HolidayInfo, dd: Int, mm: Int, yy: Int): String = when (mode) {
         "OFF" -> ""
-        "DAILY" -> holiday.quote.ifEmpty { getDailyProverb(dd, mm, yy) }
-        else -> holiday.quote
+        "DAILY" -> holiday.quote.ifEmpty {
+            val folk = getFolkBuddhistObservance(dd, mm, yy)
+            quoteFor(folk).ifEmpty { getDailyProverb(dd, mm, yy) }
+        }
+        else -> holiday.quote.ifEmpty { quoteFor(getFolkBuddhistObservance(dd, mm, yy)) }
     }
-
 
     /**
      * Kiểm tra ngày lễ Việt Nam & Quốc tế trong ngày hiện tại
