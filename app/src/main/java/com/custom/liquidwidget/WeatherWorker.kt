@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
+import java.text.Normalizer
 import java.util.Locale
 
 class WeatherWorker(
@@ -170,15 +171,56 @@ class WeatherWorker(
             val geocoder = Geocoder(context, Locale("vi", "VN"))
             val addr = geocoder.getFromLocation(lat, lon, 1)?.firstOrNull() ?: return null
             formatDetailedAddress(addr).ifBlank {
-                addr.adminArea ?: addr.subAdminArea ?: addr.locality
+                normalizeProvinceName(addr.adminArea ?: addr.subAdminArea ?: addr.locality)
             }
         } catch (_: Exception) {
             null
         }
     }
 
+    private fun stripAdministrativePrefix(value: String): String {
+        return value.trim()
+            .replace(Regex("^(thành phố|tp\\.?|tỉnh)\\s+", RegexOption.IGNORE_CASE), "")
+            .trim()
+    }
+
+    private fun normalizeKey(value: String): String {
+        val noPrefix = stripAdministrativePrefix(value)
+        val normalized = Normalizer.normalize(noPrefix, Normalizer.Form.NFD)
+            .replace(Regex("\\p{InCombiningDiacriticalMarks}+"), "")
+            .replace('đ', 'd')
+            .replace('Đ', 'D')
+            .lowercase(Locale.ROOT)
+            .replace(Regex("[^a-z0-9 ]"), " ")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+        return normalized
+    }
+
+    private fun isSamePlace(a: String, b: String): Boolean {
+        val ka = normalizeKey(a)
+        val kb = normalizeKey(b)
+        if (ka.isEmpty() || kb.isEmpty()) return false
+        return ka == kb || ka.contains(kb) || kb.contains(ka)
+    }
+
+    private fun normalizeProvinceName(rawProvince: String?): String {
+        val p = rawProvince?.trim().orEmpty()
+        if (p.isEmpty()) return ""
+        val key = normalizeKey(p)
+        return when {
+            key == "ho chi minh" || key == "thanh pho ho chi minh" -> "TP. Hồ Chí Minh"
+            key == "ha noi" || key == "thanh pho ha noi" -> "Hà Nội"
+            key == "da nang" || key == "thanh pho da nang" -> "Đà Nẵng"
+            key == "hai phong" || key == "thanh pho hai phong" -> "Hải Phòng"
+            key == "can tho" || key == "thanh pho can tho" -> "Cần Thơ"
+            else -> p
+        }
+    }
+
     private fun formatDetailedAddress(addr: Address): String {
-        val province = addr.adminArea?.trim().orEmpty()
+        val provinceRaw = addr.adminArea?.trim().orEmpty()
+        val provinceDisplay = normalizeProvinceName(provinceRaw)
         val rawParts = mutableListOf<String>()
 
         listOfNotNull(
@@ -186,40 +228,39 @@ class WeatherWorker(
             addr.locality?.trim(),
             addr.subAdminArea?.trim()
         ).forEach { part ->
-            if (part.isNotBlank() && !part.matches(Regex("^\\d+$"))) {
+            if (part.isNotBlank() && !part.matches(Regex("^\\d+$")) && !isSamePlace(part, provinceRaw)) {
                 rawParts += part
             }
         }
 
-        // Nếu thiếu cấp phường/xã/ấp trong các trường chuẩn thì thử tách từ dòng địa chỉ đầu tiên
+        // Bóc thêm cấp ấp/thôn/xóm/phường/xã/quận/huyện từ dòng địa chỉ nếu các trường trên thiếu hoặc trùng tỉnh/thành
         if (rawParts.isEmpty()) {
             val line0 = addr.getAddressLine(0)?.trim().orEmpty()
             if (line0.isNotBlank()) {
                 val segments = line0.split(",").map { it.trim() }.filter { it.isNotBlank() }
                 for (seg in segments) {
-                    if (province.isNotBlank() && seg.equals(province, ignoreCase = true)) break
-                    if (seg.matches(Regex("(?i)^(việt nam|vietnam)$"))) continue
-                    if (seg.contains("Đường", ignoreCase = true) || seg.matches(Regex("^\\d+.*"))) continue
+                    val segKey = normalizeKey(seg)
+                    if (provinceRaw.isNotBlank() && isSamePlace(seg, provinceRaw)) continue
+                    if (segKey == "viet nam") continue
+                    if (segKey.startsWith("duong ") || segKey.startsWith("so ") || seg.matches(Regex("^\\d+.*"))) continue
                     rawParts += seg
-                    if (rawParts.size >= 2) break
                 }
             }
         }
 
         val uniqueParts = mutableListOf<String>()
         for (p in rawParts) {
-            val pLower = p.lowercase()
-            val duplicate = uniqueParts.any { existing ->
-                val eLower = existing.lowercase()
-                eLower == pLower || eLower.contains(pLower) || pLower.contains(eLower)
+            if (uniqueParts.none { existing -> isSamePlace(existing, p) }) {
+                uniqueParts += p
             }
-            if (!duplicate) uniqueParts += p
         }
 
-        val combined = (uniqueParts.take(2) + listOfNotNull(province.takeIf { it.isNotBlank() }))
-            .distinctBy { it.lowercase() }
+        val selected = uniqueParts.take(2).toMutableList()
+        if (provinceDisplay.isNotBlank() && selected.none { isSamePlace(it, provinceDisplay) }) {
+            selected += provinceDisplay
+        }
 
-        return combined.joinToString(", ")
+        return selected.joinToString(", ")
     }
 
     private fun mapWmoToDesc(code: Int): String = when (code) {
