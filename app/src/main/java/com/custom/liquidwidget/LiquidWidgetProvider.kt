@@ -200,6 +200,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
             val views = RemoteViews(context.packageName, R.layout.widget_liquid)
             val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
+            val density = context.resources.displayMetrics.density
 
             val opts = appWidgetManager.getAppWidgetOptions(appWidgetId)
             val minW = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320).coerceAtLeast(220)
@@ -332,7 +333,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 context, minW, minH, clockSize, layoutMode,
                 prefs.getBoolean("scene_avoid", true), prefs.getInt("scene_size", 100), prefs.getInt("scene_shift", 0)
             )
-            val musicPx = if (WidgetKit.musicVisible(context)) (28 * context.resources.displayMetrics.density).toInt() else 0
+            val musicPx = if (WidgetKit.musicVisible(context)) (28 * density).toInt() else 0
             views.setViewPadding(R.id.frame_scene_stage, stagePad[0], stagePad[1], stagePad[2], stagePad[3] + musicPx)
             views.setViewVisibility(R.id.pb_weather_mid_autumn, if (showMidAutumn) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.pb_weather_xmas, if (showXmas) View.VISIBLE else View.GONE)
@@ -437,10 +438,10 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setImageViewBitmap(R.id.iv_lunar_custom, WidgetArtRenderer.drawTextBitmap(context, displayLunarOrHoliday, 12f * textScale * lunarScale, accentColor, typeface))
 
             // Dải hoa súng trôi trên nước khi tới Mùng 1 hoặc Rằm (15 Âm lịch)
-            val showLunarWaterLily = enableEffects && animate && (lunarToday.first == 1 || lunarToday.first == 15)
+            val showLunarWaterLily = enableEffects && (lunarToday.first == 1 || lunarToday.first == 15)
             if (showLunarWaterLily) {
-                val lilyW = (minW * 0.52f * context.resources.displayMetrics.density).toInt().coerceAtLeast(220)
-                val lilyH = (30f * context.resources.displayMetrics.density).toInt().coerceAtLeast(56)
+                val lilyW = (minW * 0.52f * density).toInt().coerceAtLeast((160f * density).toInt())
+                val lilyH = (26f * density).toInt().coerceAtLeast(48)
                 views.setImageViewBitmap(
                     R.id.iv_lunar_water_lily,
                     WidgetArtRenderer.drawLunarWaterLilyBitmap(
