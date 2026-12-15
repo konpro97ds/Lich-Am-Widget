@@ -46,7 +46,6 @@ object LunarCalendar {
         val isLeap = lunar[3] == 1
         if (isLeap) return ""
 
-        // Các ngày vía / lễ Phật giáo & tín ngưỡng dân gian cố định theo tháng/ngày Âm lịch
         val specific = when (lMonth to lDay) {
             1 to 1 -> "🙏 Vía Đức Di Lặc · Cúng Mùng 1 Đầu Năm"
             1 to 8 -> "🕯️ Cúng Sao Giải Hạn Đầu Năm"
@@ -82,7 +81,6 @@ object LunarCalendar {
         }
         if (specific.isNotEmpty()) return specific
 
-        // Ngày sóc / vọng định kỳ hằng tháng
         return when (lDay) {
             1 -> "🕯️ Cúng Mùng 1 Đầu Tháng"
             15 -> "🌕 Cúng Rằm Giữa Tháng"
@@ -103,17 +101,14 @@ object LunarCalendar {
     ): String {
         val lines = mutableListOf<String>()
 
-        // 1. Ngày lễ lớn (nếu có)
         if (holidayName.isNotBlank()) {
             lines += holidayName
         }
 
-        // 2. Sự kiện Google Calendar trong ngày (nếu có và không trùng tên ngày lễ)
         if (gcalEvent.isNotBlank() && !gcalEvent.equals(holidayName, ignoreCase = true)) {
             lines += "📅 $gcalEvent"
         }
 
-        // 3. Ngày cúng lễ / vía Phật giáo (nếu có và chưa nằm trong tên ngày lễ)
         if (folkBuddhistEvent.isNotBlank()) {
             val cleanHoliday = holidayName.replace(Regex("^[^\\p{L}\\p{N}]+"), "").trim()
             val cleanFolk = folkBuddhistEvent.replace(Regex("^[^\\p{L}\\p{N}]+"), "").trim()
@@ -126,10 +121,8 @@ object LunarCalendar {
             }
         }
 
-        // 4. Ngày Âm lịch gốc (luôn hiển thị)
         lines += baseLunarStr
 
-        // 5. Đếm ngược (nếu bật chế độ LUNAR và đang không trùng ngày lễ)
         if (countdownStr.isNotBlank()) {
             lines += countdownStr
         }
@@ -333,7 +326,6 @@ object LunarCalendar {
         val lMonth = lunar[1]
         val isLeap = lunar[3] == 1
 
-        // Kiểm tra ngày 30 (hoặc 29 thiếu) tháng Chạp (Tất Niên)
         val tomorrow = Calendar.getInstance().apply {
             set(yy, mm - 1, dd)
             add(Calendar.DAY_OF_MONTH, 1)
@@ -348,7 +340,6 @@ object LunarCalendar {
             return HolidayInfo("🧧 Giao Thừa · Tất Niên", "TET")
         }
 
-        // Lễ theo Âm lịch
         if (!isLeap) {
             when {
                 lMonth == 1 && lDay in 1..5 -> return HolidayInfo("🧧 Tết Nguyên Đán (Mùng $lDay)", "TET")
@@ -363,7 +354,6 @@ object LunarCalendar {
             }
         }
 
-        // Lễ theo Dương lịch
         return when {
             dd == 1 && mm == 1 -> HolidayInfo("🎉 Tết Dương Lịch", "NEW_YEAR")
             dd == 14 && mm == 2 -> HolidayInfo("💝 Lễ Tình Nhân", "NONE")
