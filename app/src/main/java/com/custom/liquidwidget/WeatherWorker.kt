@@ -1,8 +1,7 @@
 package com.custom.liquidwidget
 
-import android.appwidget.AppWidgetManager
-import android.content.ComponentName
 import android.content.Context
+import android.location.Address
 import android.location.Geocoder
 import android.location.Location
 import android.location.LocationManager
@@ -10,7 +9,6 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
@@ -93,7 +91,6 @@ class WeatherWorker(
             }
             editor.apply()
 
-            val manager = AppWidgetManager.getInstance(appContext)
             WidgetUpdater.updateAll(appContext)
             Result.success()
         } catch (_: Exception) {
@@ -171,12 +168,58 @@ class WeatherWorker(
     private fun resolveCityName(context: Context, lat: Double, lon: Double): String? {
         return try {
             val geocoder = Geocoder(context, Locale("vi", "VN"))
-            val list = geocoder.getFromLocation(lat, lon, 1)
-            val addr = list?.firstOrNull()
-            addr?.adminArea ?: addr?.subAdminArea ?: addr?.locality
+            val addr = geocoder.getFromLocation(lat, lon, 1)?.firstOrNull() ?: return null
+            formatDetailedAddress(addr).ifBlank {
+                addr.adminArea ?: addr.subAdminArea ?: addr.locality
+            }
         } catch (_: Exception) {
             null
         }
+    }
+
+    private fun formatDetailedAddress(addr: Address): String {
+        val province = addr.adminArea?.trim().orEmpty()
+        val rawParts = mutableListOf<String>()
+
+        listOfNotNull(
+            addr.subLocality?.trim(),
+            addr.locality?.trim(),
+            addr.subAdminArea?.trim()
+        ).forEach { part ->
+            if (part.isNotBlank() && !part.matches(Regex("^\\d+$"))) {
+                rawParts += part
+            }
+        }
+
+        // Nếu thiếu cấp phường/xã/ấp trong các trường chuẩn thì thử tách từ dòng địa chỉ đầu tiên
+        if (rawParts.isEmpty()) {
+            val line0 = addr.getAddressLine(0)?.trim().orEmpty()
+            if (line0.isNotBlank()) {
+                val segments = line0.split(",").map { it.trim() }.filter { it.isNotBlank() }
+                for (seg in segments) {
+                    if (province.isNotBlank() && seg.equals(province, ignoreCase = true)) break
+                    if (seg.matches(Regex("(?i)^(việt nam|vietnam)$"))) continue
+                    if (seg.contains("Đường", ignoreCase = true) || seg.matches(Regex("^\\d+.*"))) continue
+                    rawParts += seg
+                    if (rawParts.size >= 2) break
+                }
+            }
+        }
+
+        val uniqueParts = mutableListOf<String>()
+        for (p in rawParts) {
+            val pLower = p.lowercase()
+            val duplicate = uniqueParts.any { existing ->
+                val eLower = existing.lowercase()
+                eLower == pLower || eLower.contains(pLower) || pLower.contains(eLower)
+            }
+            if (!duplicate) uniqueParts += p
+        }
+
+        val combined = (uniqueParts.take(2) + listOfNotNull(province.takeIf { it.isNotBlank() }))
+            .distinctBy { it.lowercase() }
+
+        return combined.joinToString(", ")
     }
 
     private fun mapWmoToDesc(code: Int): String = when (code) {
