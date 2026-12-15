@@ -23,26 +23,35 @@ object WidgetArtRenderer {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
 
+        val clipRect = RectF(0f, 0f, w.toFloat(), h.toFloat())
+        val cornerRadius = h * 0.32f
+        val clipPath = Path().apply {
+            addRoundRect(clipRect, cornerRadius, cornerRadius, Path.Direction.CW)
+        }
+        canvas.save()
+        canvas.clipPath(clipPath)
+
         val waterTop = when {
-            isLightTheme -> Color.argb(65, 56, 189, 248)
-            isNight -> Color.argb(95, 14, 116, 144)
-            else -> Color.argb(85, 34, 211, 238)
+            isLightTheme -> Color.argb(150, 56, 189, 248)
+            isNight -> Color.argb(165, 14, 116, 144)
+            else -> Color.argb(155, 34, 211, 238)
         }
         val waterBottom = when {
-            isLightTheme -> Color.argb(120, 2, 132, 199)
-            isNight -> Color.argb(145, 8, 47, 73)
-            else -> Color.argb(130, 6, 182, 212)
+            isLightTheme -> Color.argb(215, 2, 132, 199)
+            isNight -> Color.argb(225, 8, 47, 73)
+            else -> Color.argb(215, 6, 182, 212)
         }
         val waterPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(0f, 0f, 0f, h.toFloat(), waterTop, waterBottom, Shader.TileMode.CLAMP)
         }
-        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), waterPaint)
+        canvas.drawRect(clipRect, waterPaint)
 
         val wavePhase = (phaseMillis % 6000L) / 6000.0 * (2.0 * PI)
         val ripplePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            strokeWidth = 1.6f
-            color = if (isLightTheme) Color.argb(95, 255, 255, 255) else Color.argb(80, 224, 242, 254)
+            strokeWidth = 2.0f
+            strokeCap = Paint.Cap.ROUND
+            color = if (isLightTheme) Color.argb(175, 255, 255, 255) else Color.argb(145, 224, 242, 254)
         }
         for (row in 0..2) {
             val baseY = h * (0.28f + row * 0.28f)
@@ -50,7 +59,7 @@ object WidgetArtRenderer {
             var x = 0f
             val step = 12f
             while (x <= w + step) {
-                val y = baseY + sin(x * 0.045 + wavePhase + row * 1.3).toFloat() * 2.2f
+                val y = baseY + sin(x * 0.045 + wavePhase + row * 1.3).toFloat() * 2.5f
                 if (x == 0f) path.moveTo(x, y) else path.lineTo(x, y)
                 x += step
             }
@@ -62,15 +71,15 @@ object WidgetArtRenderer {
 
         val leafPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
-            color = if (isLightTheme) Color.argb(190, 21, 128, 61) else Color.argb(185, 34, 197, 94)
+            color = if (isLightTheme) Color.argb(235, 21, 128, 61) else Color.argb(235, 34, 197, 94)
         }
         val petalOuterPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
-            color = if (lunarDay == 15) Color.argb(235, 244, 114, 182) else Color.argb(235, 251, 207, 232)
+            color = if (lunarDay == 15) Color.argb(248, 244, 114, 182) else Color.argb(248, 251, 207, 232)
         }
         val petalInnerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
-            color = if (lunarDay == 15) Color.argb(245, 251, 113, 133) else Color.argb(245, 249, 168, 212)
+            color = if (lunarDay == 15) Color.argb(252, 251, 113, 133) else Color.argb(252, 249, 168, 212)
         }
         val centerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
@@ -85,7 +94,7 @@ object WidgetArtRenderer {
             val cy = h * (0.48f + (if (i % 2 == 0) -0.08f else 0.10f)) +
                 cos(wavePhase + i * 2.1).toFloat() * 2.5f
 
-            val radius = minSide * 0.24f
+            val radius = minSide * 0.25f
 
             canvas.drawOval(
                 cx - radius * 1.45f,
@@ -107,6 +116,7 @@ object WidgetArtRenderer {
             canvas.drawCircle(cx, cy - radius * 0.16f, radius * 0.20f, centerPaint)
         }
 
+        canvas.restore()
         return bmp
     }
 
