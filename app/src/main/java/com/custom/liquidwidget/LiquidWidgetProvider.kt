@@ -165,13 +165,16 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 in 14..17 -> "Chào buổi chiều"
                 else -> "Chào buổi tối"
             }
+            val isDaytimeSun = hour in 9..16
             val weatherAdvice = when {
                 activeEffect == "THUNDER" || weatherEff == "THUNDER" ->
                     "Mưa bão lớn, hạn chế ra ngoài khi không cần thiết"
                 activeEffect == "RAIN" || weatherEff == "RAIN" ->
                     "Trời đang mưa, nhớ mang theo ô khi ra ngoài nhé"
-                curTemp >= 34 || maxTemp >= 35 ->
-                    "Trời nắng gắt ${maxOf(curTemp, maxTemp)}°C, nhớ che chắn & uống đủ nước"
+                isDaytimeSun && curTemp >= 34 ->
+                    "Trời nắng gắt ${curTemp}°C, nhớ che chắn & uống đủ nước"
+                !isDaytimeSun && curTemp >= 31 ->
+                    "Thời tiết khá oi bức ${curTemp}°C"
                 else -> ""
             }
             return if (weatherAdvice.isNotEmpty()) "$baseGreeting · $weatherAdvice ⚙" else "$baseGreeting ⚙"
