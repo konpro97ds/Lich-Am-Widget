@@ -428,7 +428,11 @@
                     android:id="@+id/zone_calendar_left"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_glass_pill"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="5dp">
 
                     <ImageView
                         android:id="@+id/iv_solar_custom"
@@ -445,10 +449,10 @@
 
                     <ImageView
                         android:id="@+id/iv_lunar_water_lily"
-                        android:layout_width="160dp"
-                        android:layout_height="26dp"
-                        android:layout_marginTop="2dp"
-                        android:scaleType="fitXY"
+                        android:layout_width="match_parent"
+                        android:layout_height="28dp"
+                        android:layout_marginTop="3dp"
+                        android:scaleType="fitCenter"
                         android:visibility="gone"
                         android:contentDescription="@null" />
                 </LinearLayout>
