@@ -241,13 +241,16 @@ object WidgetPreviewHelper {
         val baseLunarStr = lunarToday.third
 
         val gcalEvent = LiquidWidgetProvider.gcalEventOn(prefs, cal)
-        val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
-        val displayLunarOrHoliday = when {
-            holiday.name.isNotEmpty() -> "${holiday.name} · $baseLunarStr"
-            gcalEvent.isNotEmpty() -> "$baseLunarStr · $gcalEvent"
-            cfg.countdownMode == "LUNAR" && countdownStr.isNotEmpty() -> "$baseLunarStr · $countdownStr"
-            else -> baseLunarStr
-        }
+        val folkEvent = LunarCalendar.getFolkBuddhistObservance(dd, mm, yy)
+        val lunarCountdown = if (cfg.countdownMode == "LUNAR") countdownStr else ""
+        val displayLunarOrHoliday = LunarCalendar.formatLunarDisplay(
+            baseLunarStr = baseLunarStr,
+            holidayName = holiday.name,
+            gcalEvent = gcalEvent,
+            folkBuddhistEvent = folkEvent,
+            countdownStr = lunarCountdown
+        )
+        val compactLunarOrHoliday = displayLunarOrHoliday.replace("\n", " · ")
         val tempStr = prefs.getString("last_temp", "28°") ?: "28°"
         val cityStr = cfg.overrideCity ?: (prefs.getString("last_city", "🏙️ TP. Hồ Chí Minh") ?: "🏙️ TP. Hồ Chí Minh")
         val rangeStr = prefs.getString("last_range", "↑32° ↓24°") ?: "↑32° ↓24°"
@@ -275,7 +278,7 @@ object WidgetPreviewHelper {
         bindTv(R.id.tv_weather_desc, descStr, 12f, mainColor)
         bindTv(R.id.tv_city, cityStr, 11f, mainColor)
         bindTv(R.id.tv_temp_range, rangeStr, 11f, mainColor)
-        bindTv(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr $descStr", 11.5f, mainColor)
+        bindTv(R.id.tv_sub_center, "$solarStr · $compactLunarOrHoliday · $tempStr $descStr", 11.5f, mainColor)
         bindTv(R.id.tv_weather_left_r, "$tempStr · $descStr · $cityStr", 12f, mainColor)
         bindTv(R.id.tv_solar_left_r, solarStr, 11.5f, mainColor)
         bindTv(R.id.tv_lunar_left_r, displayLunarOrHoliday, 11f, accentColor)
