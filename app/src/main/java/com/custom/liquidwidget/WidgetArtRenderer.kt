@@ -77,13 +77,15 @@ object WidgetArtRenderer {
             color = Color.argb(255, 250, 204, 21)
         }
 
+        val minSide = minOf(w.toFloat(), h.toFloat())
+
         for (i in 0 until flowerCount) {
             val rawX = ((i.toFloat() / flowerCount) + driftSpeed) % 1.0f
             val cx = rawX * (w + 60f) - 30f
             val cy = h * (0.48f + (if (i % 2 == 0) -0.08f else 0.10f)) +
                 cos(wavePhase + i * 2.1).toFloat() * 2.5f
 
-            val radius = minOf(w, h) * 0.24f
+            val radius = minSide * 0.24f
 
             canvas.drawOval(
                 cx - radius * 1.45f,
@@ -762,4 +764,84 @@ object WidgetArtRenderer {
 
         val blobAlpha = (30 + 70 * frost).toInt()
         val blobs = arrayOf(
-            floatArrayOf(0.18f, 0.28f, 0.34f, if (light) 255f else 120f, if (light) 214f else 19
+            floatArrayOf(0.18f, 0.28f, 0.34f, if (light) 255f else 120f, if (light) 214f else 190f, 255f),
+            floatArrayOf(0.82f, 0.72f, 0.38f, 255f, if (light) 200f else 170f, if (light) 220f else 120f),
+            floatArrayOf(0.55f, 0.10f, 0.22f, 190f, 255f, 230f)
+        )
+        for (bl in blobs) {
+            val blobPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb((blobAlpha * if (light) 0.8f else 0.55f).toInt(), bl[3].toInt(), bl[4].toInt(), bl[5].toInt())
+                maskFilter = BlurMaskFilter(h * 0.30f, BlurMaskFilter.Blur.NORMAL)
+            }
+            canvas.drawCircle(w * bl[0], h * bl[1], h * bl[2], blobPaint)
+        }
+
+        val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, 0f, w * 0.85f, h * 0.85f,
+                intArrayOf(
+                    Color.argb(if (light) 120 else 58, 255, 255, 255),
+                    Color.argb(12, 255, 255, 255),
+                    Color.argb(0, 255, 255, 255),
+                    Color.argb(if (light) 70 else 32, 255, 255, 255)
+                ),
+                floatArrayOf(0f, 0.35f, 0.7f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRect(rect, sheenPaint)
+
+        val noisePaint = Paint().apply {
+            shader = BitmapShader(frostNoiseTile(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
+            this.alpha = (255 * (0.25f + 0.75f * frost)).toInt()
+        }
+        canvas.drawRect(rect, noisePaint)
+
+        val dropPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, 0f, 0f, h * 0.5f,
+                intArrayOf(Color.argb((60 + 70 * frost).toInt(), 255, 255, 255), Color.argb(0, 255, 255, 255)),
+                null, Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawOval(RectF(w * 0.04f, -h * 0.28f, w * 0.78f, h * 0.30f), dropPaint)
+
+        val depthPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, h * 0.55f, 0f, h.toFloat(),
+                intArrayOf(Color.argb(0, 0, 0, 0), Color.argb(if (light) 26 else 52, 0, 0, 0)),
+                null, Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRect(rect, depthPaint)
+
+        val innerRimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 4f
+            shader = LinearGradient(
+                0f, 0f, 0f, h.toFloat(),
+                intArrayOf(Color.argb(if (light) 190 else 105, 255, 255, 255), Color.TRANSPARENT, Color.argb(if (light) 90 else 50, 255, 255, 255)),
+                null, Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRoundRect(RectF(4f, 4f, w - 4f, h - 4f), radius - 2f, radius - 2f, innerRimPaint)
+
+        canvas.restore()
+
+        val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 2.6f
+            shader = LinearGradient(
+                0f, 0f, w.toFloat(), h.toFloat(),
+                intArrayOf(
+                    Color.argb(235, 255, 255, 255),
+                    Color.argb(55, 255, 255, 255),
+                    Color.argb(165, 255, 255, 255)
+                ),
+                null, Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRoundRect(rect, radius, radius, borderPaint)
+        return bmp
+    }
+}
