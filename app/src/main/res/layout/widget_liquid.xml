@@ -442,6 +442,15 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="1dp"
                         android:scaleType="fitStart" />
+
+                    <ImageView
+                        android:id="@+id/iv_lunar_water_lily"
+                        android:layout_width="160dp"
+                        android:layout_height="26dp"
+                        android:layout_marginTop="2dp"
+                        android:scaleType="fitXY"
+                        android:visibility="gone"
+                        android:contentDescription="@null" />
                 </LinearLayout>
             </LinearLayout>
 
