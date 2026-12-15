@@ -10,6 +10,104 @@ import kotlin.math.sin
 
 object WidgetArtRenderer {
 
+    fun drawLunarWaterLilyBitmap(
+        widthPx: Int,
+        heightPx: Int,
+        lunarDay: Int,
+        isNight: Boolean,
+        isLightTheme: Boolean,
+        phaseMillis: Long = System.currentTimeMillis()
+    ): Bitmap {
+        val w = widthPx.coerceAtLeast(180)
+        val h = heightPx.coerceAtLeast(48)
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+
+        val waterTop = when {
+            isLightTheme -> Color.argb(65, 56, 189, 248)
+            isNight -> Color.argb(95, 14, 116, 144)
+            else -> Color.argb(85, 34, 211, 238)
+        }
+        val waterBottom = when {
+            isLightTheme -> Color.argb(120, 2, 132, 199)
+            isNight -> Color.argb(145, 8, 47, 73)
+            else -> Color.argb(130, 6, 182, 212)
+        }
+        val waterPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(0f, 0f, 0f, h.toFloat(), waterTop, waterBottom, Shader.TileMode.CLAMP)
+        }
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), waterPaint)
+
+        val wavePhase = (phaseMillis % 6000L) / 6000.0 * (2.0 * PI)
+        val ripplePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1.6f
+            color = if (isLightTheme) Color.argb(95, 255, 255, 255) else Color.argb(80, 224, 242, 254)
+        }
+        for (row in 0..2) {
+            val baseY = h * (0.28f + row * 0.28f)
+            val path = Path()
+            var x = 0f
+            val step = 12f
+            while (x <= w + step) {
+                val y = baseY + sin(x * 0.045 + wavePhase + row * 1.3).toFloat() * 2.2f
+                if (x == 0f) path.moveTo(x, y) else path.lineTo(x, y)
+                x += step
+            }
+            canvas.drawPath(path, ripplePaint)
+        }
+
+        val flowerCount = if (lunarDay == 15) 3 else 2
+        val driftSpeed = (phaseMillis % 24000L) / 24000f
+
+        val leafPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = if (isLightTheme) Color.argb(190, 21, 128, 61) else Color.argb(185, 34, 197, 94)
+        }
+        val petalOuterPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = if (lunarDay == 15) Color.argb(235, 244, 114, 182) else Color.argb(235, 251, 207, 232)
+        }
+        val petalInnerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = if (lunarDay == 15) Color.argb(245, 251, 113, 133) else Color.argb(245, 249, 168, 212)
+        }
+        val centerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = Color.argb(255, 250, 204, 21)
+        }
+
+        for (i in 0 until flowerCount) {
+            val rawX = ((i.toFloat() / flowerCount) + driftSpeed) % 1.0f
+            val cx = rawX * (w + 60f) - 30f
+            val cy = h * (0.48f + (if (i % 2 == 0) -0.08f else 0.10f)) +
+                cos(wavePhase + i * 2.1).toFloat() * 2.5f
+
+            val radius = minOf(w, h) * 0.24f
+
+            canvas.drawOval(
+                cx - radius * 1.45f,
+                cy - radius * 0.25f,
+                cx + radius * 1.45f,
+                cy + radius * 0.95f,
+                leafPaint
+            )
+
+            val petals = 7
+            for (p in 0 until petals) {
+                val angle = -PI + (p.toDouble() / (petals - 1)) * PI
+                val px = cx + cos(angle).toFloat() * radius * 0.65f
+                val py = cy + sin(angle).toFloat() * radius * 0.55f
+                canvas.drawCircle(px, py, radius * 0.36f, petalOuterPaint)
+            }
+
+            canvas.drawCircle(cx, cy - radius * 0.1f, radius * 0.42f, petalInnerPaint)
+            canvas.drawCircle(cx, cy - radius * 0.16f, radius * 0.20f, centerPaint)
+        }
+
+        return bmp
+    }
+
     fun loadCustomTypeface(context: Context, fontType: String): Typeface {
         if (fontType == "CUSTOM") {
             val customFile = File(context.filesDir, "custom_font.ttf")
@@ -353,7 +451,6 @@ object WidgetArtRenderer {
     }
 
     fun resolveForegroundDecorBitmap(context: Context, effectType: String, aspectRatio: Float = 2.15f): Bitmap? {
-        // Cảnh Tết / Quốc khánh / 1-1 đã chuyển sang khung cảnh đứng trên dải lịch (xem SceneEffects)
         if (effectType != "MID_AUTUMN") return null
 
         val h = 400
@@ -466,7 +563,6 @@ object WidgetArtRenderer {
         val cy = h * (0.19f + tallFactor * 0.03f)
         val r = (if (withClouds) 46f else 50f) * scale
 
-        // Pha trăng thật theo thiên văn (không dùng "ngày âm" vì lệch ±1 ngày và độ sáng không tuyến tính)
         val phase = MoonPhase.compute()
         val isWaxing = phase.waxing
         val illumination = phase.illumination
@@ -650,7 +746,6 @@ object WidgetArtRenderer {
         val g = Color.green(baseColor)
         val b = Color.blue(baseColor)
 
-        // 1) nền kính chuyển màu nhẹ
         val glassBasePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, 0f, w.toFloat(), h.toFloat(),
@@ -665,91 +760,6 @@ object WidgetArtRenderer {
         }
         canvas.drawRect(rect, glassBasePaint)
 
-        // 2) đốm sáng khúc xạ mờ phía sau lớp kính (cảm giác kính lỏng / backdrop blur)
         val blobAlpha = (30 + 70 * frost).toInt()
         val blobs = arrayOf(
-            floatArrayOf(0.18f, 0.28f, 0.34f, if (light) 255f else 120f, if (light) 214f else 190f, 255f),
-            floatArrayOf(0.82f, 0.72f, 0.38f, 255f, if (light) 200f else 170f, if (light) 220f else 120f),
-            floatArrayOf(0.55f, 0.10f, 0.22f, 190f, 255f, 230f)
-        )
-        for (bl in blobs) {
-            val blobPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb((blobAlpha * if (light) 0.8f else 0.55f).toInt(), bl[3].toInt(), bl[4].toInt(), bl[5].toInt())
-                maskFilter = BlurMaskFilter(h * 0.30f, BlurMaskFilter.Blur.NORMAL)
-            }
-            canvas.drawCircle(w * bl[0], h * bl[1], h * bl[2], blobPaint)
-        }
-
-        // 3) vệt sáng chéo
-        val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                0f, 0f, w * 0.85f, h * 0.85f,
-                intArrayOf(
-                    Color.argb(if (light) 120 else 58, 255, 255, 255),
-                    Color.argb(12, 255, 255, 255),
-                    Color.argb(0, 255, 255, 255),
-                    Color.argb(if (light) 70 else 32, 255, 255, 255)
-                ),
-                floatArrayOf(0f, 0.35f, 0.7f, 1f),
-                Shader.TileMode.CLAMP
-            )
-        }
-        canvas.drawRect(rect, sheenPaint)
-
-        // 4) hạt sương mịn của kính mờ
-        val noisePaint = Paint().apply {
-            shader = BitmapShader(frostNoiseTile(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
-            this.alpha = (255 * (0.25f + 0.75f * frost)).toInt()
-        }
-        canvas.drawRect(rect, noisePaint)
-
-        // 5) vệt phản chiếu cong như giọt nước ở góc trên
-        val dropPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                0f, 0f, 0f, h * 0.5f,
-                intArrayOf(Color.argb((60 + 70 * frost).toInt(), 255, 255, 255), Color.argb(0, 255, 255, 255)),
-                null, Shader.TileMode.CLAMP
-            )
-        }
-        canvas.drawOval(RectF(w * 0.04f, -h * 0.28f, w * 0.78f, h * 0.30f), dropPaint)
-
-        // 6) quầng tối nhẹ ở đáy để kính có chiều sâu
-        val depthPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                0f, h * 0.55f, 0f, h.toFloat(),
-                intArrayOf(Color.argb(0, 0, 0, 0), Color.argb(if (light) 26 else 52, 0, 0, 0)),
-                null, Shader.TileMode.CLAMP
-            )
-        }
-        canvas.drawRect(rect, depthPaint)
-
-        val innerRimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE
-            strokeWidth = 4f
-            shader = LinearGradient(
-                0f, 0f, 0f, h.toFloat(),
-                intArrayOf(Color.argb(if (light) 190 else 105, 255, 255, 255), Color.TRANSPARENT, Color.argb(if (light) 90 else 50, 255, 255, 255)),
-                null, Shader.TileMode.CLAMP
-            )
-        }
-        canvas.drawRoundRect(RectF(4f, 4f, w - 4f, h - 4f), radius - 2f, radius - 2f, innerRimPaint)
-
-        canvas.restore()
-
-        val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE
-            strokeWidth = 2.6f
-            shader = LinearGradient(
-                0f, 0f, w.toFloat(), h.toFloat(),
-                intArrayOf(
-                    Color.argb(235, 255, 255, 255),
-                    Color.argb(55, 255, 255, 255),
-                    Color.argb(165, 255, 255, 255)
-                ),
-                null, Shader.TileMode.CLAMP
-            )
-        }
-        canvas.drawRoundRect(rect, radius, radius, borderPaint)
-        return bmp
-    }
-}
+            floatArrayOf(0.18f, 0.28f, 0.34f, if (light) 255f else 120f, if (light) 214f else 19
