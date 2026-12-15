@@ -402,19 +402,22 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val nextEv = if (cdMode != "OFF") LunarCalendar.getNextEvent(dd, mm, yy) { c -> gcalEventOn(prefs, c) } else null
             val countdownStr = nextEv?.let { LunarCalendar.countdownText(it.first, it.second) } ?: ""
             val lunarScale = prefs.getInt("lunar_scale", 100) / 100f
-            val solarBase = "$dayOfWeek,$dd tháng $mm,$yy"
+            val solarBase = "$dayOfWeek, $dd tháng $mm, $yy"
             val solarStr = if (cdMode == "SOLAR" && countdownStr.isNotEmpty()) "$solarBase · $countdownStr" else solarBase
             val solarBitmapStr = if (cdMode == "SOLAR" && countdownStr.isNotEmpty()) "$solarBase\n$countdownStr" else solarBase
             val baseLunarStr = lunarToday.third
 
             val gcalEvent = gcalEventOn(prefs, cal)
-            val upcomingStr = LunarCalendar.getNextUpcomingHoliday(dd, mm, yy)
-            val displayLunarOrHoliday = when {
-                holiday.name.isNotEmpty() -> "${holiday.name} ·$baseLunarStr"
-                gcalEvent.isNotEmpty() -> "$baseLunarStr · $gcalEvent"
-                cdMode == "LUNAR" && countdownStr.isNotEmpty() -> "$baseLunarStr · $countdownStr"
-                else -> baseLunarStr
-            }
+            val folkEvent = LunarCalendar.getFolkBuddhistObservance(dd, mm, yy)
+            val lunarCountdown = if (cdMode == "LUNAR") countdownStr else ""
+            val displayLunarOrHoliday = LunarCalendar.formatLunarDisplay(
+                baseLunarStr = baseLunarStr,
+                holidayName = holiday.name,
+                gcalEvent = gcalEvent,
+                folkBuddhistEvent = folkEvent,
+                countdownStr = lunarCountdown
+            )
+            val compactLunarOrHoliday = displayLunarOrHoliday.replace("\n", " · ")
             val tempStr = prefs.getString("last_temp", "--°") ?: "--°"
             val cityStr = prefs.getString("last_city", "🏙️ TP. Hồ Chí Minh") ?: "🏙️ TP. Hồ Chí Minh"
             val rangeStr = prefs.getString("last_range", "↑--° ↓--°") ?: "↑--° ↓--°"
@@ -450,7 +453,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setTextColor(R.id.tv_city, mainColor)
             views.setTextColor(R.id.tv_temp_range, mainColor)
 
-            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $displayLunarOrHoliday · $tempStr$descStr")
+            views.setTextViewText(R.id.tv_sub_center, "$solarStr · $compactLunarOrHoliday · $tempStr $descStr")
             views.setTextViewTextSize(R.id.tv_sub_center, TypedValue.COMPLEX_UNIT_SP, 11.5f * textScale)
             views.setTextColor(R.id.tv_sub_center, mainColor)
 
