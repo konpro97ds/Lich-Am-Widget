@@ -1,6 +1,7 @@
 package com.custom.liquidwidget
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.text.SpannableString
 import android.text.Spanned
@@ -42,7 +43,7 @@ data class WidgetPreviewConfig(
     val sceneSize: Int = 100,
     val sceneShift: Int = 0,
     val previewWidthDp: Int = 340,
-    val previewHeightDp: Int = 168
+    val previewHeightDp: Int = 245
 )
 
 object WidgetPreviewHelper {
@@ -199,9 +200,16 @@ object WidgetPreviewHelper {
             root.findViewById<View>(id)?.setBackgroundResource(if (cfg.clockBg == "GLASS") R.drawable.bg_glass_pill else 0)
         }
         val colonVis = if (cfg.clockColon == "HIDDEN") View.GONE else View.VISIBLE
-        root.findViewById<View>(R.id.pb_colon)?.visibility = colonVis
-        root.findViewById<View>(R.id.pb_colon_c)?.visibility = colonVis
-        root.findViewById<View>(R.id.pb_colon_r)?.visibility = colonVis
+        val colonW = (effectiveClockSize * 0.34f * context.resources.displayMetrics.density).toInt()
+        for (id in intArrayOf(R.id.pb_colon, R.id.pb_colon_c, R.id.pb_colon_r)) {
+            root.findViewById<ProgressBar>(id)?.let { pb ->
+                pb.visibility = colonVis
+                pb.layoutParams = pb.layoutParams.apply { width = colonW }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    pb.indeterminateTintList = ColorStateList.valueOf(clockColor)
+                }
+            }
+        }
 
         root.findViewById<View>(R.id.layout_header_left)?.visibility = if (cfg.layoutMode == 0) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.layout_header_center)?.visibility = if (cfg.layoutMode == 1) View.VISIBLE else View.GONE
