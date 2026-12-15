@@ -429,10 +429,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_glass_pill"
-                    android:orientation="vertical"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="5dp">
+                    android:orientation="vertical">
 
                     <ImageView
                         android:id="@+id/iv_solar_custom"
@@ -446,15 +443,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="1dp"
                         android:scaleType="fitStart" />
-
-                    <ImageView
-                        android:id="@+id/iv_lunar_water_lily"
-                        android:layout_width="match_parent"
-                        android:layout_height="28dp"
-                        android:layout_marginTop="3dp"
-                        android:scaleType="fitCenter"
-                        android:visibility="gone"
-                        android:contentDescription="@null" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -817,25 +805,41 @@
                 android:visibility="gone" />
         </FrameLayout>
 
-        <!-- DẢI DỰ BÁO THỜI TIẾT 7 NGÀY -->
-        <LinearLayout
-            android:id="@+id/zone_forecast_weather"
+        <!-- DẢI DỰ BÁO THỜI TIẾT 7 NGÀY + DẢI HOA SÚNG TRÊN MẶT NƯỚC -->
+        <FrameLayout
+            android:id="@+id/frame_forecast_weather"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:gravity="center_vertical"
-            android:minHeight="48dp"
-            android:orientation="horizontal"
-            android:paddingVertical="2dp">
+            android:clipChildren="false">
 
-            <TextView android:id="@+id/fc_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-            <TextView android:id="@+id/fc_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-            <TextView android:id="@+id/fc_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-            <TextView android:id="@+id/fc_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-            <TextView android:id="@+id/fc_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-            <TextView android:id="@+id/fc_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-            <TextView android:id="@+id/fc_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-        </LinearLayout>
+            <LinearLayout
+                android:id="@+id/zone_forecast_weather"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal"
+                android:paddingVertical="2dp">
+
+                <TextView android:id="@+id/fc_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+                <TextView android:id="@+id/fc_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+                <TextView android:id="@+id/fc_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+                <TextView android:id="@+id/fc_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+                <TextView android:id="@+id/fc_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+                <TextView android:id="@+id/fc_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+                <TextView android:id="@+id/fc_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/iv_lunar_water_lily"
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:layout_gravity="bottom"
+                android:scaleType="fitXY"
+                android:visibility="gone"
+                android:contentDescription="@null" />
+        </FrameLayout>
     </LinearLayout>
 
     <!-- Nút cập nhật thời tiết -->
