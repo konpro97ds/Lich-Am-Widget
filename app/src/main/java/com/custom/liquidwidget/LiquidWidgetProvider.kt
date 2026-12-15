@@ -437,11 +437,11 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setImageViewBitmap(R.id.iv_solar_custom, WidgetArtRenderer.drawTextBitmap(context, solarBitmapStr, 12.5f * textScale, mainColor, typeface))
             views.setImageViewBitmap(R.id.iv_lunar_custom, WidgetArtRenderer.drawTextBitmap(context, displayLunarOrHoliday, 12f * textScale * lunarScale, accentColor, typeface))
 
-            // Dải hoa súng trôi trên nước khi tới Mùng 1 hoặc Rằm (15 Âm lịch)
+            // Dải hoa súng trôi trên nước ở dải dự báo 7 ngày khi tới Mùng 1 hoặc Rằm (15 Âm lịch)
             val showLunarWaterLily = enableEffects && (lunarToday.first == 1 || lunarToday.first == 15)
             if (showLunarWaterLily) {
-                val lilyW = (minW * 0.52f * density).toInt().coerceAtLeast((160f * density).toInt())
-                val lilyH = (26f * density).toInt().coerceAtLeast(48)
+                val lilyW = ((minW - 24) * density).toInt().coerceAtLeast(240)
+                val lilyH = (34f * density).toInt().coerceAtLeast(56)
                 views.setImageViewBitmap(
                     R.id.iv_lunar_water_lily,
                     WidgetArtRenderer.drawLunarWaterLilyBitmap(
