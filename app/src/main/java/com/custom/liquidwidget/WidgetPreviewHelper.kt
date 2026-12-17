@@ -265,27 +265,16 @@ object WidgetPreviewHelper {
         root.findViewById<ImageView>(R.id.iv_solar_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, solarBitmapStr, 12.5f * cfg.textScale, mainColor, typeface))
         root.findViewById<ImageView>(R.id.iv_lunar_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, displayLunarOrHoliday, 12f * cfg.textScale * (cfg.lunarScale / 100f), accentColor, typeface))
 
-        // Dải hoa súng trôi trên nước khi tới Mùng 1 hoặc Rằm (15 Âm lịch)
-        val showLunarWaterLily = cfg.enableEffects && cfg.animate && (lunarToday.first == 1 || lunarToday.first == 15)
-        root.findViewById<ImageView>(R.id.iv_lunar_water_lily)?.apply {
-            if (showLunarWaterLily) {
-                val density = context.resources.displayMetrics.density
-                val lilyW = if (width > 0) width else (cfg.previewWidthDp * 0.5f * density).toInt().coerceAtLeast(220)
-                val lilyH = if (height > 0) height else (30f * density).toInt().coerceAtLeast(56)
-                setImageBitmap(
-                    WidgetArtRenderer.drawLunarWaterLilyBitmap(
-                        widthPx = lilyW,
-                        heightPx = lilyH,
-                        lunarDay = lunarToday.first,
-                        isNight = isNight,
-                        isLightTheme = style.isLight
-                    )
-                )
-                visibility = View.VISIBLE
-            } else {
-                visibility = View.GONE
-            }
-        }
+        // Dải hoa sen + nước chảy khi tới Mùng 1 hoặc Rằm (15 Âm lịch), tự ẩn khi trùng ngày lễ lớn
+        val isMajorFestival = holiday.themeType != "NONE" ||
+            activeEffect in setOf("TET", "MID_AUTUMN", "NATIONAL", "NEW_YEAR", "XMAS") ||
+            gcalEvent.isNotEmpty()
+        val showLunarWaterLily = cfg.enableEffects &&
+            cfg.animate &&
+            (lunarToday.first == 1 || lunarToday.first == 15) &&
+            !isMajorFestival
+        root.findViewById<View>(R.id.pb_lunar_water_lily)?.visibility =
+            if (showLunarWaterLily) View.VISIBLE else View.GONE
 
         root.findViewById<ImageView>(R.id.iv_temp_custom)?.setImageBitmap(LiquidWidgetProvider.drawTextBitmap(context, tempStr, 31f * cfg.textScale, mainColor, typeface))
 
@@ -327,7 +316,7 @@ object WidgetPreviewHelper {
             val isGoldDotDay = (lunar.first == 14 || lunar.first == 15 || lunar.first == 1 || nextLunar.first == 1)
             val dayHoliday = LunarCalendar.getVietnameseHoliday(d, m, y)
             val gcalDayKey = String.format(Locale.US, "gcal_vn_%04d%02d%02d", y, m, d)
-            val isMajorHoliday = dayHoliday.themeType == "TET" || dayHoliday.themeType == "NATIONAL" || dayHoliday.themeType == "NEW_YEAR" || !prefs.getString(gcalDayKey, null).isNullOrBlank()
+            val isMajorDayHoliday = dayHoliday.themeType == "TET" || dayHoliday.themeType == "NATIONAL" || dayHoliday.themeType == "NEW_YEAR" || !prefs.getString(gcalDayKey, null).isNullOrBlank()
 
             val baseText = "${labels[i]}\n$d\n${lunar.first}/${lunar.second}"
             root.findViewById<TextView>(dayIds[i])?.apply {
@@ -348,7 +337,7 @@ object WidgetPreviewHelper {
                     setTextColor(accentColor)
                 } else {
                     setBackgroundResource(0)
-                    val isRedDay = (i == 6) || isMajorHoliday
+                    val isRedDay = (i == 6) || isMajorDayHoliday
                     setTextColor(if (isRedDay) style.redDayColor else mainColor)
                 }
             }
@@ -372,6 +361,9 @@ object WidgetPreviewHelper {
                 this.typeface = typeface
             }
         }
-        if (!cfg.animate) SceneEffects.ANIMATED_IDS.forEach { root.findViewById<View>(it)?.visibility = View.GONE }
+        if (!cfg.animate) {
+            SceneEffects.ANIMATED_IDS.forEach { root.findViewById<View>(it)?.visibility = View.GONE }
+            root.findViewById<View>(R.id.pb_lunar_water_lily)?.visibility = View.GONE
+        }
     }
 }
