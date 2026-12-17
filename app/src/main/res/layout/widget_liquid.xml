@@ -798,44 +798,64 @@
                 android:visibility="gone" />
         </FrameLayout>
 
-        <!-- DẢI DỰ BÁO THỜI TIẾT 7 NGÀY + HIỆU ỨNG HOA SEN NƯỚC CHẢY -->
+                <!-- DẢI LỊCH TUẦN T2 -> CN + hiệu ứng hoa sen nước chảy full dải lịch âm -->
         <FrameLayout
-            android:id="@+id/frame_forecast_weather"
+            android:id="@+id/frame_week_calendar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
             android:clipChildren="false">
 
+            <LinearLayout
+                android:id="@+id/zone_week_calendar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_glass_pill"
+                android:gravity="center_vertical"
+                android:minHeight="46dp"
+                android:orientation="horizontal"
+                android:paddingVertical="5dp">
+
+                <TextView android:id="@+id/day_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:paddingVertical="2dp" android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <!-- Hiệu ứng dòng nước lưng lửng + hoa sen trôi chậm rãi full dải lịch âm -->
             <ProgressBar
                 android:id="@+id/pb_lunar_water_lily"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_gravity="bottom"
+                android:layout_height="match_parent"
                 android:indeterminate="true"
                 android:indeterminateOnly="true"
                 android:indeterminateDrawable="@drawable/anim_lunar_water_lily"
                 android:visibility="gone" />
 
-            <LinearLayout
-                android:id="@+id/zone_forecast_weather"
+            <ProgressBar
+                android:id="@+id/pb_tet_lights"
+                style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:minHeight="48dp"
-                android:orientation="horizontal"
-                android:paddingVertical="2dp">
-
-                <TextView android:id="@+id/fc_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-                <TextView android:id="@+id/fc_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-                <TextView android:id="@+id/fc_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-                <TextView android:id="@+id/fc_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-                <TextView android:id="@+id/fc_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-                <TextView android:id="@+id/fc_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-                <TextView android:id="@+id/fc_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="10.5sp" />
-            </LinearLayout>
+                android:layout_height="match_parent"
+                android:minHeight="1dp"
+                android:maxHeight="1dp"
+                android:indeterminate="true"
+                android:indeterminateDrawable="@drawable/anim_tet_lights"
+                android:visibility="gone" />
+            <ProgressBar
+                android:id="@+id/pb_tet_hangings"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:layout_gravity="bottom"
+                android:layout_marginBottom="-18dp"
+                android:indeterminate="true"
+                android:indeterminateDrawable="@drawable/anim_tet_hangings"
+                android:visibility="gone" />
         </FrameLayout>
-    </LinearLayout>
 
     <!-- Nút cập nhật thời tiết -->
     <TextView
