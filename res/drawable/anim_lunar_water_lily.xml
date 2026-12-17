@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Lớp 1: Mặt nước xanh ngọc trong suốt bo góc theo khung 7 ngày -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="14dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#3322D3EE"
+                android:centerColor="#550284C7"
+                android:endColor="#880369A1" />
+            <stroke
+                android:width="1dp"
+                android:color="#55BAE6FD" />
+        </shape>
+    </item>
+
+    <!-- Lớp 2: Dòng sóng nước lấp lánh chạy ngang -->
+    <item
+        android:left="8dp"
+        android:right="8dp"
+        android:top="10dp"
+        android:bottom="10dp">
+        <animated-rotate
+            android:pivotX="50%"
+            android:pivotY="50%">
+            <shape android:shape="line">
+                <stroke
+                    android:width="1.5dp"
+                    android:color="#99E0F2FE"
+                    android:dashWidth="18dp"
+                    android:dashGap="12dp" />
+            </shape>
+        </animated-rotate>
+    </item>
+
+    <!-- Lớp 3: Cụm hoa sen & lá sen 1 (bên trái) -->
+    <item
+        android:width="44dp"
+        android:height="28dp"
+        android:gravity="bottom|start"
+        android:left="26dp"
+        android:bottom="4dp">
+        <animated-rotate
+            android:fromDegrees="-4"
+            android:toDegrees="4"
+            android:pivotX="50%"
+            android:pivotY="80%">
+            <vector
+                android:width="44dp"
+                android:height="28dp"
+                android:viewportWidth="44"
+                android:viewportHeight="28">
+                <!-- Lá sen -->
+                <path
+                    android:fillColor="#D916A34A"
+                    android:pathData="M4,21 C4,16 40,16 40,21 C40,26 4,26 4,21 Z" />
+                <!-- Cánh sen ngoài -->
+                <path
+                    android:fillColor="#F472B6"
+                    android:pathData="M12,19 C10,12 16,9 22,17 C28,9 34,12 32,19 Z" />
+                <!-- Cánh sen giữa -->
+                <path
+                    android:fillColor="#FBCFE8"
+                    android:pathData="M16,19 C16,10 22,6 22,6 C22,6 28,10 28,19 Z" />
+                <!-- Nhụy vàng -->
+                <path
+                    android:fillColor="#FACC15"
+                    android:pathData="M19,16 a3,2 0 1,0 6,0 a3,2 0 1,0 -6,0" />
+            </vector>
+        </animated-rotate>
+    </item>
+
+    <!-- Lớp 4: Cụm hoa sen & lá sen 2 (ở giữa) -->
+    <item
+        android:width="48dp"
+        android:height="30dp"
+        android:gravity="bottom|center_horizontal"
+        android:bottom="5dp">
+        <animated-rotate
+            android:fromDegrees="4"
+            android:toDegrees="-4"
+            android:pivotX="50%"
+            android:pivotY="80%">
+            <vector
+                android:width="48dp"
+                android:height="30dp"
+                android:viewportWidth="48"
+                android:viewportHeight="30">
+                <path
+                    android:fillColor="#E615803D"
+                    android:pathData="M4,23 C4,17 44,17 44,23 C44,28 4,28 4,23 Z" />
+                <path
+                    android:fillColor="#FB7185"
+                    android:pathData="M12,21 C10,13 17,10 24,18 C31,10 38,13 36,21 Z" />
+                <path
+                    android:fillColor="#FCE7F3"
+                    android:pathData="M17,21 C17,11 24,6 24,6 C24,6 31,11 31,21 Z" />
+                <path
+                    android:fillColor="#FACC15"
+                    android:pathData="M21,17 a3.2,2.2 0 1,0 6.4,0 a3.2,2.2 0 1,0 -6.4,0" />
+            </vector>
+        </animated-rotate>
+    </item>
+
+    <!-- Lớp 5: Cụm hoa sen & lá sen 3 (bên phải) -->
+    <item
+        android:width="42dp"
+        android:height="26dp"
+        android:gravity="bottom|end"
+        android:right="28dp"
+        android:bottom="4dp">
+        <animated-rotate
+            android:fromDegrees="-3"
+            android:toDegrees="3"
+            android:pivotX="50%"
+            android:pivotY="80%">
+            <vector
+                android:width="42dp"
+                android:height="26dp"
+                android:viewportWidth="42"
+                android:viewportHeight="26">
+                <path
+                    android:fillColor="#D916A34A"
+                    android:pathData="M4,20 C4,15 38,15 38,20 C38,24 4,24 4,20 Z" />
+                <path
+                    android:fillColor="#F472B6"
+                    android:pathData="M11,18 C9,11 15,8 21,16 C27,8 33,11 31,18 Z" />
+                <path
+                    android:fillColor="#FBCFE8"
+                    android:pathData="M15,18 C15,10 21,6 21,6 C21,6 27,10 27,18 Z" />
+                <path
+                    android:fillColor="#FACC15"
+                    android:pathData="M18,15 a2.8,1.8 0 1,0 5.6,0 a2.8,1.8 0 1,0 -5.6,0" />
+            </vector>
+        </animated-rotate>
+    </item>
+</layer-list>
